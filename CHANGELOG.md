@@ -2,6 +2,16 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [0.9.0] – 2026-12-07
+
+Grundschutz++ nach BSI-Standard 300-1 (Version 1.0) als vierte Vorgehensweise – zunächst mit Prozessschritt PS1.
+
+- Vorgehensweise „Grundschutz++“ verfügbar; Prozessschritte PS1–PS5 angelegt, PS2–PS5 als geplant mit Zielversion
+- PS1 Erhebung und Planung (Kap. 2) am Fallbeispiel: Ein Großkunde verlangt vertraglich ein ISMS
+- Fünf Übungen: externe und interne Kontextfaktoren, verbindliche Verpflichtungen vs. Erwartungen interessierter Parteien, Geschäftsprozesse nach der vereinfachten Analyse (Anhang 2), Schutzbedarf mit den zwei Kategorien normal und hoch, Auslöser einer expliziten Risikobetrachtung (Mindestkriterien 32–34, MUSS-Anforderungen)
+- Ergebnis: Anwendungsbereich, Geschäftsprozesse mit Schutzbedarf (GP1 und GP2 normal, GP3 Konstruktion und Kalkulation hoch), messbare Ziele, Organisation und Risikorahmen, Freigaben der Geschäftsführung
+- Datenprüfung: Lösungswerte von PS1, Inhalte und Quiz für alle verfügbaren Stationen aller Vorgehensweisen, Meilenstein für geplante Stationen
+
 ## [0.8.0] – 2026-12-07
 
 Rahmenschritte der Standard-Absicherung nach BSI-Standard 200-2: Der Lernpfad umfasst jetzt alle Schritte von 1 bis 10.
