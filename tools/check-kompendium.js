@@ -19,7 +19,7 @@ const root = path.join(__dirname, "..");
 const ctx = {};
 ctx.window = ctx;
 vm.createContext(ctx);
-for (const f of ["data/fallbeispiel.js", "data/fall_modellierung_check.js", "data/bausteine_auszug.js"])
+for (const f of ["data/fallbeispiel.js", "data/fall_modellierung_check.js", "data/bausteine_auszug.js", "data/basis.js"])
   vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), ctx, { filename: f });
 const GS = ctx.GS;
 const re = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -29,8 +29,16 @@ for (const b of GS.bausteine) {
   if (!new RegExp("^\\s*" + re(b.id) + "\\s+" + re(b.titel) + "\\s*$", "m").test(K))
     fehler.push(`Baustein ${b.id} „${b.titel}“ nicht im Kompendium gefunden`);
 }
+/* Umsetzungsreihenfolge aus der Modellierungstabelle des Kompendiums */
+const tabStart = K.indexOf("Anzuwenden auf Zielobjekttyp");
+const tabelle = tabStart >= 0 ? K.slice(tabStart, tabStart + 60000) : "";
+for (const b of GS.bausteine) {
+  const m = tabelle.match(new RegExp("^" + re(b.id) + " [^\\n]*?(?:\\n[^\\n]*?){0,3}?\\b(R[123])\\b", "m"));
+  if (!m) fehler.push(`Baustein ${b.id}: Reihenfolge nicht in der Modellierungstabelle gefunden`);
+  else if (m[1] !== b.r) fehler.push(`Baustein ${b.id}: Reihenfolge ${b.r}, Kompendium ${m[1]}`);
+}
 const TYP = { B: "Basis", S: "Standard", H: "Hoch" };
-for (const c of GS.fallbeispiel.check) {
+for (const c of [...GS.fallbeispiel.check, ...GS.basis.check, ...GS.basis.basisFilter]) {
   const m = K.match(new RegExp("^" + re(c.id) + " (.+?) \\((B|S|H)\\)", "m"));
   if (!m) fehler.push(`Anforderung ${c.id} nicht gefunden`);
   else {
@@ -39,4 +47,4 @@ for (const c of GS.fallbeispiel.check) {
   }
 }
 if (fehler.length) { console.error("Abgleich fehlgeschlagen:\n- " + fehler.join("\n- ")); process.exit(1); }
-console.log(`Abgleich ok: ${GS.bausteine.length} Bausteine, ${GS.fallbeispiel.check.length} Anforderungen.`);
+console.log(`Abgleich ok: ${GS.bausteine.length} Bausteine mit Reihenfolge, ${GS.fallbeispiel.check.length + GS.basis.check.length + GS.basis.basisFilter.length} Anforderungen.`);

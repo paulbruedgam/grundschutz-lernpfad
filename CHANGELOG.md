@@ -2,6 +2,16 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [0.6.0] – 2026-12-07
+
+Basis-Absicherung nach BSI-Standard 200-2, Kap. 6 – mit demselben Fallbeispiel.
+
+- Fünf Stationen: Geltungsbereich (6.1), Auswahl und Priorisierung (6.2), IT-Grundschutz-Check nur mit Basis-Anforderungen (6.3), Realisierung (6.4), Folgende Vorgehensweise (6.5 mit Kriterien aus 3.3)
+- Acht Übungen, u. a. Vorschläge für den Geltungsbereich bewerten, R1–R3 einschätzen, Basis- von Standard-Anforderungen unterscheiden, Soll-Ist-Vergleich mit neun Basis-Anforderungen, Defizite zu Maßnahmenpaketen konsolidieren, Kern- oder Standard-Absicherung als nächster Schritt
+- Bausteine tragen die Umsetzungsreihenfolge R1–R3 aus der Modellierungstabelle des Kompendiums; neun weitere Bausteine im Auszug (CON.1, CON.6, CON.9, OPS.1.1.2, OPS.1.1.5, OPS.1.2.5, APP.7, NET.3.1, INF.12)
+- Wiederverwendbare Übung „Einordnen“ (`GS.ui.einordnen`) und Grundlagen-Tab (`GS.ui.grundlagen`) für weitere Vorgehensweisen
+- Datenprüfung und Kompendium-Abgleich decken die Basis-Daten und die R-Kennzeichnung ab
+
 ## [0.5.0] – 2026-12-07
 
 Architektur für mehrere Vorgehensweisen; keine neuen Lerninhalte.
