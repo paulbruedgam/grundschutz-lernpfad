@@ -2,6 +2,7 @@
 
 ## [Unveröffentlicht]
 
+- Fix: Darstellung der Schutzbedarfs-Tabellen in Station 5 (Namenskonflikt der CSS-Klasse `gw` mit den Grundwert-Abzeichen aus Station 8)
 - Workflows: eigener Checkout-Schritt mit Unterstützung für SHA-256-Repositories (ersetzt actions/checkout)
 - Bereitstellung über GitHub Pages per GitHub Actions (`pages.yml`), Link in der README
 

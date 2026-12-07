@@ -60,7 +60,7 @@ GS.module.risiko = (function () {
       '<div class="table-wrap"><table class="table gkat"><thead><tr><th>Nr.</th><th>Gefährdung</th><th>Grundwerte</th></tr></thead><tbody>';
     GS.gefaehrdungen.forEach(function (g) {
       html += '<tr data-such="' + ui.esc((g.id + " " + g.titel).toLowerCase()) + '"><td class="id">' + g.id + "</td><td>" + ui.esc(g.titel) + "</td><td>" +
-        g.gw.map(function (k) { return '<span class="gw gw-' + k + '">' + GWN[k] + "</span>"; }).join(" ") + "</td></tr>";
+        g.gw.map(function (k) { return '<span class="gw-badge ' + k + '">' + GWN[k] + "</span>"; }).join(" ") + "</td></tr>";
     });
     html += '</tbody></table></div><p class="muted small">V = Vertraulichkeit, I = Integrität, A = Verfügbarkeit (nach Tabelle 1 in BSI-Standard 200-3).</p></details>';
 
@@ -97,7 +97,7 @@ GS.module.risiko = (function () {
       if (ok) richtig++;
       html += '<tr class="' + (geprueft && a ? (ok ? "ok" : "nok") : "") + '"><td><span class="id">' + e.g + "</span> " + ui.esc(g.titel);
       if (geprueft && a) html += '<div class="feedback ' + (ok ? "ok" : "nok") + '">' + (ok ? "✓ " : "✗ Erwartet: " + RELEVANZ[e.relevanz] + ". ") + ui.esc(e.begruendung) + "</div>";
-      html += "</td><td>" + g.gw.map(function (k) { return '<span class="gw gw-' + k + '">' + GWN[k] + "</span>"; }).join(" ") + '</td><td><div class="seg">';
+      html += "</td><td>" + g.gw.map(function (k) { return '<span class="gw-badge ' + k + '">' + GWN[k] + "</span>"; }).join(" ") + '</td><td><div class="seg">';
       Object.keys(RELEVANZ).forEach(function (k) {
         html += '<label class="' + (a === k ? "an" : "") + '"><input type="radio" name="rel-' + e.g + '" value="' + k + '"' + (a === k ? " checked" : "") + "> " + k + "</label>";
       });
