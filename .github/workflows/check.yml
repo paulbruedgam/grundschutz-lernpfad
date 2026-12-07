@@ -3,12 +3,36 @@ name: Datenprüfung
 on:
   push:
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # Eigener Checkout: actions/checkout legt immer ein SHA-1-Repository an und
+      # findet Commits in SHA-256-Repositories daher nicht. Das Format wird an der
+      # Länge der Commit-ID erkannt (40 Zeichen = SHA-1, 64 Zeichen = SHA-256).
+      - name: Checkout (SHA-1/SHA-256)
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.server_url }}/${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          case "${#SHA}" in
+            64) FORMAT=sha256 ;;
+            40) FORMAT=sha1 ;;
+            *) echo "::error::Unbekannte Länge der Commit-ID: ${#SHA}"; exit 1 ;;
+          esac
+          echo "Objektformat: $FORMAT, Commit: $SHA"
+          git init -q --object-format="$FORMAT" .
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" fetch -q --depth=1 --no-tags "$REPO" "$SHA"
+          git checkout -q --detach FETCH_HEAD
+          git log -1 --format='%H %s'
       - uses: actions/setup-node@v4
         with:
           node-version: 20
