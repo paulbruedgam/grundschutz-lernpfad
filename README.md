@@ -24,7 +24,9 @@ Ein durchgehendes, **fiktives** Fallbeispiel (Brandtwerk Hydraulik GmbH) verbind
 
 ## Nutzung
 
-Keine Installation, kein Build, kein Server nötig:
+**Online:** https://paulbruedgam.github.io/grundschutz-lernpfad/
+
+Lokal ist keine Installation, kein Build und kein Server nötig:
 
 - `index.html` im Browser öffnen (funktioniert auch über `file://`), oder
 - lokal ausliefern, z. B. `python3 -m http.server` und `http://localhost:8000` aufrufen.
@@ -59,6 +61,8 @@ Bewusste Entscheidungen:
 ```bash
 node tools/check-data.js   # Datenkonsistenz prüfen (läuft auch in GitHub Actions)
 ```
+
+Veröffentlichung: Jeder Push auf `main` prüft die Daten und stellt die App über GitHub Pages bereit (`.github/workflows/pages.yml`). Ausgeliefert werden nur `index.html`, `css/`, `js/`, `data/` und die Lizenzdateien.
 
 Neue Station hinzufügen:
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unveröffentlicht]
+
+- Bereitstellung über GitHub Pages per GitHub Actions (`pages.yml`), Link in der README
+
 ## [0.3.0] – M3 und M4 (unveröffentlicht)
 
 - Projektname „Grundschutz-Lernpfad“, Roadmap inkl. BSI 300-1, Lizenzen (Code MIT, Inhalte CC BY 4.0)
