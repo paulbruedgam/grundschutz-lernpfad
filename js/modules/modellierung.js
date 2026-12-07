@@ -26,7 +26,7 @@ GS.module.modellierung = (function () {
       });
       html += "</ul></div>";
     });
-    html += '</div><p class="muted small">Die App nutzt einen Auszug mit Bausteinkennungen und -titeln (Orientierung an Edition 2023). Maßgeblich ist das aktuelle IT-Grundschutz-Kompendium.</p></section>';
+    html += '</div><p class="muted small">Die App nutzt einen Auszug mit Bausteinkennungen und -titeln, abgeglichen mit dem IT-Grundschutz-Kompendium Edition 2023. Maßgeblich ist die jeweils aktuelle Edition.</p></section>';
 
     html += '<section class="card"><h3>Praxistipps</h3>' + ui.liste(inh.praxistipps) + "</section>";
     html += '<div class="actions right"><button class="btn" data-goto="zuordnung">Weiter zur Übung →</button></div>';
@@ -41,13 +41,14 @@ GS.module.modellierung = (function () {
 
     var html = '<section class="card"><h3>Übung: Bausteine den Zielobjekten zuordnen</h3>' +
       "<p>Wähle für jedes Zielobjekt alle passenden Bausteine aus. Unter den Vorschlägen sind auch Bausteine, die im Fallbeispiel nicht zutreffen. " +
-      "Hilfreich sind die Angaben aus der Strukturanalyse (Plattform, Einsatz, Dienste).</p></section>";
+      "Hilfreich sind die Angaben aus der Strukturanalyse (Plattform, Einsatz, Dienste).</p>" +
+      '<p class="muted small">Die Übung zeigt einen Ausschnitt. Eine vollständige Modellierung umfasst weitere Bausteine, etwa CON.1 Kryptokonzept, CON.6 Löschen und Vernichten, OPS.1.1.2 Ordnungsgemäße IT-Administration, OPS.1.1.5 Protokollierung, NET.3.1 Router und Switches oder INF.12 Verkabelung.</p></section>';
 
     var gruppen = [
       { titel: "Informationsverbund", ids: ["IV"] },
       { titel: "Anwendungen", ids: ["A1", "A2", "A3", "A4"] },
       { titel: "IT-Systeme", ids: ["S1", "S2", "S3", "S4", "N1", "C1", "C2", "C3"] },
-      { titel: "Räume", ids: ["R1", "R2", "R3"] }
+      { titel: "Räume", ids: GS.fallbeispiel.raeume.map(function (r) { return r.id; }) }
     ];
 
     gruppen.forEach(function (g) {

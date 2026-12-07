@@ -29,8 +29,8 @@ GS.fallbeispiel.modellierung = [
   {
     id: "A2",
     kandidaten: ["APP.5.3", "APP.5.2", "APP.6"],
-    loesung: ["APP.5.3"],
-    begruendung: "Der Mailserver läuft unter Linux und ist kein Exchange – daher der allgemeine E-Mail-Baustein."
+    loesung: ["APP.5.3", "APP.6"],
+    begruendung: "Der Mailserver läuft unter Linux und ist kein Exchange – daher der allgemeine E-Mail-Baustein. APP.6 Allgemeine Software ist laut Kompendium grundsätzlich auf jede Software anzuwenden, also zusätzlich."
   },
   {
     id: "A3",
@@ -40,9 +40,9 @@ GS.fallbeispiel.modellierung = [
   },
   {
     id: "A4",
-    kandidaten: ["APP.2.1", "APP.2.2", "APP.2.3"],
-    loesung: ["APP.2.1", "APP.2.2"],
-    begruendung: "Der allgemeine Verzeichnisdienst-Baustein wird um den produktspezifischen Baustein für Active Directory ergänzt. OpenLDAP wird nicht eingesetzt."
+    kandidaten: ["APP.2.1", "APP.2.2", "APP.2.3", "APP.6"],
+    loesung: ["APP.2.1", "APP.2.2", "APP.6"],
+    begruendung: "Der allgemeine Verzeichnisdienst-Baustein wird um den produktspezifischen Baustein für Active Directory ergänzt; APP.6 gilt grundsätzlich für jede Software. OpenLDAP wird nicht eingesetzt."
   },
   {
     id: "S1",
@@ -89,8 +89,8 @@ GS.fallbeispiel.modellierung = [
   {
     id: "C3",
     kandidaten: ["SYS.2.1", "SYS.2.2.3", "SYS.3.1", "INF.9", "SYS.4.1"],
-    loesung: ["SYS.2.1", "SYS.2.2.3", "SYS.3.1", "INF.9"],
-    begruendung: "Windows-Notebooks: zusätzlich zum Client-Baustein der Laptop-Baustein und – wegen des Einsatzes unterwegs – der mobile Arbeitsplatz."
+    loesung: ["SYS.2.1", "SYS.2.2.3", "SYS.3.1"],
+    begruendung: "Windows-Notebooks: zusätzlich zu den Client-Bausteinen der Laptop-Baustein (SYS.3.1 gilt für alle Laptops). INF.9 gehört nicht hierher: Das Kompendium wendet ihn auf Räume an, die als mobiler Arbeitsplatz genutzt werden – siehe R4."
   },
   {
     id: "R1",
@@ -109,90 +109,108 @@ GS.fallbeispiel.modellierung = [
     kandidaten: ["INF.7", "INF.10", "INF.8"],
     loesung: ["INF.7"],
     begruendung: "Büroraum der Personalabteilung."
+  },
+  {
+    id: "R4",
+    kandidaten: ["INF.9", "INF.8", "INF.7"],
+    loesung: ["INF.9"],
+    begruendung: "INF.9 ist laut Kompendium auf alle Räume anzuwenden, die häufig als mobiler Arbeitsplatz genutzt werden. Häuslicher Arbeitsplatz (INF.8) ist im Fallbeispiel nicht vorgesehen."
   }
 ];
 
 /*
  * Station 7: IT-Grundschutz-Check
- * Anforderungen sinngemäß und gekürzt; Nummerierung vereinfacht (nicht die Kompendium-Kennungen).
+ * id = Anforderungskennung, titel = Anforderungstitel und typ jeweils nach IT-Grundschutz-Kompendium Edition 2023.
+ * aspekt = der im Interview geprüfte Kern der Anforderung (sinngemäß, gekürzt).
  * status: "ja" | "teilweise" | "nein" | "entbehrlich"
  */
 GS.fallbeispiel.check = [
   {
-    id: "K01", baustein: "CON.3", ziel: "IV", typ: "Basis",
-    anforderung: "Regelungen zur Datensicherung festlegen",
-    interview: "IT-Leiter: „Wir haben ein schriftliches Datensicherungskonzept, zuletzt 2025 aktualisiert.“ Das Dokument liegt vor.",
+    id: "CON.3.A6", baustein: "CON.3", ziel: "IV", typ: "Standard",
+    titel: "Entwicklung eines Datensicherungskonzepts",
+    aspekt: "Ein Datensicherungskonzept ist erstellt und aktuell.",
+    interview: "IT-Leiter: „Wir haben ein schriftliches Datensicherungskonzept, zuletzt 2025 aktualisiert.“ Das Dokument liegt vor und enthält Verfahren, Zuständigkeiten und Sicherungspläne.",
     status: "ja",
     begruendung: "Konzept liegt vor und ist aktuell."
   },
   {
-    id: "K02", baustein: "CON.3", ziel: "IV", typ: "Standard",
-    anforderung: "Wiederherstellung regelmäßig testen",
+    id: "CON.3.A15", baustein: "CON.3", ziel: "IV", typ: "Basis",
+    titel: "Regelmäßiges Testen der Datensicherungen",
+    aspekt: "Es wird regelmäßig getestet, ob sich gesicherte Daten einwandfrei und in angemessener Zeit zurückspielen lassen.",
     interview: "Administrator: „Die nächtliche Sicherung läuft zuverlässig. Eine Rücksicherung haben wir bisher noch nie ausprobiert.“",
     status: "nein",
     begruendung: "Ohne Wiederherstellungstest ist nicht nachgewiesen, dass die Sicherungen im Ernstfall nutzbar sind."
   },
   {
-    id: "K03", baustein: "OPS.1.1.3", ziel: "IV", typ: "Basis",
-    anforderung: "Sicherheitsupdates zeitnah einspielen",
+    id: "OPS.1.1.3.A15", baustein: "OPS.1.1.3", ziel: "IV", typ: "Basis",
+    titel: "Regelmäßige Aktualisierung von IT-Systemen und Software",
+    aspekt: "Patches werden zeitnah nach Veröffentlichung bewertet, priorisiert und eingespielt.",
     interview: "Administrator: „Windows-Clients patchen sich automatisch. Linux-Server und Firewall machen wir manuell, wenn Zeit ist – da sind wir teils Monate hinterher.“",
     status: "teilweise",
     begruendung: "Für die Clients erfüllt, für Server und Firewall nicht."
   },
   {
-    id: "K04", baustein: "ORP.4", ziel: "IV", typ: "Basis",
-    anforderung: "Benutzerkonten geregelt einrichten und entziehen",
+    id: "ORP.4.A1", baustein: "ORP.4", ziel: "IV", typ: "Basis",
+    titel: "Regelung für die Einrichtung und Löschung von Benutzenden und Benutzendengruppen",
+    aspekt: "Es ist geregelt, wie Benutzerkennungen eingerichtet und gelöscht werden.",
     interview: "Personalleiterin: „Neue Konten beantragen wir per Formular. Bei Austritten informieren wir die IT – manchmal geht das aber unter.“ Stichprobe: zwei Konten Ausgeschiedener sind noch aktiv.",
     status: "teilweise",
-    begruendung: "Der Einrichtungsprozess ist geregelt, der Entzug funktioniert nachweislich nicht zuverlässig."
+    begruendung: "Der Einrichtungsprozess ist geregelt, die Löschung funktioniert nachweislich nicht zuverlässig."
   },
   {
-    id: "K05", baustein: "ORP.4", ziel: "IV", typ: "Basis",
-    anforderung: "Voreingestellte Passwörter ändern",
-    interview: "Administrator: „Bei jeder Inbetriebnahme ändern wir die Standardpasswörter.“ Stichprobe an Firewall und Hypervisor bestätigt dies.",
+    id: "ORP.4.A23", baustein: "ORP.4", ziel: "IV", typ: "Basis",
+    titel: "Regelung für passwortverarbeitende Anwendungen und IT-Systeme",
+    aspekt: "Standardpasswörter werden durch starke Passwörter ersetzt, vordefinierte Kennungen geändert.",
+    interview: "Administrator: „Bei jeder Inbetriebnahme ändern wir die Standardpasswörter und benennen die Admin-Konten um.“ Stichprobe an Firewall und Hypervisor bestätigt dies.",
     status: "ja",
-    begruendung: "Aussage durch Stichprobe bestätigt."
+    begruendung: "Aussage durch Stichprobe bestätigt. Im echten Check sind auch die übrigen Teile der Anforderung zu prüfen."
   },
   {
-    id: "K06", baustein: "SYS.1.5", ziel: "S1", typ: "Basis",
-    anforderung: "Administrationsschnittstellen des Hypervisors vom übrigen Netz trennen",
+    id: "SYS.1.5.A5", baustein: "SYS.1.5", ziel: "S1", typ: "Basis",
+    titel: "Schutz der Administrationsschnittstellen",
+    aspekt: "Die Administrationszugänge des Hypervisors sind eingeschränkt und aus nicht vertrauenswürdigen Netzen nicht erreichbar.",
     interview: "Administrator: „Die Managementoberfläche erreiche ich bequem von meinem Büro-PC aus, wie jeder andere im Büronetz auch.“",
     status: "nein",
     begruendung: "Die Administrationsschnittstelle ist aus dem allgemeinen Büronetz erreichbar."
   },
   {
-    id: "K07", baustein: "SYS.1.5", ziel: "S1", typ: "Standard",
-    anforderung: "Live-Migration virtueller Maschinen absichern",
-    interview: "Administrator: „Wir haben nur einen einzigen Host. Live-Migration gibt es bei uns nicht.“",
+    id: "CON.3.A9", baustein: "CON.3", ziel: "IV", typ: "Standard",
+    titel: "Voraussetzungen für die Online-Datensicherung",
+    aspekt: "Wird ein Online-Speicher für die Datensicherung genutzt, sind Vertrag, Speicherort und Dienstgüte geregelt.",
+    interview: "IT-Leiter: „Unsere Sicherungen bleiben im Haus, die Sicherungsmedien lagern im Tresor der Buchhaltung. Einen Online-Speicher nutzen wir nicht und planen das auch nicht.“",
     status: "entbehrlich",
-    begruendung: "Die Funktion wird nicht genutzt. Die Begründung wird dokumentiert und bei einem zweiten Host neu bewertet."
+    begruendung: "Es wird kein Online-Speicher genutzt. Die Begründung wird dokumentiert und bei einer Änderung des Sicherungsverfahrens neu bewertet."
   },
   {
-    id: "K08", baustein: "NET.3.2", ziel: "N1", typ: "Basis",
-    anforderung: "Restriktives Firewall-Regelwerk (alles verboten, was nicht erlaubt ist)",
+    id: "NET.3.2.A2", baustein: "NET.3.2", ziel: "N1", typ: "Basis",
+    titel: "Festlegen der Firewall-Regeln",
+    aspekt: "Eindeutige Regeln legen die zugelassenen Verbindungen fest; alle anderen werden unterbunden (Allowlist).",
     interview: "Administrator: „Standardmäßig ist alles gesperrt, jede Freigabe ist dokumentiert.“ Das Regelwerk wurde eingesehen.",
     status: "ja",
     begruendung: "Regelwerk eingesehen, Aussage bestätigt."
   },
   {
-    id: "K09", baustein: "INF.2", ziel: "R1", typ: "Basis",
-    anforderung: "Zutritt zum Serverraum regeln und nachvollziehen",
+    id: "INF.2.A6", baustein: "INF.2", ziel: "R1", typ: "Basis",
+    titel: "Zutrittskontrolle",
+    aspekt: "Der Zutritt zum Serverraum ist kontrolliert, Zutrittsrechte sind geregelt vergeben und jeder Zutritt wird erfasst.",
     interview: "Hausmeister: „Schlüssel haben ich und die drei Admins. Ein Schlüsselbuch führen wir nicht.“",
     status: "teilweise",
-    begruendung: "Der Personenkreis ist eingeschränkt, die Schlüsselausgabe ist aber nicht dokumentiert."
+    begruendung: "Der Personenkreis ist eingeschränkt, Schlüsselausgabe und Zutritte werden aber nicht erfasst."
   },
   {
-    id: "K10", baustein: "APP.5.3", ziel: "A2", typ: "Basis",
-    anforderung: "E-Mails auf Schadprogramme und Spam prüfen",
-    interview: "Administrator: „Virenscanner und Spamfilter sind am Mailserver aktiv.“ Die Konfiguration wurde gezeigt.",
+    id: "APP.5.3.A4", baustein: "APP.5.3", ziel: "A2", typ: "Basis",
+    titel: "Spam- und Virenschutz auf dem E-Mail-Server",
+    aspekt: "Ein- und ausgehende E-Mails werden auf Spam und Schadcode geprüft; der Umgang mit nicht prüfbaren verschlüsselten E-Mails ist festgelegt.",
+    interview: "Administrator: „Virenscanner und Spamfilter sind am Mailserver aktiv, für ein- und ausgehende Mails. Verschlüsselte Anhänge, die der Scanner nicht öffnen kann, landen in Quarantäne.“ Die Konfiguration wurde gezeigt.",
     status: "ja",
-    begruendung: "Konfiguration eingesehen."
+    begruendung: "Konfiguration eingesehen, beide Teile der Anforderung sind erfüllt."
   },
   {
-    id: "K11", baustein: "DER.2.1", ziel: "IV", typ: "Basis",
-    anforderung: "Vorgehen bei Sicherheitsvorfällen festlegen",
+    id: "DER.2.1.A2", baustein: "DER.2.1", ziel: "IV", typ: "Basis",
+    titel: "Erstellung einer Richtlinie zur Behandlung von Sicherheitsvorfällen",
+    aspekt: "Eine Richtlinie regelt Zweck, Ziel und Vorgehen bei Sicherheitsvorfällen.",
     interview: "IT-Leiter: „Ein dokumentiertes Verfahren haben wir nicht. Wenn etwas passiert, entscheide ich das im Einzelfall.“",
     status: "nein",
-    begruendung: "Es gibt kein festgelegtes Vorgehen."
+    begruendung: "Es gibt keine Richtlinie und kein festgelegtes Vorgehen."
   }
 ];

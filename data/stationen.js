@@ -321,7 +321,7 @@ GS.inhalte.check = {
       erklaerung: "Jede Anforderung erhält einen dieser vier Status; „entbehrlich“ immer mit Begründung."
     },
     {
-      frage: "Eine Anforderung zur Live-Migration betrifft eine Funktion, die nicht genutzt wird. Welcher Status ist richtig?",
+      frage: "CON.3.A9 regelt die Online-Datensicherung. Brandtwerk sichert ausschließlich im eigenen Haus und nutzt keinen Online-Speicher. Welcher Status ist richtig?",
       optionen: ["ja", "nein", "entbehrlich – mit Begründung", "teilweise"],
       richtig: 2,
       erklaerung: "Die Anforderung trifft fachlich nicht zu. Die Begründung wird dokumentiert und bei Änderungen neu geprüft."

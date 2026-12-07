@@ -63,7 +63,8 @@ GS.fallbeispiel = {
   raeume: [
     { id: "R1", name: "Serverraum", beschreibung: "Erdgeschoss Verwaltung, klimatisiert" },
     { id: "R2", name: "Büros Verwaltung", beschreibung: "1. OG, Großraum- und Einzelbüros" },
-    { id: "R3", name: "Personalbüro", beschreibung: "1. OG, abschließbar" }
+    { id: "R3", name: "Personalbüro", beschreibung: "1. OG, abschließbar" },
+    { id: "R4", name: "Mobile Arbeitsplätze Außendienst", beschreibung: "Wechselnde Orte außerhalb des Firmengeländes: beim Kunden, im Hotel, unterwegs", genutzt: ["C3"] }
   ],
 
   /* Station 4 – Teilschritt Kommunikationsverbindungen */
@@ -274,7 +275,8 @@ GS.fallbeispiel = {
     raeume: [
       { id: "R1", loesung: { v: "h", i: "h", a: "h" }, begruendung: "Enthält den Host S1 (und damit alle VMs) sowie die Firewall N1." },
       { id: "R2", loesung: { v: "h", i: "h", a: "n" }, begruendung: "Enthält die Clients C1 und die Notebooks C3 (wenn sie nicht unterwegs sind)." },
-      { id: "R3", loesung: { v: "h", i: "h", a: "n" }, begruendung: "Enthält die Clients der Personalabteilung C2." }
+      { id: "R3", loesung: { v: "h", i: "h", a: "n" }, begruendung: "Enthält die Clients der Personalabteilung C2." },
+      { id: "R4", loesung: { v: "h", i: "h", a: "n" }, begruendung: "An den mobilen Arbeitsplätzen werden die Notebooks C3 genutzt – der Raum übernimmt deren Schutzbedarf." }
     ],
 
     /* Übung 3: kritische Kommunikationsverbindungen */

@@ -9,6 +9,16 @@ GS.module.check = (function () {
   function statusBadge(s) { return '<span class="st st-' + s + '">' + STATUS[s] + "</span>"; }
   function bTitel(id) { var b = ui.byId(GS.bausteine, id); return b ? b.titel : id; }
 
+  /* Bis Version 0.4.0 trugen die Check-Punkte vereinfachte Nummern (K01–K11). */
+  var ALT = { K01: "CON.3.A6", K02: "CON.3.A15", K03: "OPS.1.1.3.A15", K04: "ORP.4.A1", K05: "ORP.4.A23", K06: "SYS.1.5.A5",
+    K07: "CON.3.A9", K08: "NET.3.2.A2", K09: "INF.2.A6", K10: "APP.5.3.A4", K11: "DER.2.1.A2" };
+  function antworten() {
+    var a = GS.store.get("check.status", {}), neu = {}, migriert = false;
+    Object.keys(a).forEach(function (k) { if (ALT[k]) { neu[ALT[k]] = a[k]; migriert = true; } else neu[k] = a[k]; });
+    if (migriert) GS.store.set("check.status", neu);
+    return neu;
+  }
+
   function renderGrundlagen(el) {
     var inh = GS.inhalte[M];
     var html = '<section class="card"><h3>Worum geht es?</h3><p>' + ui.esc(inh.ziel) + "</p></section>";
@@ -23,13 +33,13 @@ GS.module.check = (function () {
 
   function renderSollIst(el) {
     var fb = GS.fallbeispiel, idx = ui.objektIndex();
-    var antw = GS.store.get("check.status", {});
+    var antw = antworten();
     var geprueft = GS.store.get("check.status.geprueft", false);
     var richtig = 0;
 
     var html = '<section class="card"><h3>Übung: Soll-Ist-Vergleich</h3>' +
       "<p>Du führst die Interviews für einen Ausschnitt der modellierten Bausteine. Lies die Aussagen und Stichprobenergebnisse und lege für jede Anforderung den Umsetzungsstatus fest.</p>" +
-      '<p class="muted small">Anforderungen sinngemäß und gekürzt; Nummerierung vereinfacht, nicht die Kennungen des Kompendiums.</p></section>';
+      '<p class="muted small">Kennungen, Titel und Typ der Anforderungen nach IT-Grundschutz-Kompendium Edition 2023. Geprüft wird jeweils der Kern der Anforderung, sinngemäß und gekürzt – im echten Check ist der vollständige Anforderungstext maßgeblich.</p></section>';
 
     fb.check.forEach(function (x) {
       var a = antw[x.id], ok = geprueft && a === x.status;
@@ -37,7 +47,7 @@ GS.module.check = (function () {
       html += '<section class="card objekt check-item' + (geprueft && a ? (ok ? " ok" : " nok") : "") + '">' +
         '<div class="check-kopf"><span class="id">' + x.baustein + "</span> <span class=\"muted small\">" + ui.esc(bTitel(x.baustein)) + " · Zielobjekt " +
         ui.esc(x.ziel + " " + idx[x.ziel].obj.name) + '</span> <span class="pill">' + x.typ + "</span></div>" +
-        "<h3>" + ui.esc(x.anforderung) + '</h3><p class="interview">' + ui.esc(x.interview) + '</p><div class="status-wahl" role="radiogroup" aria-label="Umsetzungsstatus">';
+        '<h3><span class="id">' + x.id + "</span> " + ui.esc(x.titel) + '</h3><p class="small"><b>Geprüft:</b> ' + ui.esc(x.aspekt) + '</p><p class="interview">' + ui.esc(x.interview) + '</p><div class="status-wahl" role="radiogroup" aria-label="Umsetzungsstatus">';
       Object.keys(STATUS).forEach(function (s) {
         html += '<label class="st-opt st-' + s + (a === s ? " gewaehlt" : "") + '"><input type="radio" name="st-' + x.id + '" value="' + s + '"' + (a === s ? " checked" : "") + "> " + STATUS[s] + "</label>";
       });
@@ -92,16 +102,16 @@ GS.module.check = (function () {
     var defizite = fb.check.filter(function (x) { return x.status === "teilweise" || x.status === "nein"; })
       .sort(function (a, b) { return (a.typ === "Basis" ? 0 : 1) - (b.typ === "Basis" ? 0 : 1); });
     html += '<h4>Defizitliste</h4><p class="small">Basis-Anforderungen zuerst – sie sind vorrangig umzusetzen. Mehrere Defizite betreffen Zielobjekte mit hohem Schutzbedarf und fließen in die Risikoanalyse (Station 8) ein.</p>' +
-      '<div class="table-wrap"><table class="table"><thead><tr><th>Nr.</th><th>Baustein</th><th>Anforderung</th><th>Typ</th><th>Zielobjekt</th><th>Status</th><th>Handlungsbedarf</th></tr></thead><tbody>';
+      '<div class="table-wrap"><table class="table"><thead><tr><th>Kennung</th><th>Anforderung</th><th>Typ</th><th>Zielobjekt</th><th>Status</th><th>Handlungsbedarf</th></tr></thead><tbody>';
     defizite.forEach(function (x) {
-      html += '<tr><td class="id">' + x.id + '</td><td class="id">' + x.baustein + "</td><td>" + ui.esc(x.anforderung) + "</td><td>" + x.typ + "</td><td>" +
+      html += '<tr><td class="id">' + x.id + "</td><td>" + ui.esc(x.titel) + "</td><td>" + x.typ + "</td><td>" +
         ui.esc(x.ziel + " " + idx[x.ziel].obj.name) + "</td><td>" + statusBadge(x.status) + '</td><td class="small">' + ui.esc(x.begruendung) + "</td></tr>";
     });
     html += "</tbody></table></div>";
 
     var entb = fb.check.filter(function (x) { return x.status === "entbehrlich"; });
     html += "<h4>Als entbehrlich dokumentiert</h4><ul>" + entb.map(function (x) {
-      return "<li><b>" + x.id + "</b> " + ui.esc(x.anforderung) + " – " + ui.esc(x.begruendung) + "</li>";
+      return "<li><b>" + x.id + "</b> " + ui.esc(x.titel) + " – " + ui.esc(x.begruendung) + "</li>";
     }).join("") + "</ul>";
     el.innerHTML = html;
   }

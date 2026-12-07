@@ -2,6 +2,18 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [0.4.1] – 2026-12-07
+
+Fachliche Korrekturen nach Abgleich mit dem IT-Grundschutz-Kompendium Edition 2023 und BSI-Standard 200-3.
+
+- Station 7: Check-Punkte tragen die echten Anforderungskennungen, Titel und Typen des Kompendiums statt K01–K11; je Punkt wird der geprüfte Kern der Anforderung angezeigt. CON.3.A15 (Testen der Datensicherungen) ist eine Basis-, keine Standard-Anforderung. Gespeicherte Antworten werden übernommen.
+- Station 7: Beispiel „entbehrlich“ ist jetzt CON.3.A9 (Online-Datensicherung); für Live-Migration gibt es in Edition 2023 keine eigene Anforderung.
+- Station 6: INF.9 Mobiler Arbeitsplatz wird laut Kompendium auf Räume angewendet. Neuer Raum R4 „Mobile Arbeitsplätze Außendienst“, an dem die Notebooks C3 genutzt werden; INF.9 dort statt bei C3.
+- Station 6: APP.6 Allgemeine Software zusätzlich bei A2 und A4 (gilt grundsätzlich für jede Software); Hinweis, dass die Übung ein Ausschnitt der Modellierung ist.
+- Station 5: R4 erbt den Schutzbedarf von C3 (Räume berücksichtigen auch dort genutzte Systeme).
+- Station 8: RS3 – Entscheidung über den Risikotransfer und Akzeptanz des Restrisikos durch die Geschäftsführung ergänzt.
+- Werkzeug `tools/check-kompendium.js` gleicht Bausteine und Anforderungen mit einem Kompendium-Volltext ab; Datenprüfung prüft Kennung, Typ und Eindeutigkeit der Check-Punkte.
+
 ## [0.4.0] – 2026-12-07
 
 - Versionierung: Versionsnummer unten rechts in der App (`js/version.js`), Abgleich mit `package.json` und Changelog in der Datenprüfung, Tag und Release automatisch nach dem Merge auf `main` (`release.yml`)

@@ -1,0 +1,42 @@
+#!/usr/bin/env node
+/*
+ * Abgleich der Fachdaten mit dem Volltext des IT-Grundschutz-Kompendiums.
+ * Der Volltext liegt nicht im Repository (Urheberrecht BSI); er wird als Textdatei übergeben,
+ * z. B. per pdftotext aus dem PDF des BSI erzeugt.
+ * Aufruf: node tools/check-kompendium.js <pfad/zum/kompendium.txt>
+ * Prüft: Bausteinkennungen und -titel (data/bausteine_auszug.js) sowie Kennung, Titel und Typ
+ * der Anforderungen im IT-Grundschutz-Check (data/fall_modellierung_check.js).
+ */
+"use strict";
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+
+const datei = process.argv[2];
+if (!datei) { console.error("Aufruf: node tools/check-kompendium.js <kompendium.txt>"); process.exit(2); }
+const K = fs.readFileSync(datei, "utf8");
+const root = path.join(__dirname, "..");
+const ctx = {};
+ctx.window = ctx;
+vm.createContext(ctx);
+for (const f of ["data/fallbeispiel.js", "data/fall_modellierung_check.js", "data/bausteine_auszug.js"])
+  vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), ctx, { filename: f });
+const GS = ctx.GS;
+const re = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const fehler = [];
+
+for (const b of GS.bausteine) {
+  if (!new RegExp("^\\s*" + re(b.id) + "\\s+" + re(b.titel) + "\\s*$", "m").test(K))
+    fehler.push(`Baustein ${b.id} „${b.titel}“ nicht im Kompendium gefunden`);
+}
+const TYP = { B: "Basis", S: "Standard", H: "Hoch" };
+for (const c of GS.fallbeispiel.check) {
+  const m = K.match(new RegExp("^" + re(c.id) + " (.+?) \\((B|S|H)\\)", "m"));
+  if (!m) fehler.push(`Anforderung ${c.id} nicht gefunden`);
+  else {
+    if (m[1] !== c.titel) fehler.push(`Anforderung ${c.id}: Titel „${c.titel}“, Kompendium „${m[1]}“`);
+    if (TYP[m[2]] !== c.typ) fehler.push(`Anforderung ${c.id}: Typ ${c.typ}, Kompendium ${TYP[m[2]]}`);
+  }
+}
+if (fehler.length) { console.error("Abgleich fehlgeschlagen:\n- " + fehler.join("\n- ")); process.exit(1); }
+console.log(`Abgleich ok: ${GS.bausteine.length} Bausteine, ${GS.fallbeispiel.check.length} Anforderungen.`);

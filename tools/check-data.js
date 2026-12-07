@@ -65,6 +65,9 @@ for (const s of fb.systeme) {
   if (s.laeuftAuf && !sys.has(s.laeuftAuf)) fehler.push(`${s.id}: unbekannter Host ${s.laeuftAuf}`);
   if (!s.raum && !s.laeuftAuf) fehler.push(`${s.id}: weder Raum noch Host angegeben`);
 }
+for (const r of fb.raeume) {
+  for (const s of r.genutzt || []) if (!sys.has(s)) fehler.push(`Raum ${r.id}: unbekanntes genutztes System ${s}`);
+}
 
 for (const a of fb.anwendungen)
   if (!fb.anwendungSysteme[a.id]) fehler.push(`Matrix-Lösung fehlt für ${a.id}`);
@@ -112,7 +115,8 @@ if (SB) {
     if (x.effekt === "verteilung" && !["v", "i", "a"].some((k) => R[x.loesung[k]] < R[m[k]])) fehler.push(`Schutzbedarf ${s.id}: Verteilung muss senken`);
   }
   for (const r of SB.raeume) {
-    const m = max(fb.systeme.filter((s) => s.raum === r.id).map((s) => sy[s.id].loesung));
+    const raum = fb.raeume.find((x) => x.id === r.id) || {};
+    const m = max(fb.systeme.filter((s) => s.raum === r.id || (raum.genutzt || []).includes(s.id)).map((s) => sy[s.id].loesung));
     if (!["v", "i", "a"].every((k) => m[k] === r.loesung[k])) fehler.push(`Schutzbedarf Raum ${r.id}: entspricht nicht dem Maximum der Systeme`);
   }
   const krit = new Set(SB.kriterien.map((k) => k.id));
@@ -135,10 +139,15 @@ for (const o of [...fb.anwendungen, ...fb.systeme, ...fb.raeume])
   if (fb.modellierung && !modell[o.id]) fehler.push(`Modellierung: Zielobjekt ${o.id} fehlt`);
 
 /* Station 7: Check */
+const checkIds = new Set();
+for (const c of fb.check || []) { if (checkIds.has(c.id)) fehler.push(`Check ${c.id}: doppelt`); checkIds.add(c.id); }
 const stat = ["ja", "teilweise", "nein", "entbehrlich"];
 for (const c of fb.check || []) {
   if (!stat.includes(c.status)) fehler.push(`Check ${c.id}: ungültiger Status`);
   if (!(modell[c.ziel] || []).includes(c.baustein)) fehler.push(`Check ${c.id}: ${c.baustein} ist für ${c.ziel} nicht modelliert`);
+  if (!c.id.startsWith(c.baustein + ".A") || !/\.A\d+$/.test(c.id)) fehler.push(`Check ${c.id}: Kennung passt nicht zum Baustein ${c.baustein}`);
+  if (!["Basis", "Standard", "Hoch"].includes(c.typ)) fehler.push(`Check ${c.id}: ungültiger Typ ${c.typ}`);
+  if (!c.titel || !c.aspekt) fehler.push(`Check ${c.id}: Titel oder Prüfaspekt fehlt`);
 }
 
 /* Station 8: Risiko */

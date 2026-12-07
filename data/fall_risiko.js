@@ -65,7 +65,7 @@ GS.fallbeispiel.risiko = {
       id: "RS2", ziel: "S1", g: "G 0.30",
       szenario: "Unberechtigte Administration des Hypervisors",
       fakten: [
-        "Die Managementoberfläche ist aus dem gesamten Büronetz erreichbar (Defizit K06 aus dem IT-Grundschutz-Check).",
+        "Die Managementoberfläche ist aus dem gesamten Büronetz erreichbar (Defizit SYS.1.5.A5 aus dem IT-Grundschutz-Check).",
         "Mehrmals im Jahr werden Büro-Clients über Phishing kompromittiert.",
         "Wer den Hypervisor kontrolliert, hat Zugriff auf alle Server inklusive Lohn- und Konstruktionsdaten; Schaden geschätzt bis 400.000 €."
       ],
@@ -76,7 +76,7 @@ GS.fallbeispiel.risiko = {
       id: "RS3", ziel: "N1", g: "G 0.28",
       szenario: "Ausnutzung einer Schwachstelle der Firewall",
       fakten: [
-        "Firmware-Updates werden teils Monate verspätet eingespielt (Defizit K03).",
+        "Firmware-Updates werden teils Monate verspätet eingespielt (Defizit OPS.1.1.3.A15).",
         "Für das Firewall-Modell wurden im letzten Jahr mehrere kritische Schwachstellen veröffentlicht, die aktiv ausgenutzt werden.",
         "Ein Angreifer im internen Netz könnte Ransomware verteilen; Wiederherstellung und Betriebsunterbrechung werden auf über 600.000 € geschätzt."
       ],
@@ -124,7 +124,7 @@ GS.fallbeispiel.risiko = {
       id: "RS3", optionen: ["B", "C"],
       massnahme: "Wartungsvertrag mit Firmware-Updates innerhalb von 72 h und Schwachstellenmonitoring; Cyberversicherung für Wiederherstellungskosten (E2).",
       nachher: { h: "selten", s: "betraechtlich" },
-      restrisiko: "Häufigkeit sinkt durch zeitnahe Updates, der finanzielle Schaden wird teilweise transferiert – mittleres Restrisiko, akzeptiert."
+      restrisiko: "Häufigkeit sinkt durch zeitnahe Updates, der finanzielle Schaden wird teilweise auf die Versicherung übertragen; die Betriebsunterbrechung bleibt. Den Transfer entscheidet die Geschäftsführung, das mittlere Restrisiko wird ihr zur Akzeptanz vorgelegt."
     },
     {
       id: "RS4", optionen: ["D"],

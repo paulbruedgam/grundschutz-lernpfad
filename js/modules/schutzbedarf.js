@@ -255,13 +255,13 @@ GS.module.schutzbedarf = (function () {
     var richtig = 0, gesamt = sb().raeume.length + sb().verbindungen.length;
 
     var html = '<section class="card"><h3>Übung 3: Räume und Kommunikationsverbindungen</h3>' +
-      "<p>Grundlage ist die Musterlösung aus Übung 2. Räume erben den Schutzbedarf der Systeme, die sich darin befinden. " +
+      "<p>Grundlage ist die Musterlösung aus Übung 2. Räume erben den Schutzbedarf der Systeme, die sich darin befinden oder dort genutzt werden. " +
       "Bei den Verbindungen markierst du alle Kriterien, die sie zu einer <strong>kritischen Verbindung</strong> machen.</p></section>";
 
     html += "<h4>Räume</h4><div class=\"grid-3\">";
     sb().raeume.forEach(function (x) {
       var r = ui.byId(fb().raeume, x.id), a = antw[x.id] || {};
-      var inRaum = fb().systeme.filter(function (s) { return s.raum === x.id; });
+      var inRaum = ui.systemeImRaum(x.id);
       var ok = geprueft && GW.every(function (g) { return a[g.k] === x.loesung[g.k]; });
       if (ok) richtig++;
       html += '<section class="card objekt' + (geprueft ? (ok ? " ok" : " nok") : "") + '"><h3><span class="id">' + x.id + "</span> " + ui.esc(r.name) + "</h3>" +
