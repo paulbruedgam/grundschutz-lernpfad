@@ -13,7 +13,7 @@ const ctx = { window: {} };
 ctx.window.GS = {};
 ctx.GS = ctx.window.GS;
 vm.createContext(ctx);
-for (const f of ["data/fallbeispiel.js", "data/fall_modellierung_check.js", "data/fall_risiko.js", "data/bausteine_auszug.js", "data/gefaehrdungen_g0.js", "data/stationen.js", "data/basis.js", "data/methoden.js"]) {
+for (const f of ["data/fallbeispiel.js", "data/fall_modellierung_check.js", "data/fall_risiko.js", "data/bausteine_auszug.js", "data/gefaehrdungen_g0.js", "data/stationen.js", "data/basis.js", "data/kern.js", "data/methoden.js"]) {
   vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), ctx, { filename: f });
 }
 
@@ -201,6 +201,38 @@ for (const b of GS.bausteine) if (!["R1", "R2", "R3"].includes(b.r)) fehler.push
   for (const k of BA.konsolidierung) if (!pk.has(k.loesung)) fehler.push(`Basis Realisierung ${k.id}: unbekanntes Paket ${k.loesung}`);
   const pos = BA.realisierungsSchritte.map((s) => s.loesung).sort().join();
   if (pos !== "1,2,3,4,5,6") fehler.push("Basis Realisierung: Schrittpositionen müssen 1–6 genau einmal belegen");
+}
+
+/* Kern-Absicherung */
+{
+  const KE = GS.kern;
+  const nur = (arr, erlaubt, was) => { for (const x of arr) if (!erlaubt.includes(x.loesung)) fehler.push(`Kern ${was} ${x.id}: ungültige Lösung ${x.loesung}`); };
+  nur(KE.geltungVorschlaege, ["geeignet", "ungeeignet"], "Geltungsbereich");
+  nur(KE.kandidaten, ["kronjuwel", "wichtig", "objekt"], "Kronjuwel");
+  nur(KE.objekte, ["dazu", "schnittstelle", "nicht"], "Objekt");
+  nur(KE.schutzbedarf, ["n", "h", "sh"], "Schutzbedarf");
+  nur(KE.massnahmen, ["abgedeckt", "zusaetzlich"], "Maßnahme");
+  if (KE.geltungVorschlaege.filter((v) => v.loesung === "geeignet").length !== 1) fehler.push("Kern Geltungsbereich: genau ein Vorschlag muss geeignet sein");
+  if (!KE.kandidaten.some((k) => k.loesung === "kronjuwel")) fehler.push("Kern: keine Kronjuwelen festgelegt");
+  const kmod = {};
+  const kobj = new Set(["IV", ...KE.objekte.filter((o) => o.loesung === "dazu").map((o) => o.id)]);
+  for (const m of KE.modellierung) {
+    if (!kobj.has(m.id)) fehler.push(`Kern Modellierung: ${m.id} gehört nicht zum Kern-Verbund`);
+    for (const b of m.bausteine) if (!bst.has(b)) fehler.push(`Kern Modellierung ${m.id}: unbekannter Baustein ${b}`);
+    kmod[m.id] = m.bausteine;
+  }
+  for (const x of KE.typFilter) {
+    if (!x.id.startsWith(x.baustein + ".A")) fehler.push(`Kern Filter ${x.id}: Kennung passt nicht zu ${x.baustein}`);
+    if (!["Basis", "Standard", "Hoch"].includes(x.typ)) fehler.push(`Kern Filter ${x.id}: ungültiger Typ`);
+  }
+  for (const c of KE.check) {
+    if (!["Basis", "Standard"].includes(c.typ)) fehler.push(`Kern-Check ${c.id}: nur Basis- und Standard-Anforderungen`);
+    if (!stat.includes(c.status)) fehler.push(`Kern-Check ${c.id}: ungültiger Status`);
+    if (!c.id.startsWith(c.baustein + ".A")) fehler.push(`Kern-Check ${c.id}: Kennung passt nicht zu ${c.baustein}`);
+    if (!(kmod[c.ziel] || []).includes(c.baustein)) fehler.push(`Kern-Check ${c.id}: ${c.baustein} ist für ${c.ziel} nicht modelliert`);
+  }
+  for (const r of KE.risiken) if (!gids_kern(r.g)) fehler.push(`Kern Risiko: unbekannte Gefährdung ${r.g}`);
+  function gids_kern(id) { return GS.gefaehrdungen.some((g) => g.id === id); }
 }
 
 /* Station 8: Risiko */

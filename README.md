@@ -18,7 +18,7 @@ Ein durchgehendes, **fiktives** Fallbeispiel (Brandtwerk Hydraulik GmbH) verbind
 
 - [x] Standard-Absicherung nach BSI 200-2 (Stationen 4–8) mit Risikoanalyse nach BSI 200-3
 - [x] Basis-Absicherung nach BSI 200-2 (Kap. 6)
-- [ ] Kern-Absicherung nach BSI 200-2 (Kap. 7)
+- [x] Kern-Absicherung nach BSI 200-2 (Kap. 7)
 - [ ] Vorgehen nach BSI-Standard 300-1 (Grundschutz++) als eigene Vorgehensweise
 - [ ] Vergleichsansicht der Vorgehensweisen
 
@@ -49,6 +49,8 @@ data/gefaehrdungen_g0.js  Elementare Gefährdungen G 0.1–G 0.47
 data/stationen.js       Stationen der Standard-Absicherung, Texte, Quizfragen
 data/basis.js           Basis-Absicherung: Stationen, Übungen, Inhalte
 js/modules/basis.js     Module der Basis-Absicherung
+data/kern.js            Kern-Absicherung: Stationen, Übungen, Inhalte
+js/modules/kern.js      Module der Kern-Absicherung
 data/methoden.js        Vorgehensweisen (Standard, Basis, Kern, Grundschutz++) mit ihren Stationen
 js/version.js           Versionsnummer
 tools/check-data.js     Konsistenzprüfung der Daten (Node, ohne Abhängigkeiten)

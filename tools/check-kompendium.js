@@ -19,7 +19,7 @@ const root = path.join(__dirname, "..");
 const ctx = {};
 ctx.window = ctx;
 vm.createContext(ctx);
-for (const f of ["data/fallbeispiel.js", "data/fall_modellierung_check.js", "data/bausteine_auszug.js", "data/basis.js"])
+for (const f of ["data/fallbeispiel.js", "data/fall_modellierung_check.js", "data/bausteine_auszug.js", "data/basis.js", "data/kern.js"])
   vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), ctx, { filename: f });
 const GS = ctx.GS;
 const re = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -38,7 +38,8 @@ for (const b of GS.bausteine) {
   else if (m[1] !== b.r) fehler.push(`Baustein ${b.id}: Reihenfolge ${b.r}, Kompendium ${m[1]}`);
 }
 const TYP = { B: "Basis", S: "Standard", H: "Hoch" };
-for (const c of [...GS.fallbeispiel.check, ...GS.basis.check, ...GS.basis.basisFilter]) {
+const ALLE = [...GS.fallbeispiel.check, ...GS.basis.check, ...GS.basis.basisFilter, ...GS.kern.check, ...GS.kern.typFilter];
+for (const c of ALLE) {
   const m = K.match(new RegExp("^" + re(c.id) + " (.+?) \\((B|S|H)\\)", "m"));
   if (!m) fehler.push(`Anforderung ${c.id} nicht gefunden`);
   else {
@@ -47,4 +48,4 @@ for (const c of [...GS.fallbeispiel.check, ...GS.basis.check, ...GS.basis.basisF
   }
 }
 if (fehler.length) { console.error("Abgleich fehlgeschlagen:\n- " + fehler.join("\n- ")); process.exit(1); }
-console.log(`Abgleich ok: ${GS.bausteine.length} Bausteine mit Reihenfolge, ${GS.fallbeispiel.check.length + GS.basis.check.length + GS.basis.basisFilter.length} Anforderungen.`);
+console.log(`Abgleich ok: ${GS.bausteine.length} Bausteine mit Reihenfolge, ${new Set(ALLE.map((c) => c.id)).size} Anforderungen.`);
