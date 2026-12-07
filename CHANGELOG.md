@@ -2,6 +2,14 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [0.13.0] – 2026-12-08
+
+### Hinzugefügt
+- Grundschutz++ PS4 „Überwachung“ (BSI-Standard 300-1, Kap. 5): Übung zur Zuordnung von Leistungsbewertung, internem Audit, Managementbewertung, Monitoring und Validierung; Übung zu den Pflichtaspekten des Managementberichts (Kap. 5.3); Ergebnis mit Berichtsgliederung und den drei Monitoring-Verfahren; Quiz.
+- Grundschutz++ PS5 „Kontinuierliche Verbesserung“ (Kap. 6): Ursachenanalyse zur Abweichung bei M-03, Zuordnung der Verbesserungsschritte (6.1–6.4), Korrektur- und Verbesserungsplan mit Rückkopplung in Risikobetrachtung und nächsten PDCA-Zyklus; Quiz.
+- Damit sind alle fünf Prozessschritte nach BSI-Standard 300-1 verfügbar.
+- Datenprüfung für PS4 und PS5 (Aspekte aus Kap. 5.3, Bezüge, Korrektur an der zugrunde liegenden Ursache, Rollentrennung).
+
 ## [0.12.0] – 2026-12-08
 
 ### Hinzugefügt
