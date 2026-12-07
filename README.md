@@ -1,0 +1,80 @@
+# Grundschutz-Lernpfad
+
+Interaktiver Lernpfad zu den BSI-Vorgehensweisen für Sicherheitskonzepte – statisch, offline nutzbar, ohne Build.
+
+Aktuell umgesetzt sind die Kernschritte der **Standard-Absicherung** nach BSI-Standard 200-2 einschließlich der Risikoanalyse nach BSI-Standard 200-3:
+
+| Station | Schritt | Quelle | Stand |
+|---|---|---|---|
+| 4 | Strukturanalyse | 200-2 Kap. 8.1 | verfügbar |
+| 5 | Schutzbedarfsfeststellung | 200-2 Kap. 8.2 | verfügbar |
+| 6 | Modellierung | 200-2 Kap. 8.3 | verfügbar |
+| 7 | IT-Grundschutz-Check | 200-2 Kap. 8.4 | verfügbar |
+| 8 | Risikoanalyse | 200-2 Kap. 8.5, 200-3 | verfügbar |
+
+Ein durchgehendes, **fiktives** Fallbeispiel (Brandtwerk Hydraulik GmbH) verbindet die Stationen.
+
+## Roadmap
+
+- [x] Standard-Absicherung nach BSI 200-2 (Stationen 4–8) mit Risikoanalyse nach BSI 200-3
+- [ ] Basis-Absicherung nach BSI 200-2 (Kap. 6)
+- [ ] Kern-Absicherung nach BSI 200-2 (Kap. 7)
+- [ ] Vorgehen nach BSI-Standard 300-1 (Grundschutz++) als eigene Vorgehensweise
+- [ ] Vergleichsansicht der Vorgehensweisen
+
+## Nutzung
+
+Keine Installation, kein Build, kein Server nötig:
+
+- `index.html` im Browser öffnen (funktioniert auch über `file://`), oder
+- lokal ausliefern, z. B. `python3 -m http.server` und `http://localhost:8000` aufrufen.
+
+Der Lernstand wird ausschließlich im `localStorage` des Browsers gespeichert.
+
+## Aufbau
+
+```
+index.html              App-Shell
+css/app.css             Gestaltung (keine externen Ressourcen)
+js/app.js               Navigation, Routing (#/station/<id>/<tab>), Startseite
+js/store.js             Lernstand im localStorage
+js/ui.js                Helfer (Escaping, Tabs, Quiz)
+js/modules/<station>.js Interaktive Module je Station (struktur, schutzbedarf, modellierung, check, risiko)
+data/fallbeispiel.js    Fallbeispiel inkl. Musterlösungen (Stationen 4–5)
+data/fall_*.js          Fallbeispiel-Daten für Modellierung, Check, Risikoanalyse
+data/bausteine_auszug.js  Auszug Bausteinkennungen/-titel (Kompendium, Orientierung Edition 2023)
+data/gefaehrdungen_g0.js  Elementare Gefährdungen G 0.1–G 0.47
+data/stationen.js       Stationen, Texte, Quizfragen
+tools/check-data.js     Konsistenzprüfung der Daten (Node, ohne Abhängigkeiten)
+docs/konzept.md         Konzept und Meilensteine
+```
+
+Bewusste Entscheidungen:
+
+- **Kein Framework, keine ES-Module, kein `fetch()`** – damit die App per Doppelklick über `file://` läuft. Daten liegen als JS-Dateien vor (`window.GS`).
+- **Inhalte und Logik getrennt** – neue Stationen oder Vorgehensweisen (Basis-, Kern-Absicherung, BSI 300-1) entstehen über neue Datendateien und Module.
+
+## Entwicklung
+
+```bash
+node tools/check-data.js   # Datenkonsistenz prüfen (läuft auch in GitHub Actions)
+```
+
+Neue Station hinzufügen:
+
+1. Station in `data/stationen.js` auf `status: "verfuegbar"` setzen und `modul` angeben.
+2. Inhalte unter `GS.inhalte.<modul>` ergänzen.
+3. Modul `js/modules/<modul>.js` mit `render(root, tab)` und `teilziele` anlegen (Rahmen: `GS.ui.station`) und in `index.html` einbinden.
+
+## Hinweise
+
+- Die Texte sind eigene Zusammenfassungen. Maßgeblich sind die BSI-Standards 200-1, 200-2, 200-3 und das IT-Grundschutz-Kompendium.
+- Kein offizielles Angebot des BSI.
+- Unternehmen und Daten des Fallbeispiels sind frei erfunden.
+
+## Lizenz
+
+- **Code** (`index.html`, `css/`, `js/`, `tools/`, `.github/`): [MIT](LICENSE)
+- **Lerninhalte** (`data/`, `docs/`): [CC BY 4.0](LICENSE-CONTENT)
+
+Die BSI-Standards und das IT-Grundschutz-Kompendium sind nicht Teil dieser Lizenzen.

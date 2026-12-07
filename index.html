@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grundschutz-Lernpfad – Sicherheitskonzept nach BSI 200-2</title>
+  <meta name="description" content="Interaktiver Lernpfad zur Erstellung eines Sicherheitskonzepts nach BSI-Standard 200-2 (Standard-Absicherung).">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+  <header class="topbar">
+    <button id="menu-toggle" class="menu-toggle" aria-label="Navigation ein-/ausblenden">☰</button>
+    <a class="brand" href="#/">
+      <span class="logo" aria-hidden="true">GS</span>
+      <span><strong>Sicherheitskonzept 200-2</strong><small>Lernpfad Standard-Absicherung</small></span>
+    </a>
+  </header>
+  <div class="layout">
+    <aside class="sidebar"><nav id="nav" aria-label="Stationen"></nav></aside>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <footer class="footer">
+    Lernanwendung auf Basis der BSI-Standards 200-1, 200-2 und 200-3 · kein offizielles Angebot des BSI · Fallbeispiel fiktiv · Code MIT, Inhalte CC BY 4.0
+  </footer>
+
+  <!-- Daten -->
+  <script src="data/fallbeispiel.js"></script>
+  <script src="data/fall_modellierung_check.js"></script>
+  <script src="data/fall_risiko.js"></script>
+  <script src="data/bausteine_auszug.js"></script>
+  <script src="data/gefaehrdungen_g0.js"></script>
+  <script src="data/stationen.js"></script>
+  <!-- Logik -->
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/modules/struktur.js"></script>
+  <script src="js/modules/schutzbedarf.js"></script>
+  <script src="js/modules/modellierung.js"></script>
+  <script src="js/modules/check.js"></script>
+  <script src="js/modules/risiko.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

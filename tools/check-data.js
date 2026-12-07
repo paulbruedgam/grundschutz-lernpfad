@@ -1,0 +1,149 @@
+#!/usr/bin/env node
+/*
+ * Konsistenzprüfung der Datendateien (ohne Abhängigkeiten).
+ * Aufruf: node tools/check-data.js
+ */
+"use strict";
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+
+const root = path.join(__dirname, "..");
+const ctx = { window: {} };
+ctx.window.GS = {};
+ctx.GS = ctx.window.GS;
+vm.createContext(ctx);
+for (const f of ["data/fallbeispiel.js", "data/fall_modellierung_check.js", "data/fall_risiko.js", "data/bausteine_auszug.js", "data/gefaehrdungen_g0.js", "data/stationen.js"]) {
+  vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), ctx, { filename: f });
+}
+
+const GS = ctx.window.GS;
+const fb = GS.fallbeispiel;
+const fehler = [];
+const ids = new Set();
+
+function reg(liste, art) {
+  for (const o of liste) {
+    if (ids.has(o.id)) fehler.push(`Doppelte ID ${o.id} (${art})`);
+    ids.add(o.id);
+  }
+}
+reg(fb.prozesse, "Prozess");
+reg(fb.anwendungen, "Anwendung");
+reg(fb.systeme, "IT-System");
+reg(fb.raeume, "Raum");
+reg(fb.verbindungen, "Verbindung");
+if (fb.informationsverbund) reg([fb.informationsverbund], "Informationsverbund");
+
+const sys = new Set(fb.systeme.map((s) => s.id));
+const anw = new Set(fb.anwendungen.map((a) => a.id));
+const rae = new Set(fb.raeume.map((r) => r.id));
+
+for (const p of fb.prozesse)
+  for (const a of p.anwendungen) if (!anw.has(a)) fehler.push(`${p.id}: unbekannte Anwendung ${a}`);
+
+for (const s of fb.systeme) {
+  if (s.raum && !rae.has(s.raum)) fehler.push(`${s.id}: unbekannter Raum ${s.raum}`);
+  if (s.laeuftAuf && !sys.has(s.laeuftAuf)) fehler.push(`${s.id}: unbekannter Host ${s.laeuftAuf}`);
+  if (!s.raum && !s.laeuftAuf) fehler.push(`${s.id}: weder Raum noch Host angegeben`);
+}
+
+for (const a of fb.anwendungen)
+  if (!fb.anwendungSysteme[a.id]) fehler.push(`Matrix-Lösung fehlt für ${a.id}`);
+for (const [a, liste] of Object.entries(fb.anwendungSysteme)) {
+  if (!anw.has(a)) fehler.push(`Matrix: unbekannte Anwendung ${a}`);
+  for (const s of liste) if (!fb.matrixSpalten.includes(s)) fehler.push(`Matrix ${a}: ${s} ist keine Matrixspalte`);
+}
+for (const s of fb.matrixSpalten) if (!sys.has(s)) fehler.push(`Matrixspalte ${s} unbekannt`);
+
+for (const i of fb.rohinventar) if (!sys.has(i.loesung)) fehler.push(`Rohinventar ${i.id}: unbekanntes Zielobjekt ${i.loesung}`);
+for (const s of fb.systeme)
+  if (!fb.rohinventar.some((i) => i.loesung === s.id)) fehler.push(`Zielobjekt ${s.id} kommt im Rohinventar nicht vor`);
+
+for (const st of GS.stationen)
+  if (st.status === "verfuegbar" && !(GS.inhalte && GS.inhalte[st.modul]))
+    fehler.push(`Station ${st.id}: Inhalte fehlen`);
+
+for (const [mod, inh] of Object.entries(GS.inhalte || {}))
+  (inh.quiz || []).forEach((q, n) => {
+    if (q.richtig < 0 || q.richtig >= q.optionen.length) fehler.push(`Quiz ${mod} #${n + 1}: Index der richtigen Antwort ungültig`);
+  });
+
+/* Station 5: Schutzbedarf */
+const SB = fb.schutzbedarf;
+if (SB) {
+  const R = { n: 1, h: 2, sh: 3 };
+  const max = (ws) => ["v", "i", "a"].reduce((o, k) => {
+    o[k] = ws.map((w) => w[k]).reduce((m, x) => (R[x] > R[m] ? x : m), "n");
+    return o;
+  }, {});
+  const pa = Object.fromEntries(SB.prozesseAnwendungen.map((x) => [x.id, x.loesung]));
+  const sy = Object.fromEntries(SB.systeme.map((x) => [x.id, x]));
+  for (const id of [...fb.prozesse, ...fb.anwendungen].map((o) => o.id))
+    if (!pa[id]) fehler.push(`Schutzbedarf: Lösung für ${id} fehlt`);
+  for (const s of fb.systeme) {
+    const x = sy[s.id];
+    if (!x) { fehler.push(`Schutzbedarf: Lösung für System ${s.id} fehlt`); continue; }
+    const vms = fb.systeme.filter((v) => v.laeuftAuf === s.id).map((v) => sy[v.id].loesung);
+    const apps = Object.keys(fb.anwendungSysteme).filter((a) => fb.anwendungSysteme[a].includes(s.id)).map((a) => pa[a]);
+    const m = max(vms.length ? vms : apps);
+    const gleich = ["v", "i", "a"].every((k) => m[k] === x.loesung[k]);
+    if (x.effekt === "keiner" && !gleich) fehler.push(`Schutzbedarf ${s.id}: weicht vom Maximumprinzip ab, aber kein Effekt angegeben`);
+    if (x.effekt !== "keiner" && gleich) fehler.push(`Schutzbedarf ${s.id}: Effekt angegeben, aber Ergebnis entspricht dem Maximumprinzip`);
+    if (x.effekt === "kumulation" && !["v", "i", "a"].some((k) => R[x.loesung[k]] > R[m[k]])) fehler.push(`Schutzbedarf ${s.id}: Kumulation muss erhöhen`);
+    if (x.effekt === "verteilung" && !["v", "i", "a"].some((k) => R[x.loesung[k]] < R[m[k]])) fehler.push(`Schutzbedarf ${s.id}: Verteilung muss senken`);
+  }
+  for (const r of SB.raeume) {
+    const m = max(fb.systeme.filter((s) => s.raum === r.id).map((s) => sy[s.id].loesung));
+    if (!["v", "i", "a"].every((k) => m[k] === r.loesung[k])) fehler.push(`Schutzbedarf Raum ${r.id}: entspricht nicht dem Maximum der Systeme`);
+  }
+  const krit = new Set(SB.kriterien.map((k) => k.id));
+  for (const v of SB.verbindungen) {
+    if (!fb.verbindungen.some((k) => k.id === v.id)) fehler.push(`Schutzbedarf: unbekannte Verbindung ${v.id}`);
+    for (const k of v.loesung) if (!krit.has(k)) fehler.push(`Verbindung ${v.id}: unbekanntes Kriterium ${k}`);
+  }
+}
+
+/* Station 6: Modellierung */
+const bst = new Set(GS.bausteine.map((b) => b.id));
+const modell = {};
+for (const m of fb.modellierung || []) {
+  if (!ids.has(m.id)) fehler.push(`Modellierung: unbekanntes Zielobjekt ${m.id}`);
+  for (const b of m.kandidaten) if (!bst.has(b)) fehler.push(`Modellierung ${m.id}: unbekannter Baustein ${b}`);
+  for (const b of m.loesung) if (!m.kandidaten.includes(b)) fehler.push(`Modellierung ${m.id}: Lösung ${b} fehlt in den Kandidaten`);
+  modell[m.id] = m.loesung;
+}
+for (const o of [...fb.anwendungen, ...fb.systeme, ...fb.raeume])
+  if (fb.modellierung && !modell[o.id]) fehler.push(`Modellierung: Zielobjekt ${o.id} fehlt`);
+
+/* Station 7: Check */
+const stat = ["ja", "teilweise", "nein", "entbehrlich"];
+for (const c of fb.check || []) {
+  if (!stat.includes(c.status)) fehler.push(`Check ${c.id}: ungültiger Status`);
+  if (!(modell[c.ziel] || []).includes(c.baustein)) fehler.push(`Check ${c.id}: ${c.baustein} ist für ${c.ziel} nicht modelliert`);
+}
+
+/* Station 8: Risiko */
+const gids = new Set(GS.gefaehrdungen.map((g) => g.id));
+if (GS.gefaehrdungen.length !== 47) fehler.push(`Es müssen 47 elementare Gefährdungen sein, gefunden: ${GS.gefaehrdungen.length}`);
+const RI = fb.risiko;
+if (RI) {
+  for (const e of RI.uebersicht.eintraege) if (!gids.has(e.g)) fehler.push(`Gefährdungsübersicht: unbekannt ${e.g}`);
+  const MX = GS.risikoMatrix;
+  for (const r of RI.risiken) {
+    if (!ids.has(r.ziel)) fehler.push(`Risiko ${r.id}: unbekanntes Zielobjekt`);
+    if (!gids.has(r.g)) fehler.push(`Risiko ${r.id}: unbekannte Gefährdung ${r.g}`);
+    if (!MX.haeufigkeit.includes(r.h) || !MX.schaden.includes(r.s)) fehler.push(`Risiko ${r.id}: ungültige Einstufung`);
+  }
+  for (const rg of RI.register) {
+    if (!RI.risiken.some((r) => r.id === rg.id)) fehler.push(`Register: unbekanntes Risiko ${rg.id}`);
+    if (!MX.haeufigkeit.includes(rg.nachher.h) || !MX.schaden.includes(rg.nachher.s)) fehler.push(`Register ${rg.id}: ungültige Nachher-Einstufung`);
+  }
+  for (const e of RI.entscheidungen) if (!["A", "B", "C", "D"].includes(e.option)) fehler.push(`Entscheidung ${e.id}: ungültige Option`);
+}
+
+if (fehler.length) {
+  console.error("Datenprüfung fehlgeschlagen:\n- " + fehler.join("\n- "));
+  process.exit(1);
+}
+console.log(`Datenprüfung ok: ${ids.size} Objekte, ${GS.stationen.length} Stationen.`);

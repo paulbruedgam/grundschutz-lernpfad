@@ -1,0 +1,11 @@
+# Betriebssystem / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Build- und Testartefakte
+/dist/
+/screenshots/
+*.zip
+node_modules/

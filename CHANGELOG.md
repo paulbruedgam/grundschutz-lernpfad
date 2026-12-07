@@ -1,0 +1,24 @@
+# Changelog
+
+## [0.3.0] – M3 und M4 (unveröffentlicht)
+
+- Projektname „Grundschutz-Lernpfad“, Roadmap inkl. BSI 300-1, Lizenzen (Code MIT, Inhalte CC BY 4.0)
+
+- Station 6 Modellierung: Schichtenmodell, Übung Bausteinzuordnung für 16 Zielobjekte, Modellierungstabelle, Quiz
+- Station 7 IT-Grundschutz-Check: Umsetzungsstatus, Soll-Ist-Vergleich mit Interviewaussagen, Ergebnis mit Umsetzungsgrad und Defizitliste, Quiz
+- Station 8 Risikoanalyse: Katalog G 0.1–G 0.47 mit Filter, Risikomatrix nach 200-3, Übungen Gefährdungsübersicht, Risikoeinstufung und Behandlungsoptionen, Risikoregister mit Vorher-Nachher-Matrix, Quiz
+- Gemeinsamer Stationsrahmen `GS.ui.station`; Datenprüfung um Modellierung, Check und Risiko erweitert
+
+## [0.2.0] – M2 (unveröffentlicht)
+
+- Station 5 Schutzbedarfsfeststellung: Grundlagen, Schutzbedarfskategorien des Fallbeispiels, Übung Prozesse und Anwendungen, Übung IT-Systeme (Maximumprinzip, Kumulations- und Verteilungseffekt), Übung Räume und kritische Kommunikationsverbindungen, Ergebnis mit Vormerkung für die Risikoanalyse, Quiz
+- Fallbeispiel: Lohnbuchhaltung (A3) nutzt zusätzlich die Firewall (N1) für die Lohndatenübermittlung
+- Datenprüfung erweitert: Musterlösungen werden gegen Maximumprinzip und Effekte geprüft
+
+## [0.1.0] – M1 (unveröffentlicht)
+
+- App-Shell mit Navigation, Prozessleiste und Hash-Routing
+- Startseite mit Steckbrief des Fallbeispiels und Lernpfad
+- Station 4 Strukturanalyse: Grundlagen, Übung Gruppenbildung, Übung Abhängigkeiten mit Graph, Ergebnis, Quiz
+- Lernstand im localStorage, Export als JSON
+- Konsistenzprüfung der Daten (`tools/check-data.js`) inkl. GitHub-Actions-Workflow

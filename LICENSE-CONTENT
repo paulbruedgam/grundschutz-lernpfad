@@ -1,0 +1,21 @@
+Lizenz für die Lerninhalte
+
+Copyright (c) 2026 Paul Brüdgam
+
+Die Lerninhalte dieses Repositorys – insbesondere die Dateien im Verzeichnis
+data/ (Erläuterungstexte, Fallbeispiel, Musterlösungen, Quizfragen) und im
+Verzeichnis docs/ – stehen unter der Lizenz
+
+  Creative Commons Namensnennung 4.0 International (CC BY 4.0)
+  https://creativecommons.org/licenses/by/4.0/deed.de
+  Rechtsverbindlicher Lizenztext: https://creativecommons.org/licenses/by/4.0/legalcode.de
+
+Namensnennung bei Weiterverwendung, z. B.:
+  „Grundschutz-Lernpfad“ von Paul Brüdgam, https://github.com/paulbruedgam/grundschutz-lernpfad,
+  lizenziert unter CC BY 4.0. Änderungen kennzeichnen.
+
+Nicht von dieser Lizenz erfasst:
+  - Die BSI-Standards 200-1, 200-2, 200-3 und 300-1 sowie das IT-Grundschutz-Kompendium.
+    Es werden lediglich Kennungen und Titel von Bausteinen und elementaren
+    Gefährdungen genannt; alle Erläuterungen sind eigene Zusammenfassungen.
+  - Der Programmcode; er steht unter der MIT-Lizenz (siehe LICENSE).
