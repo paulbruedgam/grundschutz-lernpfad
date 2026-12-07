@@ -1,4 +1,4 @@
-name: Datenprüfung
+name: Prüfungen
 
 on:
   push:
@@ -37,3 +37,32 @@ jobs:
         with:
           node-version: 20
       - run: node tools/check-data.js
+
+  layout:
+    name: Layout-Regressionstest
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (SHA-1/SHA-256)
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.server_url }}/${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          case "${#SHA}" in
+            64) FORMAT=sha256 ;;
+            40) FORMAT=sha1 ;;
+            *) echo "::error::Unbekannte Länge der Commit-ID: ${#SHA}"; exit 1 ;;
+          esac
+          echo "Objektformat: $FORMAT, Commit: $SHA"
+          git init -q --object-format="$FORMAT" .
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" fetch -q --depth=1 --no-tags "$REPO" "$SHA"
+          git checkout -q --detach FETCH_HEAD
+          git log -1 --format='%H %s'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:layout

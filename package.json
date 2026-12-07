@@ -1,0 +1,14 @@
+{
+  "name": "grundschutz-lernpfad",
+  "private": true,
+  "description": "Interaktiver Lernpfad zu den BSI-Vorgehensweisen für Sicherheitskonzepte",
+  "license": "MIT",
+  "scripts": {
+    "check:data": "node tools/check-data.js",
+    "test:layout": "node tests/layout-check.mjs",
+    "test": "npm run check:data && npm run test:layout"
+  },
+  "devDependencies": {
+    "playwright": "1.49.1"
+  }
+}

@@ -117,7 +117,7 @@ GS.module.schutzbedarf = (function () {
     sb().prozesseAnwendungen.forEach(function (x) {
       var e = idx[x.id], a = antw[x.id] || {};
       html += '<section class="card objekt"><h3><span class="id">' + x.id + "</span> " + ui.esc(e.obj.name) +
-        ' <span class="badge neutral">' + ui.esc(e.kat) + '</span></h3><table class="table gw"><tbody>';
+        ' <span class="badge neutral">' + ui.esc(e.kat) + '</span></h3><div class="table-wrap"><table class="table gw"><tbody>';
       GW.forEach(function (g) {
         var cls = "", fbk = "";
         gesamt++;
@@ -128,7 +128,7 @@ GS.module.schutzbedarf = (function () {
         html += '<tr class="' + cls + '"><th scope="row">' + g.name + "</th><td>" + ui.esc(x.fakten[g.k]) + fbk + "</td><td class=\"sel\">" +
           select('data-o="' + x.id + '" data-g="' + g.k + '" aria-label="' + g.name + " " + x.id + '"', a[g.k]) + "</td></tr>";
       });
-      html += "</tbody></table></section>";
+      html += "</tbody></table></div></section>";
     });
 
     html += aktionen(geprueft ? richtig + " von " + gesamt + " richtig" : "Noch nicht geprüft");
@@ -354,13 +354,13 @@ GS.module.schutzbedarf = (function () {
     });
     html += "</tbody></table></div>";
 
-    html += "<h4>Kritische Kommunikationsverbindungen</h4><table class=\"table\"><thead><tr><th>ID</th><th>Verbindung</th><th>Kriterien</th></tr></thead><tbody>";
+    html += "<h4>Kritische Kommunikationsverbindungen</h4><div class=\"table-wrap\"><table class=\"table\"><thead><tr><th>ID</th><th>Verbindung</th><th>Kriterien</th></tr></thead><tbody>";
     sb().verbindungen.forEach(function (x) {
       var k = ui.byId(fb().verbindungen, x.id);
       var krit = x.loesung.map(function (id) { return ui.byId(sb().kriterien, id).text; });
       html += '<tr><td class="id">' + x.id + "</td><td>" + ui.esc(k.name) + "</td><td>" + ui.esc(krit.join("; ")) + "</td></tr>";
     });
-    html += "</tbody></table>";
+    html += "</tbody></table></div>";
     el.innerHTML = html;
   }
 
