@@ -101,6 +101,73 @@ GS.ui = {
     render();
   },
 
+  /*
+   * Übung „Einordnen“: jedes Element genau einer Kategorie zuordnen.
+   * cfg: { key, modul, teilziel, intro (HTML), optionen: [{ k, label }], items: [{ id, titel, text, meta, loesung, begruendung }] }
+   * Speichert Antworten unter <key> und <key>.geprueft; meldet das Teilziel, wenn alles richtig ist.
+   */
+  einordnen: function (el, cfg) {
+    var ui = GS.ui;
+    var label = {};
+    cfg.optionen.forEach(function (o) { label[o.k] = o.label; });
+    function render() {
+      var antw = GS.store.get(cfg.key, {}), geprueft = GS.store.get(cfg.key + ".geprueft", false), richtig = 0;
+      var html = cfg.intro ? '<section class="card">' + cfg.intro + "</section>" : "";
+      cfg.items.forEach(function (x) {
+        var a = antw[x.id], ok = geprueft && a === x.loesung;
+        if (ok) richtig++;
+        html += '<section class="card objekt einordnen' + (geprueft && a ? (ok ? " ok" : " nok") : "") + '">' +
+          "<h3>" + (x.kennung ? '<span class="id">' + ui.esc(x.kennung) + "</span> " : "") + ui.esc(x.titel) + "</h3>" +
+          (x.meta ? '<p class="muted small">' + ui.esc(x.meta) + "</p>" : "") +
+          (x.text ? '<p class="interview">' + ui.esc(x.text) + "</p>" : "") +
+          '<div class="status-wahl" role="radiogroup" aria-label="Zuordnung">';
+        cfg.optionen.forEach(function (o) {
+          html += '<label class="st-opt st-' + o.k + (a === o.k ? " gewaehlt" : "") + '"><input type="radio" name="eo-' + x.id + '" value="' + o.k + '"' +
+            (a === o.k ? " checked" : "") + "> " + ui.esc(o.label) + "</label>";
+        });
+        html += "</div>";
+        if (geprueft && a) html += '<div class="feedback ' + (ok ? "ok" : "nok") + '">' + (ok ? "✓ " : "✗ Erwartet: " + ui.esc(label[x.loesung]) + ". ") + ui.esc(x.begruendung) + "</div>";
+        html += "</section>";
+      });
+      html += ui.aktionen(geprueft ? richtig + " von " + cfg.items.length + " richtig" : "Noch nicht geprüft");
+      el.innerHTML = html;
+
+      el.querySelectorAll('input[type="radio"]').forEach(function (r) {
+        r.addEventListener("change", function () {
+          antw[r.name.slice(3)] = r.value;
+          GS.store.set(cfg.key, antw);
+          GS.store.set(cfg.key + ".geprueft", false);
+          var y = window.scrollY; render(); window.scrollTo(0, y);
+        });
+      });
+      ui.bind(el, {
+        pruefen: function () {
+          GS.store.set(cfg.key + ".geprueft", true);
+          if (cfg.items.every(function (x) { return antw[x.id] === x.loesung; })) ui.fortschritt(cfg.modul, cfg.teilziel);
+          render();
+        },
+        loesung: function () {
+          var l = {};
+          cfg.items.forEach(function (x) { l[x.id] = x.loesung; });
+          GS.store.set(cfg.key, l); GS.store.set(cfg.key + ".geprueft", true); render();
+        },
+        reset: function () { GS.store.set(cfg.key, {}); GS.store.set(cfg.key + ".geprueft", false); render(); }
+      });
+    }
+    render();
+  },
+
+  /* Einheitlicher Grundlagen-Tab: Ziel, optionale Zusatzkarten (HTML), Vorgehen, Praxistipps, Weiter-Knopf */
+  grundlagen: function (el, inh, zusatz, weiter) {
+    var ui = GS.ui;
+    var html = '<section class="card"><h3>Worum geht es?</h3><p>' + ui.esc(inh.ziel) + "</p></section>";
+    if (zusatz) html += zusatz;
+    if (inh.vorgehen) html += '<section class="card"><h3>Vorgehen</h3>' + ui.flow(inh.vorgehen) + "</section>";
+    if (inh.praxistipps) html += '<section class="card"><h3>Praxistipps</h3>' + ui.liste(inh.praxistipps) + "</section>";
+    if (weiter) html += '<div class="actions right"><button class="btn" data-goto="' + weiter.tab + '">' + ui.esc(weiter.text) + " →</button></div>";
+    el.innerHTML = html;
+  },
+
   /* Link auf eine Station der aktiven Methode: #/<methode>/station/<id>/<tab> */
   stationHref: function (id, tab) {
     return "#/" + GS.store.methode() + "/station/" + id + (tab ? "/" + tab : "");

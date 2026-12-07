@@ -359,6 +359,7 @@ main { flex: 1; min-width: 0; padding: 24px 32px 48px; max-width: 1180px; outlin
   border: 1px solid var(--line); border-radius: 6px; padding: 5px 12px; font-size: .88rem; cursor: pointer; background: #fff;
 }
 .status-wahl input, .seg input { margin: 0 4px 0 0; }
+.st-opt.gewaehlt { background: var(--primary-soft); border-color: var(--primary); }
 .st-opt.gewaehlt.st-ja { background: var(--ok-soft); border-color: #b9dcbf; }
 .st-opt.gewaehlt.st-teilweise { background: var(--warn-soft); border-color: #f0d68a; }
 .st-opt.gewaehlt.st-nein { background: var(--nok-soft); border-color: #e3b4b1; }

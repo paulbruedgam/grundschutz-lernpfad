@@ -22,9 +22,10 @@ GS.methoden = [
     titel: "Basis-Absicherung",
     standard: "BSI-Standard 200-2",
     quelle: "BSI-Standard 200-2, Kap. 6",
-    status: "geplant",
-    kurz: "Einstieg mit vereinfachter Strukturanalyse und den Basis-Anforderungen – schnelle Erstabsicherung in der Breite.",
-    stationen: []
+    status: "verfuegbar",
+    kurz: "Einstieg ohne Strukturanalyse und Schutzbedarfsfeststellung: nur die Basis-Anforderungen – schnelle Erstabsicherung in der Breite.",
+    prozess: GS.basis.prozess,
+    stationen: GS.basis.stationen
   },
   {
     id: "kern",

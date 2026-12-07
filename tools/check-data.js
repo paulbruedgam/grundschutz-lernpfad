@@ -13,7 +13,7 @@ const ctx = { window: {} };
 ctx.window.GS = {};
 ctx.GS = ctx.window.GS;
 vm.createContext(ctx);
-for (const f of ["data/fallbeispiel.js", "data/fall_modellierung_check.js", "data/fall_risiko.js", "data/bausteine_auszug.js", "data/gefaehrdungen_g0.js", "data/stationen.js", "data/methoden.js"]) {
+for (const f of ["data/fallbeispiel.js", "data/fall_modellierung_check.js", "data/fall_risiko.js", "data/bausteine_auszug.js", "data/gefaehrdungen_g0.js", "data/stationen.js", "data/basis.js", "data/methoden.js"]) {
   vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), ctx, { filename: f });
 }
 
@@ -167,6 +167,40 @@ for (const c of fb.check || []) {
   if (!c.id.startsWith(c.baustein + ".A") || !/\.A\d+$/.test(c.id)) fehler.push(`Check ${c.id}: Kennung passt nicht zum Baustein ${c.baustein}`);
   if (!["Basis", "Standard", "Hoch"].includes(c.typ)) fehler.push(`Check ${c.id}: ungültiger Typ ${c.typ}`);
   if (!c.titel || !c.aspekt) fehler.push(`Check ${c.id}: Titel oder Prüfaspekt fehlt`);
+}
+
+/* Bausteine: Umsetzungsreihenfolge */
+for (const b of GS.bausteine) if (!["R1", "R2", "R3"].includes(b.r)) fehler.push(`Baustein ${b.id}: Reihenfolge fehlt oder ungültig (${b.r})`);
+
+/* Basis-Absicherung */
+{
+  const BA = GS.basis;
+  const nur = (arr, erlaubt, was) => { for (const x of arr) if (!erlaubt.includes(x.loesung)) fehler.push(`Basis ${was} ${x.id}: ungültige Lösung ${x.loesung}`); };
+  nur(BA.geltungVorschlaege, ["geeignet", "ungeeignet"], "Geltungsbereich");
+  nur(BA.geltungObjekte, ["dazu", "schnittstelle", "nicht"], "Bestandteil");
+  nur(BA.folgeAussagen, ["kern", "standard"], "Folge");
+  for (const id of BA.reihenfolgeBausteine) if (!bst.has(id)) fehler.push(`Basis Reihenfolge: unbekannter Baustein ${id}`);
+  for (const x of BA.basisFilter) {
+    if (!x.id.startsWith(x.baustein + ".A")) fehler.push(`Basis Filter ${x.id}: Kennung passt nicht zu ${x.baustein}`);
+    if (!["Basis", "Standard", "Hoch"].includes(x.typ)) fehler.push(`Basis Filter ${x.id}: ungültiger Typ`);
+  }
+  const bc = new Set();
+  for (const c of BA.check) {
+    if (bc.has(c.id)) fehler.push(`Basis-Check ${c.id}: doppelt`);
+    bc.add(c.id);
+    if (c.typ !== "Basis") fehler.push(`Basis-Check ${c.id}: nur Basis-Anforderungen erlaubt`);
+    if (!stat.includes(c.status)) fehler.push(`Basis-Check ${c.id}: ungültiger Status`);
+    if (!c.id.startsWith(c.baustein + ".A")) fehler.push(`Basis-Check ${c.id}: Kennung passt nicht zu ${c.baustein}`);
+    if (!(modell[c.ziel] || []).includes(c.baustein)) fehler.push(`Basis-Check ${c.id}: ${c.baustein} ist für ${c.ziel} nicht modelliert`);
+    if (["teilweise", "nein"].includes(c.status) && !(c.verantwortlich && c.termin && c.bemerkung)) fehler.push(`Basis-Check ${c.id}: Defizit ohne Verantwortliche, Termin oder Bemerkung`);
+  }
+  const defizite = BA.check.filter((c) => ["teilweise", "nein"].includes(c.status)).map((c) => c.id).sort();
+  const konsolidiert = BA.konsolidierung.map((k) => k.id).sort();
+  if (defizite.join() !== konsolidiert.join()) fehler.push(`Basis Realisierung: Konsolidierung deckt die Defizite nicht genau ab (${defizite} / ${konsolidiert})`);
+  const pk = new Set(BA.pakete.map((p) => p.id));
+  for (const k of BA.konsolidierung) if (!pk.has(k.loesung)) fehler.push(`Basis Realisierung ${k.id}: unbekanntes Paket ${k.loesung}`);
+  const pos = BA.realisierungsSchritte.map((s) => s.loesung).sort().join();
+  if (pos !== "1,2,3,4,5,6") fehler.push("Basis Realisierung: Schrittpositionen müssen 1–6 genau einmal belegen");
 }
 
 /* Station 8: Risiko */
