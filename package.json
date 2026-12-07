@@ -9,6 +9,6 @@
     "test": "npm run check:data && npm run test:layout"
   },
   "devDependencies": {
-    "playwright": "1.49.1"
+    "playwright": "1.55.1"
   }
 }
