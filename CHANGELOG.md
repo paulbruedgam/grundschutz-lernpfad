@@ -2,6 +2,7 @@
 
 ## [Unveröffentlicht]
 
+- Workflows: eigener Checkout-Schritt mit Unterstützung für SHA-256-Repositories (ersetzt actions/checkout)
 - Bereitstellung über GitHub Pages per GitHub Actions (`pages.yml`), Link in der README
 
 ## [0.3.0] – M3 und M4 (unveröffentlicht)
