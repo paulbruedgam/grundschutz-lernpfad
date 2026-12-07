@@ -312,6 +312,21 @@ for (const m of GS.methoden)
     if (s && s.loesung !== "nicht") fehler.push(`GS++ PS3 Bewertung ${b.id}: nur nicht erfüllte Anforderungen werden bewertet`);
   }
   for (const s of R3.status.filter((x) => x.loesung === "nicht")) if (!R3.bewertung.some((b) => b.id === s.id)) fehler.push(`GS++ PS3 ${s.id}: nicht erfüllt, aber nicht bewertet`);
+  /* Teil 2: Risikoregister und Umsetzungsplan */
+  const planIds = new Set(R3.plan.map((m) => m.id));
+  for (const r of R3.risiken) {
+    for (const f of ["id", "objekt", "titel", "schutzziele", "niveau"]) if (!r[f]) fehler.push(`GS++ PS3 Risiko ${r.id}: Mindestangabe ${f} fehlt (MK 15)`);
+    if (!["reduktion", "vermeidung", "transfer", "akzeptanz"].includes(r.loesung)) fehler.push(`GS++ PS3 Risiko ${r.id}: Option ungültig`);
+    if (r.loesung === "akzeptanz" && !["niedrig", "mittel"].includes(r.niveau)) fehler.push(`GS++ PS3 Risiko ${r.id}: Akzeptanz über den Akzeptanzkriterien`);
+    if (r.loesung !== "akzeptanz" && !r.massnahmen.length) fehler.push(`GS++ PS3 Risiko ${r.id}: zu behandelndes Risiko ohne Maßnahme (MK 15)`);
+    for (const m of r.massnahmen) if (!planIds.has(m)) fehler.push(`GS++ PS3 Risiko ${r.id}: Maßnahme ${m} unbekannt`);
+  }
+  for (const m of R3.plan) {
+    if (!["ok", "termin", "konflikt", "verknuepfung"].includes(m.loesung)) fehler.push(`GS++ PS3 Plan ${m.id}: Lösung ungültig`);
+    const konflikt = m.zustaendig === m.pruefer, ohneDatum = !/\d/.test(m.termin), ohneBezug = m.anforderungen === "–" && m.risiko === "–";
+    const erwartet = konflikt ? "konflikt" : ohneDatum ? "termin" : ohneBezug ? "verknuepfung" : "ok";
+    if (m.loesung !== erwartet) fehler.push(`GS++ PS3 Plan ${m.id}: erwartet ${erwartet}, hinterlegt ${m.loesung}`);
+  }
 }
 
 /* Station 8: Risiko */

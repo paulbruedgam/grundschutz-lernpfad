@@ -19,7 +19,7 @@ Ein durchgehendes, **fiktives** Fallbeispiel (Brandtwerk Hydraulik GmbH) verbind
 - [x] Standard-Absicherung nach BSI 200-2 (Stationen 1–10: Initiierung, Organisation, Dokumentation, Kernschritte nach Kap. 8, Umsetzung, Aufrechterhaltung) mit Risikoanalyse nach BSI 200-3
 - [x] Basis-Absicherung nach BSI 200-2 (Kap. 6)
 - [x] Kern-Absicherung nach BSI 200-2 (Kap. 7)
-- [ ] Vorgehen nach BSI-Standard 300-1 (Grundschutz++) als eigene Vorgehensweise – PS1 Erhebung und Planung, PS2 Anforderungsanalyse und PS3 Teil 1 (Umsetzungsstatus) umgesetzt, PS3 Teil 2 sowie PS4–PS5 folgen
+- [ ] Vorgehen nach BSI-Standard 300-1 (Grundschutz++) als eigene Vorgehensweise – PS1 Erhebung und Planung, PS2 Anforderungsanalyse und PS3 Realisierung umgesetzt, PS4–PS5 folgen
 - [ ] Vergleichsansicht der Vorgehensweisen
 
 ## Nutzung

@@ -187,7 +187,7 @@ GS.module = GS.module || {};
   function idSicher(id) { return id.replace(/\./g, "-"); }
 
   GS.module[M3] = {
-    teilziele: ["status", "bewertung", "quiz"],
+    teilziele: ["status", "bewertung", "risiko", "plan", "quiz"],
     render: function (root, tab) {
       ui.station(root, M3, [
         { id: "grundlagen", titel: "Grundlagen", render: function (el) {
@@ -217,8 +217,30 @@ GS.module = GS.module || {};
             })
           });
         } },
+        { id: "risiko", titel: "Übung 3: Risikobehandlung", prog: "risiko", render: function (el) {
+          ui.einordnen(el, {
+            key: "ps3.risiko", modul: M3, teilziel: "risiko",
+            intro: "<h3>Übung 3: Risikobehandlungsoption festlegen</h3><p>" + ui.esc(R3.risikoRahmen) + "</p><p>Wähle für jedes Risiko die Behandlungsoption (MK 23).</p>",
+            optionen: [{ k: "reduktion", label: "Reduktion" }, { k: "vermeidung", label: "Vermeidung" }, { k: "transfer", label: "Transfer" }, { k: "akzeptanz", label: "Akzeptanz" }],
+            items: R3.risiken.map(function (x) {
+              return { id: x.id, kennung: x.id, titel: x.titel, meta: x.objekt + " · Schutzziele " + x.schutzziele + " · " + x.gefaehrdungen + " · Niveau " + x.niveau, text: x.text, loesung: x.loesung, begruendung: x.begruendung };
+            })
+          });
+        } },
+        { id: "plan", titel: "Übung 4: Umsetzungsplan", prog: "plan", render: function (el) {
+          ui.einordnen(el, {
+            key: "ps3.plan", modul: M3, teilziel: "plan",
+            intro: "<h3>Übung 4: Umsetzungsplan prüfen</h3><p>Der ISB legt den Entwurf des Umsetzungsplans vor. Prüfe jede Zeile gegen die Mindestangaben aus Kap. 4.3–4.5.</p>",
+            optionen: [{ k: "ok", label: "vollständig" }, { k: "termin", label: "Datum fehlt" }, { k: "konflikt", label: "Rollenkonflikt" }, { k: "verknuepfung", label: "Verknüpfung fehlt" }],
+            items: R3.plan.map(function (x) {
+              return { id: x.id, kennung: x.id, titel: x.massnahme,
+                meta: "Anforderung " + x.anforderungen + " · Risiko " + x.risiko + " · zuständig " + x.zustaendig + " · prüft " + x.pruefer + " · Termin " + x.termin,
+                loesung: x.loesung, begruendung: x.begruendung };
+            })
+          });
+        } },
         { id: "ergebnis", titel: "Ergebnis", render: function (el) {
-          var html = '<section class="card"><h3>Umsetzungsstatus und Folgen</h3><p>Die Bewertung ist Grundlage für Risikobetrachtung und Umsetzungsplan (PS3 Teil 2).</p></section>' +
+          var html = '<section class="card"><h3>Umsetzungsstatus und Folgen</h3><p>Die Bewertung ist Grundlage für Risikobetrachtung und Umsetzungsplan.</p></section>' +
             '<div class="table-wrap"><table class="table"><thead><tr><th>Kennung</th><th>Anforderung</th><th>Modal</th><th>Status</th><th>Folge</th></tr></thead><tbody>';
           var label = { erfuellt: "erfüllt", nicht: "nicht erfüllt", na: "nicht anwendbar" };
           R3.status.forEach(function (x) {
@@ -232,6 +254,25 @@ GS.module = GS.module || {};
           html += "</tbody></table></div>" +
             '<div class="callout ok">Die Geschäftsführung erhält die Liste der eingeplanten, noch nicht erfüllten Anforderungen mit dem verbleibenden Risiko und trägt es bis zur Umsetzung. ' +
             "Für BER.3.12 folgt eine Risikobetrachtung; GC.9.1.1.2 und UMS.4.1 werden ohne Ausnahme umgesetzt.</div>";
+          var OPT = { reduktion: "Reduktion", vermeidung: "Vermeidung", transfer: "Transfer", akzeptanz: "Akzeptanz" };
+          html += '<section class="card"><h3>Risikoregister (Mindestangaben nach MK 15)</h3></section><div class="table-wrap"><table class="table"><thead><tr>' +
+            "<th>ID</th><th>Objekt</th><th>Beschreibung</th><th>Schutzziele</th><th>Niveau</th><th>Eigentümerin</th><th>Option</th><th>Maßnahmen</th></tr></thead><tbody>";
+          R3.risiken.forEach(function (x) {
+            html += '<tr><td class="id">' + x.id + "</td><td>" + ui.esc(x.objekt) + "</td><td>" + ui.esc(x.titel) + "</td><td>" + x.schutzziele + "</td><td>" + x.niveau +
+              "</td><td>Leiterin Konstruktion</td><td>" + OPT[x.loesung] + "</td><td>" + (x.massnahmen.join(", ") || "–") + "</td></tr>";
+          });
+          html += "</tbody></table></div>";
+          html += '<section class="card"><h3>Umsetzungsplan (korrigiert)</h3></section><div class="table-wrap"><table class="table"><thead><tr>' +
+            "<th>Maßnahme</th><th>Anforderung / Risiko</th><th>Zuständig</th><th>Prüft</th><th>Termin</th></tr></thead><tbody>";
+          var KORR = { "M-02": { termin: "31.03." }, "M-03": { pruefer: "ISB" }, "M-04": { anforderungen: "BER.3.12", risiko: "RI-2" } };
+          R3.plan.forEach(function (x) {
+            var k = KORR[x.id] || {}, anf = k.anforderungen || x.anforderungen, ris = k.risiko || x.risiko;
+            html += '<tr><td><span class="id">' + x.id + "</span> " + ui.esc(x.massnahme) + "</td><td>" + anf + " / " + ris + "</td><td>" + ui.esc(x.zustaendig) +
+              "</td><td>" + ui.esc(k.pruefer || x.pruefer) + "</td><td>" + ui.esc(k.termin || x.termin) + "</td></tr>";
+          });
+          html += "</tbody></table></div>" +
+            '<div class="callout ok">Freigaben: Die Geschäftsführung autorisiert die Restrisiken (MK 30) und gibt das Vorgehen zu Zuständigkeiten und Fristen frei; die Leiterin Konstruktion autorisiert als Risikoeigentümerin die Umsetzungsplanung (MK 31). ' +
+            "Der ISB verfolgt den Fortschritt und berichtet im Managementbericht.</div>";
           el.innerHTML = html;
         } },
         { id: "quiz", titel: "Quiz", render: ui.quizTab(M3), prog: "quiz" }

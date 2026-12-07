@@ -2,6 +2,13 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [0.12.0] – 2026-12-08
+
+### Hinzugefügt
+- Grundschutz++ PS3 „Realisierung“, Teil 2 (BSI-Standard 300-1, Kap. 4.2–4.5): Übung zur Risikobehandlungsoption (MK 23) für fünf Risiken der Konstruktionsumgebung und Übung zur Prüfung des Umsetzungsplans (Datum, Rollenkonflikt, Verknüpfung).
+- Ergebnis-Tab um Risikoregister mit den Mindestangaben nach MK 15, korrigierten Umsetzungsplan und Freigaben (MK 30, MK 31, Kap. 4.4) erweitert; zwei neue Quizfragen.
+- Datenprüfung: Mindestangaben im Risikoregister, Akzeptanz nur innerhalb der Akzeptanzkriterien, Maßnahmen für zu behandelnde Risiken, Plausibilität der Planbefunde.
+
 ## [0.11.0] – 2026-12-08
 
 ### Hinzugefügt

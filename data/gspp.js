@@ -278,6 +278,63 @@ GS.gspp = {
       { id: "KONF.11.8", modal: "KANN", titel: "Schützenswerte Daten bei der Speicherung verschlüsseln",
         text: "Das PDM-System speichert die Daten unverschlüsselt.",
         loesung: "optional", begruendung: "KANN-Anforderungen sind optional und müssen nicht berücksichtigt werden. Wegen des hohen Schutzbedarfs von GP3 wird die Verschlüsselung aber in der Risikobetrachtung geprüft." }
+    ],
+
+    /* 4.2 Risikobetrachtung (Teil 2) */
+    risikoRahmen:
+      "Die Geschäftsführung hat in PS1 Verfahren, Kriterien, Risikoappetit und Akzeptanzkriterien autorisiert (MK 1–9). Akzeptabel ist ein Risiko bis zum Niveau „mittel“. " +
+      "Risikoeigentümerin für GP3 ist die Leiterin Konstruktion als Geschäftsprozesseigentümerin. Auslöser der Risikobetrachtung: hoher Schutzbedarf von GP3 (MK 32) und die dauerhafte Nichterfüllung von BER.3.12 (MK 34).",
+    risiken: [
+      { id: "RI-1", objekt: "GP3", schutzziele: "V", gefaehrdungen: "G 0.14, G 0.19", niveau: "hoch",
+        titel: "Abfluss von Konstruktionsdaten aus der unverschlüsselten PDM-Datenbank",
+        text: "Ein Angreifer mit Zugriff auf den PDM-Server könnte Zeichnungen und Kalkulationen kopieren. Ein Abfluss könnte Folgeaufträge bis 300.000 € kosten. Niveau „hoch“ – über den Akzeptanzkriterien.",
+        loesung: "reduktion", massnahmen: ["M-05"],
+        begruendung: "Das Risiko liegt über den Akzeptanzkriterien und lässt sich mit vertretbarem Aufwand senken: Die KANN-Anforderung KONF.11.8 (Verschlüsselung) wird ins Anforderungspaket aufgenommen." },
+      { id: "RI-2", objekt: "Konstruktionsarbeitsplätze (kritisches Asset)", schutzziele: "V, I", gefaehrdungen: "G 0.30", niveau: "mittel",
+        titel: "Nutzung eines ungesperrten Arbeitsplatzes durch Unbefugte",
+        text: "Folge der dauerhaften Nichterfüllung von BER.3.12: Die Sperre greift erst nach 30 Minuten. Besucher und Reinigungskräfte haben tagsüber Zugang zum Konstruktionsbüro.",
+        loesung: "reduktion", massnahmen: ["M-04"],
+        begruendung: "Ersatzmaßnahmen senken das Risiko: Zutritt zum Konstruktionsbüro nur für Berechtigte, Besucher in Begleitung, manuelles Sperren wird geschult. Das Restrisiko autorisiert die Geschäftsführung (MK 30)." },
+      { id: "RI-3", objekt: "GP3", schutzziele: "V", gefaehrdungen: "G 0.19, G 0.20", niveau: "hoch",
+        titel: "Hochladen von Zeichnungen in ein KI-Werkzeug eines Online-Anbieters",
+        text: "Zwei Konstrukteure testen ein frei verfügbares KI-Werkzeug, in das sie Zeichnungen hochladen. Der fachliche Nutzen ist gering, die Nutzungsbedingungen erlauben dem Anbieter die Auswertung.",
+        loesung: "vermeidung", massnahmen: ["M-06"],
+        begruendung: "Die risikobehaftete Tätigkeit wird eingestellt – das ist Risikovermeidung. Bei geringem Nutzen ist das die naheliegende Option." },
+      { id: "RI-4", objekt: "GP3", schutzziele: "I", gefaehrdungen: "G 0.39, G 0.45", niveau: "mittel",
+        titel: "Finanzielle Folgen eines Ransomware-Angriffs auf die Konstruktionsumgebung",
+        text: "Nach Umsetzung des Anforderungspakets bleiben hohe Kosten für Wiederherstellung und Lieferverzug möglich. Die Geschäftsführung schließt eine Cyberversicherung ab, die diese Kosten übernimmt.",
+        loesung: "transfer", massnahmen: ["M-07"],
+        begruendung: "Die finanziellen Folgen werden auf einen Dritten verlagert – Risikotransfer. Die technischen Anforderungen bleiben davon unberührt." },
+      { id: "RI-5", objekt: "GP3", schutzziele: "V, I", gefaehrdungen: "G 0.1", niveau: "niedrig",
+        titel: "Brand vernichtet Papierausdrucke im Konstruktionsbüro",
+        text: "Ausdrucke sind nur Arbeitskopien; alle Daten liegen im gesicherten PDM-System. Niveau „niedrig“ – innerhalb der Akzeptanzkriterien.",
+        loesung: "akzeptanz", massnahmen: [],
+        begruendung: "Das Risiko erfüllt die Akzeptanzkriterien und wird akzeptiert. Akzeptierte Risiken werden dokumentiert (MK 29)." }
+    ],
+
+    /* 4.3–4.5 Umsetzungsplanung */
+    plan: [
+      { id: "M-01", massnahme: "Vertretung des ISB benennen und einarbeiten", anforderungen: "GC.9.1.1.2", risiko: "–",
+        zustaendig: "Geschäftsführung", pruefer: "ISB", termin: "31.01.",
+        loesung: "ok", begruendung: "Anforderung, Termin sowie zuständige und prüfende Person sind festgehalten." },
+      { id: "M-02", massnahme: "Patchprozess mit monatlichem Wartungsfenster einführen", anforderungen: "DET.5.10", risiko: "–",
+        zustaendig: "IT-Administration", pruefer: "ISB", termin: "„sobald Zeit ist“",
+        loesung: "termin", begruendung: "Für jede Maßnahme ist ein Datum festzuhalten (4.3); UMS.4.1 verlangt ein realistisches Zieldatum. Ende März war zugesagt." },
+      { id: "M-03", massnahme: "Halbjährlichen Wiederherstellungstest durchführen", anforderungen: "NOT.4.16.1", risiko: "–",
+        zustaendig: "Administrator", pruefer: "Administrator", termin: "28.02.",
+        loesung: "konflikt", begruendung: "Wer umsetzt, verfolgt nicht zugleich den Fortschritt – der Interessenkonflikt ist durch die Rollenverteilung zu verhindern (4.5). Prüfen sollte der ISB." },
+      { id: "M-04", massnahme: "Zutrittsregelung Konstruktionsbüro, Begleitpflicht für Besucher, Schulung manuelles Sperren", anforderungen: "–", risiko: "–",
+        zustaendig: "Leiterin Konstruktion", pruefer: "ISB", termin: "15.03.",
+        loesung: "verknuepfung", begruendung: "Die Maßnahme behandelt RI-2 aus der dauerhaften Nichterfüllung von BER.3.12. Für jede Anforderung muss erkennbar sein, welche Maßnahme ihr zugeordnet ist; die Zuordnung zu Risiken ist zu dokumentieren (MK 25)." },
+      { id: "M-05", massnahme: "Datenbankverschlüsselung des PDM-Systems aktivieren", anforderungen: "KONF.11.8", risiko: "RI-1",
+        zustaendig: "IT-Dienstleister", pruefer: "ISB", termin: "30.04.",
+        loesung: "ok", begruendung: "Vollständig – inklusive Verweis auf das behandelte Risiko." },
+      { id: "M-06", massnahme: "Nutzung des KI-Werkzeugs untersagen, Zugriff am Proxy sperren", anforderungen: "–", risiko: "RI-3",
+        zustaendig: "Leiterin Konstruktion", pruefer: "ISB", termin: "15.01.",
+        loesung: "ok", begruendung: "Die Maßnahme ist dem Risiko RI-3 zugeordnet; Termin und Rollen sind festgelegt." },
+      { id: "M-07", massnahme: "Cyberversicherung abschließen", anforderungen: "–", risiko: "RI-4",
+        zustaendig: "Geschäftsführung", pruefer: "ISB", termin: "31.03.",
+        loesung: "ok", begruendung: "Vollständig – der Transfer ist dem Risiko RI-4 zugeordnet." }
     ]
   }
 };
@@ -384,12 +441,17 @@ GS.inhalte.gsppPs3 = {
     { titel: "Status ermitteln", text: "Jede Anforderung vollständig prüfen – mit Interviews, Dokumentenprüfung, automatisierten Konfigurationsprüfungen oder Scans." },
     { titel: "Drei Status", text: "erfüllt, nicht erfüllt oder nicht anwendbar (funktional nicht erfüllbar oder Komponente nicht vorhanden; Begründung dokumentieren)." },
     { titel: "Fehlende Umsetzung bewerten", text: "Zuerst die Anforderungen mit Niveau normal-SdT. KANN: optional. SOLLTE: temporär oder dauerhaft nicht erfüllt. MUSS: Maßnahmen festlegen." },
-    { titel: "Risiko an die Leitung", text: "Für eingeplante, noch nicht erfüllte Anforderungen das verbleibende Risiko der Leitung mitteilen; sie trägt es. Bei dauerhafter Nichterfüllung folgt eine Risikobetrachtung." }
+    { titel: "Risiko an die Leitung", text: "Für eingeplante, noch nicht erfüllte Anforderungen das verbleibende Risiko der Leitung mitteilen; sie trägt es. Bei dauerhafter Nichterfüllung folgt eine Risikobetrachtung." },
+    { titel: "Risikobetrachtung", text: "Auslöser: hoher Schutzbedarf (MK 32), nicht abgedeckte Assets (MK 33), dauerhaft nicht erfüllte SOLLTE-Anforderungen (MK 34). Risiken identifizieren, bewerten, behandeln und im Risikoregister führen." },
+    { titel: "Umsetzungsplan", text: "Maßnahmen mit Anforderungen und Risiken verknüpfen, priorisieren, Zuständigkeiten und Fristen festlegen. Jede Maßnahme braucht mindestens Anforderung, Datum und dokumentierende bzw. prüfende Person." },
+    { titel: "Freigaben", text: "Restrisiken autorisiert die Institutionsleitung (MK 30), die Umsetzungsplanung der Risikoeigentümer (MK 31). Das Vorgehen zu Zuständigkeiten und Fristen gibt die Leitung frei, weil sie die Ressourcen bereitstellt." }
   ],
   praxistipps: [
     "Es gibt kein „teilweise“: Ist ein Teil der Anforderung nicht umgesetzt, ist sie nicht erfüllt.",
     "Dauerhafte Nichterfüllung ist die Ausnahme. Häufen sich solche Fälle, wird der Stand der Technik insgesamt verfehlt – bei einer Zertifizierung droht eine erhebliche Abweichung.",
-    "Automatisierte Prüfungen nachvollziehbar festhalten: Werkzeug, Zeitpunkt und Ergebnis."
+    "Automatisierte Prüfungen nachvollziehbar festhalten: Werkzeug, Zeitpunkt und Ergebnis.",
+    "Den Risikoeigentümer nicht vergessen: Ohne andere Festlegung ist es der Geschäftsprozesseigentümer.",
+    "Zuständigkeiten und Fristen gleich im Ticketsystem führen – das erleichtert die Fortschrittsverfolgung und den Statusbericht an die Leitung."
   ],
   quiz: [
     {
@@ -415,6 +477,18 @@ GS.inhalte.gsppPs3 = {
       optionen: ["Wenn sie zu teuer ist", "Wenn sie funktional nicht erfüllt werden kann oder die Komponente im Informationsverbund nicht existiert", "Wenn die IT-Leitung sie ablehnt", "Wenn sie eine KANN-Anforderung ist"],
       richtig: 1,
       erklaerung: "Die Begründung wird für jede nicht anwendbare Anforderung dokumentiert."
+    },
+    {
+      frage: "Wer autorisiert die Umsetzungsplanung für die beschlossenen Maßnahmen aus der Risikobehandlung?",
+      optionen: ["Der ISB", "Die zuständigen Risikoeigentümer", "Der externe Auditor", "Die IT-Leitung"],
+      richtig: 1,
+      erklaerung: "Mindestkriterium 31. Die Restrisiken autorisiert dagegen die Institutionsleitung (MK 30)."
+    },
+    {
+      frage: "Wie oft ist die Risikobetrachtung zu überprüfen?",
+      optionen: ["Nur bei Zertifizierungsaudits", "Mindestens jährlich sowie bei wesentlichen Änderungen", "Alle drei Jahre", "Nur nach Sicherheitsvorfällen"],
+      richtig: 1,
+      erklaerung: "Mindestkriterium 35 und Kap. 4.2.3."
     }
   ]
 };
