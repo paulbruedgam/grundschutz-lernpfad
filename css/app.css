@@ -131,7 +131,7 @@ main { flex: 1; min-width: 0; padding: 24px 32px 48px; max-width: 1180px; outlin
 .grid-2 > .card { margin-bottom: 0; }
 .grid-2 + * { margin-top: 16px; }
 
-.steckbrief { display: grid; grid-template-columns: 140px 1fr; gap: 6px 12px; margin: 0; }
+.steckbrief { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 6px 12px; margin: 0; }
 .steckbrief dt { color: var(--muted); font-size: .88rem; }
 .steckbrief dd { margin: 0; }
 .kennzahlen { list-style: none; padding: 0; margin: 0 0 10px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
@@ -153,7 +153,7 @@ main { flex: 1; min-width: 0; padding: 24px 32px 48px; max-width: 1180px; outlin
 .stationen a > span:nth-child(2) { flex: 1; }
 .stationen small { display: block; color: var(--muted); }
 
-.flow { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.flow { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .flow li {
   counter-increment: s; position: relative; background: var(--bg); border-radius: 6px; padding: 10px 12px 10px 44px; font-size: .9rem;
 }
@@ -259,8 +259,8 @@ main { flex: 1; min-width: 0; padding: 24px 32px 48px; max-width: 1180px; outlin
   main { padding: 18px 16px 40px; }
   .grid-2 { grid-template-columns: minmax(0, 1fr); }
   .kennzahlen { grid-template-columns: minmax(0, 1fr); }
-  .flow { grid-template-columns: 1fr; }
-  .steckbrief { grid-template-columns: 1fr; }
+  .flow { grid-template-columns: minmax(0, 1fr); }
+  .steckbrief { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ---------- Station 5: Schutzbedarf ---------- */
@@ -275,8 +275,8 @@ main { flex: 1; min-width: 0; padding: 24px 32px 48px; max-width: 1180px; outlin
 .stufen { display: grid; gap: 8px; margin-top: 12px; }
 .stufe { display: flex; gap: 12px; align-items: center; background: var(--bg); border-radius: 6px; padding: 8px 12px; font-size: .92rem; }
 .stufe .sb { min-width: 78px; text-align: center; }
-.effekte { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.effekte.vier { grid-template-columns: repeat(4, 1fr); }
+.effekte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.effekte.vier { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .effekt { background: var(--bg); border-radius: 6px; padding: 10px 14px; border-top: 3px solid var(--accent); }
 .effekt p { margin: 4px 0 0; font-size: .9rem; color: #3a4452; }
 
@@ -297,10 +297,10 @@ main { flex: 1; min-width: 0; padding: 24px 32px 48px; max-width: 1180px; outlin
 .table.gw tr.ok td, .table.gw tr.ok th { background: var(--ok-soft); }
 .table.gw tr.nok td, .table.gw tr.nok th { background: var(--nok-soft); }
 
-.eingabe { display: grid; grid-template-columns: 1fr 1fr 1fr 1.35fr; gap: 8px; margin-top: 10px; }
+.eingabe { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.35fr); gap: 8px; margin-top: 10px; }
 .eingabe label { font-size: .76rem; color: var(--muted); display: flex; flex-direction: column; gap: 3px; }
 .eingabe select, .table.gw select { font: inherit; font-size: .88rem; padding: 5px; border: 1px solid var(--line); border-radius: 4px; background: #fff; width: 100%; }
-.grid-3 .eingabe { grid-template-columns: repeat(3, 1fr); }
+.grid-3 .eingabe { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .grid-3 > .card { margin-bottom: 0; }
@@ -319,10 +319,10 @@ main { flex: 1; min-width: 0; padding: 24px 32px 48px; max-width: 1180px; outlin
 
 @media (max-width: 1100px) {
   .grid-3 { grid-template-columns: minmax(0, 1fr); }
-  .effekte, .effekte.vier { grid-template-columns: 1fr; }
+  .effekte, .effekte.vier { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 900px) {
-  .eingabe { grid-template-columns: 1fr 1fr; }
+  .eingabe { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 
 /* ---------- Station 6: Modellierung ---------- */
@@ -399,7 +399,7 @@ main { flex: 1; min-width: 0; padding: 24px 32px 48px; max-width: 1180px; outlin
 .punkt.nok { border-color: var(--nok); color: var(--nok); }
 .risiko-layout { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 16px; align-items: start; }
 .risiko-matrix { position: sticky; top: 72px; }
-.eingabe.drei { grid-template-columns: 1fr 1fr 1fr; }
+.eingabe.drei { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .rk-anzeige { padding-top: 6px; }
 .optionen-legende { display: flex; gap: 14px; flex-wrap: wrap; font-size: .88rem; }
 .optionen-legende b { font-family: var(--mono); color: var(--primary); }
@@ -411,8 +411,8 @@ main { flex: 1; min-width: 0; padding: 24px 32px 48px; max-width: 1180px; outlin
   .risiko-matrix { position: static; }
 }
 @media (max-width: 900px) {
-  .schichten { grid-template-columns: 1fr; }
-  .eingabe.drei { grid-template-columns: 1fr 1fr; }
+  .schichten { grid-template-columns: minmax(0, 1fr); }
+  .eingabe.drei { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 
 /* Layout-Härtung (PR #4): Inhalte dürfen die Seite nicht verbreitern */
@@ -421,3 +421,12 @@ main h2, main h3, main h4 { hyphens: auto; }
 .card, .grid-2 > *, .grid-3 > *, .risiko-layout > * { min-width: 0; }
 .steckbrief dd { overflow-wrap: anywhere; }
 .matrix-wrap { overflow-x: auto; }
+.eingabe select, .eingabe input { width: 100%; min-width: 0; }
+.sel { min-width: 0; }
+.table.gw td.sel select { width: 100%; }
+@media (max-width: 600px) {
+  .table.gw { table-layout: fixed; width: 100%; }
+  .table.gw th[scope=row] { width: 27%; hyphens: auto; overflow-wrap: anywhere; }
+  .table.gw td.sel { width: 34%; }
+  .table.gw td { padding-left: 6px; padding-right: 6px; hyphens: auto; }
+}

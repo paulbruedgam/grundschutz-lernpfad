@@ -66,7 +66,7 @@ npx playwright install chromium         # einmalig: Browser laden
 npm run test:layout                     # Layout-Regressionstest
 ```
 
-Der Layout-Test öffnet jede Station und jeden Tab in drei Breiten (390, 1040, 1440 px) und meldet Konsolenfehler, zusammengefallene Tabellen und waagerechten Überlauf. Er läuft in GitHub Actions als eigener Job; ein PR wird erst nach grünem Test gemergt. Mit `CHROME_PATH=/pfad/zu/chrome` lässt sich ein lokal installierter Browser verwenden.
+Der Layout-Test öffnet jede Station und jeden Tab in drei Breiten (390, 1040, 1440 px) und meldet Konsolenfehler, zusammengefallene Tabellen und waagerechten Überlauf. Er läuft in GitHub Actions als eigener Job; ein PR wird erst nach grünem Test gemergt. Mit `CHROME_PATH=/pfad/zu/chrome` lässt sich ein lokal installierter Browser verwenden. Der CI-Runner nutzt breitere Ersatzschriften; `LAYOUT_FONT="DejaVu Sans" npm run test:layout` stellt das lokal nach.
 
 Veröffentlichung: Jeder Push auf `main` prüft die Daten und stellt die App über GitHub Pages bereit (`.github/workflows/pages.yml`). Ausgeliefert werden nur `index.html`, `css/`, `js/`, `data/` und die Lizenzdateien.
 

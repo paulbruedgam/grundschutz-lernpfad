@@ -12,6 +12,8 @@
  *
  * Aufruf: node tests/layout-check.mjs
  * Optional: CHROME_PATH=/pfad/zu/chrome (sonst der von Playwright installierte Chromium)
+ * Optional: LAYOUT_FONT="DejaVu Sans" erzwingt eine Schrift, z. B. um die breitere
+ *           Ersatzschrift des CI-Runners lokal nachzustellen
  */
 import { chromium } from "playwright";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -27,6 +29,10 @@ const BREITEN = [
 /* Tabellen, die bewusst schmal oder anders aufgebaut sind */
 const AUSNAHMEN = ["rmatrix", "mini"];
 
+const FONT = process.env.LAYOUT_FONT;
+async function schrift(page) {
+  if (FONT) await page.addStyleTag({ content: `*{font-family:${JSON.stringify(FONT)},sans-serif !important}` });
+}
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 const fehler = [];
 let geprueft = 0;
@@ -45,6 +51,7 @@ for (const b of BREITEN) {
   for (const hash of seiten) {
     ort = hash;
     await page.goto(base + hash);
+    await schrift(page);
     await page.waitForTimeout(80);
     const tabs = await page.$$eval(".tab[data-tab]", (ts) => ts.map((t) => t.getAttribute("data-tab")));
     const ziele = tabs.length ? tabs.map((t) => `${hash.replace(/\/$/, "")}/${t}`) : [hash];
@@ -52,6 +59,7 @@ for (const b of BREITEN) {
     for (const ziel of ziele) {
       ort = ziel;
       await page.goto(base + ziel);
+      await schrift(page);
       await page.waitForTimeout(80);
       geprueft++;
       const befund = await page.evaluate((ausnahmen) => {
