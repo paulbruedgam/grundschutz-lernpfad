@@ -12,6 +12,7 @@ Architektur für mehrere Vorgehensweisen; keine neuen Lerninhalte.
 - Lernstand getrennt je Vorgehensweise (Schema 2), vorhandener Lernstand wird der Standard-Absicherung zugeordnet; Zurücksetzen je Vorgehensweise oder gesamt
 - Navigation gruppiert nach Vorgehensweise, Seitentitel und Kopfzeile nennen Vorgehensweise und Station
 - Datenprüfung prüft die Methodendefinitionen
+- CI: Layout-Test läuft auf `ubuntu-24.04`, weil Playwright 1.55 das neue `ubuntu-latest` (26.04) nicht unterstützt
 
 ## [0.4.1] – 2026-12-07
 
