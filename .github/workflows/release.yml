@@ -1,0 +1,58 @@
+name: Release
+
+# Legt nach jedem Merge auf main das Tag v<Version> samt GitHub-Release an,
+# sofern es für die Version in js/version.js noch nicht existiert.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (SHA-1/SHA-256)
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.server_url }}/${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          case "${#SHA}" in
+            64) FORMAT=sha256 ;;
+            40) FORMAT=sha1 ;;
+            *) echo "::error::Unbekannte Länge der Commit-ID: ${#SHA}"; exit 1 ;;
+          esac
+          echo "Objektformat: $FORMAT, Commit: $SHA"
+          git init -q --object-format="$FORMAT" .
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" fetch -q --depth=1 --no-tags "$REPO" "$SHA"
+          git checkout -q --detach FETCH_HEAD
+          git log -1 --format='%H %s'
+
+      - name: Version ermitteln
+        id: v
+        run: |
+          set -euo pipefail
+          V=$(sed -n 's/^GS.version = "\(.*\)";$/\1/p' js/version.js)
+          [ -n "$V" ] || { echo "::error::Version in js/version.js nicht gefunden"; exit 1; }
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          # Abschnitt der Version aus dem Changelog als Release-Text
+          awk -v v="$V" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[/ {f=0} f' CHANGELOG.md > notes.md
+          cat notes.md
+      - name: Tag und Release anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ steps.v.outputs.version }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if gh release view "v$V" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release v$V existiert bereits – nichts zu tun."
+            exit 0
+          fi
+          gh release create "v$V" --repo "$GITHUB_REPOSITORY" --target "$SHA" \
+            --title "v$V" --notes-file notes.md
