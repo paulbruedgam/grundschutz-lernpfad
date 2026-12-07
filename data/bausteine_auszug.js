@@ -1,5 +1,6 @@
 /*
- * Auszug aus dem IT-Grundschutz-Kompendium (Bausteinkennungen und -titel, Orientierung an Edition 2023).
+ * Auszug aus dem IT-Grundschutz-Kompendium (Bausteinkennungen und -titel, abgeglichen mit Edition 2023,
+ * Prüfung: node tools/check-kompendium.js <Volltext des Kompendiums>).
  * Nur Kennung, Titel und Schicht – keine Anforderungstexte.
  */
 window.GS = window.GS || {};

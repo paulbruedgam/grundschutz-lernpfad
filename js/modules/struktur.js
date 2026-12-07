@@ -216,6 +216,7 @@ GS.module.struktur = (function () {
       if (s.laeuftAuf) k.push([s.id, s.laeuftAuf, "läuft auf"]);
       if (s.raum) k.push([s.id, s.raum, "steht in"]);
     });
+    fb.raeume.forEach(function (r) { (r.genutzt || []).forEach(function (s) { k.push([s, r.id, "wird genutzt an"]); }); });
     return k;
   }
 

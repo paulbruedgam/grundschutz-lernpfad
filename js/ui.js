@@ -10,6 +10,11 @@ GS.ui = {
       .replace(/"/g, "&quot;");
   },
 
+  /* Systeme in einem Raum: dort aufgestellt (raum) oder dort genutzt (genutzt, z. B. mobile Arbeitsplätze) */
+  systemeImRaum: function (rid) {
+    var fb = GS.fallbeispiel, r = GS.ui.byId(fb.raeume, rid) || {}, extra = r.genutzt || [];
+    return fb.systeme.filter(function (s) { return s.raum === rid || extra.indexOf(s.id) >= 0; });
+  },
   byId: function (list, id) {
     for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
     return null;

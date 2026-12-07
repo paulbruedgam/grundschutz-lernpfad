@@ -61,6 +61,8 @@ Bewusste Entscheidungen:
 ```bash
 node tools/check-data.js   # Datenkonsistenz prüfen (läuft auch in GitHub Actions)
 
+node tools/check-kompendium.js <kompendium.txt>   # Fachdaten mit dem Kompendium-Volltext abgleichen (Text nicht im Repo)
+
 npm ci                                  # einmalig: Playwright installieren
 npx playwright install chromium         # einmalig: Browser laden
 npm run test:layout                     # Layout-Regressionstest
