@@ -1,15 +1,34 @@
 /*
- * Stationen der Standard-Absicherung (BSI-Standard 200-2, Kap. 8)
+ * Stationen der Standard-Absicherung (BSI-Standard 200-2): Rahmenschritte Kap. 3–5, Kernschritte Kap. 8, Umsetzung und Aufrechterhaltung Kap. 9–10
  * Texte sind eigene Zusammenfassungen, keine Zitate.
  */
 window.GS = window.GS || {};
 
-GS.prozess = {
-  vorher: ["Initiierung", "Organisation", "Dokumentation"],
-  nachher: ["Umsetzung", "Aufrechterhaltung"]
-};
+/* Alle Prozessschritte sind Stationen; keine Schritte außerhalb des Lernpfads mehr */
+GS.prozess = { vorher: [], nachher: [] };
 
 GS.stationen = [
+  {
+    id: "initiierung", nr: 1, titel: "Initiierung", quelle: "BSI-Standard 200-2, Kap. 3",
+    status: "verfuegbar", modul: "initiierung",
+    kurz: "Wer übernimmt Verantwortung, welche Ziele gelten, und was steht in der Leitlinie?",
+    eingabe: "Entschluss der Leitung, Informationssicherheit anzugehen",
+    ergebnis: "Verantwortlicher benannt, Ersterfassung, Vorgehensweise, Leitlinie"
+  },
+  {
+    id: "organisation", nr: 2, titel: "Organisation", quelle: "BSI-Standard 200-2, Kap. 4",
+    status: "verfuegbar", modul: "organisation",
+    kurz: "Welche Rollen braucht der Sicherheitsprozess, und wer eignet sich als ISB?",
+    eingabe: "Leitlinie mit Organisationsstruktur",
+    ergebnis: "Benannter ISB, Rollen und Zuständigkeiten"
+  },
+  {
+    id: "dokumentation", nr: 3, titel: "Dokumentation", quelle: "BSI-Standard 200-2, Kap. 5",
+    status: "verfuegbar", modul: "dokumentation",
+    kurz: "Wie werden Informationen klassifiziert und der Leitung berichtet?",
+    eingabe: "Sicherheitsorganisation",
+    ergebnis: "Klassifikationsschema, Berichts- und Dokumentationsregeln"
+  },
   {
     id: "struktur",
     nr: 4,
@@ -68,6 +87,20 @@ GS.stationen = [
     kurz: "Wo reicht der Grundschutz nicht aus und wie werden die Risiken behandelt?",
     eingabe: "Zielobjekte mit hohem Schutzbedarf oder ohne passenden Baustein",
     ergebnis: "Bewertete und behandelte Risiken"
+  },
+  {
+    id: "umsetzung", nr: 9, titel: "Umsetzung", quelle: "BSI-Standard 200-2, Kap. 9",
+    status: "verfuegbar", modul: "umsetzung",
+    kurz: "In welcher Reihenfolge und von wem werden die fehlenden Maßnahmen umgesetzt?",
+    eingabe: "Defizite aus dem Check und Maßnahmen aus der Risikoanalyse",
+    ergebnis: "Realisierungsplan mit Reihenfolge, Verantwortung und Aufwand"
+  },
+  {
+    id: "aufrechterhaltung", nr: 10, titel: "Aufrechterhaltung", quelle: "BSI-Standard 200-2, Kap. 10",
+    status: "verfuegbar", modul: "aufrechterhaltung",
+    kurz: "Wie wird geprüft, ob die Informationssicherheit wirkt, und wie wird sie verbessert?",
+    eingabe: "Umgesetzte Maßnahmen und Realisierungsplan",
+    ergebnis: "Kennzahlen, Prüfplan und Managementbewertung"
   }
 ];
 

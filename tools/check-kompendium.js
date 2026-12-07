@@ -19,7 +19,7 @@ const root = path.join(__dirname, "..");
 const ctx = {};
 ctx.window = ctx;
 vm.createContext(ctx);
-for (const f of ["data/fallbeispiel.js", "data/fall_modellierung_check.js", "data/bausteine_auszug.js", "data/basis.js", "data/kern.js"])
+for (const f of ["data/fallbeispiel.js", "data/fall_modellierung_check.js", "data/bausteine_auszug.js", "data/rahmen.js", "data/basis.js", "data/kern.js"])
   vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), ctx, { filename: f });
 const GS = ctx.GS;
 const re = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -46,6 +46,13 @@ for (const c of ALLE) {
     if (m[1] !== c.titel) fehler.push(`Anforderung ${c.id}: Titel „${c.titel}“, Kompendium „${m[1]}“`);
     if (TYP[m[2]] !== c.typ) fehler.push(`Anforderung ${c.id}: Typ ${c.typ}, Kompendium ${TYP[m[2]]}`);
   }
+}
+/* Umsetzungswellen der Standard-Absicherung: Typ der Anforderung muss zur Welle passen */
+const WELLE = { B: "basis", S: "standard" };
+for (const u of GS.rahmen.umsetzung.filter((x) => /\.A\d+$/.test(x.id))) {
+  const m = K.match(new RegExp("^" + re(u.id) + " .+? \\((B|S|H)\\)", "m"));
+  if (!m) fehler.push(`Umsetzung ${u.id}: Anforderung nicht gefunden`);
+  else if (WELLE[m[1]] !== u.loesung) fehler.push(`Umsetzung ${u.id}: Welle ${u.loesung}, Kompendium-Typ ${m[1]}`);
 }
 if (fehler.length) { console.error("Abgleich fehlgeschlagen:\n- " + fehler.join("\n- ")); process.exit(1); }
 console.log(`Abgleich ok: ${GS.bausteine.length} Bausteine mit Reihenfolge, ${new Set(ALLE.map((c) => c.id)).size} Anforderungen.`);

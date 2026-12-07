@@ -13,7 +13,7 @@ const ctx = { window: {} };
 ctx.window.GS = {};
 ctx.GS = ctx.window.GS;
 vm.createContext(ctx);
-for (const f of ["data/fallbeispiel.js", "data/fall_modellierung_check.js", "data/fall_risiko.js", "data/bausteine_auszug.js", "data/gefaehrdungen_g0.js", "data/stationen.js", "data/basis.js", "data/kern.js", "data/methoden.js"]) {
+for (const f of ["data/fallbeispiel.js", "data/fall_modellierung_check.js", "data/fall_risiko.js", "data/bausteine_auszug.js", "data/gefaehrdungen_g0.js", "data/stationen.js", "data/rahmen.js", "data/basis.js", "data/kern.js", "data/methoden.js"]) {
   vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), ctx, { filename: f });
 }
 
@@ -171,6 +171,30 @@ for (const c of fb.check || []) {
 
 /* Bausteine: Umsetzungsreihenfolge */
 for (const b of GS.bausteine) if (!["R1", "R2", "R3"].includes(b.r)) fehler.push(`Baustein ${b.id}: Reihenfolge fehlt oder ungültig (${b.r})`);
+
+/* Rahmenschritte */
+{
+  const RA = GS.rahmen;
+  const pruefe = (arr, erlaubt, was) => {
+    const ids = new Set();
+    for (const x of arr) {
+      if (ids.has(x.id)) fehler.push(`Rahmen ${was} ${x.id}: doppelt`);
+      ids.add(x.id);
+      if (!erlaubt.includes(x.loesung)) fehler.push(`Rahmen ${was} ${x.id}: ungültige Lösung ${x.loesung}`);
+    }
+  };
+  pruefe(RA.leitlinie, ["muss", "kann", "nicht"], "Leitlinie");
+  pruefe(RA.initiierungAufgaben, ["leitung", "isb"], "Initiierung");
+  pruefe(RA.isbKandidaten, ["geeignet", "ungeeignet"], "ISB");
+  pruefe(RA.rollenAufgaben, ["leitung", "isb", "dsb"], "Rollen");
+  pruefe(RA.klassifikation, ["offen", "intern", "vertraulich", "streng"], "Klassifikation");
+  pruefe(RA.bericht, ["bericht", "technik"], "Bericht");
+  pruefe(RA.umsetzung, ["basis", "standard", "zusaetzlich"], "Umsetzung");
+  pruefe(RA.pruefung, ["geeignet", "ungeeignet"], "Prüfung");
+  const eIds = new Set(fb.risiko.entscheidungen.map((e) => e.id));
+  for (const u of RA.umsetzung) if (/^E\d$/.test(u.id) && eIds.size && !eIds.has(u.id)) fehler.push(`Rahmen Umsetzung: unbekannte Maßnahme ${u.id}`);
+}
+for (const st of GS.stationen) if (st.status === "verfuegbar" && !(GS.inhalte[st.modul] && GS.inhalte[st.modul].quiz)) fehler.push(`Station ${st.id}: Inhalte oder Quiz fehlen`);
 
 /* Basis-Absicherung */
 {
