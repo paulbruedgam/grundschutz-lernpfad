@@ -378,14 +378,14 @@ GS.module.struktur = (function () {
     ui.tabs(root.querySelector(".tabbar"),
       TABS.map(function (t) { return { id: t.id, titel: t.titel, done: t.prog && p[t.prog] }; }),
       aktiv,
-      function (id) { location.hash = "#/station/struktur/" + id; });
+      function (id) { location.hash = GS.ui.stationHref("struktur", id); });
     var tab = TABS.filter(function (t) { return t.id === aktiv; })[0] || TABS[0];
     var panel = root.querySelector(".tabpanel");
     tab.render(panel);
     var aktivTab = root.querySelector(".tab.active");
     if (aktivTab && aktivTab.scrollIntoView) aktivTab.scrollIntoView({ block: "nearest", inline: "center" });
     panel.querySelectorAll("[data-goto]").forEach(function (b) {
-      b.addEventListener("click", function () { location.hash = "#/station/struktur/" + b.getAttribute("data-goto"); });
+      b.addEventListener("click", function () { location.hash = GS.ui.stationHref("struktur", b.getAttribute("data-goto")); });
     });
   }
 

@@ -38,16 +38,20 @@ Der Lernstand wird ausschließlich im `localStorage` des Browsers gespeichert.
 ```
 index.html              App-Shell
 css/app.css             Gestaltung (keine externen Ressourcen)
-js/app.js               Navigation, Routing (#/station/<id>/<tab>), Startseite
-js/store.js             Lernstand im localStorage
+js/app.js               Navigation, Routing (#/<methode>/station/<id>/<tab>), Übersicht und Methodenseiten
+js/store.js             Lernstand im localStorage, getrennt je Vorgehensweise
 js/ui.js                Helfer (Escaping, Tabs, Quiz)
 js/modules/<station>.js Interaktive Module je Station (struktur, schutzbedarf, modellierung, check, risiko)
 data/fallbeispiel.js    Fallbeispiel inkl. Musterlösungen (Stationen 4–5)
 data/fall_*.js          Fallbeispiel-Daten für Modellierung, Check, Risikoanalyse
-data/bausteine_auszug.js  Auszug Bausteinkennungen/-titel (Kompendium, Orientierung Edition 2023)
+data/bausteine_auszug.js  Auszug Bausteinkennungen/-titel (abgeglichen mit Kompendium Edition 2023)
 data/gefaehrdungen_g0.js  Elementare Gefährdungen G 0.1–G 0.47
-data/stationen.js       Stationen, Texte, Quizfragen
+data/stationen.js       Stationen der Standard-Absicherung, Texte, Quizfragen
+data/methoden.js        Vorgehensweisen (Standard, Basis, Kern, Grundschutz++) mit ihren Stationen
+js/version.js           Versionsnummer
 tools/check-data.js     Konsistenzprüfung der Daten (Node, ohne Abhängigkeiten)
+tools/check-kompendium.js  Abgleich mit einem Kompendium-Volltext (lokal)
+tests/layout-check.mjs  Layout-Regressionstest (Playwright)
 docs/konzept.md         Konzept und Meilensteine
 ```
 
@@ -72,9 +76,19 @@ Der Layout-Test öffnet jede Station und jeden Tab in drei Breiten (390, 1040, 1
 
 Veröffentlichung: Jeder Push auf `main` prüft die Daten und stellt die App über GitHub Pages bereit (`.github/workflows/pages.yml`). Ausgeliefert werden nur `index.html`, `css/`, `js/`, `data/` und die Lizenzdateien.
 
+Routen:
+
+- `#/` – Übersicht mit Methodenauswahl
+- `#/<methode>` – Startseite einer Vorgehensweise (`standard`, `basis`, `kern`, `gspp`)
+- `#/<methode>/station/<id>/<tab>` – Station; alte Links `#/station/…` werden auf `#/standard/station/…` umgeleitet
+
+Der Lernstand liegt im localStorage unter `gs-lernapp-v1` mit Schlüsseln `<methode>/<schlüssel>` (Schema 2). Ein Lernstand aus Version 0.4.x wird beim ersten Laden der Standard-Absicherung zugeordnet.
+
+Neue Vorgehensweise hinzufügen: Eintrag in `data/methoden.js` mit eigener Stationsliste; `status: "verfuegbar"`, sobald mindestens eine Station umgesetzt ist.
+
 Neue Station hinzufügen:
 
-1. Station in `data/stationen.js` auf `status: "verfuegbar"` setzen und `modul` angeben.
+1. Station in der Stationsliste der Methode auf `status: "verfuegbar"` setzen und `modul` angeben.
 2. Inhalte unter `GS.inhalte.<modul>` ergänzen.
 3. Modul `js/modules/<modul>.js` mit `render(root, tab)` und `teilziele` anlegen (Rahmen: `GS.ui.station`) und in `index.html` einbinden.
 

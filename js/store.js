@@ -1,9 +1,16 @@
-/* Persistenter Lernstand im localStorage (fehlertolerant) */
+/*
+ * Persistenter Lernstand im localStorage (fehlertolerant).
+ * Jede Vorgehensweise hat einen eigenen Bereich: Schlüssel werden intern als "<methode>/<schluessel>"
+ * abgelegt. get/set arbeiten im Bereich der aktiven Methode (setMethode, vom Router gesetzt).
+ * Schema 1 (bis 0.4.x) kannte nur die Standard-Absicherung; dessen Schlüssel wandern nach "standard/".
+ */
 window.GS = window.GS || {};
 
 GS.store = (function () {
   var KEY = "gs-lernapp-v1";
+  var SCHEMA = 2;
   var mem = {};
+  var methode = "standard";
 
   function load() {
     try {
@@ -12,6 +19,19 @@ GS.store = (function () {
     } catch (e) {
       mem = {};
     }
+    if (!mem || typeof mem !== "object") mem = {};
+    migrieren();
+  }
+
+  function migrieren() {
+    if (mem._schema === SCHEMA) return;
+    var neu = { _schema: SCHEMA };
+    Object.keys(mem).forEach(function (k) {
+      if (k === "_schema") return;
+      neu[k.indexOf("/") > 0 ? k : "standard/" + k] = mem[k];
+    });
+    mem = neu;
+    save();
   }
 
   function save() {
@@ -22,18 +42,32 @@ GS.store = (function () {
     }
   }
 
+  function hat(k) { return Object.prototype.hasOwnProperty.call(mem, k); }
+
   load();
 
   return {
+    setMethode: function (id) { methode = id; },
+    methode: function () { return methode; },
     get: function (key, fallback) {
-      return Object.prototype.hasOwnProperty.call(mem, key) ? mem[key] : fallback;
+      var k = methode + "/" + key;
+      return hat(k) ? mem[k] : fallback;
     },
     set: function (key, value) {
-      mem[key] = value;
+      mem[methode + "/" + key] = value;
+      save();
+    },
+    /* Lesen im Bereich einer anderen Methode (z. B. Fortschritt auf der Startseite) */
+    getIn: function (m, key, fallback) {
+      var k = m + "/" + key;
+      return hat(k) ? mem[k] : fallback;
+    },
+    resetMethode: function (m) {
+      Object.keys(mem).forEach(function (k) { if (k.indexOf(m + "/") === 0) delete mem[k]; });
       save();
     },
     reset: function () {
-      mem = {};
+      mem = { _schema: SCHEMA };
       save();
     },
     exportJSON: function () {

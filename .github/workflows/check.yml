@@ -40,7 +40,9 @@ jobs:
 
   layout:
     name: Layout-Regressionstest
-    runs-on: ubuntu-latest
+    # Feste Runner-Version: Playwright unterstützt neue Ubuntu-Versionen erst mit Verzögerung
+    # (ubuntu-latest = 26.04 wird von Playwright 1.55 nicht unterstützt).
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout (SHA-1/SHA-256)
         env:

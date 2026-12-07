@@ -1,0 +1,47 @@
+/*
+ * Vorgehensweisen (Methoden) des Lernpfads.
+ * Jede Methode hat eigene Stationen, eine eigene Prozessleiste und einen eigenen Lernstand.
+ * Routing: #/<methode>/station/<station>/<tab>
+ * Texte sind eigene Zusammenfassungen, keine Zitate.
+ */
+window.GS = window.GS || {};
+
+GS.methoden = [
+  {
+    id: "standard",
+    titel: "Standard-Absicherung",
+    standard: "BSI-Standard 200-2",
+    quelle: "BSI-Standard 200-2, Kap. 8, Risikoanalyse nach BSI-Standard 200-3",
+    status: "verfuegbar",
+    kurz: "Umfassender Schutz aller Prozesse und Bereiche des Informationsverbunds – die Vorgehensweise für ein vollständiges Sicherheitskonzept.",
+    prozess: GS.prozess,
+    stationen: GS.stationen
+  },
+  {
+    id: "basis",
+    titel: "Basis-Absicherung",
+    standard: "BSI-Standard 200-2",
+    quelle: "BSI-Standard 200-2, Kap. 6",
+    status: "geplant",
+    kurz: "Einstieg mit vereinfachter Strukturanalyse und den Basis-Anforderungen – schnelle Erstabsicherung in der Breite.",
+    stationen: []
+  },
+  {
+    id: "kern",
+    titel: "Kern-Absicherung",
+    standard: "BSI-Standard 200-2",
+    quelle: "BSI-Standard 200-2, Kap. 7",
+    status: "geplant",
+    kurz: "Konzentration auf die besonders gefährdeten Geschäftsprozesse und Assets („Kronjuwelen“) – Schutz in der Tiefe.",
+    stationen: []
+  },
+  {
+    id: "gspp",
+    titel: "Grundschutz++",
+    standard: "BSI-Standard 300-1",
+    quelle: "BSI-Standard 300-1 (Methodik Grundschutz++)",
+    status: "geplant",
+    kurz: "Die neue Methodik mit Prozessschritten PS1–PS5, Zielobjektkategorien und Anforderungsprüfung – am selben Fallbeispiel.",
+    stationen: []
+  }
+];
