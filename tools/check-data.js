@@ -18,6 +18,24 @@ for (const f of ["data/fallbeispiel.js", "data/fall_modellierung_check.js", "dat
 }
 
 const GS = ctx.window.GS;
+
+// Version: js/version.js, package.json und oberster Changelog-Eintrag müssen übereinstimmen
+{
+  const vctx = {};
+  vctx.window = vctx; // wie im Browser: window ist das globale Objekt
+  vm.createContext(vctx);
+  vm.runInContext(fs.readFileSync(path.join(root, "js/version.js"), "utf8"), vctx);
+  const v = vctx.window.GS && vctx.window.GS.version;
+  const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")).version;
+  const m = fs.readFileSync(path.join(root, "CHANGELOG.md"), "utf8").match(/^## \[([^\]]+)\]/m);
+  const log = m && m[1];
+  const fehlerV = [];
+  if (!/^\d+\.\d+\.\d+$/.test(v || "")) fehlerV.push(`js/version.js: keine gültige Version (${v})`);
+  if (pkg !== v) fehlerV.push(`package.json (${pkg}) weicht von js/version.js (${v}) ab`);
+  if (log !== v) fehlerV.push(`oberster Changelog-Eintrag (${log}) weicht von js/version.js (${v}) ab`);
+  if (fehlerV.length) { console.error("Versionsprüfung fehlgeschlagen:\n- " + fehlerV.join("\n- ")); process.exit(1); }
+  console.log(`Version ${v} konsistent.`);
+}
 const fb = GS.fallbeispiel;
 const fehler = [];
 const ids = new Set();

@@ -430,3 +430,13 @@ main h2, main h3, main h4 { hyphens: auto; }
   .table.gw td.sel { width: 34%; }
   .table.gw td { padding-left: 6px; padding-right: 6px; hyphens: auto; }
 }
+
+/* Versionsnummer unten rechts */
+.version {
+  position: fixed; right: 10px; bottom: 8px; z-index: 6;
+  font-size: .72rem; font-family: var(--mono); color: var(--muted); text-decoration: none;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; opacity: .9;
+}
+.version:hover, .version:focus-visible { color: var(--primary); border-color: var(--primary); opacity: 1; }
+.footer { padding-right: 90px; }
+@media print { .version { display: none; } }

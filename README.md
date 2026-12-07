@@ -76,6 +76,12 @@ Neue Station hinzufügen:
 2. Inhalte unter `GS.inhalte.<modul>` ergänzen.
 3. Modul `js/modules/<modul>.js` mit `render(root, tab)` und `teilziele` anlegen (Rahmen: `GS.ui.station`) und in `index.html` einbinden.
 
+## Versionierung
+
+- [Semantic Versioning](https://semver.org/lang/de/): neue Inhalte oder Funktionen erhöhen die Nebenversion (0.5.0), reine Korrekturen die Patch-Version (0.4.1).
+- Die Version steht in `js/version.js` und `package.json` und wird unten rechts in der App angezeigt. Jeder PR erhöht sie und ergänzt `CHANGELOG.md` mit einem Abschnitt `## [x.y.z] – Datum`; die Datenprüfung bricht ab, wenn die drei Stellen nicht übereinstimmen.
+- Nach dem Merge auf `main` legt `.github/workflows/release.yml` das Tag `v<Version>` und ein GitHub-Release mit dem Changelog-Abschnitt an.
+
 ## Hinweise
 
 - Die Texte sind eigene Zusammenfassungen. Maßgeblich sind die BSI-Standards 200-1, 200-2, 200-3 und das IT-Grundschutz-Kompendium.

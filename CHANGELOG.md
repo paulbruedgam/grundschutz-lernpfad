@@ -1,7 +1,10 @@
 # Changelog
 
-## [Unveröffentlicht]
+Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [0.4.0] – 2026-12-07
+
+- Versionierung: Versionsnummer unten rechts in der App (`js/version.js`), Abgleich mit `package.json` und Changelog in der Datenprüfung, Tag und Release automatisch nach dem Merge auf `main` (`release.yml`)
 - Test: Layout-Regressionstest mit Playwright (`npm run test:layout`) für alle Stationen und Tabs in drei Breiten (390/1040/1440 px), prüft Konsolenfehler, zusammengefallene Tabellen und waagerechten Überlauf; läuft als eigener CI-Job
 - Fix: waagerechter Überlauf auf Startseite, Strukturanalyse-Ergebnis und Risikoanalyse bei schmalen Fenstern (Grid-Spalten mit `minmax(0, 1fr)`, Tabellen im Scroll-Container); Schutzbedarfs-Tabellen in Station 5 auf Smartphones mit festem Spaltenlayout, Auswahlfeld bleibt sichtbar
 - Fix: Darstellung der Schutzbedarfs-Tabellen in Station 5 (Namenskonflikt der CSS-Klasse `gw` mit den Grundwert-Abzeichen aus Station 8)

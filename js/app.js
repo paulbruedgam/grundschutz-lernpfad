@@ -130,6 +130,11 @@ GS.app = (function () {
 
   window.addEventListener("hashchange", route);
   document.addEventListener("DOMContentLoaded", function () {
+    var ver = document.getElementById("app-version");
+    if (ver && GS.version) {
+      ver.textContent = "v" + GS.version;
+      ver.setAttribute("aria-label", "Version " + GS.version + ", Änderungsprotokoll öffnen");
+    }
     document.getElementById("menu-toggle").addEventListener("click", function () {
       document.body.classList.toggle("nav-open");
     });
