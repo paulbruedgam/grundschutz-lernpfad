@@ -325,34 +325,34 @@ GS.module.struktur = (function () {
     var html = '<section class="card"><h3>Ergebnis der Strukturanalyse</h3>' +
       "<p>Diese Objektlisten sind die Eingabe für die Schutzbedarfsfeststellung (Station 5).</p></section>";
 
-    html += "<h4>Geschäftsprozesse</h4><table class=\"table\"><thead><tr><th>ID</th><th>Prozess</th><th>Informationen</th><th>Anwendungen</th></tr></thead><tbody>";
+    html += "<h4>Geschäftsprozesse</h4><div class=\"table-wrap\"><table class=\"table\"><thead><tr><th>ID</th><th>Prozess</th><th>Informationen</th><th>Anwendungen</th></tr></thead><tbody>";
     fb.prozesse.forEach(function (p) {
       html += "<tr><td class=\"id\">" + p.id + "</td><td>" + ui.esc(p.name) + "</td><td>" + ui.esc(p.informationen) + "</td><td>" + p.anwendungen.join(", ") + "</td></tr>";
     });
-    html += "</tbody></table>";
+    html += "</tbody></table></div>";
 
-    html += "<h4>Anwendungen</h4><table class=\"table\"><thead><tr><th>ID</th><th>Anwendung</th><th>Beschreibung</th><th>IT-Systeme</th></tr></thead><tbody>";
+    html += "<h4>Anwendungen</h4><div class=\"table-wrap\"><table class=\"table\"><thead><tr><th>ID</th><th>Anwendung</th><th>Beschreibung</th><th>IT-Systeme</th></tr></thead><tbody>";
     fb.anwendungen.forEach(function (a) {
       html += "<tr><td class=\"id\">" + a.id + "</td><td>" + ui.esc(a.name) + "</td><td>" + ui.esc(a.beschreibung) + "</td><td>" + fb.anwendungSysteme[a.id].join(", ") + "</td></tr>";
     });
-    html += "</tbody></table>";
+    html += "</tbody></table></div>";
 
-    html += "<h4>IT-Systeme</h4><table class=\"table\"><thead><tr><th>ID</th><th>System</th><th>Typ</th><th>Plattform</th><th>Anzahl</th><th>Standort</th></tr></thead><tbody>";
+    html += "<h4>IT-Systeme</h4><div class=\"table-wrap\"><table class=\"table\"><thead><tr><th>ID</th><th>System</th><th>Typ</th><th>Plattform</th><th>Anzahl</th><th>Standort</th></tr></thead><tbody>";
     fb.systeme.forEach(function (s) {
       var ort = s.raum ? ui.label(s.raum) : "läuft auf " + s.laeuftAuf;
       html += "<tr><td class=\"id\">" + s.id + "</td><td>" + ui.esc(s.name) + "</td><td>" + ui.esc(s.typ) + "</td><td>" + ui.esc(s.plattform) + "</td><td class=\"num\">" + s.anzahl + "</td><td>" + ui.esc(ort) + "</td></tr>";
     });
-    html += "</tbody></table>";
+    html += "</tbody></table></div>";
 
-    html += '<div class="grid-2"><div><h4>Räume</h4><table class="table"><thead><tr><th>ID</th><th>Raum</th><th>Beschreibung</th></tr></thead><tbody>';
+    html += '<div class="grid-2"><div><h4>Räume</h4><div class="table-wrap"><table class="table"><thead><tr><th>ID</th><th>Raum</th><th>Beschreibung</th></tr></thead><tbody>';
     fb.raeume.forEach(function (r) {
       html += "<tr><td class=\"id\">" + r.id + "</td><td>" + ui.esc(r.name) + "</td><td>" + ui.esc(r.beschreibung) + "</td></tr>";
     });
-    html += '</tbody></table></div><div><h4>Kommunikationsverbindungen</h4><table class="table"><thead><tr><th>ID</th><th>Verbindung</th><th>Von → Nach</th></tr></thead><tbody>';
+    html += '</tbody></table></div></div><div><h4>Kommunikationsverbindungen</h4><div class="table-wrap"><table class="table"><thead><tr><th>ID</th><th>Verbindung</th><th>Von → Nach</th></tr></thead><tbody>';
     fb.verbindungen.forEach(function (k) {
       html += "<tr><td class=\"id\">" + k.id + "</td><td>" + ui.esc(k.name) + "<br><small class=\"muted\">" + ui.esc(k.beschreibung) + "</small></td><td>" + ui.esc(k.von + " → " + k.nach) + "</td></tr>";
     });
-    html += "</tbody></table></div></div>";
+    html += "</tbody></table></div></div></div>";
     el.innerHTML = html;
   }
 

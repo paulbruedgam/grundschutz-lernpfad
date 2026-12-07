@@ -44,11 +44,11 @@ GS.module.risiko = (function () {
     var html = '<section class="card"><h3>Worum geht es?</h3><p>' + ui.esc(inh.ziel) + "</p><p><strong>Auslöser für eine Risikoanalyse:</strong></p>" + ui.liste(inh.ausloeser) + "</section>";
     html += '<section class="card"><h3>Vier Schritte nach BSI-Standard 200-3</h3>' + ui.flow(inh.schritte) + "</section>";
 
-    html += '<div class="grid-2"><section class="card"><h3>Kategorien</h3><h4>Eintrittshäufigkeit</h4><table class="table"><tbody>';
+    html += '<div class="grid-2"><section class="card"><h3>Kategorien</h3><h4>Eintrittshäufigkeit</h4><div class="table-wrap"><table class="table"><tbody>';
     inh.haeufigkeit.forEach(function (x) { html += "<tr><th>" + MX().namen[x.k] + "</th><td>" + ui.esc(x.text) + "</td></tr>"; });
-    html += "</tbody></table><h4>Schadenshöhe</h4><table class=\"table\"><tbody>";
+    html += "</tbody></table></div><h4>Schadenshöhe</h4><div class=\"table-wrap\"><table class=\"table\"><tbody>";
     inh.schaden.forEach(function (x) { html += "<tr><th>" + MX().namen[x.k] + "</th><td>" + ui.esc(x.text) + "</td></tr>"; });
-    html += '</tbody></table></section><section class="card"><h3>Risikomatrix</h3>' + matrix([]) +
+    html += '</tbody></table></div></section><section class="card"><h3>Risikomatrix</h3>' + matrix([]) +
       '<p class="muted small">Beispielmatrix nach BSI-Standard 200-3, Abbildung 3. Jede Institution passt Kategorien und Matrix an ihre Bedürfnisse an.</p></section></div>';
 
     html += '<section class="card"><h3>Optionen der Risikobehandlung</h3><div class="effekte vier">';

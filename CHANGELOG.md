@@ -2,6 +2,8 @@
 
 ## [Unveröffentlicht]
 
+- Test: Layout-Regressionstest mit Playwright (`npm run test:layout`) für alle Stationen und Tabs in drei Breiten (390/1040/1440 px), prüft Konsolenfehler, zusammengefallene Tabellen und waagerechten Überlauf; läuft als eigener CI-Job
+- Fix: waagerechter Überlauf auf Startseite, Strukturanalyse-Ergebnis und Risikoanalyse bei schmalen Fenstern (Grid-Spalten mit `minmax(0, 1fr)`, Tabellen im Scroll-Container)
 - Fix: Darstellung der Schutzbedarfs-Tabellen in Station 5 (Namenskonflikt der CSS-Klasse `gw` mit den Grundwert-Abzeichen aus Station 8)
 - Workflows: eigener Checkout-Schritt mit Unterstützung für SHA-256-Repositories (ersetzt actions/checkout)
 - Bereitstellung über GitHub Pages per GitHub Actions (`pages.yml`), Link in der README

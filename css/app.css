@@ -127,18 +127,19 @@ main { flex: 1; min-width: 0; padding: 24px 32px 48px; max-width: 1180px; outlin
   padding: 18px 20px; margin-bottom: 16px; box-shadow: var(--shadow);
 }
 .card p:last-child, .card ul:last-child { margin-bottom: 0; }
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
 .grid-2 > .card { margin-bottom: 0; }
 .grid-2 + * { margin-top: 16px; }
 
 .steckbrief { display: grid; grid-template-columns: 140px 1fr; gap: 6px 12px; margin: 0; }
 .steckbrief dt { color: var(--muted); font-size: .88rem; }
 .steckbrief dd { margin: 0; }
-.kennzahlen { list-style: none; padding: 0; margin: 0 0 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.kennzahlen { list-style: none; padding: 0; margin: 0 0 10px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
 .kennzahlen li { background: var(--bg); border-radius: 6px; padding: 8px 12px; font-size: .9rem; }
 .kennzahlen b { font-size: 1.3rem; color: var(--primary); margin-right: 6px; }
 
-.stationen { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.stationen { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.stationen a > * { min-width: 0; }
 .stationen a {
   display: flex; align-items: center; gap: 14px; padding: 12px 14px;
   border: 1px solid var(--line); border-radius: 6px; text-decoration: none; color: var(--text);
@@ -256,7 +257,8 @@ main { flex: 1; min-width: 0; padding: 24px 32px 48px; max-width: 1180px; outlin
   }
   body.nav-open .sidebar { transform: none; }
   main { padding: 18px 16px 40px; }
-  .grid-2 { grid-template-columns: 1fr; }
+  .grid-2 { grid-template-columns: minmax(0, 1fr); }
+  .kennzahlen { grid-template-columns: minmax(0, 1fr); }
   .flow { grid-template-columns: 1fr; }
   .steckbrief { grid-template-columns: 1fr; }
 }
@@ -300,7 +302,7 @@ main { flex: 1; min-width: 0; padding: 24px 32px 48px; max-width: 1180px; outlin
 .eingabe select, .table.gw select { font: inherit; font-size: .88rem; padding: 5px; border: 1px solid var(--line); border-radius: 4px; background: #fff; width: 100%; }
 .grid-3 .eingabe { grid-template-columns: repeat(3, 1fr); }
 
-.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .grid-3 > .card { margin-bottom: 0; }
 .grid-3 + * { margin-top: 16px; }
 .sys-grid { margin-bottom: 4px; }
@@ -316,7 +318,7 @@ main { flex: 1; min-width: 0; padding: 24px 32px 48px; max-width: 1180px; outlin
 .check.fehlt { background: var(--warn-soft); }
 
 @media (max-width: 1100px) {
-  .grid-3 { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: minmax(0, 1fr); }
   .effekte, .effekte.vier { grid-template-columns: 1fr; }
 }
 @media (max-width: 900px) {
@@ -324,7 +326,7 @@ main { flex: 1; min-width: 0; padding: 24px 32px 48px; max-width: 1180px; outlin
 }
 
 /* ---------- Station 6: Modellierung ---------- */
-.schichten { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.schichten { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
 .schichten h4 { margin-top: 0; }
 .schicht-liste { list-style: none; padding: 0; margin: 0; }
 .schicht-liste li { padding: 5px 0; border-bottom: 1px dashed var(--line); }
@@ -405,10 +407,17 @@ main { flex: 1; min-width: 0; padding: 24px 32px 48px; max-width: 1180px; outlin
 .matrizen .card { margin-bottom: 0; }
 
 @media (max-width: 1200px) {
-  .risiko-layout { grid-template-columns: 1fr; }
+  .risiko-layout { grid-template-columns: minmax(0, 1fr); }
   .risiko-matrix { position: static; }
 }
 @media (max-width: 900px) {
   .schichten { grid-template-columns: 1fr; }
   .eingabe.drei { grid-template-columns: 1fr 1fr; }
 }
+
+/* Layout-Härtung (PR #4): Inhalte dürfen die Seite nicht verbreitern */
+main { overflow-wrap: break-word; }
+main h2, main h3, main h4 { hyphens: auto; }
+.card, .grid-2 > *, .grid-3 > *, .risiko-layout > * { min-width: 0; }
+.steckbrief dd { overflow-wrap: anywhere; }
+.matrix-wrap { overflow-x: auto; }
