@@ -1,103 +1,171 @@
-/* App-Shell: Navigation, Routing, Startseite */
+/*
+ * App-Shell: Navigation, Routing, Übersichts- und Methodenseiten.
+ * Routen:
+ *   #/                                   Übersicht mit Methodenauswahl
+ *   #/<methode>                          Startseite einer Vorgehensweise
+ *   #/<methode>/station/<id>[/<tab>]     Station einer Vorgehensweise
+ *   #/station/<id>[/<tab>]               alte Route (bis 0.4.x) → #/standard/station/…
+ */
 window.GS = window.GS || {};
 
 GS.app = (function () {
   var ui = GS.ui;
+  var lage = { methode: null, station: null };
 
-  function stationsFortschritt(st) {
+  function methodeVon(id) { return ui.byId(GS.methoden, id); }
+  function methodeHref(m) { return "#/" + m.id; }
+  function stationHref(m, st, tab) { return "#/" + m.id + "/station/" + st.id + (tab ? "/" + tab : ""); }
+
+  function stationsFortschritt(m, st) {
     var mod = st.modul && GS.module[st.modul];
-    if (!mod) return null;
-    var p = GS.store.get("progress." + st.modul, {});
+    if (!mod || st.status === "geplant") return null;
+    var p = GS.store.getIn(m.id, "progress." + st.modul, {});
     var done = mod.teilziele.filter(function (k) { return p[k]; }).length;
     return { done: done, total: mod.teilziele.length };
   }
 
+  function methodenFortschritt(m) {
+    var done = 0, total = 0;
+    m.stationen.forEach(function (st) {
+      var f = stationsFortschritt(m, st);
+      if (f) { done += f.done; total += f.total; }
+    });
+    return total ? { done: done, total: total } : null;
+  }
+
+  function pill(f, zusatz) {
+    return f ? '<span class="pill' + (f.done === f.total ? " ok" : "") + '">' + f.done + "/" + f.total + (zusatz || "") + "</span>" : "";
+  }
+
   function refreshNav() {
     var nav = document.getElementById("nav");
-    var aktuell = (location.hash.split("/")[2]) || "";
-    var html = '<a class="nav-item' + (aktuell === "" ? " active" : "") + '" href="#/">Start &amp; Fallbeispiel</a>';
-    html += '<div class="nav-group">Standard-Absicherung</div>';
-    GS.stationen.forEach(function (st) {
-      var f = stationsFortschritt(st);
-      var meta = st.status === "geplant"
-        ? '<span class="pill">' + st.meilenstein + "</span>"
-        : (f ? '<span class="pill' + (f.done === f.total ? " ok" : "") + '">' + f.done + "/" + f.total + "</span>" : "");
-      html += '<a class="nav-item' + (aktuell === st.id ? " active" : "") + (st.status === "geplant" ? " geplant" : "") +
-        '" href="#/station/' + st.id + '"><span class="nr">' + st.nr + "</span><span class=\"t\">" + ui.esc(st.titel) + "</span>" + meta + "</a>";
+    var html = '<a class="nav-item' + (!lage.methode ? " active" : "") + '" href="#/">Übersicht &amp; Fallbeispiel</a>';
+    GS.methoden.forEach(function (m) {
+      var geplant = m.status === "geplant";
+      html += '<a class="nav-group' + (lage.methode === m.id && !lage.station ? " active" : "") + (geplant ? " geplant" : "") +
+        '" href="' + methodeHref(m) + '"><span>' + ui.esc(m.titel) + "</span>" +
+        (geplant ? '<span class="pill">geplant</span>' : "") + "</a>";
+      m.stationen.forEach(function (st) {
+        var f = stationsFortschritt(m, st);
+        var meta = st.status === "geplant" ? '<span class="pill">' + st.meilenstein + "</span>" : pill(f);
+        html += '<a class="nav-item' + (lage.methode === m.id && lage.station === st.id ? " active" : "") +
+          (st.status === "geplant" ? " geplant" : "") + '" href="' + stationHref(m, st) + '"><span class="nr">' + st.nr +
+          '</span><span class="t">' + ui.esc(st.titel) + "</span>" + meta + "</a>";
+      });
     });
     nav.innerHTML = html;
   }
 
-  function prozessleiste(aktivId) {
+  function prozessleiste(m, aktivId) {
+    var pr = m.prozess || { vorher: [], nachher: [] };
     var html = '<nav class="prozess" aria-label="Einordnung im Sicherheitsprozess">';
-    GS.prozess.vorher.forEach(function (p) { html += '<span class="ps aussen">' + ui.esc(p) + "</span>"; });
-    GS.stationen.forEach(function (st) {
-      html += '<a class="ps' + (st.id === aktivId ? " aktiv" : "") + '" href="#/station/' + st.id + '">' +
+    pr.vorher.forEach(function (p) { html += '<span class="ps aussen">' + ui.esc(p) + "</span>"; });
+    m.stationen.forEach(function (st) {
+      html += '<a class="ps' + (st.id === aktivId ? " aktiv" : "") + '" href="' + stationHref(m, st) + '">' +
         st.nr + " " + ui.esc(st.titel) + "</a>";
     });
-    GS.prozess.nachher.forEach(function (p) { html += '<span class="ps aussen">' + ui.esc(p) + "</span>"; });
+    pr.nachher.forEach(function (p) { html += '<span class="ps aussen">' + ui.esc(p) + "</span>"; });
     return html + "</nav>";
   }
 
-  function renderStart(main) {
-    var u = GS.fallbeispiel.unternehmen, fb = GS.fallbeispiel;
-    var html = prozessleiste(null);
-    html += '<header class="page-head"><h2>Sicherheitskonzept nach BSI-Standard 200-2</h2>' +
-      '<p class="lead">Interaktiver Lernpfad durch die fünf Kernschritte der Standard-Absicherung – ' +
-      "von der Strukturanalyse bis zur Risikoanalyse. Ein durchgehendes Fallbeispiel verbindet die Stationen: " +
-      "Das Ergebnis eines Schritts ist die Eingabe des nächsten.</p></header>";
-
-    html += '<div class="grid-2"><section class="card"><h3>Fallbeispiel: ' + ui.esc(u.name) +
+  function steckbrief() {
+    var u = GS.fallbeispiel.unternehmen;
+    return '<section class="card"><h3>Fallbeispiel: ' + ui.esc(u.name) +
       ' <span class="badge">' + ui.esc(u.hinweis) + "</span></h3><dl class=\"steckbrief\">" +
       "<dt>Branche</dt><dd>" + ui.esc(u.branche) + "</dd>" +
       "<dt>Mitarbeitende</dt><dd>" + u.mitarbeitende + "</dd>" +
       "<dt>Standort</dt><dd>" + ui.esc(u.standort) + "</dd>" +
-      "<dt>Vorgehensweise</dt><dd>" + ui.esc(u.vorgehensweise) + "</dd>" +
-      "<dt>Geltungsbereich</dt><dd>" + ui.esc(u.geltungsbereich) + "</dd></dl></section>";
+      "<dt>Geltungsbereich</dt><dd>" + ui.esc(u.geltungsbereich) + "</dd></dl>" +
+      '<p class="muted small">Alle Vorgehensweisen nutzen dasselbe Fallbeispiel – so lassen sich die Ergebnisse vergleichen.</p></section>';
+  }
 
-    html += '<section class="card"><h3>Informationsverbund auf einen Blick</h3><ul class="kennzahlen">' +
+  function kennzahlen() {
+    var fb = GS.fallbeispiel;
+    return '<section class="card"><h3>Informationsverbund auf einen Blick</h3><ul class="kennzahlen">' +
       "<li><b>" + fb.prozesse.length + "</b> Geschäftsprozesse</li>" +
       "<li><b>" + fb.anwendungen.length + "</b> Anwendungen</li>" +
       "<li><b>" + fb.systeme.length + "</b> IT-Systeme (Zielobjekte)</li>" +
       "<li><b>" + fb.raeume.length + "</b> Räume</li>" +
       "<li><b>" + fb.verbindungen.length + "</b> Kommunikationsverbindungen</li></ul>" +
-      '<p class="muted">Die Zahlen ergeben sich erst im Laufe der Strukturanalyse – sie dienen hier nur zur Orientierung.</p></section></div>';
+      '<p class="muted">Die Zahlen ergeben sich erst im Laufe der Strukturanalyse – sie dienen hier nur zur Orientierung.</p></section>';
+  }
 
-    html += '<section class="card"><h3>Lernpfad</h3><ol class="stationen">';
-    GS.stationen.forEach(function (st) {
-      var f = stationsFortschritt(st);
-      html += '<li class="' + st.status + '"><a href="#/station/' + st.id + '"><span class="nr">' + st.nr + "</span>" +
-        "<span><strong>" + ui.esc(st.titel) + "</strong><small>" + ui.esc(st.kurz) + "</small></span>" +
-        (st.status === "geplant" ? '<span class="pill">folgt in ' + st.meilenstein + "</span>"
-          : '<span class="pill' + (f.done === f.total ? " ok" : "") + '">' + f.done + "/" + f.total + " erledigt</span>") +
-        "</a></li>";
+  function download(name, text) {
+    var blob = new Blob([text], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+
+  function renderUebersicht(main) {
+    var html = '<header class="page-head"><h2>Sicherheitskonzepte nach IT-Grundschutz</h2>' +
+      '<p class="lead">Interaktiver Lernpfad durch die Vorgehensweisen des BSI. Wähle eine Vorgehensweise – ' +
+      "ein durchgehendes Fallbeispiel verbindet die Stationen: Das Ergebnis eines Schritts ist die Eingabe des nächsten.</p></header>";
+
+    html += '<section class="card"><h3>Vorgehensweisen</h3><ul class="methoden">';
+    GS.methoden.forEach(function (m) {
+      var f = methodenFortschritt(m), geplant = m.status === "geplant";
+      html += '<li class="' + (geplant ? "geplant" : "verfuegbar") + '"><a href="' + methodeHref(m) + '">' +
+        '<span class="m-kopf"><strong>' + ui.esc(m.titel) + '</strong><span class="badge neutral">' + ui.esc(m.standard) + "</span></span>" +
+        "<small>" + ui.esc(m.kurz) + "</small>" +
+        (geplant ? '<span class="pill">in Vorbereitung</span>' : pill(f, " Teilziele")) + "</a></li>";
     });
-    html += "</ol></section>";
+    html += "</ul></section>";
+
+    html += '<div class="grid-2">' + steckbrief() + kennzahlen() + "</div>";
 
     html += '<section class="card hinweis"><h3>Hinweise</h3><ul>' +
-      "<li>Der Lernstand wird nur lokal in diesem Browser gespeichert.</li>" +
-      "<li>Die Texte sind eigene Zusammenfassungen. Maßgeblich sind die BSI-Standards 200-1, 200-2 und 200-3 sowie das IT-Grundschutz-Kompendium.</li>" +
+      "<li>Der Lernstand wird nur lokal in diesem Browser gespeichert, getrennt je Vorgehensweise.</li>" +
+      "<li>Die Texte sind eigene Zusammenfassungen. Maßgeblich sind die BSI-Standards 200-1, 200-2, 200-3 und 300-1 sowie das IT-Grundschutz-Kompendium.</li>" +
       "<li>Das Unternehmen und alle Daten des Fallbeispiels sind frei erfunden.</li></ul>" +
       '<div class="actions"><button class="btn secondary" data-act="export">Lernstand exportieren (JSON)</button>' +
-      '<button class="btn secondary danger" data-act="reset">Lernstand zurücksetzen</button></div></section>';
+      '<button class="btn secondary danger" data-act="reset">Gesamten Lernstand zurücksetzen</button></div></section>';
     main.innerHTML = html;
 
     main.querySelector('[data-act="reset"]').addEventListener("click", function () {
-      if (window.confirm("Gesamten Lernstand in diesem Browser löschen?")) { GS.store.reset(); route(); }
+      if (window.confirm("Gesamten Lernstand aller Vorgehensweisen in diesem Browser löschen?")) { GS.store.reset(); route(); }
     });
     main.querySelector('[data-act="export"]').addEventListener("click", function () {
-      var blob = new Blob([GS.store.exportJSON()], { type: "application/json" });
-      var a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "gs-lernstand.json";
-      a.click();
-      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      download("gs-lernstand.json", GS.store.exportJSON());
     });
   }
 
-  function renderStation(main, st, tab) {
-    var html = prozessleiste(st.id);
-    html += '<header class="page-head"><p class="kicker">Station ' + st.nr + " · " + ui.esc(st.quelle) + "</p>" +
+  function renderMethode(main, m) {
+    var html = m.stationen.length ? prozessleiste(m, null) : "";
+    html += '<header class="page-head"><p class="kicker">' + ui.esc(m.quelle) + "</p><h2>" + ui.esc(m.titel) + "</h2>" +
+      '<p class="lead">' + ui.esc(m.kurz) + "</p></header>";
+
+    if (m.status === "geplant") {
+      html += '<section class="card geplant-box"><h3>In Vorbereitung</h3><p>Diese Vorgehensweise wird in einer der nächsten Versionen ergänzt. ' +
+        "Sie nutzt dasselbe Fallbeispiel wie die übrigen Vorgehensweisen.</p>" +
+        '<a class="btn secondary" href="#/">Zur Übersicht</a></section>';
+      main.innerHTML = html;
+      return;
+    }
+
+    html += '<div class="grid-2">' + steckbrief() + kennzahlen() + "</div>";
+    html += '<section class="card"><h3>Lernpfad</h3><ol class="stationen">';
+    m.stationen.forEach(function (st) {
+      var f = stationsFortschritt(m, st);
+      html += '<li class="' + st.status + '"><a href="' + stationHref(m, st) + '"><span class="nr">' + st.nr + "</span>" +
+        "<span><strong>" + ui.esc(st.titel) + "</strong><small>" + ui.esc(st.kurz) + "</small></span>" +
+        (st.status === "geplant" ? '<span class="pill">folgt in ' + st.meilenstein + "</span>" : pill(f, " erledigt")) +
+        "</a></li>";
+    });
+    html += "</ol>" +
+      '<div class="actions"><button class="btn secondary danger" data-act="reset">Lernstand dieser Vorgehensweise zurücksetzen</button></div></section>';
+    main.innerHTML = html;
+
+    main.querySelector('[data-act="reset"]').addEventListener("click", function () {
+      if (window.confirm("Lernstand der " + m.titel + " in diesem Browser löschen?")) { GS.store.resetMethode(m.id); route(); }
+    });
+  }
+
+  function renderStation(main, m, st, tab) {
+    var html = prozessleiste(m, st.id);
+    html += '<header class="page-head"><p class="kicker">' + ui.esc(m.titel) + " · Station " + st.nr + " · " + ui.esc(st.quelle) + "</p>" +
       "<h2>" + ui.esc(st.titel) + '</h2><p class="lead">' + ui.esc(st.kurz) + "</p>" +
       '<div class="io"><div><span>Eingabe</span>' + ui.esc(st.eingabe) + '</div><div><span>Ergebnis</span>' + ui.esc(st.ergebnis) + "</div></div></header>" +
       '<div id="station"></div>';
@@ -105,23 +173,44 @@ GS.app = (function () {
     var root = main.querySelector("#station");
 
     if (st.status === "geplant" || !GS.module[st.modul]) {
-      root.innerHTML = '<section class="card geplant-box"><h3>In Vorbereitung</h3><p>Diese Station wird in Meilenstein ' +
-        st.meilenstein + " umgesetzt. Sie baut auf den Ergebnissen der vorherigen Station auf.</p>" +
-        '<a class="btn secondary" href="#/station/struktur">Zur Strukturanalyse</a></section>';
+      root.innerHTML = '<section class="card geplant-box"><h3>In Vorbereitung</h3><p>Diese Station wird in einer der nächsten Versionen ergänzt. ' +
+        "Sie baut auf den Ergebnissen der vorherigen Station auf.</p>" +
+        '<a class="btn secondary" href="' + methodeHref(m) + '">Zum Lernpfad</a></section>';
       return;
     }
     GS.module[st.modul].render(root, tab);
   }
 
+  function setzeTitel(m, seite) {
+    var sub = document.getElementById("brand-sub");
+    if (sub) sub.textContent = m ? m.titel + " · " + m.standard : "Sicherheitskonzepte nach IT-Grundschutz";
+    document.title = [seite, m && m.titel, "Grundschutz-Lernpfad"].filter(Boolean).join(" – ");
+  }
+
   function route() {
-    var teile = location.hash.replace(/^#\/?/, "").split("/");
+    var teile = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
     var main = document.getElementById("main");
+
     if (teile[0] === "station") {
-      var st = ui.byId(GS.stationen, teile[1]);
-      if (st) renderStation(main, st, teile[2]);
-      else renderStart(main);
+      location.replace("#/standard/" + teile.join("/"));
+      return;
+    }
+
+    var m = teile[0] && methodeVon(teile[0]);
+    lage = { methode: m ? m.id : null, station: null };
+    if (m) GS.store.setMethode(m.id);
+
+    if (m && teile[1] === "station" && ui.byId(m.stationen, teile[2])) {
+      var st = ui.byId(m.stationen, teile[2]);
+      lage.station = st.id;
+      renderStation(main, m, st, teile[3]);
+      setzeTitel(m, st.titel);
+    } else if (m) {
+      renderMethode(main, m);
+      setzeTitel(m, null);
     } else {
-      renderStart(main);
+      renderUebersicht(main);
+      setzeTitel(null, null);
     }
     refreshNav();
     main.focus({ preventScroll: true });

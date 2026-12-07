@@ -101,6 +101,11 @@ GS.ui = {
     render();
   },
 
+  /* Link auf eine Station der aktiven Methode: #/<methode>/station/<id>/<tab> */
+  stationHref: function (id, tab) {
+    return "#/" + GS.store.methode() + "/station/" + id + (tab ? "/" + tab : "");
+  },
+
   /* Gemeinsamer Rahmen für Stationen mit Tabs */
   station: function (root, modul, tabs, tabId) {
     var aktiv = tabId || tabs[0].id;
@@ -109,14 +114,14 @@ GS.ui = {
     GS.ui.tabs(root.querySelector(".tabbar"),
       tabs.map(function (t) { return { id: t.id, titel: t.titel, done: t.prog && p[t.prog] }; }),
       aktiv,
-      function (id) { location.hash = "#/station/" + modul + "/" + id; });
+      function (id) { location.hash = GS.ui.stationHref(modul, id); });
     var tab = tabs.filter(function (t) { return t.id === aktiv; })[0] || tabs[0];
     var panel = root.querySelector(".tabpanel");
     tab.render(panel);
     var aktivTab = root.querySelector(".tab.active");
     if (aktivTab && aktivTab.scrollIntoView) aktivTab.scrollIntoView({ block: "nearest", inline: "center" });
     panel.querySelectorAll("[data-goto]").forEach(function (b) {
-      b.addEventListener("click", function () { location.hash = "#/station/" + modul + "/" + b.getAttribute("data-goto"); });
+      b.addEventListener("click", function () { location.hash = GS.ui.stationHref(modul, b.getAttribute("data-goto")); });
     });
   },
 

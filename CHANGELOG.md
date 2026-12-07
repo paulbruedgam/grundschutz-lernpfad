@@ -2,6 +2,17 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [0.5.0] – 2026-12-07
+
+Architektur für mehrere Vorgehensweisen; keine neuen Lerninhalte.
+
+- Vorgehensweisen in `data/methoden.js`: Standard-Absicherung (verfügbar), Basis-Absicherung, Kern-Absicherung und Grundschutz++ nach BSI 300-1 (in Vorbereitung)
+- Neue Übersichtsseite mit Methodenauswahl und Fortschritt je Vorgehensweise; eigene Startseite je Vorgehensweise mit Lernpfad
+- Routing `#/<methode>/station/<id>/<tab>`; alte Links `#/station/…` werden umgeleitet
+- Lernstand getrennt je Vorgehensweise (Schema 2), vorhandener Lernstand wird der Standard-Absicherung zugeordnet; Zurücksetzen je Vorgehensweise oder gesamt
+- Navigation gruppiert nach Vorgehensweise, Seitentitel und Kopfzeile nennen Vorgehensweise und Station
+- Datenprüfung prüft die Methodendefinitionen
+
 ## [0.4.1] – 2026-12-07
 
 Fachliche Korrekturen nach Abgleich mit dem IT-Grundschutz-Kompendium Edition 2023 und BSI-Standard 200-3.

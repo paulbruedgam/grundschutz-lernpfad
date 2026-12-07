@@ -13,7 +13,7 @@ const ctx = { window: {} };
 ctx.window.GS = {};
 ctx.GS = ctx.window.GS;
 vm.createContext(ctx);
-for (const f of ["data/fallbeispiel.js", "data/fall_modellierung_check.js", "data/fall_risiko.js", "data/bausteine_auszug.js", "data/gefaehrdungen_g0.js", "data/stationen.js"]) {
+for (const f of ["data/fallbeispiel.js", "data/fall_modellierung_check.js", "data/fall_risiko.js", "data/bausteine_auszug.js", "data/gefaehrdungen_g0.js", "data/stationen.js", "data/methoden.js"]) {
   vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), ctx, { filename: f });
 }
 
@@ -126,6 +126,25 @@ if (SB) {
   }
 }
 
+/* Vorgehensweisen */
+{
+  const mids = new Set();
+  for (const m of GS.methoden || []) {
+    if (!/^[a-z]+$/.test(m.id)) fehler.push(`Methode ${m.id}: ID nur aus Kleinbuchstaben (wird Teil der URL)`);
+    if (m.id === "station") fehler.push("Methode: ID „station“ ist für alte Links reserviert");
+    if (mids.has(m.id)) fehler.push(`Methode ${m.id}: doppelt`);
+    mids.add(m.id);
+    if (!["verfuegbar", "geplant"].includes(m.status)) fehler.push(`Methode ${m.id}: ungültiger Status`);
+    if (m.status === "verfuegbar" && !(m.stationen || []).length) fehler.push(`Methode ${m.id}: verfügbar, aber ohne Stationen`);
+    const sids = new Set();
+    for (const st of m.stationen || []) {
+      if (sids.has(st.id)) fehler.push(`Methode ${m.id}: Station ${st.id} doppelt`);
+      sids.add(st.id);
+    }
+  }
+  if (!mids.has("standard")) fehler.push("Methode „standard“ fehlt (Ziel der Migration alter Lernstände)");
+}
+
 /* Station 6: Modellierung */
 const bst = new Set(GS.bausteine.map((b) => b.id));
 const modell = {};
@@ -173,4 +192,4 @@ if (fehler.length) {
   console.error("Datenprüfung fehlgeschlagen:\n- " + fehler.join("\n- "));
   process.exit(1);
 }
-console.log(`Datenprüfung ok: ${ids.size} Objekte, ${GS.stationen.length} Stationen.`);
+console.log(`Datenprüfung ok: ${ids.size} Objekte, ${GS.methoden.length} Vorgehensweisen, ${GS.stationen.length} Stationen der Standard-Absicherung.`);
