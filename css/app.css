@@ -547,6 +547,17 @@ label.btn.datei:focus-within { outline: 3px solid var(--primary); outline-offset
 .anim .a-client.ohne { fill: #d8dde3; }
 .anim .a-client.a-hervor { stroke: var(--primary); stroke-width: 2.5; }
 .anim .a-kante.dick { stroke-width: 2.5; stroke: var(--primary); }
+.anim .a-baum { fill: none; stroke: #9aa6b4; stroke-width: 1.5; }
+.anim .a-zuordnung { stroke: #7a8796; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.anim .a-anf rect { fill: var(--primary); }
+.anim .a-anf text { font-size: 10.5px; font-weight: 700; fill: #fff; }
+.anim .a-anf.a-hervor rect { fill: #0f2f4d; stroke: #ffd24d; stroke-width: 2.5; }
+.anim .a-geraet { fill: #9aa6b4; }
+.anim .a-geraet.a-hervor { fill: var(--primary); }
+.anim .a-feld { fill: #eef1f4; stroke: none; transition: fill .6s; }
+.anim .a-feld.voll.e-basis { fill: #9cc5a1; }
+.anim .a-feld.voll.e-standard { fill: #6fa7c9; }
+.anim .a-feld.voll.e-hoch { fill: #d08a84; }
 .anim-text { min-height: 4.8em; padding: 8px 12px; border-left: 4px solid var(--primary); background: var(--primary-soft); border-radius: 0 var(--radius) var(--radius) 0; }
 .anim-text p { margin: 4px 0 0; }
 .anim-steuerung { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
