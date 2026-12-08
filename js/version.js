@@ -3,4 +3,4 @@
  * (geprüft von tools/check-data.js). Nach dem Merge auf main legt
  * .github/workflows/release.yml das Tag v<Version> und ein Release an. */
 window.GS = window.GS || {};
-GS.version = "0.13.0";
+GS.version = "0.14.0";

@@ -462,3 +462,9 @@ a.nav-group .pill { text-transform: none; letter-spacing: 0; }
 @media (max-width: 900px) { .methoden { grid-template-columns: minmax(0, 1fr); } }
 .zok-baum { list-style: none; padding: 0; margin: 0; font-size: .9rem; }
 .zok-baum li { padding: 1px 0; border-left: 2px solid var(--line); padding-left: 8px; }
+
+/* Vergleich 200-2 ↔ 300-1 */
+.vergleich th[scope="row"] { white-space: normal; vertical-align: top; }
+.vergleich td { vertical-align: top; }
+.vergleich .quelle { display: inline-block; margin-top: .35rem; font-size: .8rem; color: var(--muted, #5b6470); }
+.vergleich-link { margin: .75rem 0 0; }

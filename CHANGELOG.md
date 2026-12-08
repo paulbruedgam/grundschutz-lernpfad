@@ -2,6 +2,13 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [0.14.0] – 2026-12-08
+
+### Hinzugefügt
+- Vergleichsseite BSI-Standard 200-2 ↔ 300-1 (`#/vergleich`) mit zehn Aspekten von Ablauf bis Verbesserung, jeweils mit Quellenangabe und Bezug zum Fallbeispiel; verlinkt in Navigation, Übersicht und auf den Seiten der Standard-Absicherung und von Grundschutz++.
+- Übung „Welche Vorgehensweise?“ mit neun Aussagen und eigenem Lernstand.
+- Datenprüfung für den Vergleich (Pflichtfelder, Quellen, Schutzbedarfskategorien).
+
 ## [0.13.0] – 2026-12-08
 
 ### Hinzugefügt
