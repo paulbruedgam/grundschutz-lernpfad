@@ -154,4 +154,71 @@ GS.module = GS.module || {};
       ], tab);
     }
   };
+
+  /* ---------- Station 4: Business-Impact-Analyse ---------- */
+  var D = B.bia, M4 = "bcmBia";
+  function stdText(h) { return h % 24 === 0 && h >= 72 ? (h / 24) + " Tage (" + h + " Std.)" : h + " Std."; }
+  function profilText(p) {
+    return "Schadenspotenzial: " + D.horizonte.map(function (h, i) { return h.label + " " + D.kategorien[p[i] - 1]; }).join(" · ");
+  }
+  GS.module[M4] = {
+    teilziele: ["kritikalitaet", "rto", "ressourcen", "quiz"],
+    render: function (root, tab) {
+      ui.station(root, M4, [
+        { id: "grundlagen", titel: "Grundlagen", render: function (el) {
+          var rz = B.bao.reaktionszeit.reduce(function (a, x) { return a + x.stunden; }, 0);
+          ui.grundlagen(el, GS.inhalte[M4], '<section class="card"><h3>BIA-Parameter von Brandtwerk</h3>' + ui.liste([
+            "Zeithorizonte: " + D.horizonte.map(function (h) { return h.label; }).join(", ") + " – der längste entspricht dem abzusichernden Zeitraum.",
+            "Schadensszenarien: " + D.szenarien.join("; ") + ".",
+            "Schadenskategorien: " + D.kategorien.map(function (k, i) { return (i + 1) + " " + k; }).join(", ") + ".",
+            "Untragbarkeitsniveau: ab Kategorie " + D.untragbar + " (" + D.kategorien[D.untragbar - 1] + "). Die MTPD ist der erste Zeithorizont, in dem es erreicht wird (Festlegung im Fallbeispiel).",
+            "BAO-Reaktionszeit aus Station 3: " + rz + " Stunden einschließlich Puffer."
+          ]) + "</section>", { tab: "kritikalitaet", text: "Weiter zur Übung" });
+        } },
+        { id: "kritikalitaet", titel: "Übung 1: Zeitkritikalität", prog: "kritikalitaet", render: function (el) {
+          ui.einordnen(el, {
+            key: "bia.kritikalitaet", modul: M4, teilziel: "kritikalitaet",
+            intro: "<h3>Übung 1: Wie lange darf der Prozess ausfallen?</h3><p>Die Prozessverantwortlichen haben das Schadenspotenzial bewertet; angegeben ist je Zeithorizont das höchste über alle Szenarien. Bestimme die MTPD oder ob der Prozess nicht zeitkritisch ist.</p>",
+            optionen: [{ k: "24", label: "MTPD 24 Std." }, { k: "72", label: "MTPD 3 Tage" }, { k: "168", label: "MTPD 7 Tage" }, { k: "nein", label: "nicht zeitkritisch" }],
+            items: D.prozesse.map(function (x) { return { id: x.id, kennung: x.id, titel: x.titel, meta: profilText(x.profil), text: x.text, loesung: x.loesung, begruendung: x.begruendung }; })
+          });
+        } },
+        { id: "rto", titel: "Übung 2: RTO", prog: "rto", render: function (el) {
+          ui.einordnen(el, {
+            key: "bia.rto", modul: M4, teilziel: "rto",
+            intro: "<h3>Übung 2: Geforderte Wiederanlaufzeit berechnen</h3><p>RTO = MTPD − BAO-Reaktionszeit (6 Stunden einschließlich Puffer). Beachte unverzichtbare Prozessabhängigkeiten.</p>",
+            optionen: [{ k: "6", label: "6 Std." }, { k: "18", label: "18 Std." }, { k: "66", label: "66 Std." }, { k: "162", label: "162 Std." }, { k: "168", label: "168 Std." }],
+            items: items(D.rto)
+          });
+        } },
+        { id: "ressourcen", titel: "Übung 3: Ressourcen", prog: "ressourcen", render: function (el) {
+          ui.einordnen(el, {
+            key: "bia.ressourcen", modul: M4, teilziel: "ressourcen",
+            intro: "<h3>Übung 3: RTO der Ressourcen</h3><p>Prozess-RTO nach Abstimmung: GP4 18 Std., GP1 18 Std., GP2 162 Std. Welche RTO erhält die Ressource?</p>",
+            optionen: [{ k: "18", label: "18 Std." }, { k: "162", label: "162 Std." }, { k: "keine", label: "nicht zeitkritisch" }],
+            items: D.ressourcen.map(function (x) { return { id: x.id, kennung: x.id, titel: x.titel, meta: x.kategorie + " · benötigt von " + x.prozesse.join(", "), loesung: x.loesung, begruendung: x.begruendung }; })
+          });
+        } },
+        { id: "ergebnis", titel: "Ergebnis", render: function (el) {
+          var rtoVon = { GP4: 18, GP1: 18, GP2: 162 };
+          var html = '<section class="card"><h3>Zeitkritische Geschäftsprozesse</h3></section><div class="table-wrap"><table class="table"><thead><tr><th>Prozess</th><th>MTPD</th><th>RTO</th><th>Notbetriebsniveau</th></tr></thead><tbody>';
+          D.prozesse.forEach(function (p) {
+            var mtpd = p.loesung === "nein" ? null : Number(p.loesung);
+            html += '<tr><td><span class="id">' + p.id + "</span> " + ui.esc(p.titel) + "</td><td>" + (mtpd ? stdText(mtpd) : "nicht zeitkritisch") + "</td><td>" +
+              (mtpd ? stdText(rtoVon[p.id]) + (p.id === "GP1" ? " (abgestimmt auf GP4)" : "") : "–") + "</td><td>" + ui.esc(D.notbetrieb[p.id] || "–") + "</td></tr>";
+          });
+          html += '</tbody></table></div><section class="card"><h3>Zeitkritische Ressourcen</h3></section><div class="table-wrap"><table class="table"><thead><tr><th>Ressource</th><th>Kategorie</th><th>RTO</th><th>RPO</th><th>benötigt von</th></tr></thead><tbody>';
+          D.ressourcen.filter(function (r) { return r.loesung !== "keine"; }).forEach(function (r) {
+            html += "<tr><td>" + ui.esc(r.titel) + "</td><td>" + ui.esc(r.kategorie) + "</td><td>" + r.loesung + " Std.</td><td>" + (r.rpo || "–") + "</td><td>" + r.prozesse.join(", ") + "</td></tr>";
+          });
+          html += '</tbody></table></div><section class="card"><h3>Single Points of Failure</h3><ul>' +
+            D.spof.map(function (x) { return "<li><strong>" + ui.esc(x.art) + ":</strong> " + ui.esc(x.text) + "</li>"; }).join("") + "</ul>" +
+            "<p>SPoF werden in der BCM-Risikoanalyse untersucht und in den BC-Strategien berücksichtigt.</p></section>" +
+            '<div class="callout ok">Die BC-Beauftragte prüft die Ergebnisse auf Vollständigkeit, Korrektheit und Nachvollziehbarkeit; die Geschäftsführung gibt die Gesamtübersicht frei. Sie ist Grundlage für den Soll-Ist-Vergleich (Station 5).</div>';
+          el.innerHTML = html;
+        } },
+        { id: "quiz", titel: "Quiz", render: ui.quizTab(M4), prog: "quiz" }
+      ], tab);
+    }
+  };
 })();

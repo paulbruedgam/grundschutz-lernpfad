@@ -392,6 +392,36 @@ for (const m of GS.methoden)
   const rz = B.bao.reaktionszeit.reduce((a, x) => a + x.stunden, 0);
   if (!B.bao.reaktionszeit.some((x) => /Puffer/.test(x.phase))) fehler.push("BCM: BAO-Reaktionszeit ohne Puffer");
   if (rz !== 6) fehler.push(`BCM: BAO-Reaktionszeit ${rz} h – das Fallbeispiel rechnet in der BIA mit 6 h`);
+  /* Station 4: BIA */
+  const D = B.bia, H = D.horizonte;
+  const zeitraumH = tage * 24;
+  if (H[H.length - 1].stunden !== zeitraumH) fehler.push("BCM BIA: längster Zeithorizont entspricht nicht dem abzusichernden Zeitraum");
+  if (D.szenarien.length < 5) fehler.push("BCM BIA: mindestens fünf Schadensszenarien (Kap. 7.1.2)");
+  const mtpd = {};
+  for (const p of D.prozesse) {
+    if (p.profil.length !== H.length) fehler.push(`BCM BIA ${p.id}: Profil passt nicht zu den Zeithorizonten`);
+    for (let i = 1; i < p.profil.length; i++) if (p.profil[i] < p.profil[i - 1]) fehler.push(`BCM BIA ${p.id}: Schadenspotenzial sinkt mit der Zeit`);
+    const idx = p.profil.findIndex((w) => w >= D.untragbar);
+    const erwartet = idx < 0 ? "nein" : String(H[idx].stunden);
+    if (p.loesung !== erwartet) fehler.push(`BCM BIA ${p.id}: MTPD erwartet ${erwartet}, hinterlegt ${p.loesung}`);
+    if (idx >= 0) mtpd[p.id] = H[idx].stunden;
+  }
+  const rtoProzess = {};
+  for (const t of D.rto) {
+    const gp = t.titel.slice(0, 3);
+    if (mtpd[gp] !== t.mtpd) fehler.push(`BCM BIA ${t.id}: MTPD ${t.mtpd} weicht von Übung 1 ab`);
+    const isoliert = t.mtpd - rz;
+    const erw = t.abhaengig ? Math.min(isoliert, t.mtpd - rz, (mtpd[t.abhaengig] || Infinity) - rz) : isoliert;
+    if (Number(t.loesung) !== erw) fehler.push(`BCM BIA ${t.id}: RTO erwartet ${erw}, hinterlegt ${t.loesung}`);
+    if (!(Number(t.loesung) < t.mtpd)) fehler.push(`BCM BIA ${t.id}: RTO muss kleiner als MTPD sein`);
+    rtoProzess[gp] = Math.min(rtoProzess[gp] || Infinity, Number(t.loesung));
+  }
+  for (const r of D.ressourcen) {
+    const kritisch = r.prozesse.filter((g) => rtoProzess[g] !== undefined);
+    const erw = kritisch.length ? String(Math.min(...kritisch.map((g) => rtoProzess[g]))) : "keine";
+    if (r.loesung !== erw) fehler.push(`BCM BIA Ressource ${r.id}: RTO erwartet ${erw} (Minimalprinzip), hinterlegt ${r.loesung}`);
+  }
+  for (const g of Object.keys(mtpd)) if (!D.notbetrieb[g]) fehler.push(`BCM BIA: Notbetriebsniveau für ${g} fehlt`);
 }
 
 /* Station 8: Risiko */
