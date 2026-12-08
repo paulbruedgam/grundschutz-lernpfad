@@ -61,13 +61,13 @@ GS.bcm = {
     },
     {
       id: "strategien", nr: 7, titel: "BC-Strategien und -Lösungen", quelle: "BSI-Standard 200-4, Kap. 10",
-      status: "geplant", meilenstein: "v1.5", modul: "bcmStrategien",
+      status: "verfuegbar", modul: "bcmStrategien",
       kurz: "Mögliche Strategien identifizieren, bewerten und von der Leitung auswählen lassen.",
       eingabe: "Abweichungen und Risiken", ergebnis: "Freigegebene BC-Strategien"
     },
     {
       id: "plaene", nr: 8, titel: "Geschäftsfortführungs- und Wiederanlaufpläne", quelle: "BSI-Standard 200-4, Kap. 11 und 12",
-      status: "geplant", meilenstein: "v1.5", modul: "bcmPlaene",
+      status: "verfuegbar", modul: "bcmPlaene",
       kurz: "Notfallmaßnahmen in Geschäftsfortführungspläne und Wiederanlaufpläne überführen und freigeben.",
       eingabe: "Freigegebene Strategien", ergebnis: "Freigegebene GFPs und WAPs"
     },
@@ -413,6 +413,102 @@ GS.bcm = {
         text: "SPoK: Für Sonderteile kann nur ein Mitarbeiter das 5-Achs-Zentrum programmieren; Häufigkeit mittel, Schaden hoch.",
         loesung: "reduktion", begruendung: "Wissen verteilen: einen zweiten Mitarbeiter qualifizieren, Programme dokumentieren." }
     ]
+  },
+
+  /* Station 7 – BC-Strategien (Kap. 10). Bewertung: geeignet nur, wenn RTA ≤ RTO, RPA ≤ RPO, Notbetriebsniveau erreicht und kein gemeinsames Restrisiko */
+  strategien: {
+    kandidaten: [
+      { id: "K1", luecken: ["V1", "V2"], risiko: "BR1", titel: "Zweiter Virtualisierungshost im Fertigungsgebäude",
+        text: "Eigener Brandabschnitt, Replikation des ERP-Systems alle 15 Minuten, Umschaltung manuell.",
+        rto: 18, rta: 2, rpo: 4, rpa: 0.25, loesung: "geeignet",
+        begruendung: "RTA 2 Std. ≤ 18 Std., Datenverlust 15 Minuten ≤ 4 Std.; räumlich getrennt – schließt beide Lücken beim ERP-System." },
+      { id: "K2", luecken: ["V1"], risiko: "BR1", titel: "Zweiter Host im selben Rack des Serverraums",
+        text: "Günstiger als K1, gleiche Replikation und RTA – aber derselbe Raum, dieselbe Stromversorgung.",
+        rto: 18, rta: 2, rpo: 4, rpa: 0.25, gemeinsam: true, loesung: "restrisiko",
+        begruendung: "Brand, Wasser oder Stromausfall im Serverraum treffen Original und Ersatz zugleich – ein gemeinsames Restrisiko, das die Strategie entwertet." },
+      { id: "K3", luecken: ["V2"], risiko: "BR1", titel: "Zusätzliche Datensicherung zur Mittagszeit",
+        text: "Zwei Sicherungen am Tag statt einer.",
+        rpo: 4, rpa: 12, loesung: "verfehlt",
+        begruendung: "Der mögliche Datenverlust sinkt nur auf 12 Std. – die RPO von 4 Std. wird nicht erreicht." },
+      { id: "K4", luecken: ["V3"], titel: "Ersatzspindel auf Lager",
+        text: "Eine Ersatzspindel wird vorgehalten; Einbau und Kalibrierung durch den Servicetechniker in 12 Std.",
+        rto: 18, rta: 12, loesung: "geeignet",
+        begruendung: "RTA 12 Std. ≤ RTO 18 Std. für den häufigsten Maschinenausfall." },
+      { id: "K5", luecken: ["V3"], risiko: "BR2", titel: "Lohnfertigung bei einem Partnerbetrieb",
+        text: "Rahmenvertrag: Anlauf binnen 16 Std., Kapazität 30 % der normalen Ausbringung. Notbetriebsniveau GP4: 60 %.",
+        rto: 18, rta: 16, kapazitaet: 30, niveau: 60, loesung: "niveau",
+        begruendung: "Die RTO wird erreicht, das Notbetriebsniveau nicht – die Strategie muss ergänzt werden." },
+      { id: "K6", luecken: ["V3"], risiko: "BR2", titel: "Lohnfertigung bei zwei Partnerbetrieben in anderen Regionen",
+        text: "Rahmenverträge mit zwei Betrieben außerhalb des Hochwassergebiets: Anlauf binnen 16 Std., zusammen 65 % der Ausbringung.",
+        rto: 18, rta: 16, kapazitaet: 65, niveau: 60, loesung: "geeignet",
+        begruendung: "RTO und Notbetriebsniveau werden erreicht; die Standorte sind nicht denselben regionalen Bedrohungen ausgesetzt." },
+      { id: "K7", luecken: ["V5"], risiko: "BR4", titel: "BC-Fähigkeit des Lohndienstleisters vertraglich zusichern, Notfallabschlag vorbereiten",
+        text: "Der Dienstleister sichert eine RTA von 72 Std. zu und weist sein BCM jährlich nach; zusätzlich kann die eigene Buchhaltung Abschläge anweisen.",
+        rto: 162, rta: 72, loesung: "geeignet",
+        begruendung: "RTA 72 Std. ≤ RTO 162 Std.; die vertragliche Bindung verursacht Kosten und Überwachungsaufwand, schließt aber die Lücke." }
+    ],
+    bausteine: [
+      { id: "B1", titel: "Brandmeldeanlage der Fertigungshalle auf den Lagerbereich erweitern", loesung: "vorsorge",
+        begruendung: "Senkt die Eintrittshäufigkeit eines Ausfalls – Vorsorgemaßnahme." },
+      { id: "B2", titel: "Netzersatzanlage für Serverraum und Prüfstände", loesung: "vorsorge",
+        begruendung: "Der Standard nennt die Netzersatzanlage als Beispiel für Vorsorgemaßnahmen zusätzlich zum Brandschutz." },
+      { id: "B3", titel: "Rahmenverträge mit zwei Partnerbetrieben für Lohnfertigung", loesung: "loesung",
+        begruendung: "Ermöglicht einen Notbetrieb trotz Ressourcenausfall – BC-Lösung." },
+      { id: "B4", titel: "Zweiter Virtualisierungshost mit Replikation", loesung: "loesung",
+        begruendung: "Ersatzressource für den Notbetrieb – BC-Lösung." },
+      { id: "B5", titel: "Ablauf: Fertigungsaufträge und Zeichnungen an den Partnerbetrieb übergeben, Prüfprotokolle zurückholen", loesung: "notfall",
+        begruendung: "Beschreibt, wie im Notfall mit der BC-Lösung gearbeitet wird – Notfallmaßnahme, dokumentiert im Geschäftsfortführungsplan." },
+      { id: "B6", titel: "Ablauf: ERP-System auf den zweiten Host umschalten und Datenstand prüfen", loesung: "notfall",
+        begruendung: "Notfallmaßnahme für den Wiederanlauf der Ressource, dokumentiert im Wiederanlaufplan." }
+    ],
+    auswahl: [
+      "Ressource ERP-System: K1 zweiter Host im Fertigungsgebäude mit Replikation",
+      "Ressource CNC-Bearbeitungszentren: K4 Ersatzspindel für Einzelausfälle und K6 Lohnfertigung bei zwei Partnerbetrieben für Großschäden",
+      "Ressource Lohndienstleister: K7 vertragliche BC-Fähigkeit mit Nachweis und Notfallabschlag",
+      "Ressource Schichtpersonal: zweiten 5-Achs-Programmierer qualifizieren (aus BR6)",
+      "Vorsorge: Erweiterung der Brandmeldeanlage, Netzersatzanlage",
+      "Restrisiko Totalverlust des Standorts: von der Geschäftsführung getragen, Bewältigung als Krise"
+    ]
+  },
+
+  /* Station 8 – Geschäftsfortführungs- und Wiederanlaufpläne (Kap. 11, 12) */
+  plaene: {
+    zuordnung: [
+      { id: "P1", titel: "Versandpapiere aus der Notfallvorlage erstellen und Lieferungen an den Hauptkunden priorisieren", loesung: "gfp",
+        begruendung: "Fortführung des Geschäftsprozesses GP4 im Notbetrieb – Geschäftsfortführungsplan." },
+      { id: "P2", titel: "ERP-System auf den zweiten Host umschalten, Datenstand und Schnittstellen prüfen", loesung: "wap",
+        begruendung: "Wiederanlauf einer Ressource auf Notbetriebsniveau – Wiederanlaufplan." },
+      { id: "P3", titel: "Nach Totalschaden ein neues Bearbeitungszentrum der aktuellen Generation beschaffen und einrichten", loesung: "wiederherstellung",
+        begruendung: "Rückkehr zum Normalbetrieb, auch in verbessertem Zustand – Wiederherstellung; im Standard nicht zwingend vorab zu planen." },
+      { id: "P4", titel: "Abschlagszahlung in Höhe des Vormonats aus der eigenen Buchhaltung anweisen", loesung: "gfp",
+        begruendung: "Notfallmaßnahme der Personalabteilung für GP2." },
+      { id: "P5", titel: "Ersatzspindel einbauen und Maschine kalibrieren", loesung: "wap",
+        begruendung: "Wiederanlauf der Ressource CNC-Bearbeitungszentrum." },
+      { id: "P6", titel: "ERP-System zurück auf den reparierten Host migrieren und Notbetriebsdaten nacherfassen", loesung: "wiederherstellung",
+        begruendung: "Erreicht wieder das Normalbetriebsniveau – Wiederherstellung." },
+      { id: "P7", titel: "Fertigungsaufträge mit Zeichnungen an die Partnerbetriebe übergeben", loesung: "gfp",
+        begruendung: "Arbeitsweise der Organisationseinheit mit der BC-Lösung – Geschäftsfortführungsplan Fertigung." }
+    ],
+    inhalte: [
+      { id: "I1", titel: "Geltungsbereich und Zielstellung des Plans", loesung: "ja", begruendung: "Pflichtaspekt der GFP-Vorlage." },
+      { id: "I2", titel: "Zeitkritische Geschäftsprozesse der Organisationseinheit mit MTPD und RTO", loesung: "ja", begruendung: "Gibt dem Stab Überblick und Reihenfolge." },
+      { id: "I3", titel: "Abhängigkeiten zwischen zeitkritischen Geschäftsprozessen", loesung: "ja", begruendung: "Zeigt, welche Prozesse ein vor-, nachgelagerter oder paralleler Ausfall trifft." },
+      { id: "I4", titel: "Zeitkritische Ressourcen mit RTO, RTA, RPO und RPA", loesung: "ja", begruendung: "Pflichtinhalt, gegliedert nach möglichem Ressourcenausfall." },
+      { id: "I5", titel: "Notfallmaßnahmen je möglichem Ressourcenausfall", loesung: "ja", begruendung: "Kern des Plans: wie der Prozess innerhalb der RTO auf Notbetriebsniveau fortgeführt wird." },
+      { id: "I6", titel: "Interne und externe Kontakte mit im Notfall erreichbaren Telefonnummern", loesung: "ja", begruendung: "Macht unabhängig von möglicherweise ausgefallenen digitalen Telefonbüchern." },
+      { id: "I7", titel: "Vollständige Kopie aller Arbeitsanweisungen des Normalbetriebs", loesung: "nein",
+        begruendung: "Vorhandene Dokumente werden referenziert – mit Abschnitt und Ablageort, der auch im Notfall zugänglich ist." },
+      { id: "I8", titel: "Technische Schritte zur Umschaltung des ERP-Systems", loesung: "nein",
+        begruendung: "Gehört in den Wiederanlaufplan der Ressource; der GFP beschreibt die Arbeit mit der bereitgestellten Ressource." }
+    ],
+    landkarte: [
+      { art: "GFP", name: "Fertigung und Versand", bezug: "GP4 und die Versandpapiere aus GP1", freigabe: "Werksleitung" },
+      { art: "GFP", name: "Auftragsabwicklung", bezug: "GP1", freigabe: "Leitung Vertrieb" },
+      { art: "GFP", name: "Personalabrechnung", bezug: "GP2", freigabe: "Leitung Personal" },
+      { art: "WAP", name: "ERP-System", bezug: "Q1, Strategie K1", freigabe: "IT-Leitung" },
+      { art: "WAP", name: "CNC-Bearbeitungszentren", bezug: "Q2, Strategien K4 und K6", freigabe: "Werksleitung" },
+      { art: "WAP", name: "Lohnabrechnung über Dienstleister", bezug: "Q4, Strategie K7", freigabe: "Leitung Einkauf" }
+    ]
   }
 };
 
@@ -681,6 +777,93 @@ GS.inhalte.bcmRisiko = {
       optionen: ["Alle IT-Systeme", "Die zeitkritischen Ressourcen aus der BIA", "Nur die Gebäude", "Die nicht zeitkritischen Prozesse"],
       richtig: 1,
       erklaerung: "Die Risiken der Prozesse werden aus denen der zeitkritischen Ressourcen abgeleitet."
+    }
+  ]
+};
+
+GS.inhalte.bcmStrategien = {
+  ziel:
+    "Mit BC-Strategien legt die Institutionsleitung fest, wie die zeitkritischen Ressourcen abgesichert werden: Vorsorgemaßnahmen senken die Eintrittshäufigkeit, BC-Lösungen ermöglichen einen Notbetrieb, " +
+    "Notfallmaßnahmen beschreiben die Arbeit damit. Grundlage sind die Lücken aus dem Soll-Ist-Vergleich und die Risiken aus der BCM-Risikoanalyse.",
+  vorgehen: [
+    { titel: "Strategien identifizieren", text: "Je Ressourcenkategorie mögliche Strategien sammeln (meist die BC-Beauftragte); sie sollen mindestens den abzusichernden Zeitraum abdecken." },
+    { titel: "Strategien bewerten", text: "Erreichbare RTA und RPA im Vergleich zu RTO und RPO, erreichbares Notbetriebsniveau, Restrisiken (etwa gemeinsame regionale Bedrohungen), finanzieller Aufwand." },
+    { titel: "Auswahl durch die Leitung", text: "Je Ressourcenkategorie eine oder mehrere Strategien, kombiniert oder eigene; die dokumentierte Entscheidung ist der Auftrag zur Umsetzungsplanung." },
+    { titel: "Umsetzen", text: "Vorsorgemaßnahmen und BC-Lösungen realisieren, Notfallmaßnahmen in GFP und WAP beschreiben." }
+  ],
+  praxistipps: [
+    "Eine Strategie besteht selten aus einer Maßnahme: Ausweichfertigung braucht Verträge, Datenübergabe und Qualitätsprüfung.",
+    "Bei Ausweichlösungen prüfen, ob sie denselben Bedrohungen ausgesetzt sind wie das Original – Hochwasser, Stromnetz, Zulieferer.",
+    "Laufende Kosten und Überwachungsaufwand gehören in die Bewertung, etwa für die vertragliche BC-Fähigkeit eines Dienstleisters."
+  ],
+  quiz: [
+    {
+      frage: "Wann ist eine BC-Strategie für eine Ressource wirksam?",
+      optionen: ["Wenn sie günstig ist", "Wenn RTA ≤ RTO und RPA ≤ RPO gelten und das Notbetriebsniveau erreicht wird", "Wenn sie die Eintrittshäufigkeit senkt", "Wenn der Dienstleister zustimmt"],
+      richtig: 1,
+      erklaerung: "Kap. 10.2 nennt zusätzlich Restrisiken und finanzielle Aufwände als Kriterien."
+    },
+    {
+      frage: "Wer wählt die BC-Strategien aus?",
+      optionen: ["Die BC-Beauftragte", "Die IT-Leitung", "Die Institutionsleitung", "Der Stab"],
+      richtig: 2,
+      erklaerung: "Kap. 10.3: Die dokumentierte Entscheidung ist der Auftrag an die BC-Beauftragte für die Umsetzungsplanung."
+    },
+    {
+      frage: "Ein Ausweichrechenzentrum liegt im selben Hochwassergebiet. Welches Bewertungskriterium ist betroffen?",
+      optionen: ["Notbetriebsniveau", "Restrisiko", "RPO", "Finanzieller Aufwand"],
+      richtig: 1,
+      erklaerung: "Gemeinsame regionale Bedrohungen sind ein Restrisiko der Strategie."
+    },
+    {
+      frage: "Wozu dienen Vorsorgemaßnahmen?",
+      optionen: ["Sie beschreiben den Notbetrieb", "Sie senken die Eintrittshäufigkeit eines Ausfalls", "Sie ersetzen die BIA", "Sie regeln die Alarmierung"],
+      richtig: 1,
+      erklaerung: "BC-Lösungen ermöglichen den Notbetrieb, Notfallmaßnahmen beschreiben die Arbeit damit."
+    }
+  ]
+};
+
+GS.inhalte.bcmPlaene = {
+  ziel:
+    "Geschäftsfortführungspläne (GFP) beschreiben auf Prozessebene, wie die Organisationseinheiten im Notfall mit den Notfallmaßnahmen weiterarbeiten. Wiederanlaufpläne (WAP) beschreiben, " +
+    "wie ausgefallene Ressourcen innerhalb der RTO auf Notbetriebsniveau gebracht werden. Die Wiederherstellung führt zurück in den Normalbetrieb.",
+  vorgehen: [
+    { titel: "GFP vorbereiten", text: "Aufteilung festlegen (etwa je Organisationseinheit), einheitliche Vorlage erstellen, mit BIA-Ergebnissen vorausfüllen, Erstellung planen." },
+    { titel: "GFP erstellen", text: "Übergreifende Maßnahmen (Aktivierung, Rechte und Pflichten, Meldewege) und Notfallmaßnahmen je möglichem Ressourcenausfall – für alle zeitkritischen Prozesse." },
+    { titel: "WAP erstellen", text: "Je zeitkritischer Ressource: wie die BC-Lösung in Betrieb genommen und der Wiederanlauf innerhalb der RTO erreicht wird." },
+    { titel: "Qualitätssichern und freigeben", text: "Vollständigkeit, Plausibilität, Aktualität prüfen; Freigabe etwa durch die Leitungen der Organisationseinheiten. Wirksamkeit zeigt sich erst in Übungen." },
+    { titel: "Wiederherstellung vorbedenken", text: "Nicht zwingend vorab zu planen; hilfreiche Vorüberlegungen erleichtern die Rückkehr zum Normalbetrieb." }
+  ],
+  praxistipps: [
+    "Die Organisationseinheiten schreiben ihre GFP selbst – die BC-Beauftragte liefert Vorlage, vorausgefüllte BIA-Daten und Qualitätssicherung.",
+    "Pläne müssen auch ohne IT erreichbar sein: ausgedruckt im Stabsraum oder auf einem gesicherten Notfall-Laptop.",
+    "Nach Erstellung der Pläne der Leitung ein aktualisiertes Bild der Risikosituation geben."
+  ],
+  quiz: [
+    {
+      frage: "Was unterscheidet Wiederanlauf und Wiederherstellung?",
+      optionen: ["Nichts", "Wiederanlauf erreicht das Notbetriebsniveau, Wiederherstellung das Normalbetriebsniveau", "Wiederherstellung ist schneller", "Wiederanlauf betrifft nur Gebäude"],
+      richtig: 1,
+      erklaerung: "Kap. 12 unterscheidet die Begriffe konsequent."
+    },
+    {
+      frage: "Für welche Geschäftsprozesse muss ein Geschäftsfortführungsplan dokumentiert werden?",
+      optionen: ["Für alle Prozesse", "Für alle zeitkritischen Geschäftsprozesse", "Nur für IT-Prozesse", "Nur für Prozesse mit hohem Risiko"],
+      richtig: 1,
+      erklaerung: "Kap. 11 – im Aufbau- und Standard-BCMS auch dann, wenn das Ausfallrisiko gering ist."
+    },
+    {
+      frage: "Was zeigt die Qualitätssicherung der Pläne nicht?",
+      optionen: ["Ob Vorgaben eingehalten sind", "Ob die Pläne aktuell sind", "Ob die Notfallmaßnahmen tatsächlich wirksam sind", "Ob Kontakte vollständig sind"],
+      richtig: 2,
+      erklaerung: "Die Wirksamkeit lässt sich erst durch Übungen und Tests feststellen (Kap. 11.3, 13)."
+    },
+    {
+      frage: "Wohin gehören die technischen Schritte zum Umschalten eines IT-Systems?",
+      optionen: ["In die Leitlinie BCMS", "In den Geschäftsfortführungsplan", "In den Wiederanlaufplan der Ressource", "In die BIA"],
+      richtig: 2,
+      erklaerung: "Der GFP beschreibt die Arbeit der Organisationseinheit mit der bereitgestellten Ressource."
     }
   ]
 };

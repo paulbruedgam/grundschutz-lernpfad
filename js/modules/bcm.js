@@ -304,4 +304,99 @@ GS.module = GS.module || {};
       ], tab);
     }
   };
+
+  /* ---------- Station 7: BC-Strategien ---------- */
+  var ST = B.strategien, M7 = "bcmStrategien";
+  function zeit(h) { return h < 1 ? Math.round(h * 60) + " Min." : String(h).replace(".", ",") + " Std."; }
+  function kandMeta(x) {
+    var t = [];
+    if (x.rto !== undefined) t.push("RTO " + zeit(x.rto) + " · RTA " + zeit(x.rta));
+    if (x.rpo !== undefined) t.push("RPO " + zeit(x.rpo) + " · RPA " + zeit(x.rpa));
+    if (x.kapazitaet !== undefined) t.push("Kapazität " + x.kapazitaet + " % · Notbetriebsniveau " + x.niveau + " %");
+    return "Schließt Lücke " + x.luecken.join(", ") + (x.risiko ? " · Risiko " + x.risiko : "") + " · " + t.join(" · ");
+  }
+  GS.module[M7] = {
+    teilziele: ["bewertung", "bausteine", "quiz"],
+    render: function (root, tab) {
+      ui.station(root, M7, [
+        { id: "grundlagen", titel: "Grundlagen", render: function (el) {
+          ui.grundlagen(el, GS.inhalte[M7], '<section class="card hinweis"><h3>Offene Lücken aus Station 5</h3>' + ui.liste(B.sollist.filter(function (v) { return v.loesung !== "ok"; }).map(function (v) {
+            return v.id + " " + v.titel + ": " + v.begruendung;
+          })) + "</section>", { tab: "bewertung", text: "Weiter zur Übung" });
+        } },
+        { id: "bewertung", titel: "Übung 1: Bewertung", prog: "bewertung", render: function (el) {
+          ui.einordnen(el, {
+            key: "strategien.bewertung", modul: M7, teilziel: "bewertung",
+            intro: "<h3>Übung 1: Taugt die Strategie?</h3><p>Die BC-Beauftragte bewertet Strategievorschläge für die Lücken nach den Kriterien aus Kap. 10.2.</p>",
+            optionen: [{ k: "geeignet", label: "geeignet" }, { k: "verfehlt", label: "verfehlt RTO oder RPO" }, { k: "niveau", label: "verfehlt Notbetriebsniveau" }, { k: "restrisiko", label: "gemeinsames Restrisiko" }],
+            items: ST.kandidaten.map(function (x) { return { id: x.id, kennung: x.id, titel: x.titel, meta: kandMeta(x), text: x.text, loesung: x.loesung, begruendung: x.begruendung }; })
+          });
+        } },
+        { id: "bausteine", titel: "Übung 2: Bausteine", prog: "bausteine", render: function (el) {
+          ui.einordnen(el, {
+            key: "strategien.bausteine", modul: M7, teilziel: "bausteine",
+            intro: "<h3>Übung 2: Woraus besteht die Strategie?</h3><p>Ordne die Bestandteile zu.</p>",
+            optionen: [{ k: "vorsorge", label: "Vorsorgemaßnahme" }, { k: "loesung", label: "BC-Lösung" }, { k: "notfall", label: "Notfallmaßnahme" }],
+            items: items(ST.bausteine)
+          });
+        } },
+        { id: "ergebnis", titel: "Ergebnis", render: function (el) {
+          var html = '<section class="card"><h3>Von der Geschäftsführung ausgewählte BC-Strategien</h3>' + ui.liste(ST.auswahl) + "</section>";
+          html += '<section class="card"><h3>Lücken nach Umsetzung</h3></section><div class="table-wrap"><table class="table"><thead><tr><th>Lücke</th><th>Soll</th><th>Ist bisher</th><th>Ist mit Strategie</th></tr></thead><tbody>';
+          B.sollist.filter(function (v) { return v.loesung !== "ok"; }).forEach(function (v) {
+            var k = ST.kandidaten.filter(function (x) { return x.loesung === "geeignet" && x.luecken.indexOf(v.id) >= 0; })[0];
+            var neu = k ? (v.art === "rpo" ? k.rpa : k.rta) : null;
+            html += '<tr><td><span class="id">' + v.id + "</span> " + ui.esc(v.titel) + "</td><td>" + zeit(v.soll) + "</td><td>" + (v.ist === null ? "unbekannt" : zeit(v.ist)) +
+              "</td><td>" + (k ? zeit(neu) + " (" + k.id + ")" : "–") + "</td></tr>";
+          });
+          html += "</tbody></table></div>" + '<div class="callout ok">Die dokumentierte Auswahl ist der Auftrag an die BC-Beauftragte, die Umsetzung zu planen. Die Notfallmaßnahmen gehen in GFP und WAP ein (Station 8).</div>';
+          el.innerHTML = html;
+        } },
+        { id: "quiz", titel: "Quiz", render: ui.quizTab(M7), prog: "quiz" }
+      ], tab);
+    }
+  };
+
+  /* ---------- Station 8: Geschäftsfortführungs- und Wiederanlaufpläne ---------- */
+  var PL = B.plaene, M8 = "bcmPlaene";
+  GS.module[M8] = {
+    teilziele: ["zuordnung", "inhalte", "quiz"],
+    render: function (root, tab) {
+      ui.station(root, M8, [
+        { id: "grundlagen", titel: "Grundlagen", render: function (el) {
+          ui.grundlagen(el, GS.inhalte[M8], '<section class="card"><h3>Drei Plantypen</h3>' + ui.liste([
+            "Geschäftsfortführungsplan (GFP): Prozessebene – wie arbeitet die Organisationseinheit im Notbetrieb weiter?",
+            "Wiederanlaufplan (WAP): Ressourcenebene – wie wird die Ressource innerhalb der RTO auf Notbetriebsniveau gebracht?",
+            "Wiederherstellung: zurück zum Normalbetrieb, gegebenenfalls in verbessertem Zustand; vorab nicht zwingend zu planen."
+          ]) + "</section>", { tab: "zuordnung", text: "Weiter zur Übung" });
+        } },
+        { id: "zuordnung", titel: "Übung 1: Plantyp", prog: "zuordnung", render: function (el) {
+          ui.einordnen(el, {
+            key: "plaene.zuordnung", modul: M8, teilziel: "zuordnung",
+            intro: "<h3>Übung 1: In welchen Plan gehört die Maßnahme?</h3>",
+            optionen: [{ k: "gfp", label: "Geschäftsfortführungsplan" }, { k: "wap", label: "Wiederanlaufplan" }, { k: "wiederherstellung", label: "Wiederherstellung" }],
+            items: items(PL.zuordnung)
+          });
+        } },
+        { id: "inhalte", titel: "Übung 2: Inhalt eines GFP", prog: "inhalte", render: function (el) {
+          ui.einordnen(el, {
+            key: "plaene.inhalte", modul: M8, teilziel: "inhalte",
+            intro: "<h3>Übung 2: Gehört das in den GFP „Fertigung und Versand“?</h3><p>Die BC-Beauftragte prüft den Entwurf gegen die Vorlage nach Kap. 11.1.2.</p>",
+            optionen: [{ k: "ja", label: "gehört hinein" }, { k: "nein", label: "gehört nicht hinein" }],
+            items: items(PL.inhalte)
+          });
+        } },
+        { id: "ergebnis", titel: "Ergebnis", render: function (el) {
+          var html = '<section class="card"><h3>Planlandkarte von Brandtwerk</h3></section><div class="table-wrap"><table class="table"><thead><tr><th>Plan</th><th>Gegenstand</th><th>Bezug</th><th>Freigabe</th></tr></thead><tbody>';
+          PL.landkarte.forEach(function (x) {
+            html += "<tr><td>" + x.art + "</td><td>" + ui.esc(x.name) + "</td><td>" + ui.esc(x.bezug) + "</td><td>" + ui.esc(x.freigabe) + "</td></tr>";
+          });
+          html += "</tbody></table></div>" +
+            '<div class="callout ok">Die BC-Beauftragte sichert alle Pläne formal (Vollständigkeit, Plausibilität, Aktualität), legt sie zentral und auch ohne IT erreichbar ab und informiert die Geschäftsführung. Ob die Maßnahmen wirken, zeigen erst die Übungen (Station 9).</div>';
+          el.innerHTML = html;
+        } },
+        { id: "quiz", titel: "Quiz", render: ui.quizTab(M8), prog: "quiz" }
+      ], tab);
+    }
+  };
 })();

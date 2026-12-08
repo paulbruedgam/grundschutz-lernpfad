@@ -2,6 +2,13 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.5.0] – 2026-12-08
+
+### Hinzugefügt
+- BCM Station 7 „BC-Strategien und -Lösungen“ (BSI-Standard 200-4, Kap. 10): Bewertung von sieben Strategievorschlägen für die Lücken aus dem Soll-Ist-Vergleich (RTA/RPA, Notbetriebsniveau, gemeinsames Restrisiko), Zuordnung von Vorsorgemaßnahmen, BC-Lösungen und Notfallmaßnahmen; Ergebnis mit Auswahl der Geschäftsführung und Lücken nach Umsetzung; Quiz.
+- BCM Station 8 „Geschäftsfortführungs- und Wiederanlaufpläne“ (Kap. 11, 12): Zuordnung von Maßnahmen zu GFP, WAP oder Wiederherstellung, Prüfung der Inhalte eines GFP; Planlandkarte mit Freigaben; Quiz.
+- Datenprüfung: Bewertung der Strategien aus RTA/RPA, Kapazität und gemeinsamem Restrisiko abgeleitet; jede Lücke hat eine geeignete Strategie; jeder zeitkritische Prozess hat einen GFP.
+
 ## [1.4.0] – 2026-12-08
 
 ### Hinzugefügt
