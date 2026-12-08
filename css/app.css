@@ -585,6 +585,19 @@ label.btn.datei:focus-within { outline: 3px solid var(--primary); outline-offset
 .anim .a-knoten.rp.s-hoch > rect, .anim .a-knoten.rp.s-pfad > rect { fill: #fbe3da; stroke: #c0502a; stroke-width: 1.6; }
 .anim .a-knoten.rp.s-geteilt > rect { fill: #fdf0d2; stroke: #9a6200; stroke-width: 2; }
 .anim .a-knoten.rp.a-hervor > rect { stroke-width: 3; }
+.anim .a-feldrahmen { fill: #f6f8fa; stroke: #c4ccd6; stroke-width: 1; }
+.anim .a-stpfad line { stroke: var(--primary); stroke-width: 2.4; }
+.anim .a-stpfad circle { fill: var(--primary); }
+.anim .a-stpfad text { font-size: 12px; font-weight: 700; fill: #fff; }
+.anim .a-stpfad.a-hervor line { stroke-width: 3.5; }
+.anim .a-pfeilspitze.st { fill: var(--primary); }
+/* BCMS-Stufen je Station */
+details.stufen-info { margin-top: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 12px; }
+details.stufen-info summary { cursor: pointer; font-size: .9rem; }
+details.stufen-info table { margin-top: 8px; }
+.stufen-info td.st { text-align: center; white-space: nowrap; width: 4.5em; }
+.stufen-info .ja { color: #1d6b38; font-weight: 700; }
+.stufen-info .nein { color: #5d6877; }
 .anim-text { min-height: 4.8em; padding: 8px 12px; border-left: 4px solid var(--primary); background: var(--primary-soft); border-radius: 0 var(--radius) var(--radius) 0; }
 .anim-text p { margin: 4px 0 0; }
 .anim-steuerung { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }

@@ -2,6 +2,18 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.17.0] – 2026-12-08
+
+### Hinzugefügt
+- BCM, Station 1 (Grundlagen): BCMS-Stufen in zwei Dimensionen (Methodik vollständig oder vereinfacht, Umfang eingeschränkt oder alle Geschäftsprozesse) mit Vor- und Nachteilen; Animation „Die BCMS-Stufen und die Wege zum Standard-BCMS“ mit den Übergängen a, b und c; Übersicht, welche Prozessschritte in welcher Stufe gelten (nach Abbildung 11 von BSI-Standard 200-4).
+- Alle BCM-Stationen: Angabe „Gilt für“ im Kopf, aufklappbar mit der Geltung je Teilschritt für Reaktiv-, Aufbau- und Standard-BCMS und dem, was das Reaktiv-BCMS stattdessen tut (z. B. keine BCM-Risikoanalyse und keine BC-Strategien, einfache Geschäftsfortführungsplanung, einfache Übungsarten, Weiterentwicklung in die nächste Stufe).
+- BCM, Station 1, Übung 1: Hilfsmittel mit Stufen, Vor- und Nachteilen und den Auswahlkriterien aus Kap. 2.6.1.
+- Quizfragen zu den zwei Dimensionen (Station 1) und zur Geltung der BCM-Risikoanalyse (Station 6); Glossarbegriff „BCMS-Stufe“.
+- Datenprüfung: jede BCM-Station hat eine gültige Stufenangabe; Stationen, die im Reaktiv-BCMS entfallen, nennen die Alternative.
+
+### Geändert
+- Übung 1, Fall I2 (kommunaler Versorger): ausdrücklich ohne gesetzliche oder regulatorische BCM-Vorgaben, damit die Lösung eindeutig ist. Fall I4 (Brandtwerk): Begründung zwischen vertraglicher Forderung und Ressourcen geschärft, Alternative Aufbau-BCMS benannt.
+
 ## [1.16.0] – 2026-12-08
 
 ### Hinzugefügt

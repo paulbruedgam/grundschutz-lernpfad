@@ -537,6 +537,20 @@ for (const id of Object.keys(GS.animationen)) {
   }
 }
 
+/* BCMS-Stufen: jede BCM-Station hat eine Geltungsangabe mit gültigen Codes (Abbildung 11 von BSI-Standard 200-4) */
+for (const st of GS.bcm.stationen) {
+  if (!st.stufen || !st.stufen.length) fehler.push(`BCM-Station ${st.id}: Angabe zu den BCMS-Stufen fehlt`);
+  for (const t of st.stufen || []) {
+    if (!/^(RAS|AS|RA|R)$/.test(t.gilt)) fehler.push(`BCM-Station ${st.id}: ungültige Stufenangabe ${t.gilt} bei „${t.teil}“`);
+    if (t.gilt === "AS" && /risiko|strategien/.test(st.id) && !t.reaktiv) fehler.push(`BCM-Station ${st.id}: Hinweis, was das Reaktiv-BCMS stattdessen tut, fehlt`);
+  }
+}
+{
+  const S = GS.bcm.stufen;
+  if (S.dimensionen.map((d) => d.stufe).join("") !== "RAS" || S.vergleich.length !== 3) fehler.push("BCMS-Stufen: Dimensionen oder Vergleich unvollständig");
+  if (!S.pfade.every((p) => S.namen[p.von] && S.namen[p.nach])) fehler.push("BCMS-Stufen: Übergang mit unbekannter Stufe");
+}
+
 if (fehler.length) {
   console.error("Datenprüfung fehlgeschlagen:\n- " + fehler.join("\n- "));
   process.exit(1);
