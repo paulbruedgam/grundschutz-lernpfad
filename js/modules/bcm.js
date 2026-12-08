@@ -188,7 +188,7 @@ GS.module = GS.module || {};
             "Schadenskategorien: " + D.kategorien.map(function (k, i) { return (i + 1) + " " + k; }).join(", ") + ".",
             "Untragbarkeitsniveau: ab Kategorie " + D.untragbar + " (" + D.kategorien[D.untragbar - 1] + "). Die MTPD ist der erste Zeithorizont, in dem es erreicht wird (Festlegung im Fallbeispiel).",
             "BAO-Reaktionszeit aus Station 3: " + rz + " Stunden einschließlich Puffer."
-          ]) + "</section>", { tab: "kritikalitaet", text: "Weiter zur Übung" });
+          ]) + "</section>" + ui.animation("bia"), { tab: "kritikalitaet", text: "Weiter zur Übung" });
         } },
         { id: "kritikalitaet", titel: "Übung 1: Zeitkritikalität", prog: "kritikalitaet", render: function (el) {
           ui.einordnen(el, {
