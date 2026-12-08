@@ -2,6 +2,17 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.6.2] – 2026-12-08
+
+### Behoben
+- Risikomatrix (BSI-Standard 200-3): gleich breite Spalten in allen Ansichten; die Achsenbeschriftung verzerrte bisher die Spaltenbreiten. In den Grundlagen steht die Matrix in einer eigenen Karte, im Risikoregister passen sich die beiden Matrizen der Breite an.
+- Übung „Risikoeinstufung“: Die Kategorien der Eintrittshäufigkeit und der Schadenshöhe (mit den Euro-Grenzen des Fallbeispiels) stehen jetzt direkt in der Übung.
+- Abhängigkeitsmatrix der Strukturanalyse: gleich breite Spalten.
+
+### Hinzugefügt
+- Alle Übungen zeigen die zur Lösung nötigen Hilfsmittel als aufklappbaren, standardmäßig geöffneten Block: Kategorien, Definitionen, Kriterien und Regeln aus den Standards bzw. Festlegungen des Fallbeispiels (u. a. Vertraulichkeitsstufen, Umsetzungsstatus, Gruppenbildung, Maximum-/Kumulations-/Verteilungseffekt mit Schutzbedarfskategorien, Optionen der Risikobehandlung, R1–R3, Kronjuwelen, Auslöser der Risikobetrachtung, Hierarchie der Zielobjektkategorien, Pflichtaspekte von Managementbewertung, Leitlinie BCMS und Geschäftsfortführungsplan, BIA-Regeln, Übungsarten).
+- BCM-Risikoanalyse: Bei jeder Gefährdung werden die hauptsächlich betroffenen Grundwerte angezeigt.
+
 ## [1.6.1] – 2026-12-08
 
 ### Geändert

@@ -174,7 +174,9 @@ GS.module.schutzbedarf = (function () {
     var html = '<section class="card"><h3>Übung 2: Schutzbedarf der IT-Systeme</h3>' +
       "<p>Der Vorschlag nach dem <strong>Maximumprinzip</strong> wird aus der Musterlösung von Übung 1 berechnet. " +
       "Prüfe für jedes System, ob ein <strong>Kumulations-</strong> oder <strong>Verteilungseffekt</strong> vorliegt, und lege den endgültigen Schutzbedarf fest. " +
-      "Für den Host S1 wird der Vorschlag aus deinen Eingaben für die virtuellen Server berechnet.</p></section>";
+      "Für den Host S1 wird der Vorschlag aus deinen Eingaben für die virtuellen Server berechnet.</p>" +
+      ui.hilfsmittel(GS.inhalte.schutzbedarf.effekte.map(function (e) { return e.titel + ": " + e.text; }), "Hilfsmittel: Maximumprinzip, Kumulations- und Verteilungseffekt") + "</section>" +
+      kategorienTabelle(false);
 
     html += '<div class="grid-2 sys-grid">';
     sb().systeme.forEach(function (x) {

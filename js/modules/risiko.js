@@ -15,11 +15,27 @@ GS.module.risiko = (function () {
     return '<span class="rk rk-' + k + '">' + MX().kategorien[k] + "</span>";
   }
 
+  /* Kategorien von Eintrittshäufigkeit und Schadenshöhe; mitMatrix: zusätzlich die Risikomatrix */
+  function kategorien() {
+    var inh = GS.inhalte[M], mx = MX();
+    var html = '<div class="grid-2 kategorien"><div><h4>Eintrittshäufigkeit</h4><div class="table-wrap"><table class="table"><tbody>';
+    inh.haeufigkeit.forEach(function (x) { html += '<tr><th scope="row">' + mx.namen[x.k] + "</th><td>" + ui.esc(x.text) + "</td></tr>"; });
+    html += '</tbody></table></div></div><div><h4>Schadenshöhe</h4><div class="table-wrap"><table class="table"><tbody>';
+    inh.schaden.forEach(function (x) { html += '<tr><th scope="row">' + mx.namen[x.k] + "</th><td>" + ui.esc(x.text) + (x.fall ? '<br><span class="muted small">Brandtwerk: ' + ui.esc(x.fall) + "</span>" : "") + "</td></tr>"; });
+    return html + "</tbody></table></div></div></div>";
+  }
+  function hilfsmittel(mitMatrix) {
+    return '<section class="card"><h3>Kategorien</h3>' + kategorien() + "</section>" +
+      (mitMatrix ? '<section class="card matrix-karte"><h3>Risikomatrix</h3>' + matrix([]) +
+        '<p class="muted small">Beispielmatrix nach BSI-Standard 200-3, Abbildung 3. Jede Institution passt Kategorien und Matrix an ihre Bedürfnisse an.</p></section>' : "");
+  }
+
   /* Risikomatrix als Tabelle; punkte: [{label, h, s, cls}] */
   function matrix(punkte, titel) {
     var mx = MX();
     var html = '<div class="matrix-wrap">' + (titel ? '<div class="matrix-titel">' + ui.esc(titel) + "</div>" : "") +
-      '<table class="rmatrix"><tbody>';
+      '<table class="rmatrix"><colgroup><col class="c-achse"><col class="c-zeile">' + mx.haeufigkeit.map(function () { return '<col class="c-wert">'; }).join("") +
+      "</colgroup><tbody>";
     mx.schaden.slice().reverse().forEach(function (s, ri) {
       html += "<tr>" + (ri === 0 ? '<th class="achse-y" rowspan="4"><span>Schadenshöhe</span></th>' : "") +
         '<th class="zeile">' + mx.namen[s] + "</th>";
@@ -33,8 +49,8 @@ GS.module.risiko = (function () {
       });
       html += "</tr>";
     });
-    html += '<tr><td></td><td></td>' + mx.haeufigkeit.map(function (h) { return '<th class="spalte">' + mx.namen[h] + "</th>"; }).join("") +
-      '</tr><tr><td></td><td></td><th colspan="4" class="achse-x">Eintrittshäufigkeit</th></tr></tbody></table></div>';
+    html += '<tr><td class="leer"></td><td class="leer"></td>' + mx.haeufigkeit.map(function (h) { return '<th class="spalte" scope="col">' + mx.namen[h] + "</th>"; }).join("") +
+      '</tr><tr><td class="leer"></td><td class="leer"></td><th colspan="4" class="achse-x">Eintrittshäufigkeit</th></tr></tbody></table></div>';
     return html;
   }
 
@@ -44,12 +60,7 @@ GS.module.risiko = (function () {
     var html = '<section class="card"><h3>Worum geht es?</h3><p>' + ui.esc(inh.ziel) + "</p><p><strong>Auslöser für eine Risikoanalyse:</strong></p>" + ui.liste(inh.ausloeser) + "</section>";
     html += '<section class="card"><h3>Vier Schritte nach BSI-Standard 200-3</h3>' + ui.flow(inh.schritte) + "</section>";
 
-    html += '<div class="grid-2"><section class="card"><h3>Kategorien</h3><h4>Eintrittshäufigkeit</h4><div class="table-wrap"><table class="table"><tbody>';
-    inh.haeufigkeit.forEach(function (x) { html += "<tr><th>" + MX().namen[x.k] + "</th><td>" + ui.esc(x.text) + "</td></tr>"; });
-    html += "</tbody></table></div><h4>Schadenshöhe</h4><div class=\"table-wrap\"><table class=\"table\"><tbody>";
-    inh.schaden.forEach(function (x) { html += "<tr><th>" + MX().namen[x.k] + "</th><td>" + ui.esc(x.text) + "</td></tr>"; });
-    html += '</tbody></table></div></section><section class="card"><h3>Risikomatrix</h3>' + matrix([]) +
-      '<p class="muted small">Beispielmatrix nach BSI-Standard 200-3, Abbildung 3. Jede Institution passt Kategorien und Matrix an ihre Bedürfnisse an.</p></section></div>';
+    html += hilfsmittel(true);
 
     html += '<section class="card"><h3>Optionen der Risikobehandlung</h3><div class="effekte vier">';
     inh.optionen.forEach(function (o) { html += '<div class="effekt"><strong>' + o.k + " · " + ui.esc(o.titel) + "</strong><p>" + ui.esc(o.text) + "</p></div>"; });
@@ -149,7 +160,8 @@ GS.module.risiko = (function () {
 
     var html = '<section class="card"><h3>Übung 2: Risikoeinstufung</h3>' +
       "<p>Schätze für vier Risiken Eintrittshäufigkeit und Schadenshöhe ein. Die Risikokategorie ergibt sich aus der Matrix. " +
-      "Für die Schadenshöhe gelten die Schutzbedarfskategorien der Geschäftsführung: unter 50.000 € begrenzt, bis 500.000 € beträchtlich, darüber existenzbedrohend.</p></section>";
+      "Für die Schadenshöhe gelten die Schutzbedarfskategorien der Geschäftsführung: unter 50.000 € begrenzt, bis 500.000 € beträchtlich, darüber existenzbedrohend.</p>" +
+      '<details class="hilfsmittel" open><summary><strong>Hilfsmittel: Kategorien für Eintrittshäufigkeit und Schadenshöhe</strong></summary>' + kategorien() + "</details></section>";
 
     html += '<div class="risiko-layout"><div class="risiko-karten">';
     R().risiken.forEach(function (x) {
@@ -207,7 +219,7 @@ GS.module.risiko = (function () {
 
     var html = '<section class="card"><h3>Übung 3: Risikobehandlung</h3>' +
       "<p>Die Geschäftsführung hat zu den Risiken folgende Entscheidungen getroffen. Ordne jede Entscheidung der passenden Behandlungsoption zu.</p>" +
-      '<div class="optionen-legende">' + opt.map(function (o) { return '<span><b>' + o.k + "</b> " + ui.esc(o.titel) + "</span>"; }).join("") + "</div></section>";
+      ui.hilfsmittel(opt.map(function (o) { return o.k + " " + o.titel + ": " + o.text; }), "Hilfsmittel: Optionen der Risikobehandlung") + "</section>";
 
     R().entscheidungen.forEach(function (e) {
       var a = antw[e.id], ok = geprueft && a === e.option;

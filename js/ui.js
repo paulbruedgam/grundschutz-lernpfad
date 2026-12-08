@@ -128,7 +128,7 @@ GS.ui = {
     cfg.optionen.forEach(function (o) { label[o.k] = o.label; });
     function render() {
       var antw = GS.store.get(cfg.key, {}), geprueft = GS.store.get(cfg.key + ".geprueft", false), richtig = 0;
-      var html = cfg.intro ? '<section class="card">' + cfg.intro + "</section>" : "";
+      var html = cfg.intro || cfg.hilfsmittel ? '<section class="card">' + (cfg.intro || "") + (cfg.hilfsmittel ? ui.hilfsmittel(cfg.hilfsmittel, cfg.hilfsmittelTitel) : "") + "</section>" : "";
       cfg.items.forEach(function (x) {
         var a = antw[x.id], ok = geprueft && a === x.loesung;
         if (ok) richtig++;
@@ -213,6 +213,12 @@ GS.ui = {
     panel.querySelectorAll("[data-goto]").forEach(function (b) {
       b.addEventListener("click", function () { location.hash = GS.ui.stationHref(stId, b.getAttribute("data-goto")); });
     });
+  },
+
+  /* Hilfsmittel einer Übung: Liste (Array) oder fertiges HTML, aufklappbar und standardmäßig offen */
+  hilfsmittel: function (inhalt, titel) {
+    var body = Array.isArray(inhalt) ? GS.ui.liste(inhalt) : inhalt;
+    return '<details class="hilfsmittel" open><summary><strong>' + GS.ui.esc(titel || "Hilfsmittel") + "</strong></summary>" + body + "</details>";
   },
 
   /* Druckknopf für Ergebnisseiten; das Druck-Stylesheet blendet Navigation und Bedienelemente aus */

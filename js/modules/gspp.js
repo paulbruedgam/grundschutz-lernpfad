@@ -28,6 +28,7 @@ GS.module = GS.module || {};
         { id: "kontext", titel: "Übung 1: Kontext", prog: "kontext", render: function (el) {
           ui.einordnen(el, {
             key: "ps1.kontext", modul: M, teilziel: "kontext",
+            hilfsmittel: ["Externe Faktoren: z. B. geopolitische, rechtliche und regulatorische, technologische, wirtschaftliche, gesellschaftliche und ökologische Rahmenbedingungen.", "Interne Faktoren: Strategie und Ziele, Struktur, Prozesse, IT-Infrastruktur, Kultur, Ressourcenmangel. (BSI-Standard 300-1, Kap. 2.1)"],
             intro: "<h3>Übung 1: Externe oder interne Faktoren?</h3><p>Der ISB hält den Kontext von Brandtwerk fest. Ordne die Faktoren zu.</p>",
             optionen: [{ k: "extern", label: "wirkt von außen" }, { k: "intern", label: "wirkt von innen" }],
             items: items(P.kontext)
@@ -36,6 +37,7 @@ GS.module = GS.module || {};
         { id: "parteien", titel: "Übung 2: Pflichten", prog: "parteien", render: function (el) {
           ui.einordnen(el, {
             key: "ps1.parteien", modul: M, teilziel: "parteien",
+            hilfsmittel: ["Verbindliche Verpflichtungen: Gesetze, Verordnungen und vertraglich vereinbarte Pflichten – sie gehen als Anforderungen ins ISMS ein.", "Erwartungen: Wünsche interessierter Parteien ohne Bindung – sie werden bewertet, priorisiert und in Abstimmung mit der Leitung ggf. aufgenommen (Kap. 2.2, 2.4)."],
             intro: "<h3>Übung 2: Verpflichtung oder Erwartung?</h3><p>Aus Compliance-Analyse und Analyse der interessierten Parteien liegen Anforderungen vor. Welche sind verbindliche Verpflichtungen, die als Anforderungen ins ISMS eingehen, und welche sind Erwartungen, die bewertet und priorisiert werden?</p>",
             optionen: [{ k: "pflicht", label: "verbindliche Verpflichtung" }, { k: "erwartung", label: "Erwartung" }],
             items: items(P.parteien)
@@ -66,6 +68,7 @@ GS.module = GS.module || {};
         { id: "risiko", titel: "Übung 5: Risikobetrachtung", prog: "risiko", render: function (el) {
           ui.einordnen(el, {
             key: "ps1.risiko", modul: M, teilziel: "risiko",
+            hilfsmittel: ["Eine explizite Risikobetrachtung ist erforderlich (Kap. 2.11, Anhang 3: MK 32–34):", "– wenn ein Geschäftsprozess bei mindestens einem Schutzziel hohen Schutzbedarf hat,", "– wenn ein relevantes Asset durch die Zielobjektkategorien und ihre Anforderungen nicht hinreichend abgedeckt ist,", "– wenn eine anwendbare SOLLTE-Anforderung dauerhaft nicht erfüllt wird.", "Bei normalem Schutzbedarf genügt die allgemeine Risikobetrachtung des BSI im Anwenderkatalog."],
             intro: "<h3>Übung 5: Ist eine explizite Risikobetrachtung erforderlich?</h3><p>Bei der Initiierung der Risikobetrachtung klärt der ISB, wann Brandtwerk über die allgemeine Risikobetrachtung des BSI hinausgehen muss.</p>",
             optionen: [{ k: "ja", label: "erforderlich" }, { k: "nein", label: "nicht erforderlich" }],
             items: items(P.risikoAusloeser)
@@ -105,6 +108,13 @@ GS.module = GS.module || {};
     { k: "zok", label: "über zugeordnete Kategorie" }, { k: "kann", label: "optional (KANN)" }, { k: "nicht", label: "nicht im Paket" }
   ];
 
+  /* Hierarchie der Zielobjektkategorien als Hilfsmittel */
+  function zokBaum() {
+    var baum = '<ul class="zok-baum">';
+    GS.gspp.zok.forEach(function (z) { baum += '<li style="margin-left:' + eltern(z.name).length * 1.2 + 'em">' + ui.esc(z.name) + "</li>"; });
+    return '<p class="small">Zielobjektkategorien (Ausschnitt); eingerückte Kategorien sind Kindknoten. Ein Asset erhält seine Kategorie und alle darüberliegenden Elternknoten.</p>' + baum + "</ul>";
+  }
+
   GS.module[M2] = {
     teilziele: ["abhaengigkeiten", "zok", "vererbung", "paket", "quiz"],
     render: function (root, tab) {
@@ -121,6 +131,7 @@ GS.module = GS.module || {};
         { id: "abhaengigkeiten", titel: "Übung 1: Abhängigkeiten", prog: "abhaengigkeiten", render: function (el) {
           ui.einordnen(el, {
             key: "ps2.abh", modul: M2, teilziel: "abhaengigkeiten",
+            hilfsmittel: ["Normaler Schutzbedarf: mindestens die Abhängigkeiten Anwendung ↔ IT-System (physisch und virtuell) und IT-System ↔ Raum dokumentieren.", "Hoher Schutzbedarf: zusätzlich Zugehörigkeit und Abhängigkeit der Assets zum Geschäftsprozess entlang des Ressourcenpfads (Kap. 3.2)."],
             intro: "<h3>Übung 1: Welche Abhängigkeiten müssen dokumentiert werden?</h3><p>Ordne zu: Ist die Abhängigkeit immer zu dokumentieren – oder nur, weil GP3 einen hohen Schutzbedarf hat?</p>",
             optionen: [{ k: "immer", label: "immer (auch bei normal)" }, { k: "hoch", label: "nur bei hohem Schutzbedarf" }],
             items: items(Q.abhaengigkeiten)
@@ -130,6 +141,7 @@ GS.module = GS.module || {};
           var opt = ["Anwendungen", "IT-Systeme", "Hostsysteme", "Räume", "Serverräume", "Daten", "Interne Netzsegmente", "Administrierende", "Dienstleistungen"];
           ui.einordnen(el, {
             key: "ps2.zok", modul: M2, teilziel: "zok",
+            hilfsmittel: zokBaum(), hilfsmittelTitel: "Hilfsmittel: Hierarchie der Zielobjektkategorien",
             intro: "<h3>Übung 2: Zielobjektkategorien zuordnen</h3><p>Wähle für jedes Asset die spezifischste passende Kategorie. Die Elternknoten erbt es automatisch.</p>",
             optionen: opt.map(function (o) { return { k: o, label: o }; }),
             items: items(Q.assets)
@@ -138,6 +150,7 @@ GS.module = GS.module || {};
         { id: "vererbung", titel: "Übung 3: Vererbung", prog: "vererbung", render: function (el) {
           ui.einordnen(el, {
             key: "ps2.vererbung", modul: M2, teilziel: "vererbung",
+            hilfsmittel: zokBaum(), hilfsmittelTitel: "Hilfsmittel: Hierarchie der Zielobjektkategorien",
             intro: "<h3>Übung 3: Welche Kategorien erhält der Serverraum?</h3><p>Dem Serverraum R1 ist die Kategorie Serverräume zugeordnet. Welche Kategorien gelten damit für ihn – und damit auch deren Anforderungen?</p>",
             optionen: [{ k: "ja", label: "gilt für R1" }, { k: "nein", label: "gilt nicht" }],
             items: Q.vererbung.map(function (z) {
@@ -149,6 +162,16 @@ GS.module = GS.module || {};
         { id: "paket", titel: "Übung 4: Anforderungspaket", prog: "paket", render: function (el) {
           ui.einordnen(el, {
             key: "ps2.paket", modul: M2, teilziel: "paket",
+            hilfsmittel: ["Methodik-Anforderungen gelten für jeden Informationsverbund und sind verpflichtend.",
+              "Technische und organisatorische Anforderungen ohne Zielobjektkategorie sind verpflichtend ins Paket aufzunehmen.",
+              "Anforderungen mit Zielobjektkategorie kommen ins Paket, wenn ein Asset dieser Kategorie (oder einem Kindknoten) zugeordnet ist.",
+              "Anforderungen mit Niveau „erhöht“ tragen KANN und sind optional; sie können in der Risikobetrachtung herangezogen werden.",
+              "Ohne passendes Asset (Kategorie nicht zugeordnet) gelangt die Anforderung nicht ins Paket (Kap. 3.4).",
+              "Zugeordnete Kategorien der Konstruktionsumgebung (Ergebnis aus Übung 2, einschließlich Elternknoten): " + (function () {
+                var set = [];
+                Q.assets.forEach(function (x) { [x.loesung].concat(eltern(x.loesung)).forEach(function (k) { if (set.indexOf(k) < 0) set.push(k); }); });
+                return set.join(", ");
+              })() + "."],
             intro: "<h3>Übung 4: Wie gelangt die Anforderung ins Paket?</h3><p>Die Anforderungen stammen aus dem Anwenderkatalog Grundschutz++. Methodik-Praktiken sind Governance und Compliance, Strukturmodellierung, Umsetzung, Verbesserung, Monitoring-Evaluation und Risikomanagement.</p>",
             optionen: PAKET,
             items: Q.anforderungen.map(function (a) {
@@ -197,6 +220,7 @@ GS.module = GS.module || {};
         { id: "status", titel: "Übung 1: Umsetzungsstatus", prog: "status", render: function (el) {
           ui.einordnen(el, {
             key: "ps3.status", modul: M3, teilziel: "status",
+            hilfsmittel: ["erfüllt: Die Anforderung ist vollständig umgesetzt und nachgewiesen.", "nicht erfüllt: Die Anforderung ist ganz oder teilweise nicht umgesetzt – ein „teilweise“ gibt es nicht; auch ein nicht eingehaltener Parameter bedeutet „nicht erfüllt“.", "nicht anwendbar: Die Anforderung kann funktional nicht erfüllt werden oder die zugrunde liegende Komponente existiert nicht; Begründung dokumentieren (Kap. 4.1.1)."],
             intro: "<h3>Übung 1: Umsetzungsstatus ermitteln</h3><p>Bewerte jede Anforderung aus dem Anforderungspaket der Konstruktionsumgebung.</p>",
             optionen: [{ k: "erfuellt", label: "erfüllt" }, { k: "nicht", label: "nicht erfüllt" }, { k: "na", label: "nicht anwendbar" }],
             items: R3.status.map(function (x) {
@@ -207,6 +231,7 @@ GS.module = GS.module || {};
         { id: "bewertung", titel: "Übung 2: Fehlende Umsetzung", prog: "bewertung", render: function (el) {
           ui.einordnen(el, {
             key: "ps3.bewertung", modul: M3, teilziel: "bewertung",
+            hilfsmittel: ["MUSS: Maßnahmen zur Erfüllung festlegen; Risikoakzeptanz oder Ausnahme ist nicht möglich.", "SOLLTE, temporär: Erfüllung ist vorgesehen und absehbar – stichhaltig begründen, Risiko der Leitung mitteilen.", "SOLLTE, dauerhaft: auf absehbare Zeit oder endgültig nicht erfüllt – Risikobetrachtung (MK 34), Restrisiko von der Leitung freigeben (MK 30).", "KANN (Niveau erhöht): optional (Kap. 4.1.2)."],
             intro: "<h3>Übung 2: Was folgt aus der Nichterfüllung?</h3><p>Das weitere Vorgehen richtet sich nach dem Modalverb – und bei SOLLTE danach, ob die Nichterfüllung temporär oder dauerhaft ist.</p>",
             optionen: [
               { k: "temporaer", label: "SOLLTE, temporär" }, { k: "dauerhaft", label: "SOLLTE, dauerhaft" },
@@ -220,6 +245,7 @@ GS.module = GS.module || {};
         { id: "risiko", titel: "Übung 3: Risikobehandlung", prog: "risiko", render: function (el) {
           ui.einordnen(el, {
             key: "ps3.risiko", modul: M3, teilziel: "risiko",
+            hilfsmittel: ["Vermeidung: die risikobehaftete Tätigkeit wird eingestellt oder nicht aufgenommen.", "Reduktion: Maßnahmen senken Wahrscheinlichkeit oder Auswirkung.", "Transfer: die Folgen werden auf Dritte verlagert, etwa eine Versicherung.", "Akzeptanz: das Risiko liegt innerhalb der Akzeptanzkriterien und wird getragen (MK 23, 29)."],
             intro: "<h3>Übung 3: Risikobehandlungsoption festlegen</h3><p>" + ui.esc(R3.risikoRahmen) + "</p><p>Wähle für jedes Risiko die Behandlungsoption (MK 23).</p>",
             optionen: [{ k: "reduktion", label: "Reduktion" }, { k: "vermeidung", label: "Vermeidung" }, { k: "transfer", label: "Transfer" }, { k: "akzeptanz", label: "Akzeptanz" }],
             items: R3.risiken.map(function (x) {
@@ -230,6 +256,7 @@ GS.module = GS.module || {};
         { id: "plan", titel: "Übung 4: Umsetzungsplan", prog: "plan", render: function (el) {
           ui.einordnen(el, {
             key: "ps3.plan", modul: M3, teilziel: "plan",
+            hilfsmittel: ["Je Maßnahme mindestens: zugehörige Anforderung, Datum der Umsetzung oder Überprüfung, dokumentierende bzw. prüfende Person (Kap. 4.3).", "Maßnahmen sind mit den Anforderungen und Risiken zu verknüpfen, die sie adressieren (Kap. 4.3, MK 25).", "Umsetzung und Fortschrittsverfolgung nicht bei derselben Person – Interessenkonflikt vermeiden (Kap. 4.5)."],
             intro: "<h3>Übung 4: Umsetzungsplan prüfen</h3><p>Der ISB legt den Entwurf des Umsetzungsplans vor. Prüfe jede Zeile gegen die Mindestangaben aus Kap. 4.3–4.5.</p>",
             optionen: [{ k: "ok", label: "vollständig" }, { k: "termin", label: "Datum fehlt" }, { k: "konflikt", label: "Rollenkonflikt" }, { k: "verknuepfung", label: "Verknüpfung fehlt" }],
             items: R3.plan.map(function (x) {
@@ -293,6 +320,7 @@ GS.module = GS.module || {};
         { id: "instrumente", titel: "Übung 1: Instrumente", prog: "instrumente", render: function (el) {
           ui.einordnen(el, {
             key: "ps4.instrumente", modul: M4, teilziel: "instrumente",
+            hilfsmittel: ["Leistungsbewertung (5.1): Wirksamkeit und Fortschritt des ISMS messen und der Leitung vorlegen.", "Internes Audit (5.2): geplante Selbstkontrolle mit Fokus auf Verbesserungspotenziale.", "Managementbewertung (5.3): die Leitung prüft Eignung, Angemessenheit und Wirksamkeit.", "Monitoring (5.4): Vorfallerkennung, Umgang mit Schwachstellen und neuen Bedrohungen.", "Validierung (5.5): prüfen, ob die Anforderungen bei Änderungen noch angemessen und aktuell sind."],
             intro: "<h3>Übung 1: Welches Überwachungsinstrument greift?</h3><p>Ordne jede Situation dem passenden Element aus Kap. 5 zu.</p>",
             optionen: [{ k: "leistung", label: "Leistungsbewertung" }, { k: "audit", label: "Internes Audit" }, { k: "management", label: "Managementbewertung" },
               { k: "monitoring", label: "Monitoring" }, { k: "validierung", label: "Validierung" }],
@@ -302,6 +330,7 @@ GS.module = GS.module || {};
         { id: "bericht", titel: "Übung 2: Managementbericht", prog: "bericht", render: function (el) {
           ui.einordnen(el, {
             key: "ps4.bericht", modul: M4, teilziel: "bericht",
+            hilfsmittel: ["Pflichtaspekte der Managementbewertung (Kap. 5.3):"].concat(U4.berichtAspekte),
             intro: "<h3>Übung 2: Was gehört in den Managementbericht?</h3><p>Der ISB stellt den Bericht für die Managementbewertung zusammen. Welche Inhalte deckt ein Pflichtaspekt aus Kap. 5.3 ab?</p>",
             optionen: [{ k: "pflicht", label: "Pflichtaspekt" }, { k: "nein", label: "gehört nicht hinein" }],
             items: U4.bericht.map(function (x) { return { id: x.id, kennung: x.id, titel: x.titel, loesung: x.loesung, begruendung: x.begruendung }; })
@@ -336,6 +365,7 @@ GS.module = GS.module || {};
         { id: "ursachen", titel: "Übung 1: Ursachenanalyse", prog: "ursachen", render: function (el) {
           ui.einordnen(el, {
             key: "ps5.ursachen", modul: M5, teilziel: "ursachen",
+            hilfsmittel: ["Feststellung: die beobachtete Abweichung selbst.", "Unmittelbare Ursache: der direkte Anlass der Abweichung.", "Zugrunde liegende Ursache (Root Cause): die systemische Ursache, an der die Korrektur ansetzen muss, damit sich die Abweichung nicht wiederholt (Kap. 6.1)."],
             intro: "<h3>Übung 1: Ursachenanalyse zur Abweichung bei M-03</h3><p>Unterscheide Feststellung, unmittelbare Ursache und zugrunde liegende Ursache (Root Cause, Kap. 6.1).</p>",
             optionen: [{ k: "feststellung", label: "Feststellung" }, { k: "unmittelbar", label: "unmittelbare Ursache" }, { k: "grund", label: "zugrunde liegende Ursache" }],
             items: V5.ursachen.map(function (x) { return { id: x.id, kennung: x.id, titel: x.titel, loesung: x.loesung, begruendung: x.begruendung }; })
@@ -344,6 +374,7 @@ GS.module = GS.module || {};
         { id: "schritte", titel: "Übung 2: Verbesserungsprozess", prog: "schritte", render: function (el) {
           ui.einordnen(el, {
             key: "ps5.schritte", modul: M5, teilziel: "schritte",
+            hilfsmittel: ["Nicht-Konformitäten (6.1): erfassen, Ursachen analysieren, ähnliche Fälle suchen.", "Verbesserungspotenziale (6.2): aus Bedrohungslage, Audits, Vorfällen und Vorschlägen erkennen und bewerten.", "Korrektur- und Verbesserungsplan (6.3): priorisieren und in den Umsetzungsplan übernehmen.", "Evaluation (6.4): Wirksamkeit umgesetzter Maßnahmen mit messbaren Kriterien prüfen."],
             intro: "<h3>Übung 2: Welcher Schritt der Verbesserung?</h3><p>Ordne jede Tätigkeit dem Abschnitt aus Kap. 6 zu.</p>",
             optionen: [{ k: "nk", label: "Nicht-Konformität" }, { k: "potenzial", label: "Verbesserungspotenzial" }, { k: "plan", label: "Korrektur-/Verbesserungsplan" }, { k: "evaluation", label: "Evaluation" }],
             items: items(V5.schritte)

@@ -24,6 +24,7 @@ GS.module = GS.module || {};
     { id: "leitlinie", titel: "Übung 1: Leitlinie", prog: "leitlinie", render: function (el) {
       ui.einordnen(el, {
         key: "init.leitlinie", modul: "initiierung", teilziel: "leitlinie",
+        hilfsmittel: ["Mindestinhalte der Leitlinie nach BSI-Standard 200-2: Stellenwert der Informationssicherheit und Bedeutung der wesentlichen Informationen, Prozesse und IT; Bezug der Sicherheitsziele zu den Geschäftszielen; Sicherheitsziele und Kernelemente der Sicherheitsstrategie; Zusage der Leitung zur Durchsetzung und Aussagen zur Erfolgskontrolle; Organisationsstruktur für den Sicherheitsprozess.", "Empfohlene Ergänzungen: Motivation durch wichtige Gefährdungen und gesetzliche Regelungen, Hinweise auf Schulung und Sensibilisierung.", "Die Leitlinie ist ein kurzes Strategiepapier – technische Einzelheiten und Regeln für einzelne Themen gehören in Richtlinien oder die Betriebsdokumentation."],
         intro: "<h3>Übung 1: Was gehört in die Leitlinie?</h3><p>Die Geschäftsführung von Brandtwerk lässt einen Entwurf der Leitlinie erstellen. Ordne die Inhalte zu: Mindestinhalt, sinnvolle Ergänzung oder gehört nicht in die Leitlinie.</p>",
         optionen: [{ k: "muss", label: "Mindestinhalt" }, { k: "kann", label: "sinnvolle Ergänzung" }, { k: "nicht", label: "gehört nicht hinein" }],
         items: items(R.leitlinie)
@@ -32,6 +33,7 @@ GS.module = GS.module || {};
     { id: "aufgaben", titel: "Übung 2: Wer macht was?", prog: "aufgaben", render: function (el) {
       ui.einordnen(el, {
         key: "init.aufgaben", modul: "initiierung", teilziel: "aufgaben",
+        hilfsmittel: ["Leitungsebene: trägt die Gesamtverantwortung, gibt Ziele und Sicherheitsniveau vor, entscheidet über Vorgehensweise und Geltungsbereich, stellt Ressourcen bereit, setzt die Leitlinie in Kraft.", "Verantwortlicher für Informationssicherheit bzw. ISB: bereitet vor und setzt operativ um – Rahmenbedingungen ermitteln, Ersterfassung erstellen, Entscheidungsvorlagen erarbeiten."],
         intro: "<h3>Übung 2: Leitung oder Verantwortlicher für Informationssicherheit?</h3><p>Zu Beginn gibt es noch keine Sicherheitsorganisation, aber einen benannten Verantwortlichen. Wer übernimmt welche Aufgabe?</p>",
         optionen: [{ k: "leitung", label: "Leitungsebene" }, { k: "isb", label: "Verantwortlicher / ISB" }],
         items: items(R.initiierungAufgaben)
@@ -60,6 +62,7 @@ GS.module = GS.module || {};
     { id: "isb", titel: "Übung 1: ISB besetzen", prog: "isb", render: function (el) {
       ui.einordnen(el, {
         key: "org.isb", modul: "organisation", teilziel: "isb",
+        hilfsmittel: ["Der ISB sollte direkt der Leitungsebene zugeordnet sein (Stabsstelle) und ein direktes Vortragsrecht haben.", "Interessenkonflikte vermeiden: Wer selbst administriert oder die IT leitet, kontrolliert sich selbst; eine Verortung in der IT-Abteilung wird nicht empfohlen.", "Ausreichende zeitliche Ressourcen und Qualifikation (Weiterbildung) sind sicherzustellen.", "Personalunion mit dem Datenschutz ist möglich, wenn Schnittstellen, Berichtswege und Ressourcen geregelt sind."],
         intro: "<h3>Übung 1: Wer eignet sich als ISB?</h3><p>Die Geschäftsführung prüft mehrere Besetzungsvarianten. Achte auf Unabhängigkeit, Interessenkonflikte, Ressourcen und Qualifikation.</p>",
         optionen: [{ k: "geeignet", label: "geeignet" }, { k: "ungeeignet", label: "ungeeignet" }],
         items: items(R.isbKandidaten)
@@ -68,6 +71,7 @@ GS.module = GS.module || {};
     { id: "rollen", titel: "Übung 2: Rollen", prog: "rollen", render: function (el) {
       ui.einordnen(el, {
         key: "org.rollen", modul: "organisation", teilziel: "rollen",
+        hilfsmittel: ["Leitungsebene: Gesamtverantwortung, Entscheidungen über Ressourcen, Restrisiken und Freigaben.", "ISB: steuert den Sicherheitsprozess, erstellt Konzepte, untersucht Sicherheitsvorfälle, stößt Maßnahmen an und prüft sie, berichtet an die Leitung.", "Datenschutzbeauftragte: überwacht die Einhaltung des Datenschutzrechts."],
         intro: "<h3>Übung 2: Welche Rolle ist zuständig?</h3>",
         optionen: [{ k: "leitung", label: "Leitungsebene" }, { k: "isb", label: "ISB" }, { k: "dsb", label: "Datenschutzbeauftragte" }],
         items: items(R.rollenAufgaben)
@@ -94,6 +98,7 @@ GS.module = GS.module || {};
     { id: "klassifikation", titel: "Übung 1: Klassifizieren", prog: "klassifikation", render: function (el) {
       ui.einordnen(el, {
         key: "dok.klassifikation", modul: "dokumentation", teilziel: "klassifikation",
+        hilfsmittel: ["offen: zur Veröffentlichung bestimmt.", "intern: für alle Beschäftigten; ein Bekanntwerden außerhalb richtet kaum Schaden an.", "vertraulich: nur für einen festgelegten Personenkreis oder bestimmte Empfänger; ein Bekanntwerden schadet erheblich.", "streng vertraulich: nur für namentlich Berechtigte; ein Bekanntwerden kann die Existenz gefährden (etwa die Kronjuwelen).", "(Stufenschema des Fallbeispiels; jede Institution legt ihr eigenes fest.)"],
         intro: "<h3>Übung 1: Vertraulichkeit einstufen</h3><p>Brandtwerk nutzt vier Stufen. Ordne die Informationen ein.</p>",
         optionen: [{ k: "offen", label: "offen" }, { k: "intern", label: "intern" }, { k: "vertraulich", label: "vertraulich" }, { k: "streng", label: "streng vertraulich" }],
         items: items(R.klassifikation)
@@ -102,6 +107,7 @@ GS.module = GS.module || {};
     { id: "bericht", titel: "Übung 2: Managementbericht", prog: "bericht", render: function (el) {
       ui.einordnen(el, {
         key: "dok.bericht", modul: "dokumentation", teilziel: "bericht",
+        hilfsmittel: ["Der Managementbericht ist kurz und entscheidungsorientiert: Status und Umsetzungsgrad, wesentliche Risiken mit Entscheidungsbedarf, Sicherheitsvorfälle, Ergebnisse von Audits, Fortschritt beim Abbau von Defiziten.", "Technische Einzelheiten und Rohdaten gehören in die technische Dokumentation; im Bericht erscheinen sie höchstens verdichtet, etwa als Kennzahl."],
         intro: "<h3>Übung 2: Was gehört in den Bericht an die Geschäftsführung?</h3><p>Der ISB bereitet den Quartalsbericht vor.</p>",
         optionen: [{ k: "bericht", label: "Managementbericht" }, { k: "technik", label: "technische Dokumentation" }],
         items: items(R.bericht)
@@ -134,6 +140,7 @@ GS.module = GS.module || {};
     { id: "reihenfolge", titel: "Übung: Reihenfolge", prog: "reihenfolge", render: function (el) {
       ui.einordnen(el, {
         key: "ums.reihenfolge", modul: "umsetzung", teilziel: "reihenfolge",
+        hilfsmittel: ["1. Maßnahmen aus Basis-Anforderungen werden zuerst umgesetzt.", "2. Danach folgen Maßnahmen aus Standard-Anforderungen.", "3. Zusätzliche Maßnahmen für erhöhten Schutzbedarf (etwa aus der Risikoanalyse) werden anschließend angepasst und realisiert."],
         intro: "<h3>Übung: In welcher Welle wird umgesetzt?</h3><p>Ordne Defizite und Maßnahmen aus den Stationen 7 und 8 der Umsetzungswelle zu, die BSI-Standard 200-2 grundsätzlich vorsieht.</p>",
         optionen: [{ k: "basis", label: "1. Basis" }, { k: "standard", label: "2. Standard" }, { k: "zusaetzlich", label: "3. zusätzliche Maßnahmen" }],
         items: R.umsetzung.map(function (x) { return { id: x.id, kennung: x.id, titel: x.titel, meta: x.meta, loesung: x.loesung, begruendung: R.umsetzungHinweis[x.loesung] }; })
@@ -156,6 +163,7 @@ GS.module = GS.module || {};
     { id: "pruefung", titel: "Übung: Kennzahlen und Prüfungen", prog: "pruefung", render: function (el) {
       ui.einordnen(el, {
         key: "auf.pruefung", modul: "aufrechterhaltung", teilziel: "pruefung",
+        hilfsmittel: ["Gute Kennzahlen sind messbar, aussagekräftig für die Zielerreichung und möglichst automatisiert erhebbar.", "Prüfmethoden sind z. B. Tests und Übungen, interne und externe Audits, Revisionen.", "Prüfungen sollen nicht von denen durchgeführt werden, die die Vorgaben selbst entwickelt haben."],
         intro: "<h3>Übung: Taugt das als Kennzahl oder Prüfmethode?</h3><p>Der ISB stellt die Messung für die jährliche Managementbewertung zusammen.</p>",
         optionen: [{ k: "geeignet", label: "geeignet" }, { k: "ungeeignet", label: "ungeeignet" }],
         items: items(R.pruefung)
