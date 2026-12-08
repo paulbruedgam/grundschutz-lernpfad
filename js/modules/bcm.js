@@ -74,14 +74,12 @@ GS.module = GS.module || {};
             key: "init.stufen", modul: M1, teilziel: "stufen",
             intro: "<h3>Übung 1: Welche Einstiegsstufe passt?</h3><p>Der Standard unterscheidet drei Stufen. Welche würdest du der jeweiligen Institution empfehlen?</p>",
             hilfsmittelTitel: "Hilfsmittel: Stufen, Vor- und Nachteile, Auswahlkriterien (Kap. 2.6.1)",
-            hilfsmittel: STU.dimensionen.map(function (d) {
+            hilfsmittel: ui.liste(STU.dimensionen.map(function (d) {
               var v = STU.vergleich.filter(function (x) { return x.stufe === d.stufe; })[0];
               return STU.namen[d.stufe] + ": Methodik " + d.methodik + ", Umfang " + d.umfang + ". Vorteil: " + v.vorteil + ". Nachteil: " + v.nachteil + ".";
-            }).concat([
-              "Ein Reaktiv-BCMS setzt nichts voraus und eignet sich für den Einstieg, sofern keine regulatorischen Anforderungen dagegensprechen.",
-              "Eher Aufbau- oder Standard-BCMS zum Einstieg, wenn eines dieser Kriterien zutrifft: " + STU.kriterien.join("; ") + ".",
-              "Aufbau-BCMS bei regulatorischen Anforderungen nur, wenn alle regulierten Geschäftsprozesse im eingeschränkten Umfang liegen. Ziel ist immer das Standard-BCMS."
-            ]),
+            }).concat(["Ein Reaktiv-BCMS setzt nichts voraus und eignet sich für den Einstieg, sofern keine regulatorischen Anforderungen dagegensprechen. Mit Aufbau- oder Standard-BCMS einzusteigen empfiehlt sich, wenn die angekreuzten Kriterien zutreffen; Ziel ist immer das Standard-BCMS."])) +
+              '<div class="table-wrap"><table class="table"><caption class="small">Gegenüberstellung der BCMS-Stufen anhand verschiedener Kriterien (Kap. 2.6.1, Tabelle 3)</caption><thead><tr><th scope="col">Kriterium</th><th scope="col">Aufbau-BCMS</th><th scope="col">Standard-BCMS</th></tr></thead><tbody>' +
+              STU.kriterienTabelle.map(function (k) { return "<tr><td>" + ui.esc(k.kriterium) + "</td><td>" + ui.esc(k.A || "–") + "</td><td>" + ui.esc(k.S || "–") + "</td></tr>"; }).join("") + "</tbody></table></div>",
             optionen: [{ k: "reaktiv", label: "Reaktiv-BCMS" }, { k: "aufbau", label: "Aufbau-BCMS" }, { k: "standard", label: "Standard-BCMS" }],
             items: items(I.stufen)
           });

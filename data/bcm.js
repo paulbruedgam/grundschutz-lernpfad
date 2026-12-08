@@ -97,9 +97,9 @@ GS.bcm = {
       { id: "I3", titel: "Bank mit BCMS nach ISO 22301",
         text: "Ein BCMS ist bereits etabliert, die Aufsicht erwartet die Absicherung aller Geschäftsprozesse, erfahrenes Personal ist vorhanden.",
         loesung: "standard", begruendung: "Etabliertes BCMS, regulatorische Anforderungen an alle Prozesse und gute Ressourcen sprechen für den direkten Einstieg mit dem Standard-BCMS." },
-      { id: "I4", titel: "Brandtwerk Hydraulik GmbH",
-        text: "Der Rahmenvertrag verlangt den Nachweis eines BCM für alle lieferrelevanten Prozesse. Ein ISMS besteht. Die Geschäftsführung stellt ein Projektbudget und eine halbe Stelle für die BC-Beauftragte bereit.",
-        loesung: "standard", begruendung: "Die Forderung ist vertraglich, nicht gesetzlich – sie wirkt aber ähnlich: Sie umfasst alle lieferrelevanten Prozesse, und ein eingeschränkter Umfang würde den Nachweis verfehlen. Den Ausschlag geben die Ressourcen: Mit ISMS-Erfahrung, Projektbudget und eigener Stelle ist der vollständige Aufbau in einem Zyklus möglich. (Annahme des Fallbeispiels; mit knapperen Ressourcen wäre das Aufbau-BCMS mit den lieferrelevanten Prozessen im Umfang vertretbar.)" },
+      { id: "I4", titel: "Klinikum mit gesetzlichen Vorgaben",
+        text: "Gesetzliche Vorgaben verlangen, dass alle Behandlungs- und Versorgungsprozesse zeitnah untersucht und abgesichert werden. Ein Krisenstab existiert, Personal und Budget für das BCM sind ausreichend vorhanden.",
+        loesung: "standard", begruendung: "Die gesetzlichen Vorgaben betreffen alle Prozesse – ein eingeschränkter Umfang reicht nicht. Zusammen mit der guten Ressourcenausstattung spricht das für den direkten Einstieg mit dem Standard-BCMS (Tabelle 3)." },
       { id: "I5", titel: "Start-up mit Onlineshop",
         text: "Zwölf Beschäftigte, keine Vorerfahrung, keine regulatorischen Vorgaben. Der Shop soll nach einem Ausfall schnell wieder laufen; mehr Aufwand ist derzeit nicht drin.",
         loesung: "reaktiv", begruendung: "Einstieg ohne Voraussetzungen; der Rest des BCM wird bewusst zurückgestellt und im nächsten Zyklus nachgeholt." }
@@ -134,7 +134,7 @@ GS.bcm = {
       "Ziel: Lieferfähigkeit im Notbetrieb erhalten, vertragliche Liefertermine einhalten",
       "Abzusichernder Zeitraum: 30 Tage",
       "Geltungsbereich: Standort mit Verwaltung und Fertigung, Geschäftsprozesse GP1–GP4; ausgeschlossen: verpachtete Kantine (begründet)",
-      "Stufe: Standard-BCMS, Aufbau als Projekt, Zyklus am Geschäftsjahr ausgerichtet",
+      "Stufe: Standard-BCMS, Aufbau als Projekt, Zyklus am Geschäftsjahr ausgerichtet – Begründung: gute Ressourcenausstattung (Projektbudget, eigene Stelle) und der Kundenwunsch nach einem vollständigen Nachweis; nach Tabelle 3 wäre wegen der ISMS-Erfahrung auch das Aufbau-BCMS mit den lieferrelevanten Prozessen vertretbar gewesen",
       "BC-Beauftragte: Leiterin Qualitätsmanagement als Stabsstelle (50 %), Vertretung aus der Fertigungsplanung",
       "Verantwortung: verbleibt bei der Geschäftsführung"
     ]
@@ -602,6 +602,14 @@ GS.bcm.stufen = {
     "Vorerfahrung in einzelnen Aspekten des BCM oder der Krisenbewältigung, z. B. eine bereits etablierte BAO",
     "Ein BCMS ist bereits etabliert, z. B. nach BSI-Standard 100-4 oder ISO 22301",
     "Gute Ressourcenausstattung, z. B. ausreichend Personal mit Wissen und Erfahrung im BCM"
+  ],
+  /* Gegenüberstellung der Stufen anhand der Kriterien (Kap. 2.6.1, Tabelle 3); leer = nicht angekreuzt */
+  kriterienTabelle: [
+    { kriterium: "Es existieren gesetzliche bzw. regulatorische Anforderungen", A: "X (sofern alle regulierten Geschäftsprozesse im GP-Umfang liegen)", S: "X" },
+    { kriterium: "Es existiert solide Vorerfahrung mit Managementsystemen", A: "X", S: "" },
+    { kriterium: "Es existiert Vorerfahrung in einzelnen Aspekten des BCM oder der Krisenbewältigung", A: "X", S: "" },
+    { kriterium: "BCMS ist bereits etabliert", A: "", S: "X" },
+    { kriterium: "Ressourcenausstattung ist gut", A: "X", S: "X" }
   ],
   /* Geltung der Prozessschritte je Station (Abbildung 11) */
   schritte: {

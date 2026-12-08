@@ -393,8 +393,9 @@ for (const m of GS.methoden)
   /* Station 1 */
   opt(B.init.stufen, ["reaktiv", "aufbau", "standard"], "Stufe");
   opt(B.init.vorlage, ["ok", "korrektur"], "Vorlage");
-  const bw = B.init.stufen.find((x) => x.titel.includes("Brandtwerk"));
-  if (!bw || bw.loesung !== "standard") fehler.push("BCM: Brandtwerk baut ein Standard-BCMS auf (Fallbeispiel)");
+  /* Brandtwerk baut ein Standard-BCMS auf; die Übung braucht je Stufe mindestens einen eindeutigen Fall */
+  if (!B.init.entscheidungen.some((x) => x.startsWith("Stufe: Standard-BCMS"))) fehler.push("BCM: Brandtwerk baut ein Standard-BCMS auf (Fallbeispiel)");
+  for (const k of ["reaktiv", "aufbau", "standard"]) if (!B.init.stufen.some((x) => x.loesung === k)) fehler.push(`BCM-Stufenübung: kein Fall für ${k}`);
   const zeitraum = B.init.entscheidungen.find((e) => e.startsWith("Abzusichernder Zeitraum"));
   const tage = zeitraum && Number((zeitraum.match(/(\d+) Tage/) || [])[1]);
   if (!(tage >= 14 && tage <= 30)) fehler.push("BCM: abzusichernder Zeitraum außerhalb des üblichen Rahmens 14–30 Tage (Kap. 3.2.3)");
@@ -549,6 +550,7 @@ for (const st of GS.bcm.stationen) {
   const S = GS.bcm.stufen;
   if (S.dimensionen.map((d) => d.stufe).join("") !== "RAS" || S.vergleich.length !== 3) fehler.push("BCMS-Stufen: Dimensionen oder Vergleich unvollständig");
   if (!S.pfade.every((p) => S.namen[p.von] && S.namen[p.nach])) fehler.push("BCMS-Stufen: Übergang mit unbekannter Stufe");
+  if (S.kriterienTabelle.length !== 5 || !S.kriterienTabelle.every((k) => k.A || k.S)) fehler.push("BCMS-Stufen: Tabelle 3 unvollständig");
 }
 
 if (fehler.length) {
