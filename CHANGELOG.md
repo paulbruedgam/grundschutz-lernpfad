@@ -2,6 +2,14 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.15.0] – 2026-12-08
+
+### Hinzugefügt
+- Dokumentenmappe je Vorgehensweise (`#/<methode>/mappe`, verlinkt auf der Startseite der Vorgehensweise): alle Ergebnis-Reiter der Stationen als ein Dokument mit Deckblatt (Fallbeispiel, Grundlage, Stand, Version) und Inhaltsverzeichnis. Bedienelemente, Hilfsmittel und Animationen werden ausgeblendet; beim Drucken beginnt jede Station auf einer neuen Seite. Die Mappe enthält die Musterlösungen und ist als Lernbeispiel gekennzeichnet.
+
+### Behoben
+- Druckansicht: Der Fokusrahmen des Inhaltsbereichs wurde auf jeder gedruckten Seite als Linie mitgedruckt.
+
 ## [1.14.0] – 2026-12-08
 
 ### Hinzugefügt

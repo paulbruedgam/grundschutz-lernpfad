@@ -26,7 +26,7 @@ Ein durchgehendes, **fiktives** Fallbeispiel (Brandtwerk Hydraulik GmbH) verbind
 - [x] Schrittweise Animationen: Schutzbedarfsvererbung (1.9), BIA-Zeitachse (1.10), Risikobehandlung und Abschottung (1.11), Gruppenbildung, GS++-Hierarchie, Vergleich (1.12)
 - [x] Glossar mit verlinkten Fachbegriffen (`#/glossar`)
 - [x] Abschlusstest und Wiederholungsmodus je Vorgehensweise
-- [ ] Dokumentenmappe je Vorgehensweise
+- [x] Dokumentenmappe je Vorgehensweise (Druck/PDF)
 
 ## Nutzung
 
@@ -54,6 +54,7 @@ js/ui.js                Helfer (Escaping, Tabs, Quiz)
 js/animation.js         Schrittweise Animationen (SVG, Steuerung, Barrierefreiheit)
 js/glossar.js           Glossarseite und Verlinkung der Fachbegriffe
 js/lernkontrolle.js     Abschlusstest und Wiederholungsmodus
+js/mappe.js             Dokumentenmappe aus den Ergebnis-Reitern
 js/modules/<station>.js Interaktive Module je Station (struktur, schutzbedarf, modellierung, check, risiko)
 data/fallbeispiel.js    Fallbeispiel inkl. Musterlösungen (Stationen 4–5)
 data/fall_*.js          Fallbeispiel-Daten für Modellierung, Check, Risikoanalyse
@@ -113,6 +114,7 @@ Routen:
 - `#/` – Übersicht mit Methodenauswahl
 - `#/glossar`, `#/glossar/<begriff>` – Glossar
 - `#/<methode>/abschlusstest`, `#/<methode>/wiederholen` – Lernkontrolle
+- `#/<methode>/mappe` – Dokumentenmappe
 - `#/<methode>` – Startseite einer Vorgehensweise (`standard`, `basis`, `kern`, `gspp`, `bcm`)
 - `#/<methode>/station/<id>/<tab>` – Station; alte Links `#/station/…` werden auf `#/standard/station/…` umgeleitet
 - `#/vergleich` – Vergleich BSI-Standard 200-2 ↔ 300-1 und ISMS ↔ BCM
