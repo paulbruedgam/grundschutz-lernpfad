@@ -2,6 +2,12 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.16.0] – 2026-12-08
+
+### Hinzugefügt
+- Grundschutz++, PS2 (Reiter Ergebnis): Animation „Wie der Schutzbedarf der Geschäftsprozesse auf die Assets wirkt“ – das Fallbeispiel als Hierarchie (Geschäftsprozesse oben, Räume unten) in sechs Schritten: Schutzbedarf nur je Geschäftsprozess, immer zu dokumentierende Abhängigkeiten, Zugehörigkeit zum Prozess nur bei hohem Schutzbedarf, Ressourcenpfad von GP3, Folgen für Anforderungsniveau und Risikobetrachtung sowie – als Auslegung gekennzeichnet – Assets, die sich mehrere Prozesse teilen (Serverraum R1, Firewall N1). Objekte, Abhängigkeiten, Ressourcenpfad und geteilte Assets werden aus den Falldaten berechnet.
+- Glossar: Begriff „Ressourcenpfad“.
+
 ## [1.15.1] – 2026-12-08
 
 ### Behoben

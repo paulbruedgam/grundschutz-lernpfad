@@ -191,7 +191,7 @@ GS.module = GS.module || {};
             Q.parameter.map(function (p) { return '<tr><td class="id">' + p.id + "</td><td>" + ui.esc(p.text) + "</td><td>" + ui.esc(p.zok) + "</td><td><b>" + ui.esc(p.wert) + "</b></td></tr>"; }).join("") +
             "</tbody></table></div></section>" +
             '<div class="callout ok">Das Anforderungspaket enthält alle Methodik-Anforderungen, alle Anforderungen ohne Kategorie und die Anforderungen der zugeordneten Kategorien samt Elternknoten – jede nur einmal. ' +
-            "Eine Blaupause nutzt Brandtwerk nicht; ergänzt wird eine eigene Anforderung für das Exportverfahren des PDM-Systems. KANN-Anforderungen wie die Verschlüsselung at-rest gehen in die Risikobetrachtung für GP3 ein.</div>" + ui.animation("zokVererbung");
+            "Eine Blaupause nutzt Brandtwerk nicht; ergänzt wird eine eigene Anforderung für das Exportverfahren des PDM-Systems. KANN-Anforderungen wie die Verschlüsselung at-rest gehen in die Risikobetrachtung für GP3 ein.</div>" + ui.animation("ressourcenpfad") + ui.animation("zokVererbung");
           el.innerHTML = html;
         } },
         { id: "quiz", titel: "Quiz", render: ui.quizTab(M2), prog: "quiz" }
