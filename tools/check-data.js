@@ -301,6 +301,19 @@ for (const m of GS.methoden)
   }
 }
 
+/* Grundschutz++ PS3 Teil 1 */
+{
+  const R3 = GS.gspp.ps3;
+  for (const x of R3.status) if (!["erfuellt", "nicht", "na"].includes(x.loesung)) fehler.push(`GS++ PS3 Status ${x.id}: ungültig`);
+  const erwartet = { MUSS: ["massnahme"], SOLLTE: ["temporaer", "dauerhaft"], KANN: ["optional"] };
+  for (const b of R3.bewertung) {
+    if (!(erwartet[b.modal] || []).includes(b.loesung)) fehler.push(`GS++ PS3 Bewertung ${b.id}: Folge ${b.loesung} passt nicht zu ${b.modal}`);
+    const s = R3.status.find((x) => x.id === b.id);
+    if (s && s.loesung !== "nicht") fehler.push(`GS++ PS3 Bewertung ${b.id}: nur nicht erfüllte Anforderungen werden bewertet`);
+  }
+  for (const s of R3.status.filter((x) => x.loesung === "nicht")) if (!R3.bewertung.some((b) => b.id === s.id)) fehler.push(`GS++ PS3 ${s.id}: nicht erfüllt, aber nicht bewertet`);
+}
+
 /* Station 8: Risiko */
 const gids = new Set(GS.gefaehrdungen.map((g) => g.id));
 if (GS.gefaehrdungen.length !== 47) fehler.push(`Es müssen 47 elementare Gefährdungen sein, gefunden: ${GS.gefaehrdungen.length}`);

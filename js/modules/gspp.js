@@ -175,4 +175,67 @@ GS.module = GS.module || {};
       ], tab);
     }
   };
+
+  /* ---------- PS3 Realisierung (Teil 1: Umsetzungsstatus und Bewertung) ---------- */
+  var R3 = GS.gspp.ps3, M3 = "gsppPs3";
+  var FOLGE = {
+    temporaer: "begründet dokumentieren, Risiko der Leitung mitteilen",
+    dauerhaft: "Risikobetrachtung, Restrisiko zur Freigabe",
+    massnahme: "Maßnahme festlegen, keine Akzeptanz möglich",
+    optional: "optional; bei hohem Schutzbedarf in der Risikobetrachtung prüfen"
+  };
+  function idSicher(id) { return id.replace(/\./g, "-"); }
+
+  GS.module[M3] = {
+    teilziele: ["status", "bewertung", "quiz"],
+    render: function (root, tab) {
+      ui.station(root, M3, [
+        { id: "grundlagen", titel: "Grundlagen", render: function (el) {
+          ui.grundlagen(el, GS.inhalte[M3], '<section class="card hinweis"><h3>Ausgangslage</h3><p>' + ui.esc(R3.ausgangslage) + "</p></section>",
+            { tab: "status", text: "Weiter zur Übung" });
+        } },
+        { id: "status", titel: "Übung 1: Umsetzungsstatus", prog: "status", render: function (el) {
+          ui.einordnen(el, {
+            key: "ps3.status", modul: M3, teilziel: "status",
+            intro: "<h3>Übung 1: Umsetzungsstatus ermitteln</h3><p>Bewerte jede Anforderung aus dem Anforderungspaket der Konstruktionsumgebung.</p>",
+            optionen: [{ k: "erfuellt", label: "erfüllt" }, { k: "nicht", label: "nicht erfüllt" }, { k: "na", label: "nicht anwendbar" }],
+            items: R3.status.map(function (x) {
+              return { id: idSicher(x.id), kennung: x.id, titel: x.titel, meta: x.modal + " · Zielobjektkategorie " + x.zok, text: x.text, loesung: x.loesung, begruendung: x.begruendung };
+            })
+          });
+        } },
+        { id: "bewertung", titel: "Übung 2: Fehlende Umsetzung", prog: "bewertung", render: function (el) {
+          ui.einordnen(el, {
+            key: "ps3.bewertung", modul: M3, teilziel: "bewertung",
+            intro: "<h3>Übung 2: Was folgt aus der Nichterfüllung?</h3><p>Das weitere Vorgehen richtet sich nach dem Modalverb – und bei SOLLTE danach, ob die Nichterfüllung temporär oder dauerhaft ist.</p>",
+            optionen: [
+              { k: "temporaer", label: "SOLLTE, temporär" }, { k: "dauerhaft", label: "SOLLTE, dauerhaft" },
+              { k: "massnahme", label: "MUSS – Maßnahme" }, { k: "optional", label: "KANN – optional" }
+            ],
+            items: R3.bewertung.map(function (x) {
+              return { id: idSicher(x.id), kennung: x.id, titel: x.titel, meta: x.modal, text: x.text, loesung: x.loesung, begruendung: x.begruendung };
+            })
+          });
+        } },
+        { id: "ergebnis", titel: "Ergebnis", render: function (el) {
+          var html = '<section class="card"><h3>Umsetzungsstatus und Folgen</h3><p>Die Bewertung ist Grundlage für Risikobetrachtung und Umsetzungsplan (PS3 Teil 2).</p></section>' +
+            '<div class="table-wrap"><table class="table"><thead><tr><th>Kennung</th><th>Anforderung</th><th>Modal</th><th>Status</th><th>Folge</th></tr></thead><tbody>';
+          var label = { erfuellt: "erfüllt", nicht: "nicht erfüllt", na: "nicht anwendbar" };
+          R3.status.forEach(function (x) {
+            var b = ui.byId(R3.bewertung, x.id);
+            var folge = x.loesung === "na" ? "Begründung dokumentiert" : x.loesung === "erfuellt" ? "–" : (b ? FOLGE[b.loesung] : "");
+            html += '<tr><td class="id">' + x.id + "</td><td>" + ui.esc(x.titel) + "</td><td>" + x.modal + "</td><td>" + label[x.loesung] + '</td><td class="small">' + ui.esc(folge) + "</td></tr>";
+          });
+          R3.bewertung.filter(function (b) { return !ui.byId(R3.status, b.id); }).forEach(function (b) {
+            html += '<tr><td class="id">' + b.id + "</td><td>" + ui.esc(b.titel) + "</td><td>" + b.modal + "</td><td>nicht erfüllt</td><td class=\"small\">" + ui.esc(FOLGE[b.loesung]) + "</td></tr>";
+          });
+          html += "</tbody></table></div>" +
+            '<div class="callout ok">Die Geschäftsführung erhält die Liste der eingeplanten, noch nicht erfüllten Anforderungen mit dem verbleibenden Risiko und trägt es bis zur Umsetzung. ' +
+            "Für BER.3.12 folgt eine Risikobetrachtung; GC.9.1.1.2 und UMS.4.1 werden ohne Ausnahme umgesetzt.</div>";
+          el.innerHTML = html;
+        } },
+        { id: "quiz", titel: "Quiz", render: ui.quizTab(M3), prog: "quiz" }
+      ], tab);
+    }
+  };
 })();

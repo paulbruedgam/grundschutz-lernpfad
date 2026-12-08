@@ -2,6 +2,12 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [0.11.0] – 2026-12-08
+
+### Hinzugefügt
+- Grundschutz++ PS3 „Realisierung“, Teil 1 (BSI-Standard 300-1, Kap. 4.1): Übung zum Umsetzungsstatus (erfüllt / nicht erfüllt / nicht anwendbar) und zur Bewertung fehlender Umsetzungen nach MUSS, SOLLTE (temporär/dauerhaft) und KANN, Ergebnistabelle mit Folgen und Quiz.
+- Datenprüfung: Konsistenz von Modalverb und Folge, nur nicht erfüllte Anforderungen werden bewertet.
+
 ## [0.10.0] – 2026-12-07
 
 Grundschutz++ PS2 Anforderungsanalyse (BSI-Standard 300-1, Kap. 3).

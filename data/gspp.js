@@ -24,7 +24,7 @@ GS.gspp = {
     },
     {
       id: "ps3", nr: 3, titel: "Realisierung", quelle: "BSI-Standard 300-1, Kap. 4 (PS3)",
-      status: "geplant", meilenstein: "v0.11", modul: "gsppPs3",
+      status: "verfuegbar", modul: "gsppPs3",
       kurz: "Umsetzungsstatus ermitteln, Risikobetrachtung durchführen, Umsetzung planen und verfolgen.",
       eingabe: "Anforderungspaket", ergebnis: "Umsetzungsstatus, Risikoregister, Umsetzungsplan"
     },
@@ -227,6 +227,59 @@ GS.gspp = {
       { id: "DET.3.2", text: "Sicherheitsrelevante Ereignisse mindestens für [eine bestimmte Frist] protokollieren", zok: "IT-Systeme", wert: "90 Tage" }
     ]
   }
+  ,
+
+  ps3: {
+    ausgangslage:
+      "Das Anforderungspaket für die Konstruktionsumgebung steht. Der ISB ermittelt den Umsetzungsstatus mit Interviews, Dokumentenprüfung und einer automatisierten Konfigurationsprüfung der Clients.",
+
+    /* 4.1.1 Umsetzungsstatus */
+    status: [
+      { id: "GC.7.1.2", modal: "MUSS", zok: "–", titel: "Einstufung des Schutzbedarfs der Geschäftsprozesse festlegen",
+        text: "Der Schutzbedarf von GP1–GP3 ist dokumentiert und von der Geschäftsführung freigegeben (Protokoll der Sitzung liegt vor).",
+        loesung: "erfuellt", begruendung: "Festlegung und Freigabe sind nachgewiesen." },
+      { id: "GEB.6.2.1", modal: "SOLLTE", zok: "Hostsysteme", titel: "Hostsysteme ausschließlich in Serverräumen platzieren",
+        text: "Begehung: PDM-Server und Firewall stehen im Serverraum R1.",
+        loesung: "erfuellt", begruendung: "Durch Begehung bestätigt." },
+      { id: "KONF.2.3", modal: "SOLLTE", zok: "IT-Systeme", titel: "Änderung von Default-Zugangsdaten ausführen",
+        text: "Die automatisierte Konfigurationsprüfung findet auf keinem der acht Systeme ein Standardkennwort.",
+        loesung: "erfuellt", begruendung: "Technisch geprüft; Werkzeug, Zeitpunkt und Ergebnis werden dokumentiert." },
+      { id: "NOT.4.16.1", modal: "SOLLTE", zok: "Daten", titel: "Wiederherstellung anhand von Stichproben [halbjährlich] überprüfen",
+        text: "Administrator: „Die Bänder laufen jede Nacht. Eine Rücksicherung haben wir noch nie getestet.“",
+        loesung: "nicht", begruendung: "Ohne Test keine Erfüllung – Grundschutz++ kennt keinen Status „teilweise“." },
+      { id: "DET.5.10", modal: "SOLLTE", zok: "–", titel: "Ein zeitnahes Patchmanagement verankern",
+        text: "Die Clients patchen automatisch; der PDM-Server wurde seit vier Monaten nicht aktualisiert, ein Verfahren gibt es nicht.",
+        loesung: "nicht", begruendung: "Ein Teil ist umgesetzt, die Anforderung als Ganzes nicht – der Status ist „nicht erfüllt“." },
+      { id: "BER.3.12", modal: "SOLLTE", zok: "IT-Systeme", titel: "Sperre bei Inaktivität nach [10 Minuten] aktivieren",
+        text: "Die Konfigurationsprüfung zeigt: Die Konstruktionsarbeitsplätze sperren sich erst nach 30 Minuten.",
+        loesung: "nicht", begruendung: "Der festgelegte Parameter (10 Minuten) wird nicht eingehalten." },
+      { id: "KONF.3.3", modal: "SOLLTE", zok: "IT-Systeme", titel: "Bei Mobilfunkanschluss eine SIM-PIN aktivieren",
+        text: "Keines der Systeme in der Konstruktionsumgebung hat einen Mobilfunkanschluss.",
+        loesung: "na", begruendung: "Die zugrunde liegende Komponente existiert nicht im Informationsverbund – „nicht anwendbar“, mit dokumentierter Begründung." }
+    ],
+
+    /* 4.1.2 Bewertung fehlender Umsetzungen */
+    bewertung: [
+      { id: "NOT.4.16.1", modal: "SOLLTE", titel: "Wiederherstellung testen",
+        text: "Der erste Wiederherstellungstest ist für Februar eingeplant und mit Termin im Umsetzungsplan.",
+        loesung: "temporaer", begruendung: "Erfüllung ist vorgesehen und absehbar: temporäre Nichterfüllung mit stichhaltiger Begründung. Das noch nicht mitigierte Risiko wird der Geschäftsführung mitgeteilt, die es bis dahin trägt." },
+      { id: "DET.5.10", modal: "SOLLTE", titel: "Zeitnahes Patchmanagement",
+        text: "Ein Patchprozess mit monatlichem Wartungsfenster wird bis Ende März eingeführt.",
+        loesung: "temporaer", begruendung: "Temporär – keine Risikobetrachtung, aber Mitteilung des Risikos an die Leitung." },
+      { id: "BER.3.12", modal: "SOLLTE", titel: "Sperre bei Inaktivität nach 10 Minuten",
+        text: "Die CAD-Software verliert bei der Bildschirmsperre die Verbindung zum Lizenzserver und bricht Berechnungen ab. Der Hersteller plant keine Abhilfe; die Sperre bleibt auf Dauer bei 30 Minuten.",
+        loesung: "dauerhaft", begruendung: "Auf absehbare Zeit keine Erfüllung: dauerhafte Nichterfüllung – Risikobetrachtung (Mindestkriterium 34), Restrisiko zur Freigabe an die Leitung (Mindestkriterium 30)." },
+      { id: "GC.9.1.1.2", modal: "MUSS", titel: "Stellvertreterregelungen für alle relevanten Rollen im ISMS zuweisen",
+        text: "Für den ISB gibt es keine Vertretung. Die IT-Leitung schlägt vor, das Risiko zu bewerten und zu akzeptieren.",
+        loesung: "massnahme", begruendung: "MUSS-Anforderungen sind verpflichtend. Eine Risikobetrachtung ersetzt ihre Erfüllung nicht, Akzeptanz oder Ausnahme ist nicht möglich – eine Vertretung muss benannt werden." },
+      { id: "UMS.4.1", modal: "MUSS", titel: "Ein realistisches Zieldatum für nicht umgesetzte Anforderungen festlegen",
+        text: "Im Umsetzungsplan fehlen bei mehreren Maßnahmen die Zieldaten.",
+        loesung: "massnahme", begruendung: "MUSS – die Zieldaten werden nachgetragen." },
+      { id: "KONF.11.8", modal: "KANN", titel: "Schützenswerte Daten bei der Speicherung verschlüsseln",
+        text: "Das PDM-System speichert die Daten unverschlüsselt.",
+        loesung: "optional", begruendung: "KANN-Anforderungen sind optional und müssen nicht berücksichtigt werden. Wegen des hohen Schutzbedarfs von GP3 wird die Verschlüsselung aber in der Risikobetrachtung geprüft." }
+    ]
+  }
 };
 
 GS.inhalte = GS.inhalte || {};
@@ -319,6 +372,49 @@ GS.inhalte.gsppPs2 = {
       optionen: ["Sie sind verpflichtend", "Sie sind optional und können in der Risikobetrachtung herangezogen werden", "Sie ersetzen SOLLTE-Anforderungen", "Sie gelten nur für Cloud-Dienste"],
       richtig: 1,
       erklaerung: "Sie helfen, bei erhöhtem Risiko zusätzliche Maßnahmen zu finden."
+    }
+  ]
+};
+
+GS.inhalte.gsppPs3 = {
+  ziel:
+    "In der Realisierung wird das Anforderungspaket in einen Umsetzungsplan überführt. Den Ausgangspunkt bildet die Ermittlung des Umsetzungsstatus: Für jede Anforderung " +
+    "wird festgestellt, ob sie erfüllt ist, und fehlende Umsetzungen werden nach ihrem Modalverb bewertet.",
+  vorgehen: [
+    { titel: "Status ermitteln", text: "Jede Anforderung vollständig prüfen – mit Interviews, Dokumentenprüfung, automatisierten Konfigurationsprüfungen oder Scans." },
+    { titel: "Drei Status", text: "erfüllt, nicht erfüllt oder nicht anwendbar (funktional nicht erfüllbar oder Komponente nicht vorhanden; Begründung dokumentieren)." },
+    { titel: "Fehlende Umsetzung bewerten", text: "Zuerst die Anforderungen mit Niveau normal-SdT. KANN: optional. SOLLTE: temporär oder dauerhaft nicht erfüllt. MUSS: Maßnahmen festlegen." },
+    { titel: "Risiko an die Leitung", text: "Für eingeplante, noch nicht erfüllte Anforderungen das verbleibende Risiko der Leitung mitteilen; sie trägt es. Bei dauerhafter Nichterfüllung folgt eine Risikobetrachtung." }
+  ],
+  praxistipps: [
+    "Es gibt kein „teilweise“: Ist ein Teil der Anforderung nicht umgesetzt, ist sie nicht erfüllt.",
+    "Dauerhafte Nichterfüllung ist die Ausnahme. Häufen sich solche Fälle, wird der Stand der Technik insgesamt verfehlt – bei einer Zertifizierung droht eine erhebliche Abweichung.",
+    "Automatisierte Prüfungen nachvollziehbar festhalten: Werkzeug, Zeitpunkt und Ergebnis."
+  ],
+  quiz: [
+    {
+      frage: "Welche Umsetzungsstatus kennt Grundschutz++?",
+      optionen: ["ja, teilweise, nein, entbehrlich", "erfüllt, nicht erfüllt, nicht anwendbar", "grün, gelb, rot", "umgesetzt, geplant, entfällt"],
+      richtig: 1,
+      erklaerung: "Im Unterschied zum IT-Grundschutz-Check nach 200-2 gibt es kein „teilweise“."
+    },
+    {
+      frage: "Eine MUSS-Anforderung ist nicht erfüllt. Was ist zu tun?",
+      optionen: ["Risikobetrachtung durchführen und das Risiko akzeptieren", "Maßnahmen zur Erfüllung festlegen – Akzeptanz ist nicht möglich", "Als nicht anwendbar markieren", "Nichts, wenn sie im Umsetzungsplan steht"],
+      richtig: 1,
+      erklaerung: "Eine Risikobetrachtung kann die Erfüllung einer MUSS-Anforderung nicht ersetzen."
+    },
+    {
+      frage: "Wann löst eine nicht erfüllte SOLLTE-Anforderung eine Risikobetrachtung aus?",
+      optionen: ["Immer", "Nie", "Wenn sie dauerhaft, also auf absehbare Zeit oder endgültig, nicht erfüllt wird", "Nur bei normalem Schutzbedarf"],
+      richtig: 2,
+      erklaerung: "Temporäre Nichterfüllung wird begründet dokumentiert und löst keine Risikobetrachtung aus."
+    },
+    {
+      frage: "Wann ist eine Anforderung „nicht anwendbar“?",
+      optionen: ["Wenn sie zu teuer ist", "Wenn sie funktional nicht erfüllt werden kann oder die Komponente im Informationsverbund nicht existiert", "Wenn die IT-Leitung sie ablehnt", "Wenn sie eine KANN-Anforderung ist"],
+      richtig: 1,
+      erklaerung: "Die Begründung wird für jede nicht anwendbare Anforderung dokumentiert."
     }
   ]
 };
