@@ -2,6 +2,11 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.10.0] – 2026-12-08
+
+### Hinzugefügt
+- BCM, Station 4 (Business-Impact-Analyse): Animation „Von der BIA zu MTPD, RTO und Notbetrieb“ in zehn Schritten am Prozess GP4 Fertigung und Versand – Schadensverlauf je Zeithorizont, Untragbarkeitsniveau, MTPD, lineare Zeitachse mit BAO-Reaktionszeit, RTO = MTPD − Reaktionszeit, Notbetriebsniveau, Rückkehr zum Normalbetrieb und Ausblick auf die Lücke zwischen RTA und RTO im Soll-Ist-Vergleich. Alle Werte stammen aus den Falldaten (BIA, BAO, Soll-Ist-Vergleich); die Leistungskurve ist als schematisch gekennzeichnet.
+
 ## [1.9.0] – 2026-12-08
 
 ### Hinzugefügt

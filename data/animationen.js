@@ -93,3 +93,90 @@ GS.animationen.vererbung = function () {
     ]
   };
 };
+
+/* BCM, Station 4: Von der Business-Impact-Analyse zu MTPD, RTO und Notbetrieb (Prozess GP4) */
+GS.animationen.bia = function () {
+  var B = GS.bcm, D = B.bia, e = GS.anim.esc;
+  var gp = D.prozesse.filter(function (p) { return p.id === "GP4"; })[0];
+  var mtpd = +gp.loesung;
+  var rz = B.bao.reaktionszeit.reduce(function (a, x) { return a + x.stunden; }, 0);
+  var rto = +D.rto.filter(function (t) { return t.id === "T1"; })[0].loesung;
+  var nb = D.notbetrieb.GP4, nbProzent = +(/(\d+)\s*%/.exec(nb) || [0, 60])[1];
+  var v1 = B.sollist.filter(function (v) { return v.id === "V1"; })[0];
+  var hz = D.horizonte, mi = hz.map(function (h) { return h.stunden; }).indexOf(mtpd);
+
+  /* Oberes Feld: Schadenspotenzial je Zeithorizont */
+  var ox = 150, ob = 60, oy = 190, kh = 36;
+  var svg = '<text class="a-spalte" x="10" y="16">Schadenspotenzial von ' + e(gp.id + " " + gp.titel) + "</text>";
+  D.kategorien.forEach(function (k, i) {
+    svg += '<text class="a-name" x="' + (ox - 12) + '" y="' + (oy - (i + 1) * kh + 22) + '" text-anchor="end">' + (i + 1) + " " + e(k) + "</text>";
+  });
+  svg += '<line class="a-achse" x1="' + ox + '" y1="' + oy + '" x2="880" y2="' + oy + '"/><line class="a-achse" x1="' + ox + '" y1="' + (oy - 4 * kh - 6) + '" x2="' + ox + '" y2="' + oy + '"/>';
+  hz.forEach(function (h, i) {
+    var x = ox + 20 + i * 120, w = gp.profil[i];
+    svg += '<rect data-a="bar-' + i + '" class="a-aus a-balken ' + (w >= D.untragbar ? "k-sh" : w === 2 ? "k-h" : "k-n") + '" x="' + x + '" y="' + (oy - w * kh) + '" width="' + ob + '" height="' + (w * kh) + '" rx="3"/>' +
+      '<text class="a-name" x="' + (x + ob / 2) + '" y="' + (oy + 16) + '" text-anchor="middle">bis ' + e(h.label) + "</text>";
+  });
+  var uy = oy - (D.untragbar - 1) * kh;
+  svg += '<g data-a="untragbar" class="a-aus"><line class="a-grenze" x1="' + ox + '" y1="' + uy + '" x2="880" y2="' + uy + '"/>' +
+    '<text class="a-grenztext" x="876" y="' + (uy - 6) + '" text-anchor="end">Untragbarkeitsniveau (' + e(D.kategorien[D.untragbar - 1]) + ")</text></g>";
+  var mx = ox + 20 + mi * 120 + ob / 2;
+  svg += '<g data-a="mtpd-oben" class="a-aus"><line class="a-marke" x1="' + mx + '" y1="24" x2="' + mx + '" y2="' + oy + '"/>' +
+    '<text class="a-marketext" x="' + (mx + 6) + '" y="36">MTPD ' + mtpd + " Std.</text></g>";
+
+  /* Unteres Feld: lineare Zeitachse 0–48 Std. mit Leistungsniveau */
+  var tx = 150, px = 14.5, ty = 425, th = 110, T = function (h) { return tx + h * px; }, L = function (p) { return ty - p / 100 * th; };
+  svg += '<g data-a="zeitachse" class="a-aus"><text class="a-spalte" x="10" y="' + (ty - th - 62) + '">Leistungsniveau nach dem Ausfall (schematisch)</text>' +
+    '<line class="a-achse" x1="' + (tx - 40) + '" y1="' + ty + '" x2="880" y2="' + ty + '"/>' +
+    '<text class="a-name" x="' + (tx - 48) + '" y="' + (L(100) + 4) + '" text-anchor="end">100 %</text>' +
+    '<text class="a-name" x="' + (tx - 48) + '" y="' + (ty + 4) + '" text-anchor="end">0 %</text>';
+  [0, 6, 12, 18, 24, 30, 36, 42, 48].forEach(function (h) {
+    svg += '<line class="a-achse" x1="' + T(h) + '" y1="' + ty + '" x2="' + T(h) + '" y2="' + (ty + 4) + '"/><text class="a-name" x="' + T(h) + '" y="' + (ty + 17) + '" text-anchor="middle">' + h + " h</text>";
+  });
+  svg += '<path class="a-kurve" d="M' + (tx - 40) + "," + L(100) + " L" + T(0) + "," + L(100) + " L" + T(0) + "," + L(0) + '"/></g>';
+  function band(k, von, bis, y, klasse, text) {
+    return '<g data-a="' + k + '" class="a-aus"><rect class="a-band ' + klasse + '" x="' + T(von) + '" y="' + y + '" width="' + (T(bis) - T(von)) + '" height="20" rx="3"/>' +
+      '<text class="a-bandtext" x="' + (T(von) + 6) + '" y="' + (y + 14) + '">' + e(text) + "</text></g>";
+  }
+  svg += band("reaktion", 0, rz, ty - th - 52, "b-bao", "BAO " + rz + " Std.");
+  svg += band("rto", rz, rz + rto, ty - th - 52, "b-rto", "RTO " + rto + " Std.");
+  svg += '<g data-a="mtpd-unten" class="a-aus"><line class="a-marke" x1="' + T(mtpd) + '" y1="' + (ty - th - 56) + '" x2="' + T(mtpd) + '" y2="' + ty + '"/>' +
+    '<text class="a-marketext" x="' + (T(mtpd) + 6) + '" y="' + (ty - th + 14) + '">MTPD ' + mtpd + " Std.</text></g>";
+  svg += '<g data-a="notbetrieb" class="a-aus"><path class="a-kurve" d="M' + T(0) + "," + L(0) + " L" + T(rz) + "," + L(0) + " L" + T(rz + rto) + "," + L(nbProzent) + " L" + T(40) + "," + L(nbProzent) + '"/>' +
+    '<line class="a-grenze nb" x1="' + T(0) + '" y1="' + L(nbProzent) + '" x2="880" y2="' + L(nbProzent) + '"/>' +
+    '<text class="a-grenztext nb" x="876" y="' + (L(nbProzent) + 18) + '" text-anchor="end">Notbetriebsniveau ' + nbProzent + " %</text></g>";
+  svg += '<g data-a="normal" class="a-aus"><path class="a-kurve" d="M' + T(40) + "," + L(nbProzent) + " L" + T(46) + "," + L(100) + " L880," + L(100) + '"/>' +
+    '<text class="a-name" x="876" y="' + (L(100) + 18) + '" text-anchor="end">Normalbetrieb</text></g>';
+  svg += band("rta", rz, rz + v1.ist, ty - th - 28, "b-rta", "RTA ERP " + v1.ist + " Std.");
+
+  var bars = hz.map(function (h, i) { return "bar-" + i; });
+  return {
+    id: "bia", breite: 890, hoehe: 455, minBreite: 640,
+    titel: "Animation: Von der BIA zu MTPD, RTO und Notbetrieb",
+    einleitung: "Am Prozess " + gp.id + " " + gp.titel + " des Fallbeispiels: wie aus dem Schadensverlauf die maximal tolerierbare Ausfallzeit und die geforderte Wiederanlaufzeit entstehen.",
+    quelle: "Nach BSI-Standard 200-4, Kap. 6 und 7; Werte aus dem Fallbeispiel (Stationen 3–5). Die Leistungskurve ist schematisch.",
+    svg: svg,
+    schritte: [
+      { titel: "Ausfall", text: gp.titel + " fällt aus. " + gp.text },
+      { titel: "Schadensverlauf über die Zeit", an: bars, hervor: bars,
+        text: "Die Prozessverantwortlichen bewerten je Zeithorizont das höchste Schadenspotenzial über alle Szenarien: " +
+          hz.map(function (h, i) { return h.label + " " + D.kategorien[gp.profil[i] - 1]; }).join(", ") + "." },
+      { titel: "Untragbarkeitsniveau", an: ["untragbar"], hervor: ["untragbar"].concat(bars.filter(function (b, i) { return gp.profil[i] >= D.untragbar; })),
+        text: "Ab der Kategorie „" + D.kategorien[D.untragbar - 1] + "“ ist der Schaden für Brandtwerk nicht mehr tragbar." },
+      { titel: "MTPD", an: ["mtpd-oben"], hervor: ["mtpd-oben", "bar-" + mi],
+        text: "Die maximal tolerierbare Ausfallzeit ist der erste Zeithorizont, in dem das Untragbarkeitsniveau erreicht wird: MTPD " + mtpd + " Stunden." },
+      { titel: "Zeitachse der Bewältigung", an: ["zeitachse"],
+        text: "Unten dieselbe Situation auf einer linearen Zeitachse: Zum Zeitpunkt 0 bricht die Leistung des Prozesses ein." },
+      { titel: "Reaktionszeit der BAO", an: ["reaktion"], hervor: ["reaktion"],
+        text: "Bis der Notfall erkannt, gemeldet, eingestuft und vom Stab ausgerufen ist, vergehen im Fallbeispiel " + rz + " Stunden einschließlich Puffer (Station 3)." },
+      { titel: "RTO = MTPD − Reaktionszeit", an: ["rto", "mtpd-unten"], hervor: ["rto", "mtpd-unten"],
+        text: "Für den Wiederanlauf bleiben " + mtpd + " − " + rz + " = " + rto + " Stunden. Die RTO muss kürzer sein als die MTPD, sonst wird der untragbare Schaden erreicht." },
+      { titel: "Notbetriebsniveau", an: ["notbetrieb"], hervor: ["notbetrieb"],
+        text: "Innerhalb der RTO muss der Notbetrieb laufen – nicht der Normalbetrieb: " + nb + "." },
+      { titel: "Zurück zum Normalbetrieb", an: ["normal"],
+        text: "Danach wird der Normalbetrieb wiederhergestellt. Dafür setzt die BIA keine Frist; der Ablauf steht im Wiederherstellungsplan." },
+      { titel: "Ausblick: Soll-Ist-Vergleich", an: ["rta"], hervor: ["rta", "rto"],
+        text: "Die IT-Leitung meldet für das ERP-System eine tatsächliche Wiederanlaufzeit (RTA) von " + v1.ist + " Stunden – mehr als die geforderten " + v1.soll + " Stunden. Diese Lücke deckt Station 5 auf." }
+    ]
+  };
+};
