@@ -37,7 +37,7 @@ GS.bcm = {
     },
     {
       id: "bao", nr: 3, titel: "Aufbau und Befähigung der BAO", quelle: "BSI-Standard 200-4, Kap. 5",
-      status: "geplant", meilenstein: "v1.2", modul: "bcmBao",
+      status: "verfuegbar", modul: "bcmBao",
       kurz: "Stab aufbauen, Detektion, Alarmierung und Eskalation regeln, Sofortmaßnahmen festlegen, Stabsarbeit und Kommunikation vorbereiten.",
       eingabe: "Leitlinie BCMS", ergebnis: "Arbeitsfähige Besondere Aufbauorganisation"
     },
@@ -203,6 +203,80 @@ GS.bcm = {
       "Rollen der BC-Vorsorgeorganisation (ohne Namen): Geschäftsführung, BC-Beauftragte, BC-Koordinierende",
       "Gesamtverantwortung und Selbstverpflichtung der Geschäftsführung, Ressourcen"
     ]
+  },
+
+  /* Station 3 – Aufbau und Befähigung der BAO (Kap. 5) */
+  bao: {
+    stab: [
+      { id: "R1", titel: "Stabsleitung: technischer Geschäftsführer",
+        text: "Koordiniert alle Stabsmitglieder und trifft die Entscheidungen; erhält im Notfall Befugnisse über die AAO hinaus. Zwei Stellvertretungen sind benannt.",
+        loesung: "kernteam", begruendung: "Die Stabsleitung gehört zum Kernteam, das lageunabhängig alarmiert wird." },
+      { id: "R2", titel: "Leitung IT",
+        text: "Vertritt IT-Systeme und Dienstleister im Stab.",
+        loesung: "kernteam", begruendung: "IT ist eine der vom Standard empfohlenen Rollen des Kernteams." },
+      { id: "R3", titel: "Produktionssteuerung (Fertigungsleiter)",
+        text: "Kennt Kapazitäten, Aufträge und Liefertermine der Fertigung.",
+        loesung: "kernteam", begruendung: "Die Kernteam-Rollen werden an den Schwerpunkt der Institution angepasst; ein Produktionsunternehmen bindet die Produktionssteuerung ein." },
+      { id: "R4", titel: "Kommunikation (Leiterin Marketing)",
+        text: "Sammelt Informationen und verantwortet die interne und externe Kommunikation.",
+        loesung: "kernteam", begruendung: "Kommunikation ist Teil des Kernteams." },
+      { id: "R5", titel: "Informationssicherheitsbeauftragter",
+        text: "Wird bei Cyberangriffen hinzugezogen.",
+        loesung: "erweiterung", begruendung: "Typisches Beispiel für die situative Erweiterung: nur lageabhängig im Stab." },
+      { id: "R6", titel: "Externe Fachanwältin",
+        text: "Berät zu Vertragsstrafen und Meldepflichten; Vertraulichkeit und Befugnisse sind vertraglich geregelt.",
+        loesung: "erweiterung", begruendung: "Externe können zur situativen Erweiterung gehören; Vertraulichkeit und Befugnisse sind explizit zu regeln." },
+      { id: "R7", titel: "Protokollierung",
+        text: "Führt die Nachweise über Entscheidungen und Ereignisse zusammen.",
+        loesung: "assistenz", begruendung: "Die Stabsassistenz besteht mindestens aus Protokollierung und einer weiteren Person; sie entlastet den Stab von Organisatorischem." },
+      { id: "R8", titel: "BC-Beauftragte",
+        text: "Bringt das Wissen über zeitkritische Prozesse, Ressourcen und die BC-Dokumentation ein.",
+        loesung: "assistenz", begruendung: "Die BCB ist Rolle der Vorsorgeorganisation; empfohlen ist, sie in die BAO einzubinden – etwa in der Stabsassistenz." },
+      { id: "R9", titel: "Team „Wiederanlauf ERP“",
+        text: "Zwei Administratoren und der Dienstleister stellen das ERP-System im Auftrag des Stabs wieder her.",
+        loesung: "team", begruendung: "Bewältigungsteams setzen operativ um, was der Stab beauftragt, und melden den Fortschritt zurück." },
+      { id: "R10", titel: "Team „Notbetrieb Fertigung“",
+        text: "Die Schichtleitungen organisieren Fertigung und Versand im Notbetrieb.",
+        loesung: "team", begruendung: "Operative Ebene: Bewältigungsteam in einem zeitkritischen Bereich." }
+    ],
+
+    meldungen: [
+      { id: "M1", titel: "IT-Helpdesk: E-Mail-Versand verzögert",
+        text: "Ursache ist bekannt, der Dienstleister behebt sie in etwa zwei Stunden. Kein zeitkritischer Prozess ist unterbrochen.",
+        loesung: "info", begruendung: "Störung: Die AAO behebt sie. Die zentrale Entscheidungsinstanz wird informiert und verfolgt den Verlauf, falls die Störung eskaliert." },
+      { id: "M2", titel: "IT-Leitung: ERP-Datenbank beschädigt",
+        text: "Die Wiederherstellung dauert mindestens einen Tag. Auftragsabwicklung und Versand stehen.",
+        loesung: "alarm", begruendung: "Unterbrechung zeitkritischer Prozesse, im Normalbetrieb nicht rechtzeitig behebbar – die zentrale Entscheidungsinstanz alarmiert die BAO unverzüglich." },
+      { id: "M3", titel: "Schichtleiter: Hydraulikleitung geplatzt, Kollege verletzt",
+        text: "An einem Prüfstand tritt Öl unter Druck aus; ein Mitarbeiter liegt verletzt am Boden.",
+        loesung: "sofort", begruendung: "Leib und Leben gehen vor Sachwerten: Erste Hilfe, Notruf, Bereich sichern. Danach Meldung und Einstufung." },
+      { id: "M4", titel: "Personalabteilung: Grippewelle",
+        text: "40 % der Fertigungsmitarbeitenden fallen aus; Liefertermine der kommenden Woche sind gefährdet.",
+        loesung: "alarm", begruendung: "Ein Notfall kann auch ohne Störung oder Sicherheitsvorfall entstehen. Für massiven Personalausfall braucht es eigene Meldekriterien – hier ist ein Ausfall absehbar, die BAO wird alarmiert." },
+      { id: "M5", titel: "Haustechnik: Sicherung im Besprechungsraum ausgelöst",
+        text: "Der Elektriker tauscht sie in 20 Minuten.",
+        loesung: "info", begruendung: "Störung im Normalbetrieb." },
+      { id: "M6", titel: "Pforte: herrenloser Koffer im Eingangsbereich",
+        text: "Niemand weiß, wem er gehört.",
+        loesung: "sofort", begruendung: "Gefahr durch einen Sicherheitsvorfall: Sofortmaßnahmen nach Checkliste (Bereich räumen, Polizei verständigen), dann Meldung." }
+    ],
+
+    reaktionszeit: [
+      { phase: "Erkennen und Melden des Ereignisses", stunden: 1 },
+      { phase: "Einstufung durch die zentrale Entscheidungsinstanz und Alarmierung", stunden: 0.5 },
+      { phase: "Anfahrt der Stabsmitglieder, Konstituierung des Stabs", stunden: 1.5 },
+      { phase: "Lagebesprechung, Entscheidung und Ausrufen des Notfalls", stunden: 1 },
+      { phase: "Puffer für Unsicherheiten bei der Detektion", stunden: 2 }
+    ],
+
+    schema: [
+      "Wer ein Ereignis mit Notfallpotenzial bemerkt, meldet es über die Notfallkarte an die Meldestelle (Pforte, rund um die Uhr besetzt) – bei Gefahr für Leib und Leben zuerst Sofortmaßnahmen.",
+      "Störungen aus IT-Helpdesk, Haustechnik und Sicherheitsvorfallmanagement mit Notfallpotenzial werden zusätzlich gemeldet.",
+      "Zentrale Entscheidungsinstanz: diensthabende Stabsleitung, vertreten durch die BC-Beauftragte – geschult, erfahren und befugt; Einstufung nach Checkliste, dokumentiert.",
+      "Notfall oder Krise: Alarmierung des Kernteams über eine Alarmierungs-App mit Rückfallebene Telefonkette; Kanäle funktionieren unabhängig von der IT des Unternehmens.",
+      "Der Stab prüft die Einstufung bei der Konstituierung, ruft den Notfall aus oder deeskaliert; Ende des Notfalls wird über dieselben Kanäle kommuniziert.",
+      "Nach dem Ereignis: Nacharbeiten bis zum Normalbetrieb und Analyse der Bewältigung."
+    ]
   }
 };
 
@@ -294,6 +368,51 @@ GS.inhalte.bcmKonzeption = {
       optionen: ["Der Stab der BAO", "Die AAO im Normalbetrieb", "Die BC-Beauftragte persönlich", "Das Krisenmanagement"],
       richtig: 1,
       erklaerung: "Störungen sind nicht Gegenstand des Standards; sie werden mit den Prozessen des Normalbetriebs behoben, können aber zum Notfall eskalieren."
+    }
+  ]
+};
+
+GS.inhalte.bcmBao = {
+  ziel:
+    "Die Besondere Aufbauorganisation (BAO) bewältigt Notfälle und Krisen mit kurzen Entscheidungswegen. Sie wird vorab aufgebaut und befähigt: Stab und Bewältigungsteams, " +
+    "Detektion, Alarmierung und Eskalation, Sofortmaßnahmen, Regeln der Stabsarbeit, Stabsraum, Kommunikation sowie Deeskalation und Auswertung.",
+  vorgehen: [
+    { titel: "Aufbau der BAO", text: "Stab aus Kernteam, situativer Erweiterung und Stabsassistenz; Bewältigungsteams auf der operativen Ebene. Rollen mit Aufgaben, Rechten und Stellvertretungen festlegen, Besetzung von der Leitung freigeben." },
+    { titel: "Detektion, Alarmierung, Eskalation", text: "Meldewege und Kanäle festlegen, vorhandene Prozesse einbinden; eine zentrale Entscheidungsinstanz stuft ein und alarmiert die BAO bei Notfall oder Krise." },
+    { titel: "Sofortmaßnahmen", text: "Im Notfallhandbuch dokumentieren, mit Regelungen zum Schutz von Leib und Leben; als Checklisten, abgestimmt mit der Fachkraft für Arbeitssicherheit." },
+    { titel: "Stabsarbeit", text: "Methoden und Geschäftsordnung: Konstituierung und Auflösung, Zusammenarbeit, Protokollierung, Befugnisse; BAO-Reaktionszeit zentral festlegen." },
+    { titel: "Befähigung", text: "Schulung, Lagebild und Visualisierung, Stabsraum mit Ausstattung; Freigabe durch die Leitung." },
+    { titel: "Kommunikation und Nachbereitung", text: "Interne und externe Kommunikation planen; Notfall offiziell beenden, Nacharbeiten bis zum Normalbetrieb, Bewältigung analysieren." }
+  ],
+  praxistipps: [
+    "Kommunikationskanäle vorsehen, die ohne die eigene IT funktionieren – bei Ransomware sind E-Mail und Telefonanlage oft mitbetroffen.",
+    "Die BAO-Reaktionszeit in Alarmierungsübungen messen; sie geht in die Berechnung der Wiederanlaufzeiten in der BIA ein.",
+    "Sofortmaßnahmen der Arbeitssicherheit nicht neu erfinden, sondern verweisen und um BCM-Schritte ergänzen, etwa den Arbeitsstand zeitkritischer Prozesse prüfen."
+  ],
+  quiz: [
+    {
+      frage: "Welche Aufgabe hat die taktische Ebene der BAO?",
+      optionen: ["Ziele und Prioritäten festlegen", "Lage analysieren, Maßnahmen beschließen und ihre Wirkung überwachen", "Maßnahmen umsetzen", "Presseanfragen beantworten"],
+      richtig: 1,
+      erklaerung: "Strategisch: Ziele und Prioritäten; taktisch: Lage, Maßnahmen, Überwachung; operativ: Umsetzung und Rückmeldung (Kap. 5.1)."
+    },
+    {
+      frage: "Welche Eigenschaften muss die zentrale Entscheidungsinstanz haben?",
+      optionen: ["Sie muss der IT angehören", "Sie muss geschult, erfahren und befugt sein", "Sie muss extern besetzt sein", "Sie muss die Leitung vorab um Zustimmung bitten"],
+      richtig: 1,
+      erklaerung: "Kap. 5.2.2: Nur so wird schnell und richtig eingestuft. Geeignet sind oft die Stabsleitung oder die BC-Beauftragte."
+    },
+    {
+      frage: "Was müssen die Sofortmaßnahmen im Notfallhandbuch mindestens enthalten?",
+      optionen: ["Pressemitteilungen", "Regelungen zum Schutz von Leib und Leben", "Wiederanlaufpläne der IT", "Die Ergebnisse der BIA"],
+      richtig: 1,
+      erklaerung: "Kap. 5.3: Leib und Leben gehen vor Sachwerten."
+    },
+    {
+      frage: "Was umfasst die BAO-Reaktionszeit?",
+      optionen: ["Die Dauer des Wiederanlaufs", "Den Zeitraum vom Erkennen und Alarmieren über die Konstituierung bis zum Ausrufen des Notfalls", "Die Anfahrtszeit des Dienstleisters", "Die Zeit bis zur Deeskalation"],
+      richtig: 1,
+      erklaerung: "Sie wird zentral festgelegt, mit Puffer versehen und in der BIA von der maximal tolerierbaren Ausfallzeit abgezogen (Kap. 5.5.1, 7.2.1)."
     }
   ]
 };

@@ -384,6 +384,14 @@ for (const m of GS.methoden)
   opt(B.konzeption.rollen, ["leitung", "bcb", "bck", "bao"], "Rolle");
   opt(B.konzeption.leitlinie, ["ja", "nein"], "Leitlinie");
   for (const k of ["stoerung", "notfall", "krise"]) if (!B.konzeption.ereignisse.some((e) => e.loesung === k)) fehler.push(`BCM: Übung Eskalationsstufen ohne Beispiel für ${k}`);
+  /* Station 3 */
+  opt(B.bao.stab, ["kernteam", "erweiterung", "assistenz", "team"], "Stab");
+  opt(B.bao.meldungen, ["info", "alarm", "sofort"], "Meldung");
+  if (!B.bao.stab.some((r) => r.loesung === "assistenz" && /Protokoll/.test(r.titel))) fehler.push("BCM: Stabsassistenz ohne Protokollierung (Kap. 5.1.4)");
+  if (!B.bao.stab.some((r) => r.loesung === "kernteam" && /Stabsleitung/.test(r.titel))) fehler.push("BCM: Kernteam ohne Stabsleitung (Kap. 5.1.2)");
+  const rz = B.bao.reaktionszeit.reduce((a, x) => a + x.stunden, 0);
+  if (!B.bao.reaktionszeit.some((x) => /Puffer/.test(x.phase))) fehler.push("BCM: BAO-Reaktionszeit ohne Puffer");
+  if (rz !== 6) fehler.push(`BCM: BAO-Reaktionszeit ${rz} h – das Fallbeispiel rechnet in der BIA mit 6 h`);
 }
 
 /* Station 8: Risiko */

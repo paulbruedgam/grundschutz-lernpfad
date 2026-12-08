@@ -2,6 +2,12 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.2.0] – 2026-12-08
+
+### Hinzugefügt
+- BCM Station 3 „Aufbau und Befähigung der BAO“ (BSI-Standard 200-4, Kap. 5): Übung zum Stabsaufbau (Kernteam, situative Erweiterung, Stabsassistenz, Bewältigungsteams), Übung zur Behandlung von Ereignismeldungen durch die zentrale Entscheidungsinstanz (Störung, Alarmierung der BAO, Sofortmaßnahmen), Ergebnis mit Alarmierungs- und Eskalationsschema, Stabsbesetzung und BAO-Reaktionszeit (6 Stunden einschließlich Puffer); Quiz.
+- Datenprüfung für Station 3 (Kernteam mit Stabsleitung, Stabsassistenz mit Protokollierung, Reaktionszeit mit Puffer).
+
 ## [1.1.0] – 2026-12-08
 
 ### Hinzugefügt
