@@ -52,6 +52,7 @@ js/app.js               Navigation, Routing (#/<methode>/station/<id>/<tab>), Ü
 js/store.js             Lernstand im localStorage, getrennt je Vorgehensweise
 js/ui.js                Helfer (Escaping, Tabs, Quiz)
 js/animation.js         Schrittweise Animationen (SVG, Steuerung, Barrierefreiheit)
+js/typografie.js        Verhindert Umbrüche in Angaben wie „BSI-Standard 200-4“ oder „24 Std.“
 js/glossar.js           Glossarseite und Verlinkung der Fachbegriffe
 js/lernkontrolle.js     Abschlusstest und Wiederholungsmodus
 js/mappe.js             Dokumentenmappe aus den Ergebnis-Reitern

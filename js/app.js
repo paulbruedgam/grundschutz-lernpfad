@@ -258,7 +258,8 @@ GS.app = (function () {
 
   function setzeTitel(m, seite) {
     var sub = document.getElementById("brand-sub");
-    if (sub) sub.textContent = m ? m.titel + " · " + m.standard : "Sicherheitskonzepte nach IT-Grundschutz";
+    /* Die Angabe des Standards entfällt auf schmalen Bildschirmen (CSS), damit die Kopfzeile einzeilig bleibt */
+    if (sub) sub.innerHTML = m ? ui.esc(m.titel) + '<span class="brand-std"> · ' + ui.esc(m.standard) + "</span>" : "Sicherheitskonzepte nach IT-Grundschutz";
     document.title = [seite, m && m.titel, "Grundschutz-Lernpfad"].filter(Boolean).join(" – ");
   }
 
@@ -304,6 +305,9 @@ GS.app = (function () {
       setzeTitel(null, null);
     }
     refreshNav();
+    /* Prozessleiste: auf schmalen Bildschirmen einzeilig und seitlich verschiebbar – aktive Station in die Mitte holen */
+    var leiste = main.querySelector(".prozess"), aktivPs = leiste && leiste.querySelector(".ps.aktiv");
+    if (aktivPs && leiste.scrollWidth > leiste.clientWidth) leiste.scrollLeft = aktivPs.offsetLeft - leiste.offsetLeft - (leiste.clientWidth - aktivPs.offsetWidth) / 2;
     if (ui.animationenStarten) ui.animationenStarten(main);
     if (ui.glossarVerlinken && !lage.glossar && teile[1] !== "mappe" && (!teile[3] || /^(grundlagen|ergebnis)$/.test(teile[3]))) ui.glossarVerlinken(main);
     main.focus({ preventScroll: true });
