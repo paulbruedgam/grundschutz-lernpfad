@@ -44,6 +44,7 @@ GS.module = GS.module || {};
       { id: "objekte", titel: "Übung 2: Bestandteile", prog: "objekte", render: function (el) {
         ui.einordnen(el, {
           key: "geltung.objekte", modul: M, teilziel: "objekte",
+          hilfsmittel: ["gehört dazu: wird von den Geschäftsprozessen im Geltungsbereich genutzt oder beherbergt deren Komponenten.", "Schnittstelle: Verbindung oder Übergang zu Bereichen außerhalb des Geltungsbereichs; sie wird beschrieben und abgesichert.", "gehört nicht dazu: kein Bezug zu den Prozessen im Geltungsbereich."],
           intro: "<h3>Übung 2: Was gehört zum Informationsverbund?</h3><p>Brandtwerk wählt Vorschlag V1 (gesamte Verwaltung). Ordne die Einträge aus der Ersterfassung zu: Gehören sie dazu, sind sie eine Schnittstelle zur Umgebung, oder gehören sie nicht dazu?</p>",
           optionen: [{ k: "dazu", label: "gehört dazu" }, { k: "schnittstelle", label: "Schnittstelle" }, { k: "nicht", label: "gehört nicht dazu" }],
           items: B.geltungObjekte.map(function (o) { return { id: o.id, kennung: o.id, titel: o.titel, loesung: o.loesung, begruendung: o.begruendung }; })
@@ -82,6 +83,7 @@ GS.module = GS.module || {};
       { id: "reihenfolge", titel: "Übung: Reihenfolge", prog: "reihenfolge", render: function (el) {
         ui.einordnen(el, {
           key: "auswahl.reihenfolge", modul: M, teilziel: "reihenfolge",
+          hilfsmittel: Object.keys(B.reihenfolgeHinweis).map(function (k) { return B.reihenfolgeHinweis[k]; }),
           intro: "<h3>Übung: Umsetzungsreihenfolge einschätzen</h3><p>Ordne jedem Baustein die Kennzeichnung zu, die das Kompendium empfiehlt. Faustregel: Was den Sicherheitsprozess erst arbeitsfähig macht, kommt zuerst.</p>",
           optionen: [{ k: "R1", label: "R1" }, { k: "R2", label: "R2" }, { k: "R3", label: "R3" }],
           items: B.reihenfolgeBausteine.map(function (id) {
@@ -128,6 +130,7 @@ GS.module = GS.module || {};
       { id: "filter", titel: "Übung 1: Was wird geprüft?", prog: "filter", render: function (el) {
         ui.einordnen(el, {
           key: "check.filter", modul: M, teilziel: "filter",
+          hilfsmittel: ["Basis-Anforderungen (B) sind elementar und vorrangig umzusetzen; nur sie werden in der Basis-Absicherung geprüft.", "Standard-Anforderungen (S) bilden zusammen mit den Basis-Anforderungen den Stand der Technik; sie folgen mit der Standard-Absicherung.", "Anforderungen bei erhöhtem Schutzbedarf (H) sind Vorschläge für hohen oder sehr hohen Schutzbedarf."],
           intro: "<h3>Übung 1: Gehört die Anforderung in den Basis-Check?</h3><p>Im Kompendium steht der Typ jeder Anforderung in Klammern hinter dem Titel: (B) Basis, (S) Standard, (H) erhöhter Schutzbedarf. " +
             "Hier ist er ausgeblendet – schätze ein, welche Anforderungen elementar genug für die Basis-Absicherung sind.</p>",
           optionen: [{ k: "Basis", label: "im Basis-Check prüfen" }, { k: "spaeter", label: "nicht im Basis-Check" }],
@@ -140,6 +143,7 @@ GS.module = GS.module || {};
       { id: "sollist", titel: "Übung 2: Soll-Ist-Vergleich", prog: "sollist", render: function (el) {
         ui.einordnen(el, {
           key: "check.sollist", modul: M, teilziel: "sollist",
+          hilfsmittel: ["ja: Alle Teile der Anforderung sind vollständig, wirksam und angemessen umgesetzt.", "teilweise: Ein Teil ist umgesetzt, ein anderer nicht.", "nein: Die Anforderung ist nicht oder nur in unwesentlichen Teilen umgesetzt.", "entbehrlich: Die Anforderung ist nicht relevant oder anders gleichwertig erfüllt – mit Begründung. Bei Basis-Anforderungen ist eine Risikoübernahme ausgeschlossen (BSI-Standard 200-2, Kap. 8.4)."],
           intro: "<h3>Übung 2: Soll-Ist-Vergleich der Basis-Anforderungen</h3><p>Lies die Interviewaussagen und Stichproben und lege den Umsetzungsstatus fest. " +
             "Für „ja“ müssen alle MUSS-Teile der Anforderung erfüllt sein.</p>" +
             '<p class="muted small">Kennungen, Titel und Typ nach IT-Grundschutz-Kompendium Edition 2023; geprüft wird der Kern der Anforderung, sinngemäß gekürzt.</p>',
@@ -195,6 +199,7 @@ GS.module = GS.module || {};
       { id: "schritte", titel: "Übung 2: Reihenfolge", prog: "schritte", render: function (el) {
         ui.einordnen(el, {
           key: "real.schritte", modul: M, teilziel: "schritte",
+          hilfsmittel: ["Schritte der Realisierung nach BSI-Standard 200-2: Ergebnisse sichten, Maßnahmen konsolidieren, Kosten und Aufwand schätzen, Umsetzungsreihenfolge festlegen, Aufgaben und Verantwortlichkeiten zuordnen, realisierungsbegleitende Maßnahmen planen."],
           intro: "<h3>Übung 2: Schritte der Realisierung ordnen</h3><p>In welcher Reihenfolge geht der ISB vor? Vergib jedem Schritt seine Position.</p>",
           optionen: ["1", "2", "3", "4", "5", "6"].map(function (n) { return { k: n, label: n + "." }; }),
           items: mischung.map(function (id) { var s = ui.byId(B.realisierungsSchritte, id); return { id: s.id, titel: s.titel, loesung: s.loesung, begruendung: s.begruendung }; })
@@ -234,6 +239,7 @@ GS.module = GS.module || {};
       { id: "aussagen", titel: "Übung: Kern oder Standard?", prog: "aussagen", render: function (el) {
         ui.einordnen(el, {
           key: "folge.aussagen", modul: M, teilziel: "aussagen",
+          hilfsmittel: ["Kern-Absicherung: wenige, besonders gefährdete Kronjuwelen sollen zuerst in der Tiefe geschützt werden – in einem kleinen, abgeschotteten Bereich.", "Standard-Absicherung: umfassender Schutz des gesamten Informationsverbunds; geeignet, wenn kein Bereich deutlich heraussticht und Ressourcen vorhanden sind."],
           intro: "<h3>Übung: Was spricht wofür?</h3><p>Die Basis-Absicherung ist umgesetzt. Ordne jede Aussage zu: Spricht sie für die Kern-Absicherung als Zwischenschritt oder für den direkten Übergang zur Standard-Absicherung?</p>",
           optionen: [{ k: "kern", label: "Kern-Absicherung als Zwischenschritt" }, { k: "standard", label: "direkt Standard-Absicherung" }],
           items: B.folgeAussagen.map(function (a) { return { id: a.id, kennung: a.id, titel: a.titel, loesung: a.loesung, begruendung: a.begruendung }; })

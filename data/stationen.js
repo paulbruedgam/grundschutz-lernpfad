@@ -408,9 +408,9 @@ GS.inhalte.risiko = {
   ],
   schaden: [
     { k: "vernachlaessigbar", text: "gering, kann vernachlässigt werden" },
-    { k: "begrenzt", text: "begrenzt und überschaubar" },
-    { k: "betraechtlich", text: "kann beträchtlich sein" },
-    { k: "existenzbedrohend", text: "kann existenziell bedrohliches, katastrophales Ausmaß erreichen" }
+    { k: "begrenzt", text: "begrenzt und überschaubar", fall: "unter 50.000 €" },
+    { k: "betraechtlich", text: "kann beträchtlich sein", fall: "50.000 € bis 500.000 €" },
+    { k: "existenzbedrohend", text: "kann existenziell bedrohliches, katastrophales Ausmaß erreichen", fall: "über 500.000 €" }
   ],
   optionen: [
     { k: "A", titel: "Vermeidung", text: "Die Risikoursache wird ausgeschlossen, z. B. durch Umstrukturierung des Prozesses." },

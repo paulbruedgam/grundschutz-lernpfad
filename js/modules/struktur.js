@@ -50,7 +50,9 @@ GS.module.struktur = (function () {
     var html = '<section class="card"><h3>Übung 1: Gruppenbildung</h3>' +
       "<p>Die IT-Abteilung der " + ui.esc(fb.unternehmen.name) +
       " hat eine Inventarliste geliefert. Ordne jeden Eintrag dem passenden Zielobjekt zu. " +
-      "Mehrere Einträge dürfen dasselbe Zielobjekt erhalten, wenn die Kriterien für die Gruppenbildung erfüllt sind.</p></section>";
+      "Mehrere Einträge dürfen dasselbe Zielobjekt erhalten, wenn die Kriterien für die Gruppenbildung erfüllt sind.</p>" +
+      ui.hilfsmittel(["Objekte dürfen zu einer Gruppe zusammengefasst werden, wenn sie (BSI-Standard 200-2, Kap. 8.1):"].concat(GS.inhalte.struktur.gruppenkriterien.map(function (k) { return "– " + k; })),
+        "Hilfsmittel: Kriterien für die Gruppenbildung") + "</section>";
 
     html += '<table class="table uebung"><thead><tr><th>Inventareintrag</th><th style="width:260px">Zielobjekt</th></tr></thead><tbody>';
     var richtig = 0;
@@ -121,7 +123,8 @@ GS.module.struktur = (function () {
       "<p>Markiere für jede Anwendung die IT-Systeme, auf denen sie betrieben oder genutzt wird. " +
       "Der Virtualisierungshost S1 fehlt in der Matrix bewusst: Er ist über die Beziehung „VM läuft auf Host“ angebunden.</p></section>";
 
-    html += '<div class="table-wrap"><table class="table matrix"><thead><tr><th>Anwendung</th>';
+    html += '<div class="table-wrap"><table class="table matrix gleich"><colgroup><col class="c-erste">' + fb.matrixSpalten.map(function () { return "<col>"; }).join("") +
+      '</colgroup><thead><tr><th scope="col">Anwendung</th>';
     fb.matrixSpalten.forEach(function (sid) {
       var s = ui.byId(fb.systeme, sid);
       html += '<th title="' + ui.esc(s.name) + '"><span class="id">' + sid + "</span><small>" + ui.esc(s.name) + "</small></th>";

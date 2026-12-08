@@ -44,6 +44,7 @@ GS.module = GS.module || {};
         { id: "vorlage", titel: "Übung 2: Entscheidungsvorlage", prog: "vorlage", render: function (el) {
           ui.einordnen(el, {
             key: "init.vorlage", modul: M1, teilziel: "vorlage",
+            hilfsmittel: ["Die Verantwortung für das BCM verbleibt bei der Institutionsleitung; delegiert werden nur operative Aufgaben (Kap. 3.1).", "Abzusichernder Zeitraum: in der Praxis 14 bis 30 Tage, in der Produktion auch länger; zu kurz gewählt fallen relevante Prozesse heraus (Kap. 3.2.3).", "Geltungsbereich: Geschäftsprozesse vollständig enthalten, Grenzen klar, Einschränkungen dokumentiert und begründet (Kap. 3.3).", "BC-Beauftragte: möglichst Stabsstelle mit direktem Vorspracherecht, ausreichend Zeit, qualifizierte Vertretung; nicht in der Linie, etwa der IT (Kap. 3.5).", "Die Leitung wählt die BCMS-Stufe; der PDCA-Zyklus wird am besten am Geschäftsjahr ausgerichtet (Kap. 3.4)."],
             intro: "<h3>Übung 2: Entscheidungsvorlage für die Geschäftsführung prüfen</h3><p>Der Entwurf zur Initiierung des BCMS bei Brandtwerk liegt vor. Welche Punkte passen, welche müssen korrigiert werden?</p>",
             optionen: [{ k: "ok", label: "passt" }, { k: "korrektur", label: "korrigieren" }],
             items: items(I.vorlage)
@@ -74,6 +75,7 @@ GS.module = GS.module || {};
         { id: "begriffe", titel: "Übung 1: Eskalationsstufen", prog: "begriffe", render: function (el) {
           ui.einordnen(el, {
             key: "konzeption.begriffe", modul: M2, teilziel: "begriffe",
+            hilfsmittel: ["Störung: Prozesse oder Ressourcen stehen nicht wie vorgesehen zur Verfügung; Behebung im Normalbetrieb durch die AAO.", "Notfall: Unterbrechung mindestens eines zeitkritischen Prozesses, die nicht im Normalbetrieb rechtzeitig behoben werden kann; Bewältigung durch die BAO mit vorhandenen Plänen. Er kann schon bei drohender Unterbrechung ausgerufen werden.", "Krise: erhebliche Auswirkungen, für die keine spezifischen Pläne vorliegen oder greifen; Bewältigung durch die BAO (Kap. 2.1)."],
             intro: "<h3>Übung 1: Störung, Notfall oder Krise?</h3><p>Die BC-Beauftragte testet die Begriffsdefinitionen an Ereignissen, die bei Brandtwerk denkbar sind.</p>",
             optionen: [{ k: "stoerung", label: "Störung" }, { k: "notfall", label: "Notfall" }, { k: "krise", label: "Krise" }],
             items: items(K.ereignisse)
@@ -82,6 +84,7 @@ GS.module = GS.module || {};
         { id: "rollen", titel: "Übung 2: Rollen", prog: "rollen", render: function (el) {
           ui.einordnen(el, {
             key: "konzeption.rollen", modul: M2, teilziel: "rollen",
+            hilfsmittel: ["Geschäftsführung (Institutionsleitung): Ziele und Rahmenbedingungen, BCB benennen, Ressourcen, Leitlinie freigeben und bekannt geben.", "BC-Beauftragte: Methoden, Vorgaben und Rollen definieren, Umsetzung überwachen, Leitung und Aufsicht informieren.", "BC-Koordinierende (optional): Kontaktpersonen in den Organisationseinheiten, z. B. BIA durchführen, Geschäftsfortführungspläne erstellen.", "BAO (Stab): bewältigt Notfälle und Krisen (Kap. 4.3)."],
             intro: "<h3>Übung 2: Wer ist zuständig?</h3><p>Ordne die Aufgaben den Rollen der BC-Aufbauorganisation zu.</p>",
             optionen: [{ k: "leitung", label: "Geschäftsführung" }, { k: "bcb", label: "BC-Beauftragte" }, { k: "bck", label: "BC-Koordinierende" }, { k: "bao", label: "BAO (Stab)" }],
             items: items(K.rollen)
@@ -90,6 +93,7 @@ GS.module = GS.module || {};
         { id: "leitlinie", titel: "Übung 3: Leitlinie", prog: "leitlinie", render: function (el) {
           ui.einordnen(el, {
             key: "konzeption.leitlinie", modul: M2, teilziel: "leitlinie",
+            hilfsmittel: ["Pflichtinhalte (Kap. 4.8.1): Motivation einschließlich rechtlicher und regulatorischer Anforderungen; Ziele; abzusichernder Zeitraum; Geltungsbereich; Gesamtverantwortung und Selbstverpflichtung der Leitung; Definition von BCM, Störung, Notfall und Krise; zentrale Rollen der Vorsorgeorganisation ohne Besetzung; Bereitstellung angemessener Ressourcen; im Aufbau- und Standard-BCMS die Anforderungen der Interessengruppen.", "Empfohlen ist ein geringer Detailgrad („Leitplanken“) – auch, weil die Leitlinie einem großen Personenkreis bekannt gegeben wird."],
             intro: "<h3>Übung 3: Gehört das in die Leitlinie BCMS?</h3><p>Die Leitlinie beschreibt nur Leitplanken und wird einem großen Personenkreis bekannt gegeben.</p>",
             optionen: [{ k: "ja", label: "gehört hinein" }, { k: "nein", label: "gehört nicht hinein" }],
             items: items(K.leitlinie)
@@ -122,6 +126,7 @@ GS.module = GS.module || {};
         { id: "stab", titel: "Übung 1: Stab", prog: "stab", render: function (el) {
           ui.einordnen(el, {
             key: "bao.stab", modul: M3, teilziel: "stab",
+            hilfsmittel: ["Kernteam: Stabsleitung und Schlüsselfunktionen (z. B. IT, Personal, Gebäude, Kommunikation, bei Produzierenden die Produktionssteuerung); wird lageunabhängig alarmiert.", "Situative Erweiterung: wird lageabhängig hinzugezogen, z. B. ISB, Recht, Finanzen, externe Fachleute.", "Stabsassistenz: entlastet den Stab organisatorisch, mindestens Protokollierung und eine weitere Person; die BCB kann hier eingebunden werden.", "Bewältigungsteams: operative Ebene, setzen Aufträge des Stabs um (Kap. 5.1)."],
             intro: "<h3>Übung 1: Wohin gehört die Rolle?</h3><p>Die BC-Beauftragte schlägt der Geschäftsführung die Rollen der BAO vor. Ordne sie zu.</p>",
             optionen: [{ k: "kernteam", label: "Kernteam" }, { k: "erweiterung", label: "situative Erweiterung" }, { k: "assistenz", label: "Stabsassistenz" }, { k: "team", label: "Bewältigungsteam" }],
             items: items(A.stab)
@@ -130,6 +135,7 @@ GS.module = GS.module || {};
         { id: "meldungen", titel: "Übung 2: Ereignismeldungen", prog: "meldungen", render: function (el) {
           ui.einordnen(el, {
             key: "bao.meldungen", modul: M3, teilziel: "meldungen",
+            hilfsmittel: ["Störung: wird in der AAO behoben; die zentrale Entscheidungsinstanz lässt sich über den Verlauf informieren.", "Notfall oder Krise: die zentrale Entscheidungsinstanz alarmiert die BAO unverzüglich – auch bei absehbarem Ausfall oder Ereignissen ohne vorhandenen Meldeprozess wie massivem Personalausfall.", "Sofortmaßnahmen: bei Gefahr für Leib und Leben oder Gefahr im Verzug zuerst handeln – Leib und Leben gehen vor Sachwerten (Kap. 5.2, 5.3)."],
             intro: "<h3>Übung 2: Was tut die zentrale Entscheidungsinstanz?</h3><p>Bei der diensthabenden Stabsleitung gehen Meldungen ein. Entscheide über das nächste Vorgehen.</p>",
             optionen: [{ k: "info", label: "Störung – informiert bleiben" }, { k: "alarm", label: "BAO alarmieren" }, { k: "sofort", label: "zuerst Sofortmaßnahmen" }],
             items: items(A.meldungen)
@@ -157,6 +163,15 @@ GS.module = GS.module || {};
 
   /* ---------- Station 4: Business-Impact-Analyse ---------- */
   var D = B.bia, M4 = "bcmBia";
+  function biaHilfsmittel() {
+    return [
+      "Schadenskategorien: " + D.kategorien.map(function (k, i) { return (i + 1) + " " + k; }).join(", ") + ".",
+      "Untragbarkeitsniveau: ab Kategorie " + D.untragbar + " (" + D.kategorien[D.untragbar - 1] + ") ist der Schaden nicht mehr tolerierbar.",
+      "MTPD: der erste Zeithorizont, in dem das Untragbarkeitsniveau erreicht wird (Festlegung im Fallbeispiel).",
+      "Nicht zeitkritisch: Das Untragbarkeitsniveau wird innerhalb des abzusichernden Zeitraums (30 Tage) nicht erreicht.",
+      "Bewertet wird jeweils der ungünstigste Ausfallzeitpunkt."
+    ];
+  }
   function stdText(h) { return h % 24 === 0 && h >= 72 ? (h / 24) + " Tage (" + h + " Std.)" : h + " Std."; }
   function profilText(p) {
     return "Schadenspotenzial: " + D.horizonte.map(function (h, i) { return h.label + " " + D.kategorien[p[i] - 1]; }).join(" · ");
@@ -178,6 +193,7 @@ GS.module = GS.module || {};
         { id: "kritikalitaet", titel: "Übung 1: Zeitkritikalität", prog: "kritikalitaet", render: function (el) {
           ui.einordnen(el, {
             key: "bia.kritikalitaet", modul: M4, teilziel: "kritikalitaet",
+            hilfsmittel: biaHilfsmittel(),
             intro: "<h3>Übung 1: Wie lange darf der Prozess ausfallen?</h3><p>Die Prozessverantwortlichen haben das Schadenspotenzial bewertet; angegeben ist je Zeithorizont das höchste über alle Szenarien. Bestimme die MTPD oder ob der Prozess nicht zeitkritisch ist.</p>",
             optionen: [{ k: "24", label: "MTPD 24 Std." }, { k: "72", label: "MTPD 3 Tage" }, { k: "168", label: "MTPD 7 Tage" }, { k: "nein", label: "nicht zeitkritisch" }],
             items: D.prozesse.map(function (x) { return { id: x.id, kennung: x.id, titel: x.titel, meta: profilText(x.profil), text: x.text, loesung: x.loesung, begruendung: x.begruendung }; })
@@ -186,6 +202,7 @@ GS.module = GS.module || {};
         { id: "rto", titel: "Übung 2: RTO", prog: "rto", render: function (el) {
           ui.einordnen(el, {
             key: "bia.rto", modul: M4, teilziel: "rto",
+            hilfsmittel: ["RTO = MTPD − BAO-Reaktionszeit (6 Std. einschließlich Puffer, Station 3); die RTO muss kleiner als die MTPD sein.", "Unverzichtbare Prozessabhängigkeit: Die RTO des benötigten Prozesses wird so abgestimmt, dass die RTO des abhängigen Prozesses eingehalten wird (Kap. 7.2.2).", "Umrechnung: 24 Std. = 1 Tag, 72 Std. = 3 Tage, 168 Std. = 7 Tage."],
             intro: "<h3>Übung 2: Geforderte Wiederanlaufzeit berechnen</h3><p>RTO = MTPD − BAO-Reaktionszeit (6 Stunden einschließlich Puffer). Beachte unverzichtbare Prozessabhängigkeiten.</p>",
             optionen: [{ k: "6", label: "6 Std." }, { k: "18", label: "18 Std." }, { k: "66", label: "66 Std." }, { k: "162", label: "162 Std." }, { k: "168", label: "168 Std." }],
             items: items(D.rto)
@@ -194,6 +211,7 @@ GS.module = GS.module || {};
         { id: "ressourcen", titel: "Übung 3: Ressourcen", prog: "ressourcen", render: function (el) {
           ui.einordnen(el, {
             key: "bia.ressourcen", modul: M4, teilziel: "ressourcen",
+            hilfsmittel: ["Nur Ressourcen, die im Notbetrieb eines zeitkritischen Prozesses zwingend nötig sind, erhalten eine RTO.", "Minimalprinzip: Benötigen mehrere Prozesse dieselbe Ressource, gilt die kleinste RTO (Kap. 7.2.3).", "Ressourcen nicht zeitkritischer Prozesse werden im BCM nicht weiter betrachtet."],
             intro: "<h3>Übung 3: RTO der Ressourcen</h3><p>Prozess-RTO nach Abstimmung: GP4 18 Std., GP1 18 Std., GP2 162 Std. Welche RTO erhält die Ressource?</p>",
             optionen: [{ k: "18", label: "18 Std." }, { k: "162", label: "162 Std." }, { k: "keine", label: "nicht zeitkritisch" }],
             items: D.ressourcen.map(function (x) { return { id: x.id, kennung: x.id, titel: x.titel, meta: x.kategorie + " · benötigt von " + x.prozesse.join(", "), loesung: x.loesung, begruendung: x.begruendung }; })
@@ -236,6 +254,7 @@ GS.module = GS.module || {};
         { id: "vergleich", titel: "Übung: Soll-Ist", prog: "vergleich", render: function (el) {
           ui.einordnen(el, {
             key: "sollist.vergleich", modul: M5, teilziel: "vergleich",
+            hilfsmittel: ["Erfüllt: RTA ≤ RTO bzw. tatsächlicher Datenverlust (Sicherungszyklus) ≤ RPO.", "Abweichung: RTA > RTO bzw. Sicherungszyklus > RPO.", "Ist die RTA nicht bekannt oder nicht belegt, ist die Ressource nicht nachweislich abgesichert – eine Lücke (Kap. 8.2)."],
             intro: "<h3>Übung: Reichen die vorhandenen Maßnahmen?</h3><p>Die Ressourcenzuständigen haben die tatsächlichen Werte geliefert. Vergleiche mit den Soll-Werten aus der BIA.</p>",
             optionen: [{ k: "ok", label: "erfüllt" }, { k: "rto", label: "Abweichung RTO" }, { k: "rpo", label: "Abweichung RPO" }, { k: "unbekannt", label: "Lücke: RTA unbekannt" }],
             items: SI.map(function (x) {
@@ -275,17 +294,20 @@ GS.module = GS.module || {};
         { id: "gefaehrdungen", titel: "Übung 1: Gefährdungen", prog: "gefaehrdungen", render: function (el) {
           ui.einordnen(el, {
             key: "risiko.gefaehrdungen", modul: M6, teilziel: "gefaehrdungen",
+            hilfsmittel: ["Ist ein ISMS etabliert, sind für die BCM-Risikoanalyse nur Gefährdungen relevant, die die Verfügbarkeit betreffen (Kap. 9.3).", "Die hauptsächlich betroffenen Grundwerte jeder Gefährdung stehen beim Eintrag (V = Vertraulichkeit, I = Integrität, A = Verfügbarkeit, nach BSI-Standard 200-3)."],
             intro: "<h3>Übung 1: Gehört die Gefährdung in die BCM-Risikoanalyse?</h3><p>Brandtwerk hat ein ISMS nach IT-Grundschutz. Wähle aus den elementaren Gefährdungen die für das BCM relevanten aus.</p>",
             optionen: [{ k: "ja", label: "relevant" }, { k: "nein", label: "nicht relevant" }],
             items: RA.gefaehrdungen.map(function (x) {
               var g = (GS.gefaehrdungen || []).filter(function (y) { return y.id === x.id; })[0];
-              return { id: x.id.replace(/\W/g, ""), kennung: x.id, titel: g ? g.titel : x.id, loesung: x.loesung, begruendung: x.begruendung };
+              var gw = g ? g.gw.map(function (k) { return { v: "V", i: "I", a: "A" }[k]; }).join(", ") : "";
+              return { id: x.id.replace(/\W/g, ""), kennung: x.id, titel: g ? g.titel : x.id, meta: "hauptsächlich betroffene Grundwerte: " + gw, loesung: x.loesung, begruendung: x.begruendung };
             })
           });
         } },
         { id: "behandlung", titel: "Übung 2: Behandlung", prog: "behandlung", render: function (el) {
           ui.einordnen(el, {
             key: "risiko.behandlung", modul: M6, teilziel: "behandlung",
+            hilfsmittel: ["Vermeidung: risikobehaftete Tätigkeit nicht aufnehmen oder einstellen.", "Reduktion: Wahrscheinlichkeit oder Auswirkung senken, im BCM über BC-Strategien.", "Transfer: Folgen auf Dritte verlagern – im BCM nur bedingt geeignet, weil er den Geschäftsbetrieb nicht sichert und Pflichten bestehen bleiben.", "Akzeptanz: genau prüfen; vertretbar bei geringem Risiko mit vorhandener BC-Lösung (Kap. 9.6)."],
             intro: "<h3>Übung 2: Welche Risikobehandlung?</h3><p>Die Risiken sind eingeschätzt und bewertet. Akzeptabel sind geringe Risiken, für die eine BC-Lösung vorliegt.</p>",
             optionen: [{ k: "vermeidung", label: "Vermeidung" }, { k: "reduktion", label: "Reduktion" }, { k: "transfer", label: "Transfer" }, { k: "akzeptanz", label: "Akzeptanz" }],
             items: RA.risiken.map(function (x) { return { id: x.id, kennung: x.id, titel: x.titel, meta: "Zielobjekt: " + x.objekt, text: x.text, loesung: x.loesung, begruendung: x.begruendung }; })
@@ -327,6 +349,7 @@ GS.module = GS.module || {};
         { id: "bewertung", titel: "Übung 1: Bewertung", prog: "bewertung", render: function (el) {
           ui.einordnen(el, {
             key: "strategien.bewertung", modul: M7, teilziel: "bewertung",
+            hilfsmittel: ["Geeignet nur, wenn alle Kriterien erfüllt sind (Kap. 10.2):", "– erreichbare RTA ≤ RTO und RPA ≤ RPO,", "– erreichbares Notbetriebsniveau mindestens wie in der BIA festgelegt (GP4: 60 %),", "– kein gemeinsames Restrisiko, etwa wenn Original und Ersatz denselben Bedrohungen ausgesetzt sind,", "– finanzieller Aufwand angemessen."],
             intro: "<h3>Übung 1: Taugt die Strategie?</h3><p>Die BC-Beauftragte bewertet Strategievorschläge für die Lücken nach den Kriterien aus Kap. 10.2.</p>",
             optionen: [{ k: "geeignet", label: "geeignet" }, { k: "verfehlt", label: "verfehlt RTO oder RPO" }, { k: "niveau", label: "verfehlt Notbetriebsniveau" }, { k: "restrisiko", label: "gemeinsames Restrisiko" }],
             items: ST.kandidaten.map(function (x) { return { id: x.id, kennung: x.id, titel: x.titel, meta: kandMeta(x), text: x.text, loesung: x.loesung, begruendung: x.begruendung }; })
@@ -335,6 +358,7 @@ GS.module = GS.module || {};
         { id: "bausteine", titel: "Übung 2: Bausteine", prog: "bausteine", render: function (el) {
           ui.einordnen(el, {
             key: "strategien.bausteine", modul: M7, teilziel: "bausteine",
+            hilfsmittel: ["Vorsorgemaßnahme: senkt die Eintrittshäufigkeit eines Ausfalls (z. B. Brandschutz, Netzersatzanlage).", "BC-Lösung: ermöglicht einen Notbetrieb trotz Ausfall (z. B. Ersatzressource, Ausweichstandort, Vertrag mit Partner).", "Notfallmaßnahme: beschreibt, wie im Notfall mit der BC-Lösung gearbeitet wird; dokumentiert in GFP oder WAP (Kap. 10.1)."],
             intro: "<h3>Übung 2: Woraus besteht die Strategie?</h3><p>Ordne die Bestandteile zu.</p>",
             optionen: [{ k: "vorsorge", label: "Vorsorgemaßnahme" }, { k: "loesung", label: "BC-Lösung" }, { k: "notfall", label: "Notfallmaßnahme" }],
             items: items(ST.bausteine)
@@ -373,6 +397,7 @@ GS.module = GS.module || {};
         { id: "zuordnung", titel: "Übung 1: Plantyp", prog: "zuordnung", render: function (el) {
           ui.einordnen(el, {
             key: "plaene.zuordnung", modul: M8, teilziel: "zuordnung",
+            hilfsmittel: ["Geschäftsfortführungsplan (GFP): Prozessebene – wie die Organisationseinheit im Notbetrieb weiterarbeitet.", "Wiederanlaufplan (WAP): Ressourcenebene – wie die Ressource innerhalb der RTO auf Notbetriebsniveau gebracht wird.", "Wiederherstellung: Rückkehr zum Normalbetrieb, ggf. in verbessertem Zustand (Kap. 11, 12)."],
             intro: "<h3>Übung 1: In welchen Plan gehört die Maßnahme?</h3>",
             optionen: [{ k: "gfp", label: "Geschäftsfortführungsplan" }, { k: "wap", label: "Wiederanlaufplan" }, { k: "wiederherstellung", label: "Wiederherstellung" }],
             items: items(PL.zuordnung)
@@ -381,6 +406,7 @@ GS.module = GS.module || {};
         { id: "inhalte", titel: "Übung 2: Inhalt eines GFP", prog: "inhalte", render: function (el) {
           ui.einordnen(el, {
             key: "plaene.inhalte", modul: M8, teilziel: "inhalte",
+            hilfsmittel: ["Pflichtaspekte der GFP-Vorlage (Kap. 11.1.2): Geltungsbereich und Zielstellung; Aktivierung, Rechte und Pflichten, Melde- und Berichtspflichten; zeitkritische Prozesse mit MTPD und RTO; Abhängigkeiten zwischen zeitkritischen Prozessen; zeitkritische Ressourcen mit RTO, RTA, RPO und RPA; Notfallmaßnahmen je möglichem Ressourcenausfall; interne und externe Kontakte.", "Vorhandene Dokumente werden referenziert (Abschnitt, Ablageort), nicht kopiert."],
             intro: "<h3>Übung 2: Gehört das in den GFP „Fertigung und Versand“?</h3><p>Die BC-Beauftragte prüft den Entwurf gegen die Vorlage nach Kap. 11.1.2.</p>",
             optionen: [{ k: "ja", label: "gehört hinein" }, { k: "nein", label: "gehört nicht hinein" }],
             items: items(PL.inhalte)
@@ -418,6 +444,7 @@ GS.module = GS.module || {};
         { id: "uebungsart", titel: "Übung: Übungsart", prog: "uebungsart", render: function (el) {
           ui.einordnen(el, {
             key: "ueben.uebungsart", modul: M9, teilziel: "uebungsart",
+            hilfsmittel: ["Planbesprechung: Pläne mit den Anwendenden theoretisch anhand eines Szenarios durchspielen.", "Stabsübung: Stabsarbeit im geschützten Raum, ohne Externe.", "Stabsrahmenübung: Stabsübung plus weitere Teams; die Außenwelt wird simuliert.", "Alarmierungsübung: Alarmierungswege und Erreichbarkeit prüfen, möglichst unangekündigt.", "Funktionstest: einzelne Ressource oder BC-Lösung mit messbarem Ergebnis prüfen (Kap. 13)."],
             intro: "<h3>Übung: Welche Übungsart passt zum Ziel?</h3><p>Die BC-Beauftragte plant das erste Übungsjahr nach dem Aufbau des BCMS.</p>",
             optionen: [{ k: "planbesprechung", label: "Planbesprechung" }, { k: "stabsuebung", label: "Stabsübung" }, { k: "stabsrahmen", label: "Stabsrahmenübung" },
               { k: "alarmierung", label: "Alarmierungsübung" }, { k: "funktionstest", label: "Funktionstest" }],
@@ -450,6 +477,7 @@ GS.module = GS.module || {};
         { id: "bericht", titel: "Übung 1: Managementbewertung", prog: "bericht", render: function (el) {
           ui.einordnen(el, {
             key: "verbesserung.bericht", modul: M10, teilziel: "bericht",
+            hilfsmittel: ["Zu berücksichtigen sind u. a. (Kap. 14.4): Status von Maßnahmen und Leitungsentscheidungen; Veränderungen des Umfelds; Abweichungen, Trends und Erkenntnisse aus Leistungsüberprüfungen; Rückmeldungen von Interessengruppen; Angemessenheit von Leitlinie und Zielen; Verfahren und Ressourcen; Ergebnisse von BIA und BCM-Risikoanalyse; Ergebnisse der Dokumentenüberprüfung; unzureichend abgesicherte Risiken; Erkenntnisse aus Störungen und Notfällen; Chancen zur Verbesserung.", "Der Bericht ist zielgruppengerecht aufbereitet – Arbeitsunterlagen und Detailprotokolle gehören nicht hinein."],
             intro: "<h3>Übung 1: Was gehört in den Bericht zur Managementbewertung?</h3><p>Nach dem ersten Jahr berichtet die BC-Beauftragte der Geschäftsführung.</p>",
             optionen: [{ k: "ja", label: "gehört hinein" }, { k: "nein", label: "gehört nicht hinein" }],
             items: items(VB.bericht)
@@ -458,6 +486,7 @@ GS.module = GS.module || {};
         { id: "befunde", titel: "Übung 2: Korrektur oder Verbesserung", prog: "befunde", render: function (el) {
           ui.einordnen(el, {
             key: "verbesserung.befunde", modul: M10, teilziel: "befunde",
+            hilfsmittel: ["Korrekturbedarf: Mangel oder Abweichung von einer Vorgabe, die behoben werden muss; Ursache untersuchen, ähnliche Fälle prüfen.", "Verbesserungsmöglichkeit: keine Abweichung, sondern eine Chance, das BCMS wirksamer oder effizienter zu machen (Kap. 14.3, 15.2)."],
             intro: "<h3>Übung 2: Korrekturbedarf oder Verbesserungsmöglichkeit?</h3><p>Aus Übungen, Revision und Rückmeldungen liegen Befunde vor.</p>",
             optionen: [{ k: "korrektur", label: "Korrekturbedarf" }, { k: "verbesserung", label: "Verbesserungsmöglichkeit" }],
             items: items(VB.befunde)

@@ -39,7 +39,11 @@ GS.module.check = (function () {
 
     var html = '<section class="card"><h3>Übung: Soll-Ist-Vergleich</h3>' +
       "<p>Du führst die Interviews für einen Ausschnitt der modellierten Bausteine. Lies die Aussagen und Stichprobenergebnisse und lege für jede Anforderung den Umsetzungsstatus fest.</p>" +
-      '<p class="muted small">Kennungen, Titel und Typ der Anforderungen nach IT-Grundschutz-Kompendium Edition 2023. Geprüft wird jeweils der Kern der Anforderung, sinngemäß und gekürzt – im echten Check ist der vollständige Anforderungstext maßgeblich.</p></section>';
+      '<p class="muted small">Kennungen, Titel und Typ der Anforderungen nach IT-Grundschutz-Kompendium Edition 2023. Geprüft wird jeweils der Kern der Anforderung, sinngemäß und gekürzt – im echten Check ist der vollständige Anforderungstext maßgeblich.</p>' +
+      ui.hilfsmittel(["ja: Alle Teile der Anforderung sind vollständig, wirksam und angemessen umgesetzt.", "teilweise: Ein Teil ist umgesetzt, ein anderer nicht.",
+        "nein: Die Anforderung ist nicht oder nur in unwesentlichen Teilen umgesetzt.",
+        "entbehrlich: Die Anforderung ist im konkreten Fall nicht relevant oder wird anders gleichwertig erfüllt – mit Begründung. Bei Basis-Anforderungen ist eine Risikoübernahme ausgeschlossen (BSI-Standard 200-2, Kap. 8.4)."],
+        "Hilfsmittel: Umsetzungsstatus") + "</section>";
 
     fb.check.forEach(function (x) {
       var a = antw[x.id], ok = geprueft && a === x.status;

@@ -34,6 +34,7 @@ GS.module = GS.module || {};
     { id: "vorschlaege", titel: "Übung: Bereich abgrenzen", prog: "vorschlaege", render: function (el) {
       ui.einordnen(el, {
         key: "geltung.vorschlaege", modul: "kernGeltung", teilziel: "vorschlaege",
+        hilfsmittel: ["Der Geltungsbereich umfasst alles, was die Kronjuwelen verarbeitet, speichert oder transportiert.", "Er ist so klein wie möglich, klar abgegrenzt und hat wenige, gut beschriebene Schnittstellen.", "Gemeinsam genutzte Infrastruktur wird mit erfasst; ein gemischtes Netz ohne Abschottung erschwert die Abgrenzung."],
         intro: "<h3>Übung: Welcher Bereich eignet sich für die Kern-Absicherung?</h3><p>Beurteile die Vorschläge. Maßstab: alles, was die Kronjuwelen verarbeitet, aber so klein und abgeschottet wie möglich.</p>",
         optionen: [{ k: "geeignet", label: "geeignet" }, { k: "ungeeignet", label: "ungeeignet" }],
         items: K.geltungVorschlaege.map(function (v) { return { id: v.id, kennung: v.id, titel: v.titel, text: v.text, loesung: v.loesung, begruendung: v.begruendung }; })
@@ -62,6 +63,7 @@ GS.module = GS.module || {};
     { id: "kandidaten", titel: "Übung: Kronjuwel oder nicht?", prog: "kandidaten", render: function (el) {
       ui.einordnen(el, {
         key: "kj.kandidaten", modul: "kernKronjuwelen", teilziel: "kandidaten",
+        hilfsmittel: ["Kronjuwelen sind Geschäftsprozesse oder Informationen, deren Verlust von Vertraulichkeit, Integrität oder Verfügbarkeit existenzbedrohend wäre (sehr hoher Schutzbedarf).", "Nur wenige Assets ragen deutlich heraus; „wichtig“ reicht nicht.", "Anwendungen und IT-Systeme können keine Kronjuwelen sein – sie verarbeiten sie und erben ihren Schutzbedarf."],
         intro: "<h3>Übung: Kandidaten bewerten</h3><p>Der ISB hat Vorschläge gesammelt. Welche sind Kronjuwelen, welche nur wichtig – und welche können gar keine Kronjuwelen sein?</p>",
         optionen: [{ k: "kronjuwel", label: "Kronjuwel" }, { k: "wichtig", label: "wichtig, aber kein Kronjuwel" }, { k: "objekt", label: "kann kein Kronjuwel sein" }],
         items: K.kandidaten.map(function (x) { return { id: x.id, kennung: x.id, titel: x.titel, loesung: x.loesung, begruendung: x.begruendung }; })
@@ -85,6 +87,7 @@ GS.module = GS.module || {};
     { id: "objekte", titel: "Übung 1: Objekte", prog: "objekte", render: function (el) {
       ui.einordnen(el, {
         key: "struktur.objekte", modul: "kernStruktur", teilziel: "objekte",
+        hilfsmittel: ["gehört dazu: verarbeitet, speichert oder transportiert die Kronjuwelen oder beherbergt solche Komponenten.", "Schnittstelle: Übergang zur Umgebung außerhalb des Kern-Verbunds.", "gehört nicht dazu: kein Bezug zu den Kronjuwelen."],
         intro: "<h3>Übung 1: Was gehört zum Kern-Verbund?</h3><p>Brandtwerk hat die abgeschottete Konstruktionsumgebung (V3) gewählt. Ordne die Objekte zu.</p>",
         optionen: [{ k: "dazu", label: "gehört dazu" }, { k: "schnittstelle", label: "Schnittstelle" }, { k: "nicht", label: "gehört nicht dazu" }],
         items: K.objekte.map(function (o) { return { id: o.id, kennung: o.id, titel: o.name, meta: o.typ, loesung: o.loesung, begruendung: o.begruendung }; })
@@ -130,6 +133,7 @@ GS.module = GS.module || {};
     { id: "typen", titel: "Übung 1: Was wird geprüft?", prog: "typen", render: function (el) {
       ui.einordnen(el, {
         key: "check.typen", modul: "kernCheck", teilziel: "typen",
+        hilfsmittel: ["Im Kern-Check werden die Basis- und Standard-Anforderungen der modellierten Bausteine geprüft.", "Anforderungen bei erhöhtem Schutzbedarf (H) sind Grundlage für die anschließende Risikoanalyse, da die Kronjuwelen sehr hohen Schutzbedarf haben."],
         intro: "<h3>Übung 1: Im Check prüfen oder in der Risikoanalyse verwenden?</h3><p>Der Typ der Anforderung ist ausgeblendet. Entscheide, ob sie im Kern-Check geprüft wird oder als Grundlage für die Risikoanalyse dient.</p>",
         optionen: [{ k: "check", label: "im Check prüfen" }, { k: "risiko", label: "Grundlage der Risikoanalyse" }],
         items: K.typFilter.map(function (x) {
@@ -141,6 +145,7 @@ GS.module = GS.module || {};
     { id: "sollist", titel: "Übung 2: Soll-Ist-Vergleich", prog: "sollist", render: function (el) {
       ui.einordnen(el, {
         key: "check.sollist", modul: "kernCheck", teilziel: "sollist",
+        hilfsmittel: ["ja: Alle Teile der Anforderung sind vollständig, wirksam und angemessen umgesetzt.", "teilweise: Ein Teil ist umgesetzt, ein anderer nicht.", "nein: Die Anforderung ist nicht oder nur in unwesentlichen Teilen umgesetzt.", "entbehrlich: nur mit Begründung, wenn die Anforderung im konkreten Fall nicht relevant ist oder anders gleichwertig erfüllt wird – nicht, weil sie aufwendig ist. Bei Basis-Anforderungen ist eine Risikoübernahme ausgeschlossen (BSI-Standard 200-2, Kap. 8.4)."],
         intro: "<h3>Übung 2: Soll-Ist-Vergleich</h3><p>Bewerte die Basis- und Standard-Anforderungen im Kern-Verbund. Achte darauf, wann „entbehrlich“ zulässig ist.</p>",
         optionen: [{ k: "ja", label: "ja" }, { k: "teilweise", label: "teilweise" }, { k: "nein", label: "nein" }, { k: "entbehrlich", label: "entbehrlich" }],
         items: K.check.map(function (x) {
@@ -169,6 +174,7 @@ GS.module = GS.module || {};
     { id: "massnahmen", titel: "Übung: Maßnahmen einordnen", prog: "massnahmen", render: function (el) {
       ui.einordnen(el, {
         key: "risiko.massnahmen", modul: "kernRisiko", teilziel: "massnahmen",
+        hilfsmittel: ["Durch Basis/Standard abgedeckt: Die Maßnahme erfüllt eine Basis- oder Standard-Anforderung, die im Check geprüft wird.", "Zusätzlich aus der Risikoanalyse: Die Maßnahme geht wegen des sehr hohen Schutzbedarfs über Basis und Standard hinaus (etwa aus H-Anforderungen oder eigenen Überlegungen)."],
         intro: "<h3>Übung: Woher kommt die Maßnahme?</h3><p>Ist die Maßnahme schon durch die im Check geprüften Basis- und Standard-Anforderungen abgedeckt, oder ergänzt sie die Risikoanalyse wegen des sehr hohen Schutzbedarfs?</p>",
         optionen: [{ k: "abgedeckt", label: "durch Basis/Standard abgedeckt" }, { k: "zusaetzlich", label: "zusätzlich aus der Risikoanalyse" }],
         items: K.massnahmen.map(function (m) { return { id: m.id, kennung: m.id, titel: m.titel, meta: m.meta, loesung: m.loesung, begruendung: m.begruendung }; })

@@ -213,6 +213,9 @@ main { flex: 1; min-width: 0; padding: 24px 32px 48px; max-width: 1180px; outlin
 .matrix thead th { text-transform: none; letter-spacing: 0; }
 .matrix thead small { display: block; font-weight: 400; color: var(--muted); font-size: .72rem; }
 .matrix input { width: 18px; height: 18px; cursor: pointer; }
+.matrix.gleich { table-layout: fixed; min-width: 640px; }
+.matrix.gleich col.c-erste { width: 13em; }
+.matrix.gleich thead small { overflow-wrap: anywhere; hyphens: auto; }
 .matrix td.ok { background: var(--ok-soft); }
 .matrix td.nok { background: var(--nok-soft); }
 .matrix td.fehlt { background: var(--warn-soft); }
@@ -384,13 +387,16 @@ main { flex: 1; min-width: 0; padding: 24px 32px 48px; max-width: 1180px; outlin
 
 .matrix-wrap { overflow-x: auto; }
 .matrix-titel { font-weight: 600; margin-bottom: 6px; }
-.rmatrix { border-collapse: separate; border-spacing: 3px; width: 100%; min-width: 360px; }
-.rmatrix td { height: 62px; border-radius: 5px; vertical-align: top; padding: 4px 6px; width: 22%; }
+.rmatrix { border-collapse: separate; border-spacing: 3px; width: 100%; min-width: 360px; table-layout: fixed; }
+.rmatrix col.c-achse { width: 22px; }
+.rmatrix col.c-zeile { width: 7.5em; }
+.rmatrix td { height: 62px; border-radius: 5px; vertical-align: top; padding: 4px 6px; overflow-wrap: anywhere; }
+.rmatrix td.leer { height: auto; padding: 0; }
 .rmatrix td.rk-gering { background: #dcebdd; } .rmatrix td.rk-mittel { background: #fbecc0; }
 .rmatrix td.rk-hoch { background: #f8cfa9; } .rmatrix td.rk-sehrhoch { background: #f1aba5; }
 .rmatrix .kat { display: block; font-size: .7rem; color: rgba(0,0,0,.78); margin-bottom: 3px; }
 .rmatrix th { font-size: .72rem; font-weight: 500; color: var(--muted); }
-.rmatrix th.zeile { text-align: right; padding-right: 4px; white-space: nowrap; }
+.rmatrix th.zeile { text-align: right; padding-right: 4px; overflow-wrap: anywhere; hyphens: auto; }
 .rmatrix th.spalte { text-align: center; }
 .rmatrix th.achse-x { text-align: center; font-weight: 600; }
 .rmatrix th.achse-y { width: 18px; font-weight: 600; }
@@ -404,7 +410,7 @@ main { flex: 1; min-width: 0; padding: 24px 32px 48px; max-width: 1180px; outlin
 .rk-anzeige { padding-top: 6px; }
 .optionen-legende { display: flex; gap: 14px; flex-wrap: wrap; font-size: .88rem; }
 .optionen-legende b { font-family: var(--mono); color: var(--primary); }
-.matrizen { margin-top: 16px; }
+.matrizen { margin-top: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); }
 .matrizen .card { margin-bottom: 0; }
 
 @media (max-width: 1200px) {
@@ -497,3 +503,9 @@ label.btn.datei:focus-within { outline: 3px solid var(--primary); outline-offset
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8.5pt; word-break: break-all; }
   .footer { border-top: 1px solid #999; margin-top: 1rem; font-size: 8.5pt; }
 }
+
+/* Risikomatrix und Hilfsmittel */
+.matrix-karte .matrix-wrap { max-width: 560px; }
+.kategorien h4 { margin-top: 0; }
+details.hilfsmittel { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
+details.hilfsmittel summary { cursor: pointer; }
