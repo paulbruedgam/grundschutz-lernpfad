@@ -39,7 +39,10 @@ GS.app = (function () {
 
   function refreshNav() {
     var nav = document.getElementById("nav");
-    var html = '<a class="nav-item' + (!lage.methode ? " active" : "") + '" href="#/">Übersicht &amp; Fallbeispiel</a>';
+    var html = '<a class="nav-item' + (!lage.methode && !lage.vergleich ? " active" : "") + '" href="#/">Übersicht &amp; Fallbeispiel</a>';
+    var vf = GS.store.getIn("vergleich", "progress.vergleich", {}).uebung;
+    html += '<a class="nav-item' + (lage.vergleich ? " active" : "") + '" href="#/vergleich"><span class="t">Vergleich 200-2 ↔ 300-1</span>' +
+      (vf ? '<span class="pill ok">1/1</span>' : "") + "</a>";
     GS.methoden.forEach(function (m) {
       var geplant = m.status === "geplant";
       html += '<a class="nav-group' + (lage.methode === m.id && !lage.station ? " active" : "") + (geplant ? " geplant" : "") +
@@ -112,7 +115,7 @@ GS.app = (function () {
         "<small>" + ui.esc(m.kurz) + "</small>" +
         (geplant ? '<span class="pill">in Vorbereitung</span>' : pill(f, " Teilziele")) + "</a></li>";
     });
-    html += "</ul></section>";
+    html += "</ul>" + vergleichLink() + "</section>";
 
     html += '<div class="grid-2">' + steckbrief() + kennzahlen() + "</div>";
 
@@ -154,7 +157,7 @@ GS.app = (function () {
         (st.status === "geplant" ? '<span class="pill">folgt in ' + st.meilenstein + "</span>" : pill(f, " erledigt")) +
         "</a></li>";
     });
-    html += "</ol>" +
+    html += "</ol>" + (m.id === "standard" || m.id === "gspp" ? vergleichLink() : "") +
       '<div class="actions"><button class="btn secondary danger" data-act="reset">Lernstand dieser Vorgehensweise zurücksetzen</button></div></section>';
     main.innerHTML = html;
 
@@ -181,6 +184,30 @@ GS.app = (function () {
     GS.module[st.modul].render(root, tab);
   }
 
+  function vergleichLink() {
+    return '<p class="vergleich-link"><a href="#/vergleich">Vergleich BSI-Standard 200-2 ↔ 300-1 am selben Fallbeispiel →</a></p>';
+  }
+
+  function renderVergleich(main) {
+    var V = GS.vergleich;
+    var html = '<header class="page-head"><p class="kicker">BSI-Standard 200-2 · BSI-Standard 300-1</p><h2>Vergleich der Vorgehensweisen</h2>' +
+      '<p class="lead">' + ui.esc(V.einleitung) + "</p></header>";
+    html += '<div class="table-wrap"><table class="table vergleich"><thead><tr><th scope="col">Aspekt</th><th scope="col">BSI-Standard 200-2</th>' +
+      '<th scope="col">BSI-Standard 300-1 (Grundschutz++)</th><th scope="col">Am Fallbeispiel</th></tr></thead><tbody>';
+    V.zeilen.forEach(function (z) {
+      html += '<tr id="v-' + z.id + '"><th scope="row">' + ui.esc(z.aspekt) + "</th><td>" + ui.esc(z.a200) + '<br><span class="quelle">' + ui.esc(z.q200) + "</span></td>" +
+        "<td>" + ui.esc(z.a300) + '<br><span class="quelle">' + ui.esc(z.q300) + "</span></td><td class=\"small\">" + ui.esc(z.fall) + "</td></tr>";
+    });
+    html += '</tbody></table></div><div id="vergleich-uebung"></div>';
+    main.innerHTML = html;
+    ui.einordnen(main.querySelector("#vergleich-uebung"), {
+      key: "uebung", modul: "vergleich", teilziel: "uebung",
+      intro: "<h3>Übung: Welche Vorgehensweise?</h3><p>Gilt die Aussage für BSI-Standard 200-2, für 300-1 oder für beide?</p>",
+      optionen: [{ k: "s200", label: "200-2" }, { k: "s300", label: "300-1" }, { k: "beide", label: "beide" }],
+      items: V.uebung.map(function (x) { return { id: x.id, kennung: x.id, titel: x.titel, loesung: x.loesung, begruendung: x.begruendung }; })
+    });
+  }
+
   function setzeTitel(m, seite) {
     var sub = document.getElementById("brand-sub");
     if (sub) sub.textContent = m ? m.titel + " · " + m.standard : "Sicherheitskonzepte nach IT-Grundschutz";
@@ -197,10 +224,14 @@ GS.app = (function () {
     }
 
     var m = teile[0] && methodeVon(teile[0]);
-    lage = { methode: m ? m.id : null, station: null };
+    lage = { methode: m ? m.id : null, station: null, vergleich: teile[0] === "vergleich" };
     if (m) GS.store.setMethode(m.id);
 
-    if (m && teile[1] === "station" && ui.byId(m.stationen, teile[2])) {
+    if (lage.vergleich) {
+      GS.store.setMethode("vergleich");
+      renderVergleich(main);
+      setzeTitel(null, "Vergleich 200-2 ↔ 300-1");
+    } else if (m && teile[1] === "station" && ui.byId(m.stationen, teile[2])) {
       var st = ui.byId(m.stationen, teile[2]);
       lage.station = st.id;
       renderStation(main, m, st, teile[3]);

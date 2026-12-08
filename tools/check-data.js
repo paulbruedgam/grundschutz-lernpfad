@@ -13,7 +13,7 @@ const ctx = { window: {} };
 ctx.window.GS = {};
 ctx.GS = ctx.window.GS;
 vm.createContext(ctx);
-for (const f of ["data/fallbeispiel.js", "data/fall_modellierung_check.js", "data/fall_risiko.js", "data/bausteine_auszug.js", "data/gefaehrdungen_g0.js", "data/stationen.js", "data/rahmen.js", "data/basis.js", "data/kern.js", "data/gspp.js", "data/methoden.js"]) {
+for (const f of ["data/fallbeispiel.js", "data/fall_modellierung_check.js", "data/fall_risiko.js", "data/bausteine_auszug.js", "data/gefaehrdungen_g0.js", "data/stationen.js", "data/rahmen.js", "data/basis.js", "data/kern.js", "data/gspp.js", "data/methoden.js", "data/vergleich.js"]) {
   vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), ctx, { filename: f });
 }
 
@@ -346,6 +346,22 @@ for (const m of GS.methoden)
     if (k.ursache && !V5.ursachen.some((u) => u.id === k.ursache && u.loesung === "grund")) fehler.push(`GS++ PS5 ${k.id}: Korrektur muss an einer zugrunde liegenden Ursache ansetzen`);
     if (k.zustaendig === k.pruefer) fehler.push(`GS++ PS5 ${k.id}: Rollenkonflikt`);
   }
+}
+
+/* Vergleich 200-2 ↔ 300-1 */
+{
+  const V = GS.vergleich;
+  const zIds = new Set();
+  for (const z of V.zeilen) {
+    if (zIds.has(z.id)) fehler.push(`Vergleich: Zeile ${z.id} doppelt`);
+    zIds.add(z.id);
+    for (const f of ["aspekt", "a200", "a300", "q200", "q300", "fall"]) if (!z[f]) fehler.push(`Vergleich ${z.id}: ${f} fehlt`);
+    if (!/^(200-[1-4]|Kompendium)/.test(z.q200)) fehler.push(`Vergleich ${z.id}: Quelle 200er-Reihe ungültig`);
+    if (!/^300-1/.test(z.q300)) fehler.push(`Vergleich ${z.id}: Quelle 300-1 ungültig`);
+  }
+  for (const x of V.uebung) if (!["s200", "s300", "beide"].includes(x.loesung)) fehler.push(`Vergleich Übung ${x.id}: ungültig`);
+  const sb = V.zeilen.find((z) => z.id === "schutzbedarf");
+  if (!sb || !/sehr hoch/.test(sb.a200) || /sehr hoch/.test(sb.a300)) fehler.push("Vergleich: Schutzbedarfskategorien widersprechen 200-2 Kap. 8.2 bzw. 300-1 Kap. 2.6");
 }
 
 /* Station 8: Risiko */
