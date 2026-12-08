@@ -92,6 +92,15 @@ for (const hash of seiten) {
     }
   }
 }
+/* Glossar: geöffnete Erklärung prüfen, Schließen mit Escape gibt den Fokus an den Begriff zurück */
+await page.goto(base + "#/standard/station/schutzbedarf/grundlagen");
+await page.waitForTimeout(60);
+await page.focus("button.gl");
+await page.keyboard.press("Enter");
+await pruefe("Glossar-Erklärung geöffnet");
+await page.keyboard.press("Escape");
+const glOk = await page.evaluate(() => document.activeElement.classList.contains("gl") && !document.querySelector(".gl-pop:not([hidden])"));
+if (!glOk) befunde.set("glossar-tastatur", { id: "glossar-tastatur", impact: "serious", hilfe: "Glossar-Erklärung lässt sich nicht per Tastatur schließen", ziele: [], orte: ["#/standard/station/schutzbedarf/grundlagen"] });
 await browser.close();
 
 if (befunde.size) {

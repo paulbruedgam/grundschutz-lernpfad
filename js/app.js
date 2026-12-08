@@ -39,10 +39,11 @@ GS.app = (function () {
 
   function refreshNav() {
     var nav = document.getElementById("nav");
-    var html = '<a class="nav-item' + (!lage.methode && !lage.vergleich ? " active" : "") + '" href="#/">Übersicht &amp; Fallbeispiel</a>';
+    var html = '<a class="nav-item' + (!lage.methode && !lage.vergleich && !lage.glossar ? " active" : "") + '" href="#/">Übersicht &amp; Fallbeispiel</a>';
     var vf = GS.store.getIn("vergleich", "progress.vergleich", {}).uebung;
     html += '<a class="nav-item' + (lage.vergleich ? " active" : "") + '" href="#/vergleich"><span class="t">Vergleich der Vorgehensweisen</span>' +
       (vf ? '<span class="pill ok">1/1</span>' : "") + "</a>";
+    html += '<a class="nav-item' + (lage.glossar ? " active" : "") + '" href="#/glossar"' + (lage.glossar ? ' aria-current="page"' : "") + ">Glossar</a>";
     var offen = navOffen();
     GS.methoden.forEach(function (m) {
       var geplant = m.status === "geplant", aktiv = lage.methode === m.id, auf = aktiv || offen.indexOf(m.id) >= 0;
@@ -270,10 +271,13 @@ GS.app = (function () {
     }
 
     var m = teile[0] && methodeVon(teile[0]);
-    lage = { methode: m ? m.id : null, station: null, vergleich: teile[0] === "vergleich" };
+    lage = { methode: m ? m.id : null, station: null, vergleich: teile[0] === "vergleich", glossar: teile[0] === "glossar" };
     if (m) GS.store.setMethode(m.id);
 
-    if (lage.vergleich) {
+    if (lage.glossar) {
+      ui.glossarSeite(main, teile[1]);
+      setzeTitel(null, "Glossar");
+    } else if (lage.vergleich) {
       GS.store.setMethode("vergleich");
       renderVergleich(main);
       setzeTitel(null, "Vergleich der Vorgehensweisen");
@@ -291,6 +295,7 @@ GS.app = (function () {
     }
     refreshNav();
     if (ui.animationenStarten) ui.animationenStarten(main);
+    if (ui.glossarVerlinken && !lage.glossar && (!teile[3] || /^(grundlagen|ergebnis)$/.test(teile[3]))) ui.glossarVerlinken(main);
     main.focus({ preventScroll: true });
     window.scrollTo(0, 0);
   }

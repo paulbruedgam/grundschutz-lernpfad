@@ -13,7 +13,7 @@ const ctx = { window: {} };
 ctx.window.GS = {};
 ctx.GS = ctx.window.GS;
 vm.createContext(ctx);
-for (const f of ["data/fallbeispiel.js", "data/fall_modellierung_check.js", "data/fall_risiko.js", "data/bausteine_auszug.js", "data/gefaehrdungen_g0.js", "data/stationen.js", "data/rahmen.js", "data/basis.js", "data/kern.js", "data/gspp.js", "data/bcm.js", "data/methoden.js", "data/vergleich.js", "data/animationen.js", "js/animation.js"]) {
+for (const f of ["data/fallbeispiel.js", "data/fall_modellierung_check.js", "data/fall_risiko.js", "data/bausteine_auszug.js", "data/gefaehrdungen_g0.js", "data/stationen.js", "data/rahmen.js", "data/basis.js", "data/kern.js", "data/gspp.js", "data/bcm.js", "data/methoden.js", "data/vergleich.js", "data/animationen.js", "js/animation.js", "data/glossar.js"]) {
   vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), ctx, { filename: f });
 }
 
@@ -523,8 +523,22 @@ for (const id of Object.keys(GS.animationen)) {
       if (!animIds.has(m[1])) fehler.push(`${f}: unbekannte Animation ${m[1]}`);
 }
 
+/* Glossar: eindeutige Kennungen und Schreibweisen, vollständige Einträge */
+{
+  const ids = new Set(), formen = new Map();
+  for (const g of GS.glossar) {
+    if (ids.has(g.id)) fehler.push(`Glossar: doppelte Kennung ${g.id}`);
+    ids.add(g.id);
+    if (!g.begriff || !g.text || !g.quelle) fehler.push(`Glossar ${g.id}: Begriff, Text oder Quelle fehlt`);
+    for (const f of [g.begriff, ...(g.varianten || [])]) {
+      if (formen.has(f)) fehler.push(`Glossar: „${f}“ gehört zu ${formen.get(f)} und ${g.id}`);
+      formen.set(f, g.id);
+    }
+  }
+}
+
 if (fehler.length) {
   console.error("Datenprüfung fehlgeschlagen:\n- " + fehler.join("\n- "));
   process.exit(1);
 }
-console.log(`Datenprüfung ok: ${ids.size} Objekte, ${GS.methoden.length} Vorgehensweisen, ${GS.stationen.length} Stationen der Standard-Absicherung, ${Object.keys(GS.animationen).length} Animationen.`);
+console.log(`Datenprüfung ok: ${ids.size} Objekte, ${GS.methoden.length} Vorgehensweisen, ${GS.stationen.length} Stationen der Standard-Absicherung, ${Object.keys(GS.animationen).length} Animationen, ${GS.glossar.length} Glossarbegriffe.`);

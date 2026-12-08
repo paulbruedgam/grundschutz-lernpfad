@@ -2,6 +2,13 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.13.0] – 2026-12-08
+
+### Hinzugefügt
+- Glossar (`#/glossar`, im Menü unter „Vergleich der Vorgehensweisen“): 47 Fachbegriffe aus IT-Grundschutz, Grundschutz++ und BCM mit kurzer Erklärung und Quellenangabe, alphabetisch gruppiert und durchsuchbar.
+- Fachbegriffe in Grundlagen, Ergebnissen und Übersichtsseiten sind beim ersten Vorkommen je Seite anklickbar und zeigen die Erklärung direkt am Begriff (Schließen mit Escape oder Klick daneben, Link zum Glossar). Übungen, Überschriften, Bedienelemente und Grafiken bleiben unverändert.
+- Datenprüfung: eindeutige Kennungen und Schreibweisen im Glossar. Barrierefreiheitstest: geöffnete Erklärung und Schließen per Tastatur.
+
 ## [1.12.0] – 2026-12-08
 
 ### Hinzugefügt
