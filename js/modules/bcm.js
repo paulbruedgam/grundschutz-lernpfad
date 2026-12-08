@@ -103,4 +103,55 @@ GS.module = GS.module || {};
       ], tab);
     }
   };
+
+  /* ---------- Station 3: Aufbau und Befähigung der BAO ---------- */
+  var A = B.bao, M3 = "bcmBao";
+  function summe() { return A.reaktionszeit.reduce(function (a, x) { return a + x.stunden; }, 0); }
+  function zahl(n) { return String(n).replace(".", ","); }
+  GS.module[M3] = {
+    teilziele: ["stab", "meldungen", "quiz"],
+    render: function (root, tab) {
+      ui.station(root, M3, [
+        { id: "grundlagen", titel: "Grundlagen", render: function (el) {
+          ui.grundlagen(el, GS.inhalte[M3], '<section class="card"><h3>Drei Ebenen der Bewältigung</h3>' + ui.liste([
+            "Strategische Ebene: legt Ziele und Prioritäten der Bewältigung fest.",
+            "Taktische Ebene (Stab): analysiert die Lage, beschließt Maßnahmen und überwacht ihre Umsetzung und Wirkung.",
+            "Operative Ebene (Bewältigungsteams): setzt die Maßnahmen um und meldet Erfolg und Wirkung zurück."
+          ]) + "</section>", { tab: "stab", text: "Weiter zur Übung" });
+        } },
+        { id: "stab", titel: "Übung 1: Stab", prog: "stab", render: function (el) {
+          ui.einordnen(el, {
+            key: "bao.stab", modul: M3, teilziel: "stab",
+            intro: "<h3>Übung 1: Wohin gehört die Rolle?</h3><p>Die BC-Beauftragte schlägt der Geschäftsführung die Rollen der BAO vor. Ordne sie zu.</p>",
+            optionen: [{ k: "kernteam", label: "Kernteam" }, { k: "erweiterung", label: "situative Erweiterung" }, { k: "assistenz", label: "Stabsassistenz" }, { k: "team", label: "Bewältigungsteam" }],
+            items: items(A.stab)
+          });
+        } },
+        { id: "meldungen", titel: "Übung 2: Ereignismeldungen", prog: "meldungen", render: function (el) {
+          ui.einordnen(el, {
+            key: "bao.meldungen", modul: M3, teilziel: "meldungen",
+            intro: "<h3>Übung 2: Was tut die zentrale Entscheidungsinstanz?</h3><p>Bei der diensthabenden Stabsleitung gehen Meldungen ein. Entscheide über das nächste Vorgehen.</p>",
+            optionen: [{ k: "info", label: "Störung – informiert bleiben" }, { k: "alarm", label: "BAO alarmieren" }, { k: "sofort", label: "zuerst Sofortmaßnahmen" }],
+            items: items(A.meldungen)
+          });
+        } },
+        { id: "ergebnis", titel: "Ergebnis", render: function (el) {
+          var html = '<section class="card"><h3>Alarmierungs- und Eskalationsschema</h3><ol>' +
+            A.schema.map(function (x) { return "<li>" + ui.esc(x) + "</li>"; }).join("") + "</ol></section>";
+          html += '<section class="card"><h3>Stab von Brandtwerk (Rollen)</h3><div class="table-wrap"><table class="table"><thead><tr><th>Bereich</th><th>Rollen</th></tr></thead><tbody>';
+          [["kernteam", "Kernteam"], ["erweiterung", "Situative Erweiterung"], ["assistenz", "Stabsassistenz"], ["team", "Bewältigungsteams"]].forEach(function (g) {
+            html += "<tr><th>" + g[1] + "</th><td>" + A.stab.filter(function (r) { return r.loesung === g[0]; }).map(function (r) { return ui.esc(r.titel); }).join("; ") + "</td></tr>";
+          });
+          html += "</tbody></table></div></section>";
+          html += '<section class="card"><h3>BAO-Reaktionszeit</h3><div class="table-wrap"><table class="table"><thead><tr><th>Phase</th><th>Stunden</th></tr></thead><tbody>';
+          A.reaktionszeit.forEach(function (x) { html += "<tr><td>" + ui.esc(x.phase) + "</td><td>" + zahl(x.stunden) + "</td></tr>"; });
+          html += "<tr><th>Summe (zentral festgelegt)</th><th>" + zahl(summe()) + "</th></tr></tbody></table></div>" +
+            "<p>Die BAO-Reaktionszeit wird in der BIA von der maximal tolerierbaren Ausfallzeit abgezogen, um die geforderte Wiederanlaufzeit zu bestimmen; Alarmierungsübungen präzisieren den Wert.</p></section>" +
+            '<div class="callout ok">Die Geschäftsführung gibt Aufbau, Besetzung und Befugnisse der BAO frei; alles wird im Notfallhandbuch dokumentiert.</div>';
+          el.innerHTML = html;
+        } },
+        { id: "quiz", titel: "Quiz", render: ui.quizTab(M3), prog: "quiz" }
+      ], tab);
+    }
+  };
 })();

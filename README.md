@@ -22,7 +22,7 @@ Ein durchgehendes, **fiktives** Fallbeispiel (Brandtwerk Hydraulik GmbH) verbind
 - [x] Vorgehen nach BSI-Standard 300-1 (Grundschutz++) als eigene Vorgehensweise – PS1 bis PS5
 - [x] Vergleichsansicht BSI-Standard 200-2 ↔ 300-1 (`#/vergleich`)
 - [x] Release 1.0: Barrierefreiheit (WCAG 2.2 AA, automatisiert geprüft), Druckansicht, Import und Export des Lernstands
-- [ ] Business Continuity Management nach BSI-Standard 200-4 (10 Stationen) – Initiierung und Konzeption umgesetzt; BAO, BIA, Soll-Ist-Vergleich, Risikoanalyse, Strategien, Pläne, Üben und Verbesserung folgen in 1.2–1.6
+- [ ] Business Continuity Management nach BSI-Standard 200-4 (10 Stationen) – Initiierung, Konzeption und BAO umgesetzt; BIA, Soll-Ist-Vergleich, Risikoanalyse, Strategien, Pläne, Üben und Verbesserung folgen in 1.3–1.6
 
 ## Nutzung
 
