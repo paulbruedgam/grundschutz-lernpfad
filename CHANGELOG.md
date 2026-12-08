@@ -2,6 +2,15 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.15.1] – 2026-12-08
+
+### Behoben
+- Mobile Ansicht: Zusammengehörige Angaben werden nicht mehr auseinandergerissen, z. B. „BSI-Standard 200-4“ (bisher Umbruch nach „200-“), „Kap. 3“, „Station 9“, „G 0.30“, „24 Std.“, „60 %“, „3 von 7“, „7.2–7.9“ und „z. B.“. Umgesetzt als Typografie-Durchgang (`js/typografie.js`), der solche Angaben ohne Änderung des Textes in nicht umbrechende Bereiche fasst – auch in Übungen, die sich beim Bearbeiten neu aufbauen.
+- Kopfzeile: Der Untertitel bleibt einzeilig; auf schmalen Bildschirmen entfällt die Angabe des Standards, statt dass der Text abgeschnitten über zwei Zeilen läuft.
+- Prozessleiste über den Stationen: Auf schmalen Bildschirmen einzeilig und seitlich verschiebbar, die aktuelle Station wird in die Mitte geholt. Bisher belegten die Stationsschilder bis zu neun Zeilen, lange Titel brachen innerhalb der Pfeilform um.
+- Seitentitel sind auf schmalen Bildschirmen etwas kleiner, damit lange Komposita wie „Schutzbedarfsfeststellung“ nicht getrennt werden müssen.
+- Die Versionsnummer liegt auf schmalen Bildschirmen nicht mehr über dem Inhalt, sondern steht in der Fußzeile.
+
 ## [1.15.0] – 2026-12-08
 
 ### Hinzugefügt

@@ -37,6 +37,8 @@ body {
 a { color: var(--primary); }
 h2, h3, h4 { line-height: 1.25; margin: 0 0 .5em; }
 h2 { font-size: 1.6rem; }
+/* Seitentitel auf schmalen Bildschirmen kleiner, damit lange Komposita nicht getrennt werden müssen */
+@media (max-width: 480px) { .page-head h2 { font-size: clamp(1.3rem, 6.2vw, 1.6rem); } }
 h3 { font-size: 1.1rem; }
 h4 { font-size: 1rem; margin-top: 1.5em; }
 small { font-size: .82em; }
@@ -52,9 +54,12 @@ small { font-size: .82em; }
   background: var(--primary); color: #fff;
   position: sticky; top: 0; z-index: 5;
 }
-.brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; }
+.brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; min-width: 0; }
+.brand > span { min-width: 0; }
 .brand small { display: block; opacity: .8; font-size: .75rem; }
 .brand strong { display: block; font-size: .98rem; }
+.brand small, .brand strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 640px) { .brand-std { display: none; } }
 .logo {
   display: inline-grid; place-items: center;
   width: 32px; height: 32px; border-radius: 6px;
@@ -109,6 +114,11 @@ main { flex: 1; min-width: 0; padding: 24px 32px 48px; max-width: 1180px; outlin
 .ps:first-child { padding-left: 10px; clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%); }
 .ps.aussen { background: #eceff3; color: #555f6d; }
 .ps.aktiv { background: var(--primary); color: #fff; font-weight: 600; }
+/* Schmale Bildschirme: Prozessleiste einzeilig und seitlich verschiebbar statt vieler Zeilen */
+@media (max-width: 760px) {
+  .prozess { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; scrollbar-width: thin; overscroll-behavior-x: contain; }
+  .ps { flex: none; white-space: nowrap; }
+}
 
 /* ---------- Seitenkopf ---------- */
 .page-head { margin-bottom: 20px; }
@@ -424,6 +434,7 @@ main { flex: 1; min-width: 0; padding: 24px 32px 48px; max-width: 1180px; outlin
 
 /* Layout-Härtung (PR #4): Inhalte dürfen die Seite nicht verbreitern */
 main { overflow-wrap: break-word; }
+.nw { white-space: nowrap; }
 main h2, main h3, main h4 { hyphens: auto; }
 .card, .grid-2 > *, .grid-3 > *, .risiko-layout > * { min-width: 0; }
 .steckbrief dd { overflow-wrap: anywhere; }
@@ -446,6 +457,11 @@ main h2, main h3, main h4 { hyphens: auto; }
 }
 .version:hover, .version:focus-visible { color: var(--primary); border-color: var(--primary); opacity: 1; }
 .footer { padding-right: 90px; }
+/* Schmale Bildschirme: Versionsnummer nicht über den Inhalt legen, sondern in der Fußzeile zeigen */
+@media (max-width: 760px) {
+  .version { position: static; display: inline-block; margin-top: 6px; }
+  .footer { padding-right: 16px; }
+}
 
 
 /* Methodenauswahl (Übersicht) und Methodengruppen in der Navigation */
