@@ -41,7 +41,7 @@ GS.app = (function () {
     var nav = document.getElementById("nav");
     var html = '<a class="nav-item' + (!lage.methode && !lage.vergleich ? " active" : "") + '" href="#/">Übersicht &amp; Fallbeispiel</a>';
     var vf = GS.store.getIn("vergleich", "progress.vergleich", {}).uebung;
-    html += '<a class="nav-item' + (lage.vergleich ? " active" : "") + '" href="#/vergleich"><span class="t">Vergleich 200-2 ↔ 300-1</span>' +
+    html += '<a class="nav-item' + (lage.vergleich ? " active" : "") + '" href="#/vergleich"><span class="t">Vergleich der Vorgehensweisen</span>' +
       (vf ? '<span class="pill ok">1/1</span>' : "") + "</a>";
     GS.methoden.forEach(function (m) {
       var geplant = m.status === "geplant";
@@ -169,7 +169,7 @@ GS.app = (function () {
         (st.status === "geplant" ? '<span class="pill">folgt in ' + st.meilenstein + "</span>" : pill(f, " erledigt")) +
         "</a></li>";
     });
-    html += "</ol>" + (m.id === "standard" || m.id === "gspp" ? vergleichLink() : "") +
+    html += "</ol>" + (m.id === "standard" || m.id === "gspp" || m.id === "bcm" ? vergleichLink() : "") +
       '<div class="actions"><button class="btn secondary danger" data-act="reset">Lernstand dieser Vorgehensweise zurücksetzen</button></div></section>';
     main.innerHTML = html;
 
@@ -197,12 +197,12 @@ GS.app = (function () {
   }
 
   function vergleichLink() {
-    return '<p class="vergleich-link"><a href="#/vergleich">Vergleich BSI-Standard 200-2 ↔ 300-1 am selben Fallbeispiel →</a></p>';
+    return '<p class="vergleich-link"><a href="#/vergleich">Vergleich 200-2 ↔ 300-1 und ISMS ↔ BCM am selben Fallbeispiel →</a></p>';
   }
 
   function renderVergleich(main) {
     var V = GS.vergleich;
-    var html = '<header class="page-head"><p class="kicker">BSI-Standard 200-2 · BSI-Standard 300-1</p><h2>Vergleich der Vorgehensweisen</h2>' +
+    var html = '<header class="page-head"><p class="kicker">BSI-Standard 200-2 · BSI-Standard 300-1 · BSI-Standard 200-4</p><h2>Vergleich der Vorgehensweisen</h2>' +
       '<p class="lead">' + ui.esc(V.einleitung) + "</p></header>";
     html += '<div class="table-wrap"><table class="table vergleich"><thead><tr><th scope="col">Aspekt</th><th scope="col">BSI-Standard 200-2</th>' +
       '<th scope="col">BSI-Standard 300-1 (Grundschutz++)</th><th scope="col">Am Fallbeispiel</th></tr></thead><tbody>';
@@ -210,7 +210,18 @@ GS.app = (function () {
       html += '<tr id="v-' + z.id + '"><th scope="row">' + ui.esc(z.aspekt) + "</th><td>" + ui.esc(z.a200) + '<br><span class="quelle">' + ui.esc(z.q200) + "</span></td>" +
         "<td>" + ui.esc(z.a300) + '<br><span class="quelle">' + ui.esc(z.q300) + "</span></td><td class=\"small\">" + ui.esc(z.fall) + "</td></tr>";
     });
-    html += "</tbody></table></div>" + ui.druckKnopf() + '<div id="vergleich-uebung"></div>';
+    html += "</tbody></table></div>";
+    if (V.bcm) {
+      html += '<section class="card"><h3>ISMS und Business Continuity Management</h3><p>' + ui.esc(V.bcm.einleitung) + "</p></section>" +
+        '<div class="table-wrap"><table class="table vergleich"><thead><tr><th scope="col">Aspekt</th><th scope="col">ISMS (200-2, 200-3, Kompendium)</th>' +
+        '<th scope="col">BCM (BSI-Standard 200-4)</th><th scope="col">Am Fallbeispiel</th></tr></thead><tbody>';
+      V.bcm.zeilen.forEach(function (z) {
+        html += '<tr id="vb-' + z.id + '"><th scope="row">' + ui.esc(z.aspekt) + "</th><td>" + ui.esc(z.isms) + '<br><span class="quelle">' + ui.esc(z.qIsms) + "</span></td>" +
+          "<td>" + ui.esc(z.bcm) + '<br><span class="quelle">' + ui.esc(z.qBcm) + "</span></td><td class=\"small\">" + ui.esc(z.fall) + "</td></tr>";
+      });
+      html += "</tbody></table></div>";
+    }
+    html += ui.druckKnopf() + '<div id="vergleich-uebung"></div>';
     main.innerHTML = html;
     ui.einordnen(main.querySelector("#vergleich-uebung"), {
       key: "uebung", modul: "vergleich", teilziel: "uebung",
@@ -242,7 +253,7 @@ GS.app = (function () {
     if (lage.vergleich) {
       GS.store.setMethode("vergleich");
       renderVergleich(main);
-      setzeTitel(null, "Vergleich 200-2 ↔ 300-1");
+      setzeTitel(null, "Vergleich der Vorgehensweisen");
     } else if (m && teile[1] === "station" && ui.byId(m.stationen, teile[2])) {
       var st = ui.byId(m.stationen, teile[2]);
       lage.station = st.id;

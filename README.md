@@ -20,9 +20,9 @@ Ein durchgehendes, **fiktives** Fallbeispiel (Brandtwerk Hydraulik GmbH) verbind
 - [x] Basis-Absicherung nach BSI 200-2 (Kap. 6)
 - [x] Kern-Absicherung nach BSI 200-2 (Kap. 7)
 - [x] Vorgehen nach BSI-Standard 300-1 (Grundschutz++) als eigene Vorgehensweise – PS1 bis PS5
-- [x] Vergleichsansicht BSI-Standard 200-2 ↔ 300-1 (`#/vergleich`)
+- [x] Vergleichsansicht BSI-Standard 200-2 ↔ 300-1 und ISMS ↔ BCM (`#/vergleich`)
 - [x] Release 1.0: Barrierefreiheit (WCAG 2.2 AA, automatisiert geprüft), Druckansicht, Import und Export des Lernstands
-- [ ] Business Continuity Management nach BSI-Standard 200-4 (10 Stationen) – Stationen 1–8 (Initiierung bis Geschäftsfortführungs- und Wiederanlaufpläne) umgesetzt; Üben und Verbesserung folgen in 1.6
+- [x] Business Continuity Management nach BSI-Standard 200-4 (10 Stationen: Initiierung, Konzeption, BAO, BIA, Soll-Ist-Vergleich, Risikoanalyse, Strategien, Pläne, Üben, Verbesserung)
 
 ## Nutzung
 
@@ -102,7 +102,7 @@ Routen:
 - `#/` – Übersicht mit Methodenauswahl
 - `#/<methode>` – Startseite einer Vorgehensweise (`standard`, `basis`, `kern`, `gspp`, `bcm`)
 - `#/<methode>/station/<id>/<tab>` – Station; alte Links `#/station/…` werden auf `#/standard/station/…` umgeleitet
-- `#/vergleich` – Vergleich BSI-Standard 200-2 ↔ 300-1
+- `#/vergleich` – Vergleich BSI-Standard 200-2 ↔ 300-1 und ISMS ↔ BCM
 
 Der Lernstand liegt im localStorage unter `gs-lernapp-v1` mit Schlüsseln `<methode>/<schlüssel>` (Schema 2). Ein Lernstand aus Version 0.4.x wird beim ersten Laden der Standard-Absicherung zugeordnet.
 

@@ -78,4 +78,43 @@ GS.vergleich = {
     { id: "W9", titel: "Die Gesamtverantwortung für Informationssicherheit verbleibt bei der Leitung.", loesung: "beide",
       begruendung: "200-1 Kap. 4.1 und 300-1 Kap. 2.10." }
   ]
+,
+
+  /* ISMS (BSI-Standards 200-2/200-3, Kompendium) und BCM (BSI-Standard 200-4) */
+  bcm: {
+    einleitung:
+      "Informationssicherheit und Business Continuity Management ergänzen sich. Die Gegenüberstellung zeigt, wo sie sich unterscheiden und wo Brandtwerk Synergien nutzt.",
+    zeilen: [
+      { id: "ziel", aspekt: "Ziel",
+        isms: "Vertraulichkeit, Integrität und Verfügbarkeit von Informationen im Normalbetrieb schützen.",
+        bcm: "Zeitkritische Geschäftsprozesse bei Ausfällen jeder Art im Notbetrieb fortführen – auch ohne IT-Bezug, etwa bei Personalausfall oder Brand.",
+        qIsms: "200-1 Kap. 1; 200-2 Kap. 1", qBcm: "200-4 Kap. 2, 2.4.1",
+        fall: "Das ISMS schützt die Konstruktionsdaten, das BCM sichert die Lieferfähigkeit." },
+      { id: "analyse", aspekt: "Analyse",
+        isms: "Schutzbedarfsfeststellung je Grundwert in Kategorien.",
+        bcm: "Business-Impact-Analyse: Schadensverlauf über die Zeit, MTPD, RTO, RPO und Notbetriebsniveau. Strukturanalyse und Kontaktpersonen sind gemeinsame Datenbasis.",
+        qIsms: "200-2 Kap. 8.2", qBcm: "200-4 Kap. 2.4.1, 7",
+        fall: "GP3 Konstruktion hat hohen Schutzbedarf (Vertraulichkeit, Integrität), ist aber nicht zeitkritisch; GP4 Fertigung ist zeitkritisch (MTPD 24 Std.)." },
+      { id: "risiko", aspekt: "Risikoanalyse",
+        isms: "Elementare Gefährdungen für alle Grundwerte; Häufigkeit und Auswirkung je Zielobjekt.",
+        bcm: "Zeitkritische Ressourcen, nur verfügbarkeitsrelevante Gefährdungen; die Schadenshöhe stammt aus der BIA. Ein integrierter Risikobehandlungsplan spart Aufwand.",
+        qIsms: "200-3 Kap. 4–6", qBcm: "200-4 Kap. 2.4.1, 9",
+        fall: "Spionage (G 0.14) behandelt das ISMS, Feuer (G 0.1) beide." },
+      { id: "ereignis", aspekt: "Ereignisbehandlung",
+        isms: "Behandlung von Sicherheitsvorfällen.",
+        bcm: "Störung, Notfall und Krise; Bewältigung durch die BAO. Übergaben bei Eskalation sind abzustimmen.",
+        qIsms: "Kompendium DER.2.1", qBcm: "200-4 Kap. 4.1, 5.2",
+        fall: "Ein Ransomware-Angriff ist Sicherheitsvorfall und – wenn GP4 stillsteht – Notfall; der ISB ergänzt dann den Stab." },
+      { id: "massnahmen", aspekt: "Maßnahmen",
+        isms: "Anforderungen aus Bausteinen, Sicherheitskonzept; der Baustein DER.4 Notfallmanagement verweist auf den BSI-Standard 200-4.",
+        bcm: "BC-Strategien und -Lösungen, Geschäftsfortführungs- und Wiederanlaufpläne.",
+        qIsms: "Kompendium DER.4", qBcm: "200-4 Kap. 10–12",
+        fall: "Datensicherung ist ISMS-Anforderung; die Replikation des ERP-Systems ist BC-Lösung für RTO und RPO." },
+      { id: "pruefung", aspekt: "Überprüfung",
+        isms: "Überprüfung der Umsetzung, Kennzahlen, IS-Revision, Managementbewertung.",
+        bcm: "Übungen und Tests, Kennzahlen, Revisionen, Managementbewertung, BCM-Maßnahmenplan.",
+        qIsms: "200-2 Kap. 10", qBcm: "200-4 Kap. 13–15",
+        fall: "Wiederherstellungstests (NOT.4.16.1 im Grundschutz++-Beispiel) liefern zugleich RTA-Nachweise für das BCM." }
+    ]
+  }
 };

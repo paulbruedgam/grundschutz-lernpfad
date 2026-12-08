@@ -360,6 +360,11 @@ for (const m of GS.methoden)
     if (!/^300-1/.test(z.q300)) fehler.push(`Vergleich ${z.id}: Quelle 300-1 ungültig`);
   }
   for (const x of V.uebung) if (!["s200", "s300", "beide"].includes(x.loesung)) fehler.push(`Vergleich Übung ${x.id}: ungültig`);
+  for (const z of (V.bcm || {}).zeilen || []) {
+    for (const f of ["aspekt", "isms", "bcm", "qIsms", "qBcm", "fall"]) if (!z[f]) fehler.push(`Vergleich ISMS/BCM ${z.id}: ${f} fehlt`);
+    if (!/^(200-[1-3]|Kompendium)/.test(z.qIsms)) fehler.push(`Vergleich ISMS/BCM ${z.id}: ISMS-Quelle ungültig`);
+    if (!/^200-4/.test(z.qBcm)) fehler.push(`Vergleich ISMS/BCM ${z.id}: BCM-Quelle muss 200-4 sein`);
+  }
   const sb = V.zeilen.find((z) => z.id === "schutzbedarf");
   if (!sb || !/sehr hoch/.test(sb.a200) || /sehr hoch/.test(sb.a300)) fehler.push("Vergleich: Schutzbedarfskategorien widersprechen 200-2 Kap. 8.2 bzw. 300-1 Kap. 2.6");
 }
@@ -461,6 +466,16 @@ for (const m of GS.methoden)
   opt(B.plaene.zuordnung, ["gfp", "wap", "wiederherstellung"], "Plan");
   opt(B.plaene.inhalte, ["ja", "nein"], "GFP-Inhalt");
   for (const g of Object.keys(mtpd)) if (!B.plaene.landkarte.some((p) => p.art === "GFP" && p.bezug.includes(g))) fehler.push(`BCM Pläne: kein GFP für zeitkritischen Prozess ${g}`);
+  /* Station 9 und 10 */
+  opt(B.ueben.ziele, ["planbesprechung", "stabsuebung", "stabsrahmen", "alarmierung", "funktionstest"], "Übungsziel");
+  for (const k of ["planbesprechung", "stabsuebung", "stabsrahmen", "alarmierung", "funktionstest"]) if (!B.ueben.ziele.some((z) => z.loesung === k)) fehler.push(`BCM Üben: keine Übung zur Übungsart ${k}`);
+  const planArten = new Set(B.ueben.jahresplan.map((j) => j.art));
+  for (const a of ["Alarmierungsübung", "Funktionstest", "Stabsübung"]) if (!planArten.has(a)) fehler.push(`BCM Üben: Jahresübungsplan ohne ${a}`);
+  opt(B.verbesserung.bericht, ["ja", "nein"], "Managementbericht");
+  opt(B.verbesserung.befunde, ["korrektur", "verbesserung"], "Befund");
+  for (const m of B.verbesserung.massnahmen) for (const f of ["id", "bedarf", "ursache", "massnahme", "zustaendig", "termin", "prio"]) if (!m[f]) fehler.push(`BCM Maßnahmenplan ${m.id}: ${f} fehlt (Kap. 15.2)`);
+  const kKorr = B.verbesserung.befunde.filter((b) => b.loesung === "korrektur").length, kPlan = B.verbesserung.massnahmen.filter((m) => /-K-/.test(m.id)).length;
+  if (kKorr !== kPlan) fehler.push(`BCM Maßnahmenplan: ${kKorr} Korrekturbedarfe, aber ${kPlan} Korrekturmaßnahmen`);
 }
 
 /* Station 8: Risiko */

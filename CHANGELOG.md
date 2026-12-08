@@ -2,6 +2,16 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.6.0] – 2026-12-08
+
+Damit ist das Business Continuity Management nach BSI-Standard 200-4 mit allen zehn Stationen verfügbar.
+
+### Hinzugefügt
+- BCM Station 9 „Üben und Testen“ (BSI-Standard 200-4, Kap. 13): Übung zur Wahl der Übungsart (Planbesprechung, Stabsübung, Stabsrahmenübung, Alarmierungsübung, Funktionstest); Jahresübungsplan; Quiz.
+- BCM Station 10 „Leistungsüberprüfung und Verbesserung“ (Kap. 14, 15): Kennzahl Abdeckungsgrad vor und nach den BC-Strategien, Übung zu den Inhalten des Berichts zur Managementbewertung, Übung Korrekturbedarf oder Verbesserungsmöglichkeit; BCM-Maßnahmenplan mit Rückkopplung in den nächsten Zyklus; Quiz.
+- Vergleichsseite: neuer Abschnitt „ISMS und Business Continuity Management“ mit sechs Aspekten, Quellen und Bezug zum Fallbeispiel; Link auch von der BCM-Startseite; Navigationseintrag heißt jetzt „Vergleich der Vorgehensweisen“.
+- Datenprüfung für Stationen 9 und 10 und für den Vergleich ISMS ↔ BCM.
+
 ## [1.5.0] – 2026-12-08
 
 ### Hinzugefügt
