@@ -88,7 +88,7 @@ main { flex: 1; min-width: 0; padding: 24px 32px 48px; max-width: 1180px; outlin
 .nav-item .t { flex: 1; min-width: 0; hyphens: auto; overflow-wrap: anywhere; }
 .nav-item .pill { flex-shrink: 0; }
 .nav-item.geplant { color: var(--muted); }
-.nav-item.geplant .nr { background: #aab3bf; }
+.nav-item.geplant .nr { background: #5d6877; }
 
 .pill {
   font-size: .72rem; padding: 1px 8px; border-radius: 999px;
@@ -149,7 +149,7 @@ main { flex: 1; min-width: 0; padding: 24px 32px 48px; max-width: 1180px; outlin
   display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
   background: var(--primary); color: #fff; font-weight: 600; flex-shrink: 0;
 }
-.stationen .geplant .nr { background: #aab3bf; }
+.stationen .geplant .nr { background: #5d6877; }
 .stationen a > span:nth-child(2) { flex: 1; }
 .stationen small { display: block; color: var(--muted); }
 

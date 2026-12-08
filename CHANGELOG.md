@@ -2,6 +2,15 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.1.0] – 2026-12-08
+
+### Hinzugefügt
+- Neue Vorgehensweise „Business Continuity Management“ nach BSI-Standard 200-4 mit zehn Stationen; das Fallbeispiel wird um GP4 Fertigung und Versand ergänzt, Brandtwerk baut ein Standard-BCMS auf.
+- Station 1 „Initiierung durch die Leitung“ (Kap. 2.6, 3): Übung zur BCMS-Stufe (Reaktiv, Aufbau, Standard), Prüfung der Entscheidungsvorlage (Ziel, abzusichernder Zeitraum, Geltungsbereich, Verantwortung, BC-Beauftragte), Ergebnis und Quiz.
+- Station 2 „Konzeption und Planung“ (Kap. 4): Übungen zu Störung, Notfall und Krise, zu den Rollen der BC-Aufbauorganisation und zu den Inhalten der Leitlinie BCMS; Ergebnis mit Gliederung der Leitlinie; Quiz.
+- Stationen 3–10 als geplant mit Meilensteinen v1.2 bis v1.6.
+- Datenprüfung für das BCM (Stationen, Lösungen, Fallbeispiel-Festlegungen).
+
 ## [1.0.0] – 2026-12-08
 
 Erste stabile Version. Der Lernpfad umfasst Basis-, Kern- und Standard-Absicherung nach BSI-Standard 200-2 (mit Risikoanalyse nach 200-3), das Vorgehen nach BSI-Standard 300-1 (Grundschutz++) mit PS1–PS5 und den Vergleich beider Standards – alles an einem durchgehenden Fallbeispiel.
