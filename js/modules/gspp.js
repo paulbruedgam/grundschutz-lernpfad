@@ -91,4 +91,88 @@ GS.module = GS.module || {};
       ], tab);
     }
   };
+
+  /* ---------- PS2 Anforderungsanalyse ---------- */
+  var Q = GS.gspp.ps2, M2 = "gsppPs2";
+  function eltern(name) {
+    var kette = [], z = ui.byId(GS.gspp.zok.map(function (k) { return { id: k.name, eltern: k.eltern }; }), name);
+    while (z && z.eltern) { kette.push(z.eltern); z = ui.byId(GS.gspp.zok.map(function (k) { return { id: k.name, eltern: k.eltern }; }), z.eltern); }
+    return kette;
+  }
+  GS.gspp.elternVon = eltern;
+  var PAKET = [
+    { k: "methodik", label: "Methodik (verpflichtend)" }, { k: "ohne", label: "ohne Kategorie (verpflichtend)" },
+    { k: "zok", label: "über zugeordnete Kategorie" }, { k: "kann", label: "optional (KANN)" }, { k: "nicht", label: "nicht im Paket" }
+  ];
+
+  GS.module[M2] = {
+    teilziele: ["abhaengigkeiten", "zok", "vererbung", "paket", "quiz"],
+    render: function (root, tab) {
+      ui.station(root, M2, [
+        { id: "grundlagen", titel: "Grundlagen", render: function (el) {
+          var baum = '<section class="card"><h3>Zielobjektkategorien (Ausschnitt)</h3><ul class="zok-baum">';
+          GS.gspp.zok.forEach(function (z) {
+            baum += '<li style="margin-left:' + eltern(z.name).length * 1.2 + 'em">' + ui.esc(z.name) + "</li>";
+          });
+          baum += '</ul><p class="muted small">Ausschnitt der Hierarchie; maßgeblich ist die aktuelle Stand-der-Technik-Bibliothek des BSI.</p></section>';
+          ui.grundlagen(el, GS.inhalte[M2], '<section class="card hinweis"><h3>Ausgangslage</h3><p>' + ui.esc(Q.ausgangslage) + "</p></section>" + baum,
+            { tab: "abhaengigkeiten", text: "Weiter zur Übung" });
+        } },
+        { id: "abhaengigkeiten", titel: "Übung 1: Abhängigkeiten", prog: "abhaengigkeiten", render: function (el) {
+          ui.einordnen(el, {
+            key: "ps2.abh", modul: M2, teilziel: "abhaengigkeiten",
+            intro: "<h3>Übung 1: Welche Abhängigkeiten müssen dokumentiert werden?</h3><p>Ordne zu: Ist die Abhängigkeit immer zu dokumentieren – oder nur, weil GP3 einen hohen Schutzbedarf hat?</p>",
+            optionen: [{ k: "immer", label: "immer (auch bei normal)" }, { k: "hoch", label: "nur bei hohem Schutzbedarf" }],
+            items: items(Q.abhaengigkeiten)
+          });
+        } },
+        { id: "zok", titel: "Übung 2: Kategorien", prog: "zok", render: function (el) {
+          var opt = ["Anwendungen", "IT-Systeme", "Hostsysteme", "Räume", "Serverräume", "Daten", "Interne Netzsegmente", "Administrierende", "Dienstleistungen"];
+          ui.einordnen(el, {
+            key: "ps2.zok", modul: M2, teilziel: "zok",
+            intro: "<h3>Übung 2: Zielobjektkategorien zuordnen</h3><p>Wähle für jedes Asset die spezifischste passende Kategorie. Die Elternknoten erbt es automatisch.</p>",
+            optionen: opt.map(function (o) { return { k: o, label: o }; }),
+            items: items(Q.assets)
+          });
+        } },
+        { id: "vererbung", titel: "Übung 3: Vererbung", prog: "vererbung", render: function (el) {
+          ui.einordnen(el, {
+            key: "ps2.vererbung", modul: M2, teilziel: "vererbung",
+            intro: "<h3>Übung 3: Welche Kategorien erhält der Serverraum?</h3><p>Dem Serverraum R1 ist die Kategorie Serverräume zugeordnet. Welche Kategorien gelten damit für ihn – und damit auch deren Anforderungen?</p>",
+            optionen: [{ k: "ja", label: "gilt für R1" }, { k: "nein", label: "gilt nicht" }],
+            items: Q.vererbung.map(function (z) {
+              return { id: z.id, titel: z.titel, loesung: z.loesung,
+                begruendung: z.loesung === "ja" ? "Liegt auf dem Pfad von Serverräume zur Wurzel und wird mit zugeordnet." : "Geschwister- oder Nachbarknoten – wird nicht vererbt." };
+            })
+          });
+        } },
+        { id: "paket", titel: "Übung 4: Anforderungspaket", prog: "paket", render: function (el) {
+          ui.einordnen(el, {
+            key: "ps2.paket", modul: M2, teilziel: "paket",
+            intro: "<h3>Übung 4: Wie gelangt die Anforderung ins Paket?</h3><p>Die Anforderungen stammen aus dem Anwenderkatalog Grundschutz++. Methodik-Praktiken sind Governance und Compliance, Strukturmodellierung, Umsetzung, Verbesserung, Monitoring-Evaluation und Risikomanagement.</p>",
+            optionen: PAKET,
+            items: Q.anforderungen.map(function (a) {
+              return { id: a.id.replace(/\./g, "-"), kennung: a.id, titel: a.praktik + " " + a.modal + " " + a.text + ".",
+                meta: "Niveau " + a.niveau + " · Zielobjektkategorie " + a.zok, loesung: a.loesung, begruendung: a.begruendung };
+            })
+          });
+        } },
+        { id: "ergebnis", titel: "Ergebnis", render: function (el) {
+          var html = '<section class="card"><h3>Assets und Zielobjektkategorien des Informationsverbunds Konstruktion</h3><p>Abhängigkeiten sind wegen des hohen Schutzbedarfs von GP3 bis zum Geschäftsprozess dokumentiert.</p></section>' +
+            '<div class="table-wrap"><table class="table"><thead><tr><th>Asset</th><th>Kategorie</th><th>geerbte Kategorien</th></tr></thead><tbody>';
+          Q.assets.forEach(function (a) {
+            html += '<tr><td><span class="id">' + a.id + "</span> " + ui.esc(a.titel) + "</td><td>" + ui.esc(a.loesung) + '</td><td class="small">' + ui.esc(eltern(a.loesung).join(" → ") || "–") + "</td></tr>";
+          });
+          html += "</tbody></table></div>" +
+            '<section class="card"><h3>Gestaltungsentscheidungen (Parameter)</h3><div class="table-wrap"><table class="table"><thead><tr><th>Anforderung</th><th>Inhalt</th><th>Kategorie</th><th>Festgelegter Wert</th></tr></thead><tbody>' +
+            Q.parameter.map(function (p) { return '<tr><td class="id">' + p.id + "</td><td>" + ui.esc(p.text) + "</td><td>" + ui.esc(p.zok) + "</td><td><b>" + ui.esc(p.wert) + "</b></td></tr>"; }).join("") +
+            "</tbody></table></div></section>" +
+            '<div class="callout ok">Das Anforderungspaket enthält alle Methodik-Anforderungen, alle Anforderungen ohne Kategorie und die Anforderungen der zugeordneten Kategorien samt Elternknoten – jede nur einmal. ' +
+            "Eine Blaupause nutzt Brandtwerk nicht; ergänzt wird eine eigene Anforderung für das Exportverfahren des PDM-Systems. KANN-Anforderungen wie die Verschlüsselung at-rest gehen in die Risikobetrachtung für GP3 ein.</div>";
+          el.innerHTML = html;
+        } },
+        { id: "quiz", titel: "Quiz", render: ui.quizTab(M2), prog: "quiz" }
+      ], tab);
+    }
+  };
 })();

@@ -2,6 +2,16 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [0.10.0] – 2026-12-07
+
+Grundschutz++ PS2 Anforderungsanalyse (BSI-Standard 300-1, Kap. 3).
+
+- Fallbeispiel: erster Informationsverbund ist die Konstruktionsumgebung für GP3 Konstruktion und Kalkulation (hoher Schutzbedarf)
+- Vier Übungen: Abhängigkeiten bei normalem und hohem Schutzbedarf, Zielobjektkategorien für zehn Assets, Vererbung der Kategorien am Serverraum, Weg von zehn Katalog-Anforderungen ins Anforderungspaket (Methodik, ohne Kategorie, über Kategorie, optional KANN, nicht im Paket)
+- Ergebnis: Assets mit Kategorie und geerbten Elternknoten, festgelegte Parameter (Gestaltungsentscheidungen), Zusammensetzung des Anforderungspakets
+- Grundlagen mit Ausschnitt der Kategorienhierarchie; Anforderungen wörtlich aus dem Anwenderkatalog Grundschutz++ (Stand-der-Technik-Bibliothek, Stand 19.11.2026)
+- Datenprüfung: Hierarchie konsistent, Vererbungslösung aus der Hierarchie abgeleitet, Paket-Zuordnung passt zu Modalverb und zugeordneten Kategorien
+
 ## [0.9.0] – 2026-12-07
 
 Grundschutz++ nach BSI-Standard 300-1 (Version 1.0) als vierte Vorgehensweise – zunächst mit Prozessschritt PS1.

@@ -277,6 +277,30 @@ for (const m of GS.methoden)
   if (!G.schutzbedarf.some((s) => s.loesung === "hoch")) fehler.push("GS++: kein Geschäftsprozess mit hohem Schutzbedarf – Beispiel für die Risikobetrachtung fehlt");
 }
 
+/* Grundschutz++ PS2 */
+{
+  const Z = new Map(GS.gspp.zok.map((z) => [z.name, z.eltern]));
+  for (const [name, el] of Z) if (el && !Z.has(el)) fehler.push(`GS++ ZOK ${name}: unbekannter Elternknoten ${el}`);
+  const kette = (n) => { const k = [n]; while (Z.get(n)) { n = Z.get(n); k.push(n); } return k; };
+  const Q = GS.gspp.ps2;
+  for (const a of Q.assets) if (!Z.has(a.loesung)) fehler.push(`GS++ Asset ${a.id}: unbekannte Kategorie ${a.loesung}`);
+  const r1 = Q.assets.find((a) => a.id === Q.vererbungAsset);
+  const pfad = new Set(kette(r1.loesung));
+  for (const v of Q.vererbung) {
+    if (!Z.has(v.titel)) fehler.push(`GS++ Vererbung: unbekannte Kategorie ${v.titel}`);
+    if ((v.loesung === "ja") !== pfad.has(v.titel)) fehler.push(`GS++ Vererbung ${v.titel}: Lösung passt nicht zur Hierarchie`);
+  }
+  for (const d of Q.abhaengigkeiten) if (!["immer", "hoch"].includes(d.loesung)) fehler.push(`GS++ Abhängigkeit ${d.id}: ungültige Lösung`);
+  const zugeordnet = new Set(Q.assets.flatMap((a) => kette(a.loesung)));
+  for (const a of Q.anforderungen) {
+    if (!["MUSS", "SOLLTE", "KANN"].includes(a.modal)) fehler.push(`GS++ ${a.id}: ungültiges Modalverb`);
+    if ((a.modal === "KANN") !== (a.loesung === "kann")) fehler.push(`GS++ ${a.id}: KANN-Anforderungen sind genau die optionalen`);
+    if (a.loesung === "zok" && !zugeordnet.has(a.zok)) fehler.push(`GS++ ${a.id}: Kategorie ${a.zok} ist keinem Asset zugeordnet`);
+    if (a.loesung === "nicht" && zugeordnet.has(a.zok)) fehler.push(`GS++ ${a.id}: Kategorie ${a.zok} ist zugeordnet, Anforderung gehört ins Paket`);
+    if (["methodik", "ohne"].includes(a.loesung) && a.zok !== "–") fehler.push(`GS++ ${a.id}: verpflichtende Anforderung ohne Kategorie erwartet`);
+  }
+}
+
 /* Station 8: Risiko */
 const gids = new Set(GS.gefaehrdungen.map((g) => g.id));
 if (GS.gefaehrdungen.length !== 47) fehler.push(`Es müssen 47 elementare Gefährdungen sein, gefunden: ${GS.gefaehrdungen.length}`);

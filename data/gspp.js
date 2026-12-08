@@ -18,7 +18,7 @@ GS.gspp = {
     },
     {
       id: "ps2", nr: 2, titel: "Anforderungsanalyse", quelle: "BSI-Standard 300-1, Kap. 3 (PS2)",
-      status: "geplant", meilenstein: "v0.10", modul: "gsppPs2",
+      status: "verfuegbar", modul: "gsppPs2",
       kurz: "Informationsverbund abgrenzen, Assets erfassen, Zielobjektkategorien zuordnen, Anforderungspaket erstellen.",
       eingabe: "Geschäftsprozesse mit Schutzbedarf", ergebnis: "Individuelles Anforderungspaket mit Parametern"
     },
@@ -126,6 +126,107 @@ GS.gspp = {
       "Alle Beschäftigten nehmen jährlich an einer Sensibilisierung teil; die Klickrate bei Phishing-Tests sinkt unter 5 %."
     ]
   }
+  ,
+
+  /* Hierarchie der Zielobjektkategorien (Ausschnitt, nach Stand-der-Technik-Bibliothek; Elternknoten in "eltern") */
+  zok: [
+    { name: "Standorte" }, { name: "Gebäude", eltern: "Standorte" }, { name: "Räume", eltern: "Standorte" },
+    { name: "Archiv", eltern: "Räume" }, { name: "Räume für technische Infrastruktur", eltern: "Räume" },
+    { name: "Serverräume", eltern: "Räume für technische Infrastruktur" },
+    { name: "Nutzende" }, { name: "Mitarbeitende", eltern: "Nutzende" }, { name: "Administrierende", eltern: "Mitarbeitende" },
+    { name: "Führungskräfte", eltern: "Mitarbeitende" }, { name: "Institutionsleitung", eltern: "Führungskräfte" },
+    { name: "Netze" }, { name: "Externe Netzanschlüsse", eltern: "Netze" }, { name: "Interne Netzsegmente", eltern: "Netze" },
+    { name: "WLANs", eltern: "Interne Netzsegmente" },
+    { name: "IT-Systeme" }, { name: "Hostsysteme", eltern: "IT-Systeme" }, { name: "Mobile Endgeräte", eltern: "IT-Systeme" },
+    { name: "Informationen" }, { name: "Daten", eltern: "Informationen" },
+    { name: "Einkäufe" }, { name: "Dienstleistungen", eltern: "Einkäufe" }, { name: "Outsourcing", eltern: "Dienstleistungen" },
+    { name: "Cloud-Dienste", eltern: "Outsourcing" }, { name: "IT-Produkte", eltern: "Einkäufe" },
+    { name: "Anwendungen" }, { name: "Dateiserver", eltern: "Anwendungen" }, { name: "Verzeichnisdienste", eltern: "Anwendungen" },
+    { name: "Virtualisierungslösungen", eltern: "Anwendungen" }, { name: "Interpersonelle Kommunikation", eltern: "Anwendungen" },
+    { name: "E-Mail", eltern: "Interpersonelle Kommunikation" }, { name: "Office-Anwendungen", eltern: "Anwendungen" }
+  ],
+
+  ps2: {
+    ausgangslage:
+      "Die Geschäftsführung hat entschieden, mit GP3 Konstruktion und Kalkulation (Schutzbedarf hoch) zu beginnen. Der Anwendungsbereich aus PS1 umfasst die gesamte Verwaltung; " +
+      "als erster Informationsverbund wird die abgeschottete Konstruktionsumgebung betrachtet, die Brandtwerk für die Kronjuwelen eingerichtet hat.",
+
+    /* 3.2 Welche Abhängigkeiten müssen dokumentiert werden? */
+    abhaengigkeiten: [
+      { id: "D1", titel: "Das PDM-System läuft auf dem PDM-Server", loesung: "immer", begruendung: "Abhängigkeit zwischen Anwendung und IT-System – auch bei normalem Schutzbedarf Pflicht." },
+      { id: "D2", titel: "Der PDM-Server steht im Serverraum", loesung: "immer", begruendung: "Abhängigkeit zwischen IT-System und Raum – auch bei normalem Schutzbedarf Pflicht." },
+      { id: "D3", titel: "Die Konstruktionsarbeitsplätze stehen im Konstruktionsbüro", loesung: "immer", begruendung: "IT-System und Raum – immer zu dokumentieren." },
+      { id: "D4", titel: "GP3 nutzt das PDM-System", loesung: "hoch", begruendung: "Zugehörigkeit und Abhängigkeit der Assets zum Geschäftsprozess sind nur bei hohem Schutzbedarf zu dokumentieren – sie tragen die Risikobetrachtung entlang des Ressourcenpfads." },
+      { id: "D5", titel: "Die Kalkulationsgrundlagen werden im PDM-System verarbeitet und gespeichert", loesung: "hoch", begruendung: "Bei normalem Schutzbedarf sind nur die Abhängigkeiten Anwendung–IT-System und IT-System–Raum Pflicht. Der Bezug der Informationen zum Geschäftsprozess gehört zur Dokumentation bei hohem Schutzbedarf." }
+    ],
+
+    /* 3.4.2 Assets der Konstruktionsumgebung und ihre (spezifischste) Zielobjektkategorie */
+    assets: [
+      { id: "A5", titel: "PDM-System (Konstruktions- und Kalkulationsarchiv)", loesung: "Anwendungen", begruendung: "Software, die fachliche Funktionen zur Verwaltung von Informationen bereitstellt; eine spezifischere Kategorie gibt es nicht." },
+      { id: "S5", titel: "PDM-Server", loesung: "Hostsysteme", begruendung: "Stellt anderen IT-Systemen Dienste bereit; erbt die Anforderungen der IT-Systeme." },
+      { id: "N1", titel: "Firewall", loesung: "Hostsysteme", begruendung: "Die Definition nennt Firewalls ausdrücklich als Beispiel für Hostsysteme." },
+      { id: "C4", titel: "Konstruktionsarbeitsplätze (stationäre Windows-Clients)", loesung: "IT-Systeme", begruendung: "Stationäre Clients haben keine eigene Unterkategorie; sie sind IT-Systeme." },
+      { id: "R5", titel: "Konstruktionsbüro", loesung: "Räume", begruendung: "Raum mit Arbeitsplätzen im Informationsverbund." },
+      { id: "R1", titel: "Serverraum", loesung: "Serverräume", begruendung: "Raum für technische Infrastruktur, vorwiegend für Server – erbt Räume für technische Infrastruktur, Räume und Standorte." },
+      { id: "I1", titel: "Konstruktionszeichnungen und Kalkulationsgrundlagen", loesung: "Daten", begruendung: "Schützenswerte Informationen, die automatisiert verarbeitet werden." },
+      { id: "K4", titel: "Netzsegment der Konstruktionsumgebung", loesung: "Interne Netzsegmente", begruendung: "Segmentiertes LAN innerhalb des Informationsverbunds." },
+      { id: "P1", titel: "Administratoren der Konstruktionsumgebung", loesung: "Administrierende", begruendung: "Mitarbeitende, die mit der Administration beauftragt sind; erben Mitarbeitende und Nutzende." },
+      { id: "V1", titel: "Wartungsvertrag mit dem PDM-Hersteller", loesung: "Dienstleistungen", begruendung: "Eingekaufte Leistung im Zusammenhang mit Informationen der Institution – kein Outsourcing, weil kein substanzieller Teil des Prozesses ausgelagert wird." }
+    ],
+
+    /* 3.4.2 Vererbung am Beispiel Serverraum */
+    vererbungAsset: "R1",
+    vererbung: [
+      { id: "Z1", titel: "Standorte", loesung: "ja" },
+      { id: "Z2", titel: "Gebäude", loesung: "nein" },
+      { id: "Z3", titel: "Räume", loesung: "ja" },
+      { id: "Z4", titel: "Archiv", loesung: "nein" },
+      { id: "Z5", titel: "Räume für technische Infrastruktur", loesung: "ja" },
+      { id: "Z6", titel: "Serverräume", loesung: "ja" }
+    ],
+
+    /* 3.4 Anforderungspaket: Anforderungen aus dem Anwenderkatalog GS++ (wörtlich, gekürzt nur um das Subjekt) */
+    anforderungen: [
+      { id: "GC.7.1.2", praktik: "Governance und Compliance", modal: "MUSS", niveau: "normal-SdT", zok: "–",
+        text: "eine Einstufung des Schutzbedarfs der relevanten Geschäftsprozesse oder Informationen unter Berücksichtigung der Geschäftsziele und in Absprache mit der Institutionsleitung festlegen", loesung: "methodik",
+        begruendung: "Methodik-Anforderung (Praktik Governance und Compliance): gilt verpflichtend für jeden Informationsverbund, ein individuelles Vorgehen ist nicht vorgesehen." },
+      { id: "STM.2.1.3", praktik: "Strukturmodellierung", modal: "MUSS", niveau: "normal-SdT", zok: "–",
+        text: "allen relevanten Assets eine oder mehrere Zielobjektkategorien zuweisen", loesung: "methodik",
+        begruendung: "Methodik-Anforderung (Praktik Strukturmodellierung) – verpflichtend." },
+      { id: "DET.5.10", praktik: "Detektion", modal: "SOLLTE", niveau: "normal-SdT", zok: "–",
+        text: "ein zeitnahes Patchmanagement verankern", loesung: "ohne",
+        begruendung: "Technische Praktik ohne Zielobjektkategorie – wird verpflichtend in das Anforderungspaket aufgenommen." },
+      { id: "NOT.4.6", praktik: "Notfallplanung", modal: "SOLLTE", niveau: "normal-SdT", zok: "–",
+        text: "eine geschützte Aufbewahrung von Datensicherungen verankern", loesung: "ohne",
+        begruendung: "Ohne Zielobjektkategorie – verpflichtend im Paket." },
+      { id: "GEB.6.2.1", praktik: "Gebäudemanagement", modal: "SOLLTE", niveau: "normal-SdT", zok: "Hostsysteme",
+        text: "diese ausschließlich in Serverräumen platzieren", loesung: "zok",
+        begruendung: "Gilt für PDM-Server und Firewall, weil ihnen die Kategorie Hostsysteme zugeordnet ist." },
+      { id: "KONF.2.3", praktik: "Konfiguration", modal: "SOLLTE", niveau: "normal-SdT", zok: "IT-Systeme",
+        text: "die Änderung von Default-Zugangsdaten ausführen", loesung: "zok",
+        begruendung: "Gilt für die Arbeitsplätze und über die Vererbung auch für PDM-Server und Firewall (Hostsysteme sind IT-Systeme)." },
+      { id: "NOT.4.16.1", praktik: "Notfallplanung", modal: "SOLLTE", niveau: "normal-SdT", zok: "Daten",
+        text: "die Wiederherstellung mindestens anhand von repräsentativen Stichproben [regelmäßig] überprüfen", loesung: "zok",
+        begruendung: "Gilt über die Kategorie Daten für die Konstruktions- und Kalkulationsdaten; [regelmäßig] ist ein Parameter." },
+      { id: "KONF.11.8", praktik: "Konfiguration", modal: "KANN", niveau: "erhöht", zok: "Anwendungen",
+        text: "schützenswerte Daten bei der Speicherung (at-rest) verschlüsseln", loesung: "kann",
+        begruendung: "Sicherheitsniveau „erhöht“ mit KANN – optional; bei GP3 mit hohem Schutzbedarf ein Kandidat für die Risikobetrachtung." },
+      { id: "DET.4.5", praktik: "Detektion", modal: "KANN", niveau: "erhöht", zok: "–",
+        text: "unerwünschte Datenabflüsse überwachen", loesung: "kann",
+        begruendung: "Optional (erhöht); kann in der Risikobetrachtung zur Offenlegung der Kronjuwelen herangezogen werden." },
+      { id: "ARCH.3.4", praktik: "Architektur", modal: "SOLLTE", niveau: "normal-SdT", zok: "WLANs",
+        text: "die Netzanbindung [nach einem anerkannten Standard] verschlüsseln", loesung: "nicht",
+        begruendung: "Die Konstruktionsumgebung hat kein WLAN – kein Asset ist der Kategorie WLANs zugeordnet, die Anforderung kommt nicht ins Paket." }
+    ],
+
+    /* 3.5 Gestaltungsentscheidungen: Parameter, die Brandtwerk festlegt */
+    parameter: [
+      { id: "BER.3.12", text: "Sperre bei Inaktivität nach [einer Frist] aktivieren", zok: "IT-Systeme", wert: "10 Minuten" },
+      { id: "NOT.4.2", text: "Datensicherung der IT-Systeme [regelmäßig] ausführen", zok: "IT-Systeme", wert: "täglich, zusätzlich wöchentliche Vollsicherung" },
+      { id: "NOT.4.16.1", text: "Wiederherstellung anhand von Stichproben [regelmäßig] überprüfen", zok: "Daten", wert: "halbjährlich" },
+      { id: "DET.3.2", text: "Sicherheitsrelevante Ereignisse mindestens für [eine bestimmte Frist] protokollieren", zok: "IT-Systeme", wert: "90 Tage" }
+    ]
+  }
 };
 
 GS.inhalte = GS.inhalte || {};
@@ -172,6 +273,52 @@ GS.inhalte.gsppPs1 = {
       optionen: ["Ja, an den ISB", "Ja, an die IT-Leitung", "Nein, die Verantwortung bleibt bei ihr", "Nur bei normalem Schutzbedarf"],
       richtig: 2,
       erklaerung: "Sie trägt die relevanten Entscheidungen und gibt sie frei."
+    }
+  ]
+};
+
+GS.inhalte.gsppPs2 = {
+  ziel:
+    "In der Anforderungsanalyse wird der Informationsverbund abgegrenzt, seine Assets werden erfasst und Zielobjektkategorien zugeordnet. Daraus entsteht das " +
+    "individuelle Anforderungspaket – die Ausgangslage für die Realisierung. Der Schritt entspricht den Kapiteln 6 und 10 der ISO/IEC 27001.",
+  vorgehen: [
+    { titel: "Informationsverbund abgrenzen", text: "Der Anwendungsbereich legt den formalen Rahmen fest; der Informationsverbund ist seine inhaltlich-technische Abbildung. Ein Anwendungsbereich kann mehrere Verbünde enthalten." },
+    { titel: "Assets erfassen", text: "Organisatorisch, technisch, infrastrukturell, Outsourcing: Welche Assets braucht der Geschäftsprozess? Reihenfolge nach dem Schutzbedarf, Gruppierung ähnlicher Assets erlaubt." },
+    { titel: "Abhängigkeiten dokumentieren", text: "Immer: Anwendungen–IT-Systeme und IT-Systeme–Räume. Bei hohem Schutzbedarf zusätzlich die Zugehörigkeit der Assets zum Geschäftsprozess." },
+    { titel: "Zielobjektkategorien zuordnen", text: "Jedem Asset mindestens eine Kategorie zuweisen – die übergeordneten Kategorien (Elternknoten) gehören automatisch dazu." },
+    { titel: "Blaupausen auswählen", text: "Vorgefertigte Anforderungskataloge für bestimmte Szenarien mit festgelegten Parametern; Auswahl, Version und Anpassung dokumentieren." },
+    { titel: "Anforderungspaket bilden", text: "Methodik-Anforderungen und Anforderungen ohne Kategorie verpflichtend, dazu die Anforderungen der zugeordneten Kategorien; Dubletten nur einmal; eigene Anforderungen ergänzen." },
+    { titel: "Parameter festlegen", text: "Platzhalter wie [regelmäßig] werden mit konkreten Werten belegt, sofern keine Blaupause sie vorgibt." }
+  ],
+  praxistipps: [
+    "Vorhandene Quellen nutzen: CMDB, Asset-Register, Netzpläne, Betriebshandbücher – Doppelarbeit vermeiden.",
+    "Anforderungen der Elternknoten haben meist konzeptionellen Charakter („Verfahren verankern“) und werden in der Umsetzung vorgezogen.",
+    "KANN-Anforderungen (Niveau erhöht) sind optional, liefern aber gute Ideen für die Risikobetrachtung bei hohem Schutzbedarf."
+  ],
+  quiz: [
+    {
+      frage: "Wie verhalten sich Anwendungsbereich und Informationsverbund zueinander?",
+      optionen: ["Sie sind immer identisch", "Der Anwendungsbereich ist der formale Rahmen; er kann einen oder mehrere Informationsverbünde als technisch-inhaltliche Abbildung enthalten", "Der Informationsverbund ist größer als der Anwendungsbereich", "Der Informationsverbund betrifft nur Räume"],
+      richtig: 1,
+      erklaerung: "Brandtwerk beginnt mit dem Verbund der Konstruktionsumgebung innerhalb des Anwendungsbereichs Verwaltung."
+    },
+    {
+      frage: "Einem Asset wird die Kategorie Serverräume zugeordnet. Welche Anforderungen gelten?",
+      optionen: ["Nur die der Kategorie Serverräume", "Die der Serverräume und aller übergeordneten Kategorien bis Standorte", "Nur die der Kategorie Standorte", "Die aller Raumkategorien einschließlich Archiv"],
+      richtig: 1,
+      erklaerung: "Übergeordnete Kategorien werden mit zugeordnet; Geschwisterknoten wie Archiv nicht."
+    },
+    {
+      frage: "Was ist eine Blaupause?",
+      optionen: ["Ein Netzplan", "Ein vorgefertigter Anforderungskatalog für ein bestimmtes Anwendungsszenario, mit vorgegebenen Parametern", "Eine Vorlage für die Leitlinie", "Ein Auditbericht"],
+      richtig: 1,
+      erklaerung: "Blaupausen treffen eine Vorauswahl; reichen sie nicht aus, werden sie ergänzt."
+    },
+    {
+      frage: "Wie werden KANN-Anforderungen mit dem Niveau „erhöht“ behandelt?",
+      optionen: ["Sie sind verpflichtend", "Sie sind optional und können in der Risikobetrachtung herangezogen werden", "Sie ersetzen SOLLTE-Anforderungen", "Sie gelten nur für Cloud-Dienste"],
+      richtig: 1,
+      erklaerung: "Sie helfen, bei erhöhtem Risiko zusätzliche Maßnahmen zu finden."
     }
   ]
 };
