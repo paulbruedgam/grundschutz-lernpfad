@@ -2,6 +2,11 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.17.1] – 2026-12-08
+
+### Hinzugefügt
+- Umbruchprüfung als fester Test (`tests/umbruch-check.mjs`, `npm run test:umbruch`): Alle Seiten und Reiter werden in 360 px und in 412 px mit 125 % Schrift geprüft; schlägt fehl, wenn zusammengehörige Angaben wie „BSI-Standard 200-4“, „Kap. 3“, „24 Std.“ oder „z. B.“ über zwei Zeilen laufen. Läuft in der CI im Job „Layout- und Barrierefreiheitstest“, die erforderlichen Prüfungen der Branch-Protection bleiben unverändert.
+
 ## [1.17.0] – 2026-12-08
 
 ### Hinzugefügt

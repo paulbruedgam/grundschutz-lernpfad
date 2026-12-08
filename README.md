@@ -81,6 +81,7 @@ tools/check-data.js     Konsistenzprüfung der Daten (Node, ohne Abhängigkeiten
 tools/check-kompendium.js  Abgleich mit einem Kompendium-Volltext (lokal)
 tests/layout-check.mjs  Layout-Regressionstest (Playwright)
 tests/a11y-check.mjs    Barrierefreiheitstest (Playwright, axe-core)
+tests/umbruch-check.mjs Umbruchprüfung für schmale Bildschirme
 docs/konzept.md         Konzept und Meilensteine
 ```
 
@@ -100,6 +101,7 @@ npm ci                                  # einmalig: Playwright installieren
 npx playwright install chromium         # einmalig: Browser laden
 npm run test:layout                     # Layout-Regressionstest
 npm run test:a11y                       # Barrierefreiheit (axe-core, WCAG 2.2 AA + Best Practices)
+npm run test:umbruch                    # getrennte Angaben wie „200-|4“ auf Handybreiten
 ```
 
 Der Layout-Test öffnet jede Station und jeden Tab in drei Breiten (390, 1040, 1440 px) und meldet Konsolenfehler, zusammengefallene Tabellen und waagerechten Überlauf. Er läuft in GitHub Actions als eigener Job für jeden Pull Request. Mit `CHROME_PATH=/pfad/zu/chrome` lässt sich ein lokal installierter Browser verwenden. Der CI-Runner nutzt breitere Ersatzschriften; `LAYOUT_FONT="DejaVu Sans" npm run test:layout` stellt das lokal nach.
