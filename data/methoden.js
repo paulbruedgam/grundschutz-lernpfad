@@ -41,9 +41,10 @@ GS.methoden = [
     id: "gspp",
     titel: "Grundschutz++",
     standard: "BSI-Standard 300-1",
-    quelle: "BSI-Standard 300-1 (Methodik Grundschutz++)",
-    status: "geplant",
-    kurz: "Die neue Methodik mit Prozessschritten PS1–PS5, Zielobjektkategorien und Anforderungsprüfung – am selben Fallbeispiel.",
-    stationen: []
+    quelle: "BSI-Standard 300-1 (Methodik Grundschutz++, Version 1.0)",
+    status: "verfuegbar",
+    kurz: "Die neue Methodik im PDCA-Zyklus mit den Prozessschritten PS1–PS5, Zielobjektkategorien und Anwenderkatalog – am selben Fallbeispiel.",
+    prozess: GS.gspp.prozess,
+    stationen: GS.gspp.stationen
   }
 ];

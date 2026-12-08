@@ -19,7 +19,7 @@ Ein durchgehendes, **fiktives** Fallbeispiel (Brandtwerk Hydraulik GmbH) verbind
 - [x] Standard-Absicherung nach BSI 200-2 (Stationen 1–10: Initiierung, Organisation, Dokumentation, Kernschritte nach Kap. 8, Umsetzung, Aufrechterhaltung) mit Risikoanalyse nach BSI 200-3
 - [x] Basis-Absicherung nach BSI 200-2 (Kap. 6)
 - [x] Kern-Absicherung nach BSI 200-2 (Kap. 7)
-- [ ] Vorgehen nach BSI-Standard 300-1 (Grundschutz++) als eigene Vorgehensweise
+- [ ] Vorgehen nach BSI-Standard 300-1 (Grundschutz++) als eigene Vorgehensweise – PS1 Erhebung und Planung umgesetzt, PS2–PS5 folgen
 - [ ] Vergleichsansicht der Vorgehensweisen
 
 ## Nutzung
@@ -53,6 +53,8 @@ data/basis.js           Basis-Absicherung: Stationen, Übungen, Inhalte
 js/modules/basis.js     Module der Basis-Absicherung
 data/kern.js            Kern-Absicherung: Stationen, Übungen, Inhalte
 js/modules/kern.js      Module der Kern-Absicherung
+data/gspp.js            Grundschutz++ (BSI 300-1): Prozessschritte PS1–PS5, Übungen, Inhalte
+js/modules/gspp.js      Module von Grundschutz++
 data/methoden.js        Vorgehensweisen (Standard, Basis, Kern, Grundschutz++) mit ihren Stationen
 js/version.js           Versionsnummer
 tools/check-data.js     Konsistenzprüfung der Daten (Node, ohne Abhängigkeiten)

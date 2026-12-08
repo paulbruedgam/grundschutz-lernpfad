@@ -13,7 +13,7 @@ const ctx = { window: {} };
 ctx.window.GS = {};
 ctx.GS = ctx.window.GS;
 vm.createContext(ctx);
-for (const f of ["data/fallbeispiel.js", "data/fall_modellierung_check.js", "data/fall_risiko.js", "data/bausteine_auszug.js", "data/gefaehrdungen_g0.js", "data/stationen.js", "data/rahmen.js", "data/basis.js", "data/kern.js", "data/methoden.js"]) {
+for (const f of ["data/fallbeispiel.js", "data/fall_modellierung_check.js", "data/fall_risiko.js", "data/bausteine_auszug.js", "data/gefaehrdungen_g0.js", "data/stationen.js", "data/rahmen.js", "data/basis.js", "data/kern.js", "data/gspp.js", "data/methoden.js"]) {
   vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), ctx, { filename: f });
 }
 
@@ -194,7 +194,11 @@ for (const b of GS.bausteine) if (!["R1", "R2", "R3"].includes(b.r)) fehler.push
   const eIds = new Set(fb.risiko.entscheidungen.map((e) => e.id));
   for (const u of RA.umsetzung) if (/^E\d$/.test(u.id) && eIds.size && !eIds.has(u.id)) fehler.push(`Rahmen Umsetzung: unbekannte Maßnahme ${u.id}`);
 }
-for (const st of GS.stationen) if (st.status === "verfuegbar" && !(GS.inhalte[st.modul] && GS.inhalte[st.modul].quiz)) fehler.push(`Station ${st.id}: Inhalte oder Quiz fehlen`);
+for (const m of GS.methoden)
+  for (const st of m.stationen) {
+    if (st.status === "verfuegbar" && !(GS.inhalte[st.modul] && GS.inhalte[st.modul].quiz)) fehler.push(`${m.id}/${st.id}: Inhalte oder Quiz fehlen`);
+    if (st.status === "geplant" && !st.meilenstein) fehler.push(`${m.id}/${st.id}: geplante Station ohne Meilenstein`);
+  }
 
 /* Basis-Absicherung */
 {
@@ -257,6 +261,20 @@ for (const st of GS.stationen) if (st.status === "verfuegbar" && !(GS.inhalte[st
   }
   for (const r of KE.risiken) if (!gids_kern(r.g)) fehler.push(`Kern Risiko: unbekannte Gefährdung ${r.g}`);
   function gids_kern(id) { return GS.gefaehrdungen.some((g) => g.id === id); }
+}
+
+/* Grundschutz++ PS1 */
+{
+  const G = GS.gspp.ps1;
+  const pruefe = (arr, erlaubt, was) => { for (const x of arr) if (!erlaubt.includes(x.loesung)) fehler.push(`GS++ ${was} ${x.id}: ungültige Lösung ${x.loesung}`); };
+  pruefe(G.kontext, ["extern", "intern"], "Kontext");
+  pruefe(G.parteien, ["pflicht", "erwartung"], "Parteien");
+  pruefe(G.prozesskandidaten, ["ja", "nein"], "Prozess");
+  pruefe(G.schutzbedarf, ["normal", "hoch"], "Schutzbedarf");
+  pruefe(G.risikoAusloeser, ["ja", "nein"], "Risiko");
+  const gp = new Set(G.prozesskandidaten.filter((x) => x.loesung === "ja").map((x) => x.id));
+  for (const s of G.schutzbedarf) if (!gp.has(s.id)) fehler.push(`GS++ Schutzbedarf ${s.id}: kein identifizierter Geschäftsprozess`);
+  if (!G.schutzbedarf.some((s) => s.loesung === "hoch")) fehler.push("GS++: kein Geschäftsprozess mit hohem Schutzbedarf – Beispiel für die Risikobetrachtung fehlt");
 }
 
 /* Station 8: Risiko */
