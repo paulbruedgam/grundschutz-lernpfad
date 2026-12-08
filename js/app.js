@@ -226,6 +226,7 @@ GS.app = (function () {
     var V = GS.vergleich;
     var html = '<header class="page-head"><p class="kicker">BSI-Standard 200-2 · BSI-Standard 300-1 · BSI-Standard 200-4</p><h2>Vergleich der Vorgehensweisen</h2>' +
       '<p class="lead">' + ui.esc(V.einleitung) + "</p></header>";
+    html += ui.animation("absicherungen");
     html += '<div class="table-wrap"><table class="table vergleich"><thead><tr><th scope="col">Aspekt</th><th scope="col">BSI-Standard 200-2</th>' +
       '<th scope="col">BSI-Standard 300-1 (Grundschutz++)</th><th scope="col">Am Fallbeispiel</th></tr></thead><tbody>';
     V.zeilen.forEach(function (z) {

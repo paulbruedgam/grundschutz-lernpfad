@@ -299,3 +299,193 @@ GS.animationen.abschottung = function () {
     ]
   };
 };
+
+/* Grundschutz++, PS2: Anforderungen wandern über die Zielobjektkategorien zu den Assets */
+GS.animationen.zokVererbung = function () {
+  var G = GS.gspp, Q = G.ps2, e = GS.anim.esc;
+  var eltern = {}; G.zok.forEach(function (z) { eltern[z.name] = z.eltern || null; });
+  var KAT = { "IT-Systeme": [20, 40], "Hostsysteme": [60, 110], "Mobile Endgeräte": [60, 180], "Netze": [20, 260], "Interne Netzsegmente": [60, 330], "WLANs": [100, 400] };
+  Object.keys(KAT).forEach(function (k) { if (!(k in eltern)) throw new Error("Zielobjektkategorie fehlt: " + k); });
+  var asset = function (id) { return Q.assets.filter(function (a) { return a.id === id; })[0]; };
+  var ASSETS = ["C4", "S5", "N1", "K4"];
+  var AP = { C4: [560, 40], S5: [560, 110], N1: [560, 170], K4: [560, 330] };
+  var anf = function (id) { return Q.anforderungen.filter(function (a) { return a.id === id; })[0]; };
+  var kw = 210, kh = 38, aw = 200;
+  var key = function (s) { return s.replace(/[^A-Za-z0-9]/g, ""); };
+  var svg = '<text class="a-spalte" x="20" y="22">Zielobjektkategorien</text><text class="a-spalte" x="560" y="22">Assets der Konstruktionsumgebung</text>';
+  Object.keys(KAT).forEach(function (k) {
+    var p = eltern[k] && KAT[eltern[k]];
+    if (p) svg += '<path class="a-baum" d="M' + (p[0] + 14) + "," + (p[1] + kh) + " V" + (KAT[k][1] + kh / 2) + " H" + KAT[k][0] + '"/>';
+  });
+  Object.keys(KAT).forEach(function (k) {
+    svg += '<g data-a="z-' + key(k) + '" class="a-knoten"><rect x="' + KAT[k][0] + '" y="' + KAT[k][1] + '" width="' + kw + '" height="' + kh + '" rx="6"/><text class="a-id" x="' + (KAT[k][0] + 10) + '" y="' + (KAT[k][1] + 24) + '">' + e(k) + "</text></g>";
+  });
+  ASSETS.forEach(function (id) {
+    var a = asset(id), z = KAT[a.loesung];
+    if (!z) throw new Error("Kategorie für " + id + " fehlt in der Animation");
+    svg += '<line data-a="l-' + id + '" class="a-aus a-zuordnung" x1="' + (z[0] + kw) + '" y1="' + (z[1] + kh / 2) + '" x2="' + AP[id][0] + '" y2="' + (AP[id][1] + kh / 2) + '"/>';
+    var kurz = a.titel.replace(/\s*\(.*\)$/, "");
+    svg += '<g data-a="a-' + id + '" class="a-knoten a-aus"><rect x="' + AP[id][0] + '" y="' + AP[id][1] + '" width="' + aw + '" height="' + kh + '" rx="6"/><text class="a-id" x="' + (AP[id][0] + 10) + '" y="' + (AP[id][1] + 24) + '">' + e(id) + '</text><text class="a-name" x="' + (AP[id][0] + 40) + '" y="' + (AP[id][1] + 24) + '">' + e(kurz.length > 22 ? kurz.slice(0, 21) + "…" : kurz) + "</text></g>";
+  });
+  /* Anforderungen: Marke an der Kategorie, Kopien wandern zu den Assets */
+  var tw = 96, th = 17;
+  function marke(k, x, y, text, aus) {
+    return '<g data-a="' + k + '" class="a-anf' + (aus ? " a-aus" : "") + '"><rect x="' + x + '" y="' + y + '" width="' + tw + '" height="' + th + '" rx="8"/><text x="' + (x + tw / 2) + '" y="' + (y + 12.5) + '" text-anchor="middle">' + e(text) + "</text></g>";
+  }
+  var zeilen = { "KONF.2.3": 2, "GEB.6.2.1": 21, "ARCH.3.4": 11 };
+  function basis(id) { var z = KAT[anf(id).zok]; return [z[0] + kw + 8, z[1] + zeilen[id] - (id === "ARCH.3.4" ? 0 : 0)]; }
+  var anfIds = ["KONF.2.3", "GEB.6.2.1", "ARCH.3.4"];
+  anfIds.forEach(function (id) { var b = basis(id); svg += marke("t-" + key(id), b[0], b[1], id, true); });
+  /* Ziele je Anforderung: alle Assets, deren Kategorie die Anforderungskategorie ist oder von ihr erbt */
+  function erbt(kat, von) { for (var k = kat; k; k = eltern[k]) if (k === von) return true; return false; }
+  var kopien = {};
+  anfIds.forEach(function (id) {
+    kopien[id] = ASSETS.filter(function (a) { return erbt(asset(a).loesung, anf(id).zok); });
+    var b = basis(id);
+    kopien[id].forEach(function (a) { svg += marke("t-" + key(id) + "-" + a, b[0], b[1], id, true); });
+  });
+  function ziel(id, a) { var b = basis(id); return [AP[a][0] + aw + 8 - b[0], AP[a][1] + zeilen[id] - b[1]]; }
+  function schritt(id, nurDirekt) {
+    var z = { an: [], pos: {}, hervor: [] };
+    kopien[id].filter(function (a) { return nurDirekt === undefined || (asset(a).loesung === anf(id).zok) === nurDirekt; }).forEach(function (a) {
+      z.an.push("t-" + key(id) + "-" + a); z.pos["t-" + key(id) + "-" + a] = ziel(id, a); z.hervor.push("t-" + key(id) + "-" + a, "a-" + a);
+    });
+    return z;
+  }
+  var k1 = schritt("KONF.2.3", true), k2 = schritt("KONF.2.3", false), g1 = schritt("GEB.6.2.1");
+  var hosts = ASSETS.filter(function (a) { return asset(a).loesung === "Hostsysteme"; });
+  return {
+    id: "zokVererbung", breite: 900, hoehe: 450, minBreite: 640,
+    titel: "Animation: Wie Anforderungen über die Zielobjektkategorien zu den Assets kommen",
+    einleitung: "Ausschnitt aus der Konstruktionsumgebung: Assets werden ihrer spezifischsten Zielobjektkategorie zugeordnet; Anforderungen gelten für die Kategorie und alle, die von ihr erben.",
+    quelle: "Nach BSI-Standard 300-1, Kap. 3.4; Zuordnungen und Anforderungen aus PS2 des Fallbeispiels. Hierarchie als Ausschnitt.",
+    svg: svg,
+    schritte: [
+      { titel: "Hierarchie der Zielobjektkategorien", hervor: ["z-Hostsysteme", "z-ITSysteme"],
+        text: "Kategorien bilden eine Hierarchie: Hostsysteme und Mobile Endgeräte sind IT-Systeme, WLANs sind interne Netzsegmente und damit Netze." },
+      { titel: "Assets zuordnen", an: ASSETS.map(function (a) { return "a-" + a; }).concat(ASSETS.map(function (a) { return "l-" + a; })),
+        text: ASSETS.map(function (a) { return a + " → " + asset(a).loesung; }).join("; ") + ". Jedes Asset erhält die spezifischste passende Kategorie." },
+      { titel: "Anforderung an IT-Systeme", an: ["t-" + key("KONF.2.3")].concat(k1.an), pos: k1.pos, hervor: ["t-" + key("KONF.2.3")].concat(k1.hervor),
+        text: "KONF.2.3 („" + anf("KONF.2.3").text + "“) ist der Kategorie IT-Systeme zugeordnet und gilt damit für die Arbeitsplätze C4." },
+      { titel: "Vererbung nach unten", an: k2.an, pos: k2.pos, hervor: k2.hervor.concat(["z-Hostsysteme"]),
+        text: "Hostsysteme erben die Anforderungen der IT-Systeme. KONF.2.3 gilt deshalb auch für " + hosts.join(" und ") + "." },
+      { titel: "Anforderung an Hostsysteme", an: ["t-" + key("GEB.6.2.1")].concat(g1.an), pos: g1.pos, hervor: ["t-" + key("GEB.6.2.1")].concat(g1.hervor),
+        text: "GEB.6.2.1 („" + anf("GEB.6.2.1").text + "“) gilt nur für Hostsysteme – also für " + hosts.join(" und ") + ", nicht für die Arbeitsplätze. Vererbt wird nur nach unten." },
+      { titel: "Kein Asset, keine Anforderung", an: ["t-" + key("ARCH.3.4")], hervor: ["t-" + key("ARCH.3.4"), "z-WLANs"],
+        text: "ARCH.3.4 hängt an WLANs. Die Konstruktionsumgebung hat kein WLAN, kein Asset ist der Kategorie zugeordnet – die Anforderung kommt nicht ins Anforderungspaket." },
+      { titel: "Ergebnis: das Anforderungspaket", hervor: hosts.map(function (a) { return "a-" + a; }),
+        text: "Das Paket eines Assets besteht aus den Anforderungen seiner Kategorie und aller übergeordneten Kategorien – dazu die Anforderungen ohne Zielobjektkategorie, die für den ganzen Informationsverbund gelten." }
+    ]
+  };
+};
+
+/* Standard-Absicherung, Station 4: Vom Rohinventar zu Gruppen (Clients) */
+GS.animationen.gruppenbildung = function () {
+  var fb = GS.fallbeispiel, e = GS.anim.esc;
+  var clients = fb.rohinventar.filter(function (i) { return /^C/.test(i.loesung); });
+  var server = fb.rohinventar.filter(function (i) { return !/^C/.test(i.loesung); });
+  function anzahl(t) { var m = /(\d+)\s+bis\s+\S*?(\d+)\b/.exec(t); return m ? +m[2] - +m[1] + 1 : 1; }
+  var sys = function (id) { return fb.systeme.filter(function (s) { return s.id === id; })[0]; };
+  var gruppen = []; clients.forEach(function (i) { if (gruppen.indexOf(i.loesung) < 0) gruppen.push(i.loesung); });
+  gruppen.forEach(function (g) {
+    var n = clients.filter(function (i) { return i.loesung === g; }).reduce(function (a, i) { return a + anzahl(i.text); }, 0);
+    if (n !== sys(g).anzahl) throw new Error("Gruppe " + g + ": " + n + " Geräte im Rohinventar, " + sys(g).anzahl + " in der Strukturanalyse");
+  });
+  var q = 11, gap = 14, x0 = 30, svg = '<text class="a-spalte" x="30" y="22">Rohinventar</text><text class="a-spalte" x="560" y="22">Zielobjekte (Gruppen)</text>';
+  /* Gruppenkästen rechts */
+  var GB = {}, gy = 40;
+  gruppen.forEach(function (g) {
+    var n = sys(g).anzahl, rows = Math.ceil(n / 13), h = 44 + rows * gap;
+    GB[g] = [560, gy, rows];
+    svg += '<g data-a="g-' + g + '" class="a-knoten a-aus"><rect x="560" y="' + gy + '" width="320" height="' + h + '" rx="6"/><text class="a-id" x="570" y="' + (gy + 18) + '">' + e(g + " " + sys(g).name) + '</text><text class="a-name" x="870" y="' + (gy + 18) + '" text-anchor="end">' + n + " Geräte</text></g>";
+    gy += h + 16;
+  });
+  var y = 40, keys = {}, ziele = {}, zaehler = {};
+  gruppen.forEach(function (g) { zaehler[g] = 0; });
+  clients.forEach(function (i) {
+    var n = anzahl(i.text), rows = Math.ceil(n / 20);
+    var name = i.text.split(" – ")[0];
+    svg += '<text class="a-name" x="' + x0 + '" y="' + (y + 10) + '"><tspan class="a-gwk">' + e(i.id) + "</tspan> " + e(name) + "</text>";
+    keys[i.id] = [];
+    for (var j = 0; j < n; j++) {
+      var x = x0 + (j % 20) * gap, yy = y + 18 + Math.floor(j / 20) * gap, k = "d-" + i.id + "-" + j;
+      svg += '<rect data-a="' + k + '" class="a-geraet" x="' + x + '" y="' + yy + '" width="' + q + '" height="' + q + '" rx="2"/>';
+      keys[i.id].push(k);
+      var z = zaehler[i.loesung]++, b = GB[i.loesung];
+      ziele[k] = [b[0] + 10 + (z % 13) * 23 - x, b[1] + 32 + Math.floor(z / 13) * gap - yy];
+    }
+    y += 26 + rows * gap;
+  });
+  svg += '<text class="a-name" x="' + x0 + '" y="' + (y + 12) + '"><tspan class="a-gwk">' + e(server.map(function (s) { return s.id; }).join(", ")) + "</tspan> Server und Firewall: je ein eigenes Zielobjekt</text>";
+  var h = Math.max(y + 24, gy);
+  function bewege(ids, g) {
+    var z = { an: ["g-" + g], pos: {}, hervor: ["g-" + g] };
+    ids.forEach(function (id) { keys[id].forEach(function (k) { z.pos[k] = ziele[k]; }); });
+    return z;
+  }
+  var kr = GS.inhalte.struktur.gruppenkriterien;
+  var schritte = [
+    { titel: "Rohinventar", hervor: [].concat.apply([], clients.map(function (i) { return keys[i.id]; })),
+      text: "Die IT liefert eine Geräteliste: " + clients.map(function (i) { return i.id + " " + anzahl(i.text) + " Geräte"; }).join(", ") + ". Jedes Gerät einzeln zu betrachten wäre aufwendig und kaum aussagekräftiger." },
+    { titel: "Kriterien für Gruppen", text: "Zusammengefasst wird, was gleich ist: " + kr.join(", ") + "." }
+  ];
+  gruppen.forEach(function (g) {
+    var ids = clients.filter(function (i) { return i.loesung === g; }).map(function (i) { return i.id; });
+    var z = bewege(ids, g);
+    schritte.push({ titel: ids.join(" und ") + " → " + g, an: z.an, pos: z.pos, hervor: z.hervor,
+      text: clients.filter(function (i) { return i.loesung === g; }).map(function (i) { return i.begruendung; }).join(" ") });
+  });
+  schritte.push({ titel: "Ergebnis", hervor: gruppen.map(function (g) { return "g-" + g; }),
+    text: "Aus " + clients.reduce(function (a, i) { return a + anzahl(i.text); }, 0) + " Clients werden " + gruppen.length + " Zielobjekte. Server und Firewall bleiben einzeln, weil sie unterschiedliche Aufgaben haben." });
+  return {
+    id: "gruppenbildung", breite: 900, hoehe: h, minBreite: 640,
+    titel: "Animation: Vom Rohinventar zu Gruppen",
+    einleitung: "Wie aus der Geräteliste der IT überschaubare Zielobjekte werden.",
+    quelle: "Nach BSI-Standard 200-2, Kap. 8.1.1; Rohinventar und Gruppen aus dem Fallbeispiel.",
+    svg: svg, schritte: schritte
+  };
+};
+
+/* Vergleich: Basis-, Kern- und Standard-Absicherung – Breite gegen Tiefe */
+GS.animationen.absicherungen = function () {
+  var e = GS.anim.esc;
+  var BER = ["Verwaltung", "Vertrieb", "Personal", "Konstruktion", "IT-Betrieb", "Gebäude"];
+  var KJ = 3; /* Konstruktion: Bereich der Kronjuwelen */
+  var EB = [{ k: "basis", t: "Basis-Anforderungen" }, { k: "standard", t: "Standard-Anforderungen" }, { k: "hoch", t: "erhöhter Schutzbedarf / Risikoanalyse" }];
+  var x0 = 210, cw = 110, y0 = 60, ch = 60;
+  var svg = '<text class="a-spalte" x="' + x0 + '" y="22">Bereiche der Institution (Breite) →</text>';
+  BER.forEach(function (b, i) { svg += '<text class="a-name" x="' + (x0 + i * cw + cw / 2) + '" y="44" text-anchor="middle">' + e(b) + (i === KJ ? " ★" : "") + "</text>"; });
+  EB.forEach(function (eb, r) {
+    var y = y0 + (2 - r) * ch;
+    svg += '<text class="a-name" x="' + (x0 - 10) + '" y="' + (y + ch / 2 + 4) + '" text-anchor="end">' + e(eb.t.split(" / ")[0]) + "</text>";
+    BER.forEach(function (b, i) {
+      svg += '<rect data-a="f-' + r + "-" + i + '" class="a-feld e-' + eb.k + '" x="' + (x0 + i * cw + 3) + '" y="' + (y + 3) + '" width="' + (cw - 6) + '" height="' + (ch - 6) + '" rx="4"/>';
+    });
+  });
+  svg += '<text class="a-spalte" x="14" y="' + (y0 + 1.5 * ch) + '" transform="rotate(-90 14 ' + (y0 + 1.5 * ch) + ')" text-anchor="middle">Tiefe →</text>';
+  svg += '<text data-a="label" class="a-marketext" x="' + x0 + '" y="' + (y0 + 3 * ch + 30) + '"> </text>';
+  function felder(f) { var k = {}; for (var r = 0; r < 3; r++) for (var i = 0; i < BER.length; i++) k["f-" + r + "-" + i] = f(r, i) ? "voll" : "leer"; return k; }
+  var basis = felder(function (r) { return r === 0; });
+  var kern = felder(function (r, i) { return i === KJ; });
+  var standard = felder(function (r, i) { return r < 2 || i === KJ; });
+  var leer = felder(function () { return false; });
+  return {
+    id: "absicherungen", breite: 890, hoehe: 290, minBreite: 600,
+    titel: "Animation: Basis-, Kern- und Standard-Absicherung – Breite gegen Tiefe",
+    einleitung: "Schematisch am Fallbeispiel: Welche Bereiche werden wie tief abgesichert? ★ markiert den Bereich der Kronjuwelen.",
+    quelle: "Nach BSI-Standard 200-2, Kap. 3.3 sowie 6, 7 und 8; schematische Darstellung.",
+    svg: svg,
+    schritte: [
+      { titel: "Ausgangslage", klassen: leer, werte: { label: "Noch nichts abgesichert" },
+        text: "Brandtwerk steht am Anfang: Kein Bereich ist systematisch abgesichert. Breite heißt: wie viele Bereiche; Tiefe: welche Anforderungen." },
+      { titel: "Basis-Absicherung", klassen: basis, werte: { label: "Basis: breit, aber flach" },
+        text: "Die Basis-Absicherung erfüllt in der ganzen Institution die Basis-Anforderungen – ein schneller Einstieg, der die größten Risiken senkt." },
+      { titel: "Kern-Absicherung", klassen: kern, werte: { label: "Kern: schmal, aber tief" },
+        text: "Die Kern-Absicherung schützt einen kleinen Bereich mit den Kronjuwelen vollständig: Basis- und Standard-Anforderungen, dazu eine Risikoanalyse für den sehr hohen Schutzbedarf." },
+      { titel: "Standard-Absicherung", klassen: standard, werte: { label: "Standard: breit und angemessen tief" },
+        text: "Die Standard-Absicherung deckt die ganze Institution mit Basis- und Standard-Anforderungen ab; wo der Schutzbedarf hoch ist, kommt die Risikoanalyse hinzu." },
+      { titel: "Zwei Wege zum Ziel", klassen: standard, werte: { label: "Basis → Standard  oder  Kern → Standard" },
+        text: "Basis- und Kern-Absicherung sind Einstiege. Beide werden später zur Standard-Absicherung ausgebaut – so wie Brandtwerk über die Kern-Absicherung zur Standard-Absicherung geht." }
+    ]
+  };
+};

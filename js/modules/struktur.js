@@ -327,7 +327,7 @@ GS.module.struktur = (function () {
   function renderErgebnis(el) {
     var fb = GS.fallbeispiel;
     var html = '<section class="card"><h3>Ergebnis der Strukturanalyse</h3>' +
-      "<p>Diese Objektlisten sind die Eingabe für die Schutzbedarfsfeststellung (Station 5).</p></section>";
+      "<p>Diese Objektlisten sind die Eingabe für die Schutzbedarfsfeststellung (Station 5).</p></section>" + ui.animation("gruppenbildung");
 
     html += "<h4>Geschäftsprozesse</h4><div class=\"table-wrap\"><table class=\"table\"><thead><tr><th>ID</th><th>Prozess</th><th>Informationen</th><th>Anwendungen</th></tr></thead><tbody>";
     fb.prozesse.forEach(function (p) {

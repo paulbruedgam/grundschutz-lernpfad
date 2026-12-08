@@ -2,6 +2,13 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.12.0] – 2026-12-08
+
+### Hinzugefügt
+- Standard-Absicherung, Station 4 (Reiter Ergebnis): Animation „Vom Rohinventar zu Gruppen“ – die Geräte aus dem Rohinventar wandern nach den Kriterien für die Gruppenbildung in die Gruppen C1–C3; die Datenprüfung gleicht die Gerätezahlen des Rohinventars mit den Gruppen der Strukturanalyse ab.
+- Grundschutz++, PS2 (Reiter Ergebnis): Animation „Wie Anforderungen über die Zielobjektkategorien zu den Assets kommen“ – Zuordnung der Assets, Vererbung von KONF.2.3 von IT-Systemen auf Hostsysteme, GEB.6.2.1 nur für Hostsysteme, ARCH.3.4 ohne zugeordnetes Asset nicht im Paket.
+- Vergleichsseite: Animation „Basis-, Kern- und Standard-Absicherung – Breite gegen Tiefe“ (schematisch) mit den beiden Wegen zur Standard-Absicherung.
+
 ## [1.11.0] – 2026-12-08
 
 ### Hinzugefügt
