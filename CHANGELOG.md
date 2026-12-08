@@ -2,6 +2,14 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.9.0] – 2026-12-08
+
+### Hinzugefügt
+- Schrittweise Animationen als wiederverwendbarer Baustein (`js/animation.js`, Definitionen in `data/animationen.js`): SVG mit CSS-Übergängen, ohne Bibliothek. Bedienung über „Von vorn“, „Zurück“, „Weiter“ und „Abspielen/Anhalten“; der Text des aktuellen Schritts wird für Screenreader angesagt (`aria-live`), alle Schritte stehen zusätzlich als Liste bereit. Bei „Bewegung reduzieren“ entfallen die Übergänge. Auf schmalen Bildschirmen lässt sich die Grafik seitlich verschieben.
+- Erste Animation in Station 5 der Standard-Absicherung: Vererbung des Schutzbedarfs am Fallbeispiel in zehn Schritten – vom Geschäftsprozess über Anwendungen, IT-Systeme und Host bis zu den Räumen, mit Maximumprinzip, Kumulations- und Verteilungseffekt. Die Werte stammen aus den Lösungen der Übungen.
+- Datenprüfung: Jede Animation wird aus den Daten aufgebaut; alle Schritte müssen auf vorhandene Elemente verweisen, und eingebundene Animationen müssen existieren.
+- Barrierefreiheitstest: Animationen werden per Tastatur bis zum letzten Schritt durchlaufen und dort erneut geprüft.
+
 ## [1.8.0] – 2026-12-08
 
 ### Geändert

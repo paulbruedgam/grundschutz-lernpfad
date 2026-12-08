@@ -289,6 +289,7 @@ GS.app = (function () {
       setzeTitel(null, null);
     }
     refreshNav();
+    if (ui.animationenStarten) ui.animationenStarten(main);
     main.focus({ preventScroll: true });
     window.scrollTo(0, 0);
   }

@@ -5,7 +5,8 @@
  * Lädt jede Seite und jeden Reiter der App (aus der Navigation ermittelt) und prüft sie
  * gegen die axe-Regeln für WCAG 2.0/2.1/2.2 A und AA sowie die Best Practices von axe. Zusätzlich wird jede Übung einmal mit
  * angezeigter Lösung und geprüftem Ergebnis untersucht, damit auch die Rückmeldungen erfasst sind.
- * Außerdem wird je Station die Reiterleiste per Tastatur bedient (Pfeil rechts, Enter).
+ * Außerdem wird je Station die Reiterleiste per Tastatur bedient (Pfeil rechts, Enter). Animationen werden per Tastatur
+ * (Enter auf „Weiter“) bis zum letzten Schritt durchlaufen und dort erneut geprüft.
  *
  * Aufruf: node tests/a11y-check.mjs
  * Optional: CHROME_PATH=/pfad/zu/chrome
@@ -65,6 +66,23 @@ for (const hash of seiten) {
     await page.goto(base + ziel);
     await page.waitForTimeout(60);
     await pruefe(ziel);
+    const anzahl = await page.$$eval("[data-anim]", (l) => l.length);
+    for (let a = 0; a < anzahl; a++) {
+      const box = `[data-anim]:nth-of-type(n) >> nth=${a}`;
+      const n = await page.locator(box).locator(".anim-alle li").count();
+      for (let i = 1; i < n; i++) {
+        await page.locator(box).locator('[data-anim-act="weiter"]').focus();
+        await page.keyboard.press("Enter");
+      }
+      await page.waitForTimeout(900);
+      const zaehler = await page.locator(box).locator(".anim-zaehler").textContent();
+      if (zaehler !== `Schritt ${n} von ${n}`) {
+        const k = "animation-tastatur";
+        if (!befunde.has(k)) befunde.set(k, { id: k, impact: "serious", hilfe: "Animation ist per Tastatur nicht bis zum Ende bedienbar", ziele: [zaehler], orte: [] });
+        befunde.get(k).orte.push(ziel);
+      }
+      await pruefe(ziel + " (Animation, letzter Schritt)");
+    }
     if (await page.$('[data-act="loesung"]')) {
       await page.click('[data-act="loesung"]');
       await page.waitForTimeout(40);

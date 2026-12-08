@@ -13,7 +13,7 @@ const ctx = { window: {} };
 ctx.window.GS = {};
 ctx.GS = ctx.window.GS;
 vm.createContext(ctx);
-for (const f of ["data/fallbeispiel.js", "data/fall_modellierung_check.js", "data/fall_risiko.js", "data/bausteine_auszug.js", "data/gefaehrdungen_g0.js", "data/stationen.js", "data/rahmen.js", "data/basis.js", "data/kern.js", "data/gspp.js", "data/bcm.js", "data/methoden.js", "data/vergleich.js"]) {
+for (const f of ["data/fallbeispiel.js", "data/fall_modellierung_check.js", "data/fall_risiko.js", "data/bausteine_auszug.js", "data/gefaehrdungen_g0.js", "data/stationen.js", "data/rahmen.js", "data/basis.js", "data/kern.js", "data/gspp.js", "data/bcm.js", "data/methoden.js", "data/vergleich.js", "data/animationen.js", "js/animation.js"]) {
   vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), ctx, { filename: f });
 }
 
@@ -511,8 +511,20 @@ if (RI) {
   for (const e of RI.entscheidungen) if (!["A", "B", "C", "D"].includes(e.option)) fehler.push(`Entscheidung ${e.id}: ungültige Option`);
 }
 
+/* Animationen: jede Definition baut sich aus den Daten auf, alle Schritte verweisen auf vorhandene Elemente */
+for (const id of Object.keys(GS.animationen)) {
+  try { fehler.push(...GS.animationPruefen(id)); } catch (e) { fehler.push(`Animation ${id}: ${e.message}`); }
+}
+{
+  const animIds = new Set(Object.keys(GS.animationen));
+  const dateien = fs.readdirSync(path.join(root, "js/modules")).map((f) => path.join("js/modules", f)).concat(["js/app.js"]);
+  for (const f of dateien)
+    for (const m of fs.readFileSync(path.join(root, f), "utf8").matchAll(/ui\.animation\("([^"]+)"\)/g))
+      if (!animIds.has(m[1])) fehler.push(`${f}: unbekannte Animation ${m[1]}`);
+}
+
 if (fehler.length) {
   console.error("Datenprüfung fehlgeschlagen:\n- " + fehler.join("\n- "));
   process.exit(1);
 }
-console.log(`Datenprüfung ok: ${ids.size} Objekte, ${GS.methoden.length} Vorgehensweisen, ${GS.stationen.length} Stationen der Standard-Absicherung.`);
+console.log(`Datenprüfung ok: ${ids.size} Objekte, ${GS.methoden.length} Vorgehensweisen, ${GS.stationen.length} Stationen der Standard-Absicherung, ${Object.keys(GS.animationen).length} Animationen.`);

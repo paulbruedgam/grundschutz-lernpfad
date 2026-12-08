@@ -23,6 +23,8 @@ Ein durchgehendes, **fiktives** Fallbeispiel (Brandtwerk Hydraulik GmbH) verbind
 - [x] Vergleichsansicht BSI-Standard 200-2 ↔ 300-1 und ISMS ↔ BCM (`#/vergleich`)
 - [x] Release 1.0: Barrierefreiheit (WCAG 2.2 AA, automatisiert geprüft), Druckansicht, Import und Export des Lernstands
 - [x] Business Continuity Management nach BSI-Standard 200-4 (10 Stationen: Initiierung, Konzeption, BAO, BIA, Soll-Ist-Vergleich, Risikoanalyse, Strategien, Pläne, Üben, Verbesserung)
+- [ ] Schrittweise Animationen: Schutzbedarfsvererbung (1.9), BIA-Zeitachse, Risikobehandlung, Abschottung, Gruppenbildung, GS++-Hierarchie, Vergleich
+- [ ] Glossar, Abschlusstest mit Wiederholungsmodus, Dokumentenmappe je Vorgehensweise
 
 ## Nutzung
 
@@ -47,6 +49,7 @@ css/app.css             Gestaltung (keine externen Ressourcen)
 js/app.js               Navigation, Routing (#/<methode>/station/<id>/<tab>), Übersicht und Methodenseiten
 js/store.js             Lernstand im localStorage, getrennt je Vorgehensweise
 js/ui.js                Helfer (Escaping, Tabs, Quiz)
+js/animation.js         Schrittweise Animationen (SVG, Steuerung, Barrierefreiheit)
 js/modules/<station>.js Interaktive Module je Station (struktur, schutzbedarf, modellierung, check, risiko)
 data/fallbeispiel.js    Fallbeispiel inkl. Musterlösungen (Stationen 4–5)
 data/fall_*.js          Fallbeispiel-Daten für Modellierung, Check, Risikoanalyse
@@ -61,6 +64,7 @@ data/kern.js            Kern-Absicherung: Stationen, Übungen, Inhalte
 js/modules/kern.js      Module der Kern-Absicherung
 data/gspp.js            Grundschutz++ (BSI 300-1): Prozessschritte PS1–PS5, Übungen, Inhalte
 data/vergleich.js       Gegenüberstellung 200-2 ↔ 300-1 und Übung
+data/animationen.js     Definitionen der Animationen (aus den Falldaten berechnet)
 data/bcm.js             BCM nach BSI-Standard 200-4: Stationen, Fallbeispiel, Übungen, Inhalte
 js/modules/gspp.js      Module von Grundschutz++
 js/modules/bcm.js       Module des BCM (BSI-Standard 200-4)
