@@ -24,7 +24,8 @@ Ein durchgehendes, **fiktives** Fallbeispiel (Brandtwerk Hydraulik GmbH) verbind
 - [x] Release 1.0: Barrierefreiheit (WCAG 2.2 AA, automatisiert geprüft), Druckansicht, Import und Export des Lernstands
 - [x] Business Continuity Management nach BSI-Standard 200-4 (10 Stationen: Initiierung, Konzeption, BAO, BIA, Soll-Ist-Vergleich, Risikoanalyse, Strategien, Pläne, Üben, Verbesserung)
 - [x] Schrittweise Animationen: Schutzbedarfsvererbung (1.9), BIA-Zeitachse (1.10), Risikobehandlung und Abschottung (1.11), Gruppenbildung, GS++-Hierarchie, Vergleich (1.12)
-- [ ] Glossar, Abschlusstest mit Wiederholungsmodus, Dokumentenmappe je Vorgehensweise
+- [x] Glossar mit verlinkten Fachbegriffen (`#/glossar`)
+- [ ] Abschlusstest mit Wiederholungsmodus, Dokumentenmappe je Vorgehensweise
 
 ## Nutzung
 
@@ -50,6 +51,7 @@ js/app.js               Navigation, Routing (#/<methode>/station/<id>/<tab>), Ü
 js/store.js             Lernstand im localStorage, getrennt je Vorgehensweise
 js/ui.js                Helfer (Escaping, Tabs, Quiz)
 js/animation.js         Schrittweise Animationen (SVG, Steuerung, Barrierefreiheit)
+js/glossar.js           Glossarseite und Verlinkung der Fachbegriffe
 js/modules/<station>.js Interaktive Module je Station (struktur, schutzbedarf, modellierung, check, risiko)
 data/fallbeispiel.js    Fallbeispiel inkl. Musterlösungen (Stationen 4–5)
 data/fall_*.js          Fallbeispiel-Daten für Modellierung, Check, Risikoanalyse
@@ -65,6 +67,7 @@ js/modules/kern.js      Module der Kern-Absicherung
 data/gspp.js            Grundschutz++ (BSI 300-1): Prozessschritte PS1–PS5, Übungen, Inhalte
 data/vergleich.js       Gegenüberstellung 200-2 ↔ 300-1 und Übung
 data/animationen.js     Definitionen der Animationen (aus den Falldaten berechnet)
+data/glossar.js         Glossarbegriffe mit Erklärung und Quelle
 data/bcm.js             BCM nach BSI-Standard 200-4: Stationen, Fallbeispiel, Übungen, Inhalte
 js/modules/gspp.js      Module von Grundschutz++
 js/modules/bcm.js       Module des BCM (BSI-Standard 200-4)
@@ -106,6 +109,7 @@ Veröffentlichung: Jeder Push auf `main` prüft die Daten und stellt die App üb
 Routen:
 
 - `#/` – Übersicht mit Methodenauswahl
+- `#/glossar`, `#/glossar/<begriff>` – Glossar
 - `#/<methode>` – Startseite einer Vorgehensweise (`standard`, `basis`, `kern`, `gspp`, `bcm`)
 - `#/<methode>/station/<id>/<tab>` – Station; alte Links `#/station/…` werden auf `#/standard/station/…` umgeleitet
 - `#/vergleich` – Vergleich BSI-Standard 200-2 ↔ 300-1 und ISMS ↔ BCM
