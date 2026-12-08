@@ -2,6 +2,15 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [0.8.0] – 2026-12-07
+
+Rahmenschritte der Standard-Absicherung nach BSI-Standard 200-2: Der Lernpfad umfasst jetzt alle Schritte von 1 bis 10.
+
+- Neue Stationen: 1 Initiierung (Kap. 3), 2 Organisation (Kap. 4), 3 Dokumentation (Kap. 5), 9 Umsetzung (Kap. 9), 10 Aufrechterhaltung (Kap. 10); die bisher nur angezeigten äußeren Prozessschritte entfallen
+- Acht Übungen: Inhalte der Leitlinie, Aufgaben von Leitung und Verantwortlichem, ISB-Besetzung (Unabhängigkeit, Personalunion, Interessenkonflikte), Rollen, Vertraulichkeitsstufen, Managementbericht, Umsetzungswellen Basis – Standard – zusätzliche Maßnahmen, Kennzahlen und Prüfmethoden
+- Ergebnisse am Fallbeispiel: Kurzfassung der Leitlinie, Sicherheitsorganisation, Klassifikationsschema, Realisierungsplan mit Defiziten aus Station 7 und Maßnahmen aus Station 8, Messplan für die Managementbewertung
+- Datenprüfung: Lösungswerte der Rahmenschritte, Inhalte und Quiz je verfügbarer Station; Kompendium-Abgleich prüft die Umsetzungswelle gegen den Anforderungstyp
+
 ## [0.7.0] – 2026-12-07
 
 Kern-Absicherung nach BSI-Standard 200-2, Kap. 7 – mit demselben Fallbeispiel und Anschluss an die Entscheidung aus der Basis-Absicherung.
