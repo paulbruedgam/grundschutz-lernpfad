@@ -33,25 +33,46 @@ GS.kern = {
       ergebnis: "Von der Leitung festgelegte Kronjuwelen"
     },
     {
-      id: "struktur", nr: 3, titel: "Strukturanalyse und Schutzbedarf", quelle: "BSI-Standard 200-2, Kap. 7.4 und 7.5",
+      id: "struktur", nr: 3, titel: "Strukturanalyse", quelle: "BSI-Standard 200-2, Kap. 7.4",
       status: "verfuegbar", modul: "kernStruktur",
-      kurz: "Welche Objekte verarbeiten die Kronjuwelen, und wie hoch ist ihr Schutzbedarf?",
+      kurz: "Welche Anwendungen, IT-Systeme, Verbindungen und Räume verarbeiten die Kronjuwelen?",
       eingabe: "Kronjuwelen und eingeschränkter Informationsverbund",
-      ergebnis: "Objektliste und Schutzbedarf (hoch oder sehr hoch)"
+      ergebnis: "Objektliste des Kern-Verbunds mit der Schnittstelle nach außen"
     },
     {
-      id: "check", nr: 4, titel: "Modellierung und Check", quelle: "BSI-Standard 200-2, Kap. 7.6 und 7.7",
+      id: "schutzbedarf", nr: 4, titel: "Schutzbedarfsfeststellung", quelle: "BSI-Standard 200-2, Kap. 7.5",
+      status: "verfuegbar", modul: "kernSchutzbedarf",
+      kurz: "Wie hoch ist der Schutzbedarf der Kronjuwelen je Grundwert, und was erben die Objekte?",
+      eingabe: "Kronjuwelen und Objektliste",
+      ergebnis: "Begründeter Schutzbedarf (hoch oder sehr hoch) für Kronjuwelen und Objekte"
+    },
+    {
+      id: "modellierung", nr: 5, titel: "Modellierung", quelle: "BSI-Standard 200-2, Kap. 7.6",
+      status: "verfuegbar", modul: "kernModellierung",
+      kurz: "Welche Bausteine des IT-Grundschutz-Kompendiums gelten für die Zielobjekte des Kern-Verbunds?",
+      eingabe: "Objektliste mit Schutzbedarf",
+      ergebnis: "Modellierung als Prüfplan für den IT-Grundschutz-Check"
+    },
+    {
+      id: "check", nr: 6, titel: "IT-Grundschutz-Check", quelle: "BSI-Standard 200-2, Kap. 7.7",
       status: "verfuegbar", modul: "kernCheck",
       kurz: "Sind die Basis- und Standard-Anforderungen für die Kronjuwelen vollständig erfüllt?",
-      eingabe: "Objekte mit Schutzbedarf",
-      ergebnis: "Modellierung und Soll-Ist-Vergleich mit Basis- und Standard-Anforderungen"
+      eingabe: "Modellierung",
+      ergebnis: "Soll-Ist-Vergleich mit Basis- und Standard-Anforderungen, Defizitliste"
     },
     {
-      id: "risiko", nr: 5, titel: "Risikoanalyse und Umsetzung", quelle: "BSI-Standard 200-2, Kap. 7.8 und 7.9",
+      id: "risiko", nr: 7, titel: "Risikoanalyse", quelle: "BSI-Standard 200-2, Kap. 7.8",
       status: "verfuegbar", modul: "kernRisiko",
-      kurz: "Welche zusätzlichen Maßnahmen braucht der sehr hohe Schutzbedarf, und wie geht es weiter?",
+      kurz: "Welche zusätzlichen Maßnahmen braucht der sehr hohe Schutzbedarf?",
       eingabe: "Defizite und Schutzbedarf",
-      ergebnis: "Zusätzliche Maßnahmen aus der Risikoanalyse, Umsetzungs- und Ausweitungsplan"
+      ergebnis: "Zusätzliche Maßnahmen aus der Risikoanalyse"
+    },
+    {
+      id: "umsetzung", nr: 8, titel: "Umsetzung und weitere Schritte", quelle: "BSI-Standard 200-2, Kap. 7.9",
+      status: "verfuegbar", modul: "kernUmsetzung",
+      kurz: "In welcher Reihenfolge werden die Maßnahmen umgesetzt, und wie geht es nach der Kern-Absicherung weiter?",
+      eingabe: "Defizite aus dem Check und zusätzliche Maßnahmen",
+      ergebnis: "Umsetzungsplan in Wellen, Plan für Aufrechterhaltung und Ausweitung"
     }
   ],
 
@@ -115,7 +136,7 @@ GS.kern = {
     { id: "C1", typ: "IT-System", name: "Clients der Verwaltung", loesung: "nicht", begruendung: "Haben keinen Zugriff mehr auf das PDM-System." }
   ],
 
-  /* Station 3: Schutzbedarf der Kronjuwelen je Grundwert */
+  /* Station 4: Schutzbedarf der Kronjuwelen je Grundwert */
   schutzbedarf: [
     { id: "KJ1-v", titel: "Konstruktionszeichnungen – Vertraulichkeit", text: "Ein vollständiger Abfluss an einen Wettbewerber würde Umsätze weit über 500.000 € kosten und die Existenz gefährden.", loesung: "sh",
       begruendung: "Existenzbedrohender Schaden – sehr hoch." },
@@ -131,7 +152,7 @@ GS.kern = {
       begruendung: "Ausfall höchstens ein Arbeitstag tolerierbar – hoch." }
   ],
 
-  /* Station 4: Modellierung des Kern-Verbunds */
+  /* Station 5: Modellierung des Kern-Verbunds */
   modellierung: [
     { id: "IV", bausteine: ["ISMS.1", "ORP.1", "ORP.2", "ORP.3", "ORP.4", "CON.3", "OPS.1.1.3", "OPS.1.1.4", "DER.2.1", "NET.1.1"], hinweis: "Prozessbausteine gelten für den eingeschränkten Verbund; Ergebnisse der Basis-Absicherung werden übernommen." },
     { id: "A5", bausteine: ["APP.6"], hinweis: "Kein spezifischer Baustein für PDM – zusätzlich Risikoanalyse." },
@@ -142,7 +163,43 @@ GS.kern = {
     { id: "R5", bausteine: ["INF.7"], hinweis: "Büroraum mit vertraulichen Ausdrucken." }
   ],
 
-  /* Station 4, Übung 1: Welche Anforderungen umfasst der Kern-Check? */
+  /* Station 5, Übung: Bausteine dem Kern-Verbund zuordnen (Lösung muss zur Modellierung passen; "nicht" = nicht modelliert) */
+  modellierungUebung: [
+    { id: "ISMS.1", loesung: "IV", begruendung: "Prozessbausteine werden einmal für den gesamten (eingeschränkten) Informationsverbund modelliert." },
+    { id: "CON.3", loesung: "IV", begruendung: "Das Datensicherungskonzept gilt für den Verbund; die Sicherung des PDM-Servers ist Teil davon." },
+    { id: "APP.6", loesung: "A5", begruendung: "Für das PDM-System gibt es keinen spezifischen Baustein – APP.6 Allgemeine Software greift, dazu eine Risikoanalyse." },
+    { id: "APP.4.3", loesung: "nicht", begruendung: "Die Datenbank des PDM-Systems ist im Fallbeispiel kein eigenständig betriebenes Zielobjekt; sie wird über APP.6 und die Risikoanalyse betrachtet." },
+    { id: "SYS.1.3", loesung: "S5", begruendung: "Der PDM-Server läuft unter Linux; dazu kommt SYS.1.1 Allgemeiner Server." },
+    { id: "SYS.1.2.3", loesung: "nicht", begruendung: "Der PDM-Server ist kein Windows-Server." },
+    { id: "SYS.1.5", loesung: "nicht", begruendung: "Der PDM-Server läuft auf eigener Hardware, nicht virtualisiert." },
+    { id: "SYS.2.2.3", loesung: "C4", begruendung: "Die Konstruktionsarbeitsplätze sind Windows-11-Clients; dazu kommt SYS.2.1 Allgemeiner Client." },
+    { id: "SYS.3.1", loesung: "nicht", begruendung: "Im Kern-Verbund gibt es nur stationäre Arbeitsplätze, keine Laptops." },
+    { id: "NET.3.2", loesung: "N1", begruendung: "Die Firewall trennt das Konstruktionssegment vom Büronetz." },
+    { id: "INF.2", loesung: "R1", begruendung: "Der PDM-Server steht im vorhandenen Serverraum." },
+    { id: "INF.7", loesung: "R5", begruendung: "Das Konstruktionsbüro ist ein Büroraum, in dem auch vertrauliche Ausdrucke liegen." },
+    { id: "INF.8", loesung: "nicht", begruendung: "Der Zugriff ist nur von den sechs Arbeitsplätzen im Konstruktionsbüro möglich; häusliche Arbeitsplätze gehören nicht zum Kern-Verbund." }
+  ],
+
+  /* Station 8: Umsetzungsreihenfolge nach Kap. 9 – zuerst Basis, dann Standard, dann zusätzliche Maßnahmen */
+  wellen: [
+    { k: "w1", label: "Welle 1: Basis", typ: "Basis" },
+    { k: "w2", label: "Welle 2: Standard", typ: "Standard" },
+    { k: "w3", label: "Welle 3: zusätzlich", typ: "zusaetzlich" }
+  ],
+  weitereSchritte: [
+    { id: "W1", titel: "Jährlich und bei Änderungen der Gefährdungslage prüfen, ob die Maßnahmen noch wirken", loesung: "aufrechterhalten",
+      begruendung: "Aufrechterhaltung und kontinuierliche Verbesserung nach Kap. 10." },
+    { id: "W2", titel: "Interne Revision des Kern-Verbunds mit Stichproben aus dem Check", loesung: "aufrechterhalten",
+      begruendung: "Überprüfung der Wirksamkeit gehört zur Aufrechterhaltung." },
+    { id: "W3", titel: "Sicherheitskonzept mit der Standard-Absicherung auf die gesamte Verwaltung ausweiten", loesung: "ausweiten",
+      begruendung: "Nach den Kronjuwelen werden weitere Bereiche angemessen geschützt – Ziel bleibt die Standard-Absicherung." },
+    { id: "W4", titel: "Die Fertigungssteuerung zunächst mit der Basis-Absicherung erfassen", loesung: "ausweiten",
+      begruendung: "Für weitere Bereiche kann auch die Basis-Absicherung angewendet werden (Kap. 7.9)." },
+    { id: "W5", titel: "Den Kern-Verbund gegenüber Kunden mit einem ISO-27001-Zertifikat auf Basis von IT-Grundschutz nachweisen", loesung: "zertifizieren",
+      begruendung: "Eine erfolgreich umgesetzte Kern-Absicherung kann nach Kap. 11 zertifiziert werden." }
+  ],
+
+  /* Station 6, Übung 1: Welche Anforderungen umfasst der Kern-Check? */
   typFilter: [
     { id: "SYS.1.1.A2", baustein: "SYS.1.1", titel: "Authentisierung an Servern", typ: "Basis" },
     { id: "SYS.1.1.A24", baustein: "SYS.1.1", titel: "Sicherheitsprüfungen für Server", typ: "Standard" },
@@ -154,7 +211,7 @@ GS.kern = {
     { id: "CON.3.A5", baustein: "CON.3", titel: "Regelmäßige Datensicherung", typ: "Basis" }
   ],
 
-  /* Station 4, Übung 2: Soll-Ist-Vergleich mit Basis- und Standard-Anforderungen */
+  /* Station 6, Übung 2: Soll-Ist-Vergleich mit Basis- und Standard-Anforderungen */
   check: [
     {
       id: "SYS.1.1.A2", baustein: "SYS.1.1", ziel: "S5", typ: "Basis",
@@ -201,7 +258,7 @@ GS.kern = {
     }
   ],
 
-  /* Station 5: Maßnahmen – aus dem Check abgedeckt oder zusätzlich aus der Risikoanalyse? */
+  /* Station 7: Maßnahmen – aus dem Check abgedeckt oder zusätzlich aus der Risikoanalyse? */
   massnahmen: [
     { id: "M1", titel: "Allowlist-Regelwerk zwischen Konstruktionssegment und Büronetz", meta: "NET.3.2.A2 (Basis)", loesung: "abgedeckt",
       begruendung: "Basis-Anforderung, bereits Teil des Checks." },
@@ -306,18 +363,55 @@ GS.inhalte.kernKronjuwelen = {
 
 GS.inhalte.kernStruktur = {
   ziel:
-    "Für den eingeschränkten Verbund werden Strukturanalyse und Schutzbedarfsfeststellung wie bei der Standard-Absicherung durchgeführt. " +
-    "Bei den Kronjuwelen ist von „hoch“ oder „sehr hoch“ auszugehen – der Schutzbedarf muss trotzdem für jedes Asset einzeln begründet werden.",
+    "Für den eingeschränkten Verbund wird eine Strukturanalyse wie bei der Standard-Absicherung durchgeführt – beschränkt auf alles, was die Kronjuwelen " +
+    "verarbeitet, speichert oder transportiert. Ergebnis ist eine Objektliste mit klar beschriebenen Schnittstellen nach außen.",
   vorgehen: [
-    { titel: "Objekte erfassen", text: "Anwendungen und gestützte Prozesse, organisatorische Rahmenbedingungen, vernetzte und nicht vernetzte IT-Systeme, Verbindungen nach innen und außen, Infrastruktur." },
-    { titel: "Netzplan erstellen", text: "Der Netztopologieplan ist Ausgangspunkt für die technische Analyse – mit dem Konstruktionssegment und seiner einzigen Schnittstelle." },
-    { titel: "Schutzbedarf je Grundwert", text: "Vertraulichkeit, Integrität und Verfügbarkeit getrennt betrachten; Folgeschäden realistisch einschätzen." },
-    { titel: "Vererben", text: "Anwendungen, Systeme und Räume erben den Schutzbedarf der Kronjuwelen nach dem Maximumprinzip." }
+    { titel: "Prozesse und Informationen", text: "Die Geschäftsprozesse und Informationen der Kronjuwelen sind der Ausgangspunkt (Kap. 7.4)." },
+    { titel: "Anwendungen und IT-Systeme", text: "Anwendungen, vernetzte und nicht vernetzte IT-Systeme erfassen, die die Kronjuwelen verarbeiten – auch Sicherungsmedien." },
+    { titel: "Verbindungen", text: "Kommunikationsverbindungen innerhalb des Verbunds und nach außen erfassen; jede Schnittstelle wird beschrieben und kontrolliert." },
+    { titel: "Infrastruktur und Netzplan", text: "Räume und Gebäude ergänzen; der Netzplan zeigt das Konstruktionssegment und seine einzige Schnittstelle." }
+  ],
+  praxistipps: [
+    "Gemeinsam genutzte Infrastruktur wie der Serverraum gehört dazu – ihre Maßnahmen schützen dann auch andere Systeme.",
+    "Sicherungsmedien werden oft vergessen, obwohl sie den gesamten Bestand enthalten.",
+    "Die Methodik entspricht Kap. 8.1 – siehe Station 4 der Standard-Absicherung."
+  ],
+  quiz: [
+    {
+      frage: "Was umfasst die Strukturanalyse der Kern-Absicherung?",
+      optionen: ["Alle IT-Systeme der Institution", "Alles, was die Kronjuwelen verarbeitet, speichert oder transportiert, und die Schnittstellen nach außen", "Nur die Server", "Nur die Kronjuwelen selbst"],
+      richtig: 1,
+      erklaerung: "Betrachtet wird der eingeschränkte Informationsverbund mit seinen Objekten und Schnittstellen."
+    },
+    {
+      frage: "Warum gehört das Bandlaufwerk zum Kern-Verbund?",
+      optionen: ["Weil alle Geräte im Serverraum dazugehören", "Weil die Sicherungen die Kronjuwelen vollständig enthalten", "Weil das BSI es vorschreibt", "Es gehört nicht dazu"],
+      richtig: 1,
+      erklaerung: "Wer die Bänder hat, hat den gesamten Bestand."
+    },
+    {
+      frage: "Wie wird das ERP-System nach der Verlagerung behandelt?",
+      optionen: ["Es gehört zum Kern-Verbund", "Es liegt außerhalb; der PDF-Export dorthin ist die beschriebene Schnittstelle", "Es wird abgeschaltet", "Es wird zum Kronjuwel"],
+      richtig: 1,
+      erklaerung: "Das ERP erhält nur freigegebene PDFs – genau das ist der Zweck der Abschottung."
+    }
+  ]
+};
+
+GS.inhalte.kernSchutzbedarf = {
+  ziel:
+    "Für jedes Kronjuwel wird der Schutzbedarf je Grundwert festgestellt. Bei Kern-Assets ist von „hoch“ oder „sehr hoch“ auszugehen – " +
+    "trotzdem wird jeder Wert einzeln eingeschätzt und begründet. Die Objekte des Verbunds erben den Schutzbedarf (Kap. 7.5).",
+  vorgehen: [
+    { titel: "Kategorien festlegen", text: "Die Schutzbedarfskategorien „normal“, „hoch“ und „sehr hoch“ werden aus der Standard-Absicherung übernommen." },
+    { titel: "Schaden je Grundwert", text: "Vertraulichkeit, Integrität und Verfügbarkeit getrennt betrachten; Folgeschäden realistisch einschätzen." },
+    { titel: "Begründen", text: "Maßgeblich ist der schwerste realistische Schaden; die Begründung wird dokumentiert." },
+    { titel: "Vererben", text: "Anwendungen, IT-Systeme, Verbindungen und Räume erben den Schutzbedarf der Kronjuwelen nach dem Maximumprinzip." }
   ],
   praxistipps: [
     "Neben den Kronjuwelen gibt es meist weitere Assets mit hohem Schutzbedarf – sie werden ebenfalls angemessen geschützt, wenn sie im Verbund liegen.",
     "Bei Kronjuwelen ist oft nicht die Offenlegung das schwerste Szenario, sondern Manipulation oder endgültiger Verlust.",
-    "Die Methodik entspricht Kap. 8.1 und 8.2 – siehe Stationen 4 und 5 der Standard-Absicherung."
+    "Die Methodik entspricht Kap. 8.2 – siehe Station 5 der Standard-Absicherung."
   ],
   quiz: [
     {
@@ -327,34 +421,71 @@ GS.inhalte.kernStruktur = {
       erklaerung: "Trotz dieser Annahme wird der Schutzbedarf jedes Assets einzeln eingeschätzt."
     },
     {
-      frage: "Warum gehört das Bandlaufwerk zum Kern-Verbund?",
-      optionen: ["Weil alle Geräte im Serverraum dazugehören", "Weil die Sicherungen die Kronjuwelen vollständig enthalten", "Weil das BSI es vorschreibt", "Es gehört nicht dazu"],
-      richtig: 1,
-      erklaerung: "Wer die Bänder hat, hat den gesamten Bestand."
-    },
-    {
       frage: "Welches Szenario bestimmt den Schutzbedarf eines Grundwerts?",
       optionen: ["Das wahrscheinlichste", "Das schwerste realistische", "Das billigste", "Immer der Datenabfluss"],
       richtig: 1,
       erklaerung: "Betrachtet wird der schwerste realistische Schaden einschließlich der Folgeschäden."
+    },
+    {
+      frage: "Welchen Schutzbedarf erhält der PDM-Server?",
+      optionen: ["normal, weil er nur Hardware ist", "Den höchsten Schutzbedarf der Kronjuwelen, die er speichert (Maximumprinzip)", "Den Durchschnitt der Kronjuwelen", "Er wird nicht bewertet"],
+      richtig: 1,
+      erklaerung: "IT-Systeme erben den Schutzbedarf der Informationen, die sie verarbeiten oder speichern."
+    }
+  ]
+};
+
+GS.inhalte.kernModellierung = {
+  ziel:
+    "Die Bausteine des IT-Grundschutz-Kompendiums werden auf die Zielobjekte des eingeschränkten Verbunds abgebildet (Kap. 7.6). " +
+    "Die Modellierung ist der Prüfplan für den anschließenden IT-Grundschutz-Check.",
+  vorgehen: [
+    { titel: "Prozessbausteine", text: "ISMS, ORP, CON, OPS und DER werden einmal für den eingeschränkten Verbund modelliert; Ergebnisse der Basis-Absicherung werden übernommen." },
+    { titel: "Systembausteine", text: "Für Anwendungen, IT-Systeme, Netze und Räume die passenden Bausteine nach Plattform und Einsatz wählen (Kap. 8.3)." },
+    { titel: "Lücken erkennen", text: "Zielobjekte ohne spezifischen Baustein mit APP.6 oder einem allgemeinen Baustein modellieren und für die Risikoanalyse vormerken." },
+    { titel: "Dokumentieren", text: "Modellierungstabelle mit Begründung, auch für bewusst nicht angewendete Bausteine." }
+  ],
+  praxistipps: [
+    "Die Plattform entscheidet: Linux-Server SYS.1.3, Windows-Clients SYS.2.2.3 – jeweils zusammen mit dem allgemeinen Baustein.",
+    "Für das PDM-System gleich die Risikoanalyse vormerken, weil kein spezifischer Baustein existiert.",
+    "Die Methodik entspricht Kap. 8.3 – siehe Station 6 der Standard-Absicherung."
+  ],
+  quiz: [
+    {
+      frage: "Wie wird das PDM-System modelliert?",
+      optionen: ["Gar nicht", "Mit APP.6 Allgemeine Software und zusätzlich einer Risikoanalyse", "Mit APP.4.3 Relationale Datenbanken", "Mit SYS.1.5 Virtualisierung"],
+      richtig: 1,
+      erklaerung: "Ohne spezifischen Baustein greift APP.6; die spezifischen Gefährdungen deckt eine Risikoanalyse ab."
+    },
+    {
+      frage: "Auf welches Zielobjekt werden Prozessbausteine wie ISMS.1 oder CON.3 modelliert?",
+      optionen: ["Auf jeden Server einzeln", "Auf den gesamten eingeschränkten Informationsverbund", "Nur auf die Firewall", "Gar nicht, sie gelten nur in der Standard-Absicherung"],
+      richtig: 1,
+      erklaerung: "Prozessbausteine gelten für den Verbund als Ganzes."
+    },
+    {
+      frage: "Wozu dient die Modellierung im weiteren Vorgehen?",
+      optionen: ["Als Netzplan", "Als Prüfplan für den IT-Grundschutz-Check", "Als Ersatz für die Risikoanalyse", "Als Schutzbedarfsfeststellung"],
+      richtig: 1,
+      erklaerung: "Die modellierten Bausteine legen fest, welche Anforderungen im Check geprüft werden."
     }
   ]
 };
 
 GS.inhalte.kernCheck = {
   ziel:
-    "Die Bausteine werden wie bei der Standard-Absicherung auf die Zielobjekte des eingeschränkten Verbunds abgebildet. Im IT-Grundschutz-Check werden " +
-    "Basis- und Standard-Anforderungen geprüft; Anforderungen für erhöhten Schutzbedarf dienen anschließend als Grundlage für die Risikoanalyse.",
+    "Im IT-Grundschutz-Check werden die Basis- und Standard-Anforderungen der modellierten Bausteine per Interview und Begehung geprüft (Kap. 7.7). " +
+    "Anforderungen für erhöhten Schutzbedarf dienen anschließend als Grundlage für die Risikoanalyse.",
   vorgehen: [
-    { titel: "Modellieren", text: "Prozessbausteine für den eingeschränkten Verbund, Systembausteine für PDM, Server, Clients, Firewall und Räume (Kap. 8.3)." },
     { titel: "Ergebnisse übernehmen", text: "Was im Basis-Check bereits erhoben wurde, wird übernommen und um die Standard-Anforderungen ergänzt." },
+    { titel: "Interviews und Begehung", text: "Mit den Zuständigen sprechen, Nachweise einsehen, Räume begehen (Kap. 8.4)." },
     { titel: "Soll-Ist-Vergleich", text: "Status ja, teilweise, nein oder entbehrlich – entbehrlich nur bei fehlender Relevanz oder wirksamer Alternativmaßnahme, mit Begründung." },
     { titel: "Defizite festhalten", text: "Nicht oder teilweise erfüllte Anforderungen zeigen die Verbesserungsmöglichkeiten." }
   ],
   praxistipps: [
     "Bei „entbehrlich“ über die Kreuzreferenztabelle prüfen, welche elementaren Gefährdungen betroffen sind.",
     "Das Risiko einer nicht erfüllten Basis-Anforderung kann nicht übernommen werden – sie muss umgesetzt werden.",
-    "Für Anwendungen ohne spezifischen Baustein, hier das PDM-System, gleich die Risikoanalyse vormerken."
+    "Aussagen im Interview mit Nachweisen belegen lassen, etwa Konfiguration oder Protokolle."
   ],
   quiz: [
     {
@@ -370,10 +501,10 @@ GS.inhalte.kernCheck = {
       erklaerung: "„Entbehrlich“ heißt: nicht relevant oder durch Alternativmaßnahmen behandelt – nicht: Risiko akzeptiert."
     },
     {
-      frage: "Wie wird das PDM-System modelliert?",
-      optionen: ["Gar nicht", "Mit APP.6 Allgemeine Software und zusätzlich einer Risikoanalyse", "Mit APP.4.3 Relationale Datenbanken", "Mit SYS.1.5 Virtualisierung"],
+      frage: "Welche Status kennt der IT-Grundschutz-Check?",
+      optionen: ["gut, mittel, schlecht", "ja, teilweise, nein, entbehrlich", "offen, erledigt", "grün, gelb, rot"],
       richtig: 1,
-      erklaerung: "Ohne spezifischen Baustein greift APP.6; die spezifischen Gefährdungen deckt eine Risikoanalyse ab."
+      erklaerung: "„Entbehrlich“ braucht eine Begründung und ist bei Basis-Anforderungen nicht über eine Risikoübernahme möglich."
     }
   ]
 };
@@ -381,17 +512,17 @@ GS.inhalte.kernCheck = {
 GS.inhalte.kernRisiko = {
   ziel:
     "Standard-Anforderungen bieten normalerweise angemessenen Schutz. Bei hohem oder sehr hohem Schutzbedarf – bei Kronjuwelen die Regel – wird geprüft, " +
-    "welche zusätzlichen oder höherwertigen Maßnahmen nötig sind, meist mit einer Risikoanalyse nach BSI-Standard 200-3. Danach werden die Maßnahmen umgesetzt und regelmäßig überprüft.",
+    "welche zusätzlichen oder höherwertigen Maßnahmen nötig sind, meist mit einer Risikoanalyse nach BSI-Standard 200-3 (Kap. 7.8).",
   vorgehen: [
-    { titel: "Risikoanalyse", text: "Für die Kronjuwelen sind alle elementaren Gefährdungen relevant – mit Fokus auf Angreifern, ohne Umwelteinflüsse und Fehlhandlungen zu vergessen." },
+    { titel: "Gefährdungen ermitteln", text: "Für die Kronjuwelen sind alle elementaren Gefährdungen relevant – mit Fokus auf Angreifern, ohne Umwelteinflüsse und Fehlhandlungen zu vergessen." },
+    { titel: "Risiken bewerten", text: "Eintrittshäufigkeit und Schadensauswirkung einschätzen wie in Station 8 der Standard-Absicherung." },
     { titel: "Zusätzliche Maßnahmen", text: "Anforderungen für erhöhten Schutzbedarf aus den Bausteinen als Grundlage nutzen, individuelle Maßnahmen ergänzen; Kosten und Wirksamkeit abwägen." },
-    { titel: "Umsetzen", text: "Die konsolidierten Maßnahmen werden nach Kap. 9 geplant und umgesetzt." },
-    { titel: "Aufrechterhalten und ausweiten", text: "Regelmäßig prüfen, ob die Maßnahmen zur Gefährdungslage passen, und weitere Bereiche schützen – mit der Basis- oder Standard-Absicherung." }
+    { titel: "Konsolidieren", text: "Zusätzliche Maßnahmen mit den Defiziten aus dem Check zusammenführen." }
   ],
   praxistipps: [
     "Für die Risikoanalyse bei Kronjuwelen externe Fachleute hinzuziehen – die Qualität hängt vom Fachwissen des Teams ab.",
     "Organisatorische Maßnahmen nicht vergessen: Wissen dokumentieren und Vertretungen aufbauen.",
-    "Die Kern-Absicherung ist der Ausgangspunkt für die Standard-Absicherung, nicht ihr Ersatz."
+    "Zielobjekte ohne spezifischen Baustein, hier das PDM-System, gezielt betrachten."
   ],
   quiz: [
     {
@@ -407,10 +538,47 @@ GS.inhalte.kernRisiko = {
       erklaerung: "Umwelteinflüsse und menschliche Fehlhandlungen dürfen über dem Fokus auf Angreifer nicht vergessen werden."
     },
     {
+      frage: "Wovon hängt der Erfolg einer Risikoanalyse laut BSI-Standard 200-2 entscheidend ab?",
+      optionen: ["Vom eingesetzten Werkzeug", "Von den Fachkenntnissen des Projektteams", "Von der Anzahl der Bausteine", "Von der Größe der Institution"],
+      richtig: 1,
+      erklaerung: "Deshalb ist es häufig sinnvoll, fachkundiges externes Personal hinzuzuziehen."
+    }
+  ]
+};
+
+GS.inhalte.kernUmsetzung = {
+  ziel:
+    "Die konsolidierten Maßnahmen werden nach Kap. 9 geplant und umgesetzt. Danach wird die Sicherheit aufrechterhalten und verbessert (Kap. 10), " +
+    "und weitere Bereiche werden mit der Basis- oder Standard-Absicherung geschützt. Eine erfolgreich umgesetzte Kern-Absicherung kann zertifiziert werden (Kap. 7.9).",
+  vorgehen: [
+    { titel: "Reihenfolge festlegen", text: "Zuerst Maßnahmen aus Basis-Anforderungen, dann aus Standard-Anforderungen, danach die zusätzlichen Maßnahmen für den erhöhten Schutzbedarf (Kap. 9)." },
+    { titel: "Planen", text: "Aufwand und Kosten schätzen, Verantwortliche und Termine festlegen, Begleitmaßnahmen wie Sensibilisierung einplanen." },
+    { titel: "Aufrechterhalten", text: "Regelmäßig prüfen, ob die Maßnahmen noch zur Gefährdungslage passen und wirksam sind." },
+    { titel: "Ausweiten", text: "Weitere Bereiche mit der Basis- oder Standard-Absicherung schützen oder den Kern-Verbund erweitern." }
+  ],
+  praxistipps: [
+    "Innerhalb einer Welle zuerst die Server absichern, dann die angeschlossenen Clients.",
+    "Entscheidungen über verschobene Maßnahmen und akzeptierte Restrisiken sorgfältig dokumentieren.",
+    "Die Kern-Absicherung ist der Ausgangspunkt für die Standard-Absicherung, nicht ihr Ersatz."
+  ],
+  quiz: [
+    {
+      frage: "In welcher Reihenfolge werden die Maßnahmen grundsätzlich umgesetzt?",
+      optionen: ["Zusätzliche Maßnahmen zuerst, weil der Schutzbedarf sehr hoch ist", "Basis, dann Standard, dann zusätzliche Maßnahmen", "Die günstigsten zuerst", "Alle gleichzeitig"],
+      richtig: 1,
+      erklaerung: "So steht es in Kap. 9 des BSI-Standards 200-2; bei knappen Ressourcen wird zusätzlich priorisiert."
+    },
+    {
       frage: "Wie geht es nach der Kern-Absicherung weiter?",
       optionen: ["Das Projekt ist abgeschlossen", "Maßnahmen umsetzen, regelmäßig überprüfen und weitere Bereiche mit Basis- oder Standard-Absicherung schützen", "Nur noch jährliche Audits", "Wechsel zur Basis-Absicherung für die Kronjuwelen"],
       richtig: 1,
       erklaerung: "Ziel bleibt ein vollständiges Sicherheitskonzept nach der Standard-Absicherung."
+    },
+    {
+      frage: "Kann eine umgesetzte Kern-Absicherung zertifiziert werden?",
+      optionen: ["Nein, nur die Standard-Absicherung", "Ja, über eine ISO-27001-Zertifizierung auf Basis von IT-Grundschutz für den abgegrenzten Verbund", "Nur mit einem Testat nach Basis-Absicherung", "Nur bei Behörden"],
+      richtig: 1,
+      erklaerung: "Kap. 7.9 verweist dafür auf Kap. 11 des Standards."
     }
   ]
 };

@@ -259,6 +259,20 @@ for (const m of GS.methoden)
     if (!c.id.startsWith(c.baustein + ".A")) fehler.push(`Kern-Check ${c.id}: Kennung passt nicht zu ${c.baustein}`);
     if (!(kmod[c.ziel] || []).includes(c.baustein)) fehler.push(`Kern-Check ${c.id}: ${c.baustein} ist für ${c.ziel} nicht modelliert`);
   }
+  if (KE.stationen.length !== 8) fehler.push("Kern: 8 Stationen nach Kap. 7.2–7.9 erwartet");
+  KE.stationen.forEach((st, i) => {
+    if (st.nr !== i + 1) fehler.push(`Kern-Station ${st.id}: Nummer ${st.nr} statt ${i + 1}`);
+    if (!st.quelle.endsWith(`Kap. 7.${i + 2}`)) fehler.push(`Kern-Station ${st.id}: Quelle muss Kap. 7.${i + 2} sein`);
+  });
+  for (const x of KE.modellierungUebung) {
+    if (!bst.has(x.id)) fehler.push(`Kern Modellierungsübung: unbekannter Baustein ${x.id}`);
+    if (x.loesung === "nicht") { if (Object.values(kmod).some((l) => l.includes(x.id))) fehler.push(`Kern Modellierungsübung ${x.id}: ist modelliert, Lösung „nicht“ falsch`); }
+    else if (!(kmod[x.loesung] || []).includes(x.id)) fehler.push(`Kern Modellierungsübung ${x.id}: nicht für ${x.loesung} modelliert`);
+  }
+  if (!KE.modellierung.every((m) => KE.modellierungUebung.some((x) => x.loesung === m.id))) fehler.push("Kern Modellierungsübung: jedes Zielobjekt braucht mindestens einen Baustein");
+  const wtyp = KE.wellen.map((w) => w.typ).join();
+  if (wtyp !== "Basis,Standard,zusaetzlich") fehler.push("Kern Umsetzung: Wellen müssen Basis, Standard, zusätzlich in dieser Reihenfolge sein (Kap. 9)");
+  nur(KE.weitereSchritte, ["aufrechterhalten", "ausweiten", "zertifizieren"], "Weiterer Schritt");
   for (const r of KE.risiken) if (!gids_kern(r.g)) fehler.push(`Kern Risiko: unbekannte Gefährdung ${r.g}`);
   function gids_kern(id) { return GS.gefaehrdungen.some((g) => g.id === id); }
 }
