@@ -21,6 +21,7 @@ Ein durchgehendes, **fiktives** Fallbeispiel (Brandtwerk Hydraulik GmbH) verbind
 - [x] Kern-Absicherung nach BSI 200-2 (Kap. 7)
 - [x] Vorgehen nach BSI-Standard 300-1 (Grundschutz++) als eigene Vorgehensweise – PS1 bis PS5
 - [x] Vergleichsansicht BSI-Standard 200-2 ↔ 300-1 (`#/vergleich`)
+- [x] Release 1.0: Barrierefreiheit (WCAG 2.2 AA, automatisiert geprüft), Druckansicht, Import und Export des Lernstands
 
 ## Nutzung
 
@@ -31,7 +32,11 @@ Lokal ist keine Installation, kein Build und kein Server nötig:
 - `index.html` im Browser öffnen (funktioniert auch über `file://`), oder
 - lokal ausliefern, z. B. `python3 -m http.server` und `http://localhost:8000` aufrufen.
 
-Der Lernstand wird ausschließlich im `localStorage` des Browsers gespeichert.
+Der Lernstand wird ausschließlich im `localStorage` des Browsers gespeichert. Auf der Übersicht lässt er sich als JSON exportieren und wieder importieren, etwa für einen anderen Browser.
+
+**Drucken:** Jede Ergebnisseite und der Vergleich haben den Knopf „Ergebnis drucken oder als PDF speichern“. Das Druck-Stylesheet blendet Navigation und Bedienelemente aus, bricht Tabellen nicht ab und schreibt externe Links aus.
+
+**Barrierefreiheit:** Ziel ist WCAG 2.2 AA. Skip-Link, Landmarken, Reiter nach ARIA-Muster (Pfeiltasten, Pos1/Ende, Enter), beschriftete Auswahlgruppen, sichtbarer Fokus, tastaturbedienbare scrollbare Tabellen, ausreichende Kontraste und `prefers-reduced-motion` werden unterstützt. Ein automatischer Test (axe-core) prüft jede Ansicht; Hinweise auf verbleibende Barrieren bitte als Issue melden.
 
 ## Aufbau
 
@@ -61,6 +66,7 @@ js/version.js           Versionsnummer
 tools/check-data.js     Konsistenzprüfung der Daten (Node, ohne Abhängigkeiten)
 tools/check-kompendium.js  Abgleich mit einem Kompendium-Volltext (lokal)
 tests/layout-check.mjs  Layout-Regressionstest (Playwright)
+tests/a11y-check.mjs    Barrierefreiheitstest (Playwright, axe-core)
 docs/konzept.md         Konzept und Meilensteine
 ```
 
@@ -79,9 +85,12 @@ node tools/check-kompendium.js <kompendium.txt>   # Fachdaten mit dem Kompendium
 npm ci                                  # einmalig: Playwright installieren
 npx playwright install chromium         # einmalig: Browser laden
 npm run test:layout                     # Layout-Regressionstest
+npm run test:a11y                       # Barrierefreiheit (axe-core, WCAG 2.2 AA + Best Practices)
 ```
 
 Der Layout-Test öffnet jede Station und jeden Tab in drei Breiten (390, 1040, 1440 px) und meldet Konsolenfehler, zusammengefallene Tabellen und waagerechten Überlauf. Er läuft in GitHub Actions als eigener Job; ein PR wird erst nach grünem Test gemergt. Mit `CHROME_PATH=/pfad/zu/chrome` lässt sich ein lokal installierter Browser verwenden. Der CI-Runner nutzt breitere Ersatzschriften; `LAYOUT_FONT="DejaVu Sans" npm run test:layout` stellt das lokal nach.
+
+Der Barrierefreiheitstest prüft jede Station und jeden Tab mit axe-core – einmal im Ausgangszustand und einmal mit angezeigter Lösung – und bedient je Station die Reiterleiste per Tastatur. Er läuft im selben CI-Job wie der Layout-Test.
 
 Veröffentlichung: Jeder Push auf `main` prüft die Daten und stellt die App über GitHub Pages bereit (`.github/workflows/pages.yml`). Ausgeliefert werden nur `index.html`, `css/`, `js/`, `data/` und die Lizenzdateien.
 
@@ -90,6 +99,7 @@ Routen:
 - `#/` – Übersicht mit Methodenauswahl
 - `#/<methode>` – Startseite einer Vorgehensweise (`standard`, `basis`, `kern`, `gspp`)
 - `#/<methode>/station/<id>/<tab>` – Station; alte Links `#/station/…` werden auf `#/standard/station/…` umgeleitet
+- `#/vergleich` – Vergleich BSI-Standard 200-2 ↔ 300-1
 
 Der Lernstand liegt im localStorage unter `gs-lernapp-v1` mit Schlüsseln `<methode>/<schlüssel>` (Schema 2). Ein Lernstand aus Version 0.4.x wird beim ersten Laden der Standard-Absicherung zugeordnet.
 
@@ -105,11 +115,11 @@ Neue Station hinzufügen:
 
 - [Semantic Versioning](https://semver.org/lang/de/): neue Inhalte oder Funktionen erhöhen die Nebenversion (0.5.0), reine Korrekturen die Patch-Version (0.4.1).
 - Die Version steht in `js/version.js` und `package.json` und wird unten rechts in der App angezeigt. Jeder PR erhöht sie und ergänzt `CHANGELOG.md` mit einem Abschnitt `## [x.y.z] – Datum`; die Datenprüfung bricht ab, wenn die drei Stellen nicht übereinstimmen.
-- Nach dem Merge auf `main` legt `.github/workflows/release.yml` das Tag `v<Version>` und ein GitHub-Release mit dem Changelog-Abschnitt an.
+- Nach dem Merge auf `main` legt `.github/workflows/release.yml` das Tag `v<Version>` und ein GitHub-Release mit dem Changelog-Abschnitt an – für 1.0.0 also `v1.0.0`.
 
 ## Hinweise
 
-- Die Texte sind eigene Zusammenfassungen. Maßgeblich sind die BSI-Standards 200-1, 200-2, 200-3 und das IT-Grundschutz-Kompendium.
+- Die Texte sind eigene Zusammenfassungen. Maßgeblich sind die BSI-Standards 200-1, 200-2, 200-3, 300-1, das IT-Grundschutz-Kompendium und der Anwenderkatalog Grundschutz++.
 - Kein offizielles Angebot des BSI.
 - Unternehmen und Daten des Fallbeispiels sind frei erfunden.
 

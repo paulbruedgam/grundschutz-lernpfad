@@ -124,6 +124,7 @@ GS.app = (function () {
       "<li>Die Texte sind eigene Zusammenfassungen. Maßgeblich sind die BSI-Standards 200-1, 200-2, 200-3 und 300-1 sowie das IT-Grundschutz-Kompendium.</li>" +
       "<li>Das Unternehmen und alle Daten des Fallbeispiels sind frei erfunden.</li></ul>" +
       '<div class="actions"><button class="btn secondary" data-act="export">Lernstand exportieren (JSON)</button>' +
+      '<label class="btn secondary datei">Lernstand importieren<input type="file" accept="application/json,.json" data-act="import" class="sr-only"></label>' +
       '<button class="btn secondary danger" data-act="reset">Gesamten Lernstand zurücksetzen</button></div></section>';
     main.innerHTML = html;
 
@@ -132,6 +133,17 @@ GS.app = (function () {
     });
     main.querySelector('[data-act="export"]').addEventListener("click", function () {
       download("gs-lernstand.json", GS.store.exportJSON());
+    });
+    main.querySelector('[data-act="import"]').addEventListener("change", function (e) {
+      var f = e.target.files && e.target.files[0];
+      if (!f) return;
+      var leser = new FileReader();
+      leser.onload = function () {
+        if (!window.confirm("Den aktuellen Lernstand durch die Datei „" + f.name + "“ ersetzen?")) return;
+        if (GS.store.importJSON(String(leser.result))) route();
+        else window.alert("Die Datei enthält keinen gültigen Lernstand.");
+      };
+      leser.readAsText(f);
     });
   }
 
@@ -198,7 +210,7 @@ GS.app = (function () {
       html += '<tr id="v-' + z.id + '"><th scope="row">' + ui.esc(z.aspekt) + "</th><td>" + ui.esc(z.a200) + '<br><span class="quelle">' + ui.esc(z.q200) + "</span></td>" +
         "<td>" + ui.esc(z.a300) + '<br><span class="quelle">' + ui.esc(z.q300) + "</span></td><td class=\"small\">" + ui.esc(z.fall) + "</td></tr>";
     });
-    html += '</tbody></table></div><div id="vergleich-uebung"></div>';
+    html += "</tbody></table></div>" + ui.druckKnopf() + '<div id="vergleich-uebung"></div>';
     main.innerHTML = html;
     ui.einordnen(main.querySelector("#vergleich-uebung"), {
       key: "uebung", modul: "vergleich", teilziel: "uebung",
@@ -253,7 +265,7 @@ GS.app = (function () {
     var ver = document.getElementById("app-version");
     if (ver && GS.version) {
       ver.textContent = "v" + GS.version;
-      ver.setAttribute("aria-label", "Version " + GS.version + ", Änderungsprotokoll öffnen");
+      ver.setAttribute("aria-label", "v" + GS.version + " – Änderungsprotokoll öffnen");
     }
     document.getElementById("menu-toggle").addEventListener("click", function () {
       document.body.classList.toggle("nav-open");
@@ -261,6 +273,19 @@ GS.app = (function () {
     document.getElementById("nav").addEventListener("click", function (e) {
       if (e.target.closest("a")) document.body.classList.remove("nav-open");
     });
+    /* Scrollbare Tabellen per Tastatur erreichbar machen (WCAG 2.1.1) */
+    var main = document.getElementById("main");
+    function tabellenFokus() {
+      main.querySelectorAll(".table-wrap:not([tabindex])").forEach(function (w) {
+        w.setAttribute("tabindex", "0");
+        w.setAttribute("role", "region");
+        var cap = w.closest("section, .tabpanel, main").querySelector("h3, h2");
+        var name = "Tabelle" + (cap ? ": " + cap.textContent : ""), n = 1, kandidat = name;
+        while (main.querySelector('.table-wrap[aria-label="' + kandidat.replace(/"/g, '\\"') + '"]')) kandidat = name + " (" + (++n) + ")";
+        w.setAttribute("aria-label", kandidat);
+      });
+    }
+    if (window.MutationObserver) new MutationObserver(tabellenFokus).observe(main, { childList: true, subtree: true });
     route();
   });
 

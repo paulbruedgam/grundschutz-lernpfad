@@ -223,7 +223,7 @@ GS.module = GS.module || {};
     var M = "basisFolge";
     station(M, [
       { id: "grundlagen", titel: "Grundlagen", render: function (el) {
-        var t = '<section class="card"><h3>Die drei Vorgehensweisen im Vergleich</h3><div class="table-wrap"><table class="table"><thead><tr><th></th><th>Basis</th><th>Kern</th><th>Standard</th></tr></thead><tbody>' +
+        var t = '<section class="card"><h3>Die drei Vorgehensweisen im Vergleich</h3><div class="table-wrap"><table class="table"><thead><tr><th><span class="sr-only">Merkmal</span></th><th>Basis</th><th>Kern</th><th>Standard</th></tr></thead><tbody>' +
           "<tr><th scope=\"row\">Ziel</th><td>breite Erstabsicherung</td><td>Kronjuwelen zuerst, in der Tiefe</td><td>umfassender Schutz</td></tr>" +
           "<tr><th scope=\"row\">Geprüfte Anforderungen</th><td>Basis</td><td>Basis und Standard, ggf. erhöht</td><td>Basis und Standard, ggf. erhöht</td></tr>" +
           "<tr><th scope=\"row\">Schutzbedarf und Risikoanalyse</th><td>nein</td><td>ja, für die Kronjuwelen</td><td>ja</td></tr>" +

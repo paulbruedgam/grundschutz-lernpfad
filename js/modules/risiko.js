@@ -33,8 +33,8 @@ GS.module.risiko = (function () {
       });
       html += "</tr>";
     });
-    html += '<tr><th></th><th></th>' + mx.haeufigkeit.map(function (h) { return '<th class="spalte">' + mx.namen[h] + "</th>"; }).join("") +
-      '</tr><tr><th></th><th></th><th colspan="4" class="achse-x">Eintrittshäufigkeit</th></tr></tbody></table></div>';
+    html += '<tr><td></td><td></td>' + mx.haeufigkeit.map(function (h) { return '<th class="spalte">' + mx.namen[h] + "</th>"; }).join("") +
+      '</tr><tr><td></td><td></td><th colspan="4" class="achse-x">Eintrittshäufigkeit</th></tr></tbody></table></div>';
     return html;
   }
 

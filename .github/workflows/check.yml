@@ -39,7 +39,7 @@ jobs:
       - run: node tools/check-data.js
 
   layout:
-    name: Layout-Regressionstest
+    name: Layout- und Barrierefreiheitstest
     # Feste Runner-Version: Playwright unterstützt neue Ubuntu-Versionen erst mit Verzögerung
     # (ubuntu-latest = 26.04 wird von Playwright 1.55 nicht unterstützt).
     runs-on: ubuntu-24.04
@@ -68,3 +68,5 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run test:layout
+      - name: Barrierefreiheit (axe-core)
+        run: npm run test:a11y
