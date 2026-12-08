@@ -441,6 +441,26 @@ for (const m of GS.methoden)
     if (g.loesung !== erw) fehler.push(`BCM Risiko ${g.id}: nur Gefährdungen mit Bezug zur Verfügbarkeit sind relevant (erwartet ${erw})`);
   }
   opt(B.risiko.risiken, ["vermeidung", "reduktion", "transfer", "akzeptanz"], "Risikobehandlung");
+  /* Station 7: BC-Strategien */
+  const lueckenIds = B.sollist.filter((v) => v.loesung !== "ok").map((v) => v.id);
+  for (const k of B.strategien.kandidaten) {
+    for (const l of k.luecken) if (!lueckenIds.includes(l)) fehler.push(`BCM Strategie ${k.id}: ${l} ist keine Lücke aus dem Soll-Ist-Vergleich`);
+    if (k.risiko && !B.risiko.risiken.some((r) => r.id === k.risiko)) fehler.push(`BCM Strategie ${k.id}: Risiko ${k.risiko} unbekannt`);
+    for (const l of k.luecken) {
+      const v = B.sollist.find((x) => x.id === l);
+      if (v && v.art === "rto" && k.rto !== undefined && k.rto !== v.soll) fehler.push(`BCM Strategie ${k.id}: RTO weicht von ${l} ab`);
+      if (v && v.art === "rpo" && k.rpo !== undefined && k.rpo !== v.soll) fehler.push(`BCM Strategie ${k.id}: RPO weicht von ${l} ab`);
+    }
+    const erw = (k.rta !== undefined && k.rta > k.rto) || (k.rpa !== undefined && k.rpa > k.rpo) ? "verfehlt"
+      : k.kapazitaet !== undefined && k.kapazitaet < k.niveau ? "niveau" : k.gemeinsam ? "restrisiko" : "geeignet";
+    if (k.loesung !== erw) fehler.push(`BCM Strategie ${k.id}: erwartet ${erw}, hinterlegt ${k.loesung}`);
+  }
+  for (const l of lueckenIds) if (!B.strategien.kandidaten.some((k) => k.loesung === "geeignet" && k.luecken.includes(l))) fehler.push(`BCM Strategie: Lücke ${l} ohne geeignete Strategie`);
+  opt(B.strategien.bausteine, ["vorsorge", "loesung", "notfall"], "Baustein");
+  /* Station 8: Pläne */
+  opt(B.plaene.zuordnung, ["gfp", "wap", "wiederherstellung"], "Plan");
+  opt(B.plaene.inhalte, ["ja", "nein"], "GFP-Inhalt");
+  for (const g of Object.keys(mtpd)) if (!B.plaene.landkarte.some((p) => p.art === "GFP" && p.bezug.includes(g))) fehler.push(`BCM Pläne: kein GFP für zeitkritischen Prozess ${g}`);
 }
 
 /* Station 8: Risiko */
