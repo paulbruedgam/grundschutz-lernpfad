@@ -2,6 +2,12 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.3.0] – 2026-12-08
+
+### Hinzugefügt
+- BCM Station 4 „Business-Impact-Analyse“ (BSI-Standard 200-4, Kap. 6 und 7): BIA-Parameter von Brandtwerk (sechs Zeithorizonte bis 30 Tage, fünf Schadensszenarien, vier Schadenskategorien, Untragbarkeitsniveau „hoch“); Übung zur Zeitkritikalität und MTPD von GP1–GP4, Rechenübung zur RTO (MTPD minus BAO-Reaktionszeit) einschließlich Prozessabhängigkeit, Übung zur RTO der Ressourcen nach dem Minimalprinzip; Ergebnis mit BIA-Gesamtübersicht (MTPD, RTO, Notbetriebsniveau, Ressourcen mit RTO und RPO, Single Points of Failure); Quiz.
+- Datenprüfung rechnet die BIA nach: MTPD aus dem Schadensprofil, RTO aus MTPD und BAO-Reaktionszeit, Ressourcen-RTO nach dem Minimalprinzip, längster Zeithorizont gleich abzusicherndem Zeitraum.
+
 ## [1.2.0] – 2026-12-08
 
 ### Hinzugefügt

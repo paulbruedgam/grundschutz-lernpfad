@@ -43,7 +43,7 @@ GS.bcm = {
     },
     {
       id: "bia", nr: 4, titel: "Business-Impact-Analyse", quelle: "BSI-Standard 200-4, Kap. 6 und 7",
-      status: "geplant", meilenstein: "v1.3", modul: "bcmBia",
+      status: "verfuegbar", modul: "bcmBia",
       kurz: "Zeitkritische Geschäftsprozesse identifizieren, MTPD, RTO, RPO und Notbetriebsniveau festlegen, Ressourcenabhängigkeiten erheben.",
       eingabe: "Geschäftsprozesse im Geltungsbereich", ergebnis: "Zeitkritische Geschäftsprozesse und Ressourcen mit Wiederanlaufparametern"
     },
@@ -277,6 +277,83 @@ GS.bcm = {
       "Der Stab prüft die Einstufung bei der Konstituierung, ruft den Notfall aus oder deeskaliert; Ende des Notfalls wird über dieselben Kanäle kommuniziert.",
       "Nach dem Ereignis: Nacharbeiten bis zum Normalbetrieb und Analyse der Bewältigung."
     ]
+  },
+
+  /* Station 4 – Business-Impact-Analyse (Kap. 6, 7) */
+  bia: {
+    horizonte: [
+      { k: "4", stunden: 4, label: "4 Std." }, { k: "24", stunden: 24, label: "24 Std." }, { k: "72", stunden: 72, label: "3 Tage" },
+      { k: "168", stunden: 168, label: "7 Tage" }, { k: "336", stunden: 336, label: "14 Tage" }, { k: "720", stunden: 720, label: "30 Tage" }
+    ],
+    kategorien: ["gering", "mittel", "hoch", "sehr hoch"],
+    untragbar: 3,
+    szenarien: [
+      "Beeinträchtigung der persönlichen Unversehrtheit",
+      "Beeinträchtigung der Aufgabenerfüllung",
+      "Verstoß gegen Gesetze, Vorschriften und Verträge",
+      "Negative Innen- und Außenwirkung",
+      "Finanzielle Auswirkungen"
+    ],
+
+    /* Höchstes Schadenspotenzial über alle Szenarien je Zeithorizont (1 gering … 4 sehr hoch) */
+    prozesse: [
+      { id: "GP4", titel: "Fertigung und Versand", profil: [1, 3, 4, 4, 4, 4],
+        text: "Der Hauptkunde ruft täglich ab; ab einem Tag Lieferverzug greifen Vertragsstrafen, nach drei Tagen stehen seine Montagebänder.",
+        loesung: "24", begruendung: "Bereits bis 24 Stunden wird das Untragbarkeitsniveau (hoch) erreicht – MTPD 24 Stunden." },
+      { id: "GP1", titel: "Auftragsabwicklung", profil: [1, 2, 3, 4, 4, 4],
+        text: "Neue Aufträge und Rechnungen können einige Tage warten; danach gehen Aufträge verloren und Zahlungseingänge bleiben aus.",
+        loesung: "72", begruendung: "Isoliert betrachtet wird „hoch“ nach drei Tagen erreicht – MTPD 3 Tage. Die Abhängigkeit zur Fertigung kommt in Übung 2 hinzu." },
+      { id: "GP2", titel: "Personalabrechnung", profil: [1, 1, 2, 3, 4, 4],
+        text: "Im ungünstigsten Fall fällt der Ausfall auf den Zahltag; spätestens nach einer Woche ohne Gehalt drohen arbeitsrechtliche Folgen und ein erheblicher Vertrauensverlust.",
+        loesung: "168", begruendung: "Bewertet wird der ungünstigste Zeitpunkt. „Hoch“ ab 7 Tagen – MTPD 7 Tage." },
+      { id: "GP3", titel: "Konstruktion und Kalkulation", profil: [1, 1, 1, 2, 2, 2],
+        text: "Neue Sonderkonstruktionen verzögern sich; laufende Serienaufträge sind nicht betroffen.",
+        loesung: "nein", begruendung: "Innerhalb des abzusichernden Zeitraums von 30 Tagen wird das Untragbarkeitsniveau nicht erreicht – nicht zeitkritisch, keine weitere Betrachtung im BCM." }
+    ],
+
+    /* Geforderte Wiederanlaufzeiten: RTO = MTPD − BAO-Reaktionszeit (6 Std. inkl. Puffer, Station 3) */
+    rto: [
+      { id: "T1", titel: "GP4 Fertigung und Versand", mtpd: 24,
+        text: "MTPD 24 Stunden.", loesung: "18", begruendung: "24 − 6 = 18 Stunden. Die RTO muss zwingend kürzer sein als die MTPD." },
+      { id: "T2", titel: "GP2 Personalabrechnung", mtpd: 168,
+        text: "MTPD 7 Tage (168 Stunden).", loesung: "162", begruendung: "168 − 6 = 162 Stunden." },
+      { id: "T3", titel: "GP1 Auftragsabwicklung – isoliert betrachtet", mtpd: 72,
+        text: "MTPD 3 Tage (72 Stunden), ohne Prozessabhängigkeiten.", loesung: "66", begruendung: "72 − 6 = 66 Stunden." },
+      { id: "T4", titel: "GP1 Auftragsabwicklung – mit Prozessabhängigkeit", mtpd: 72, abhaengig: "GP4",
+        text: "Ohne Lieferscheine und Versandpapiere aus der Auftragsabwicklung kann GP4 nicht ausliefern – eine für den Notbetrieb unverzichtbare Abhängigkeit.",
+        loesung: "18", begruendung: "Die RTO des benötigten Prozesses wird so abgestimmt, dass die RTO des abhängigen Prozesses (GP4: 18 Stunden) eingehalten wird. GP1 übernimmt 18 Stunden; sein Notbetrieb beschränkt sich auf die Versandpapiere." }
+    ],
+
+    /* Ressourcen im Notbetrieb; RTO nach dem Minimalprinzip */
+    ressourcen: [
+      { id: "Q1", titel: "ERP-System", kategorie: "IT", prozesse: ["GP1", "GP4"], rpo: "4 Stunden",
+        loesung: "18", begruendung: "Von GP1 (18 Std. nach Abstimmung) und GP4 (18 Std.) benötigt – die kleinste RTO gilt." },
+      { id: "Q2", titel: "CNC-Bearbeitungszentren", kategorie: "Maschinen, Geräte, Anlagen", prozesse: ["GP4"],
+        loesung: "18", begruendung: "Für den Notbetrieb von GP4 erforderlich." },
+      { id: "Q3", titel: "Schichtpersonal mit CNC-Qualifikation", kategorie: "Personal", prozesse: ["GP4"],
+        loesung: "18", begruendung: "Personal ist eine eigene Ressourcenkategorie mit RTO." },
+      { id: "Q4", titel: "Externer Lohnabrechnungsdienstleister", kategorie: "Dienstleistungen", prozesse: ["GP2"],
+        loesung: "162", begruendung: "Nur von GP2 benötigt." },
+      { id: "Q5", titel: "Lohnbuchhaltungssoftware", kategorie: "IT", prozesse: ["GP2"], rpo: "24 Stunden",
+        loesung: "162", begruendung: "Nur von GP2 benötigt." },
+      { id: "Q6", titel: "CAD-Arbeitsplätze", kategorie: "IT", prozesse: ["GP3"],
+        loesung: "keine", begruendung: "GP3 ist nicht zeitkritisch; seine Ressourcen werden im BCM nicht weiter betrachtet." },
+      { id: "Q7", titel: "Spedition für den Kundenversand", kategorie: "Dienstleistungen", prozesse: ["GP4"],
+        loesung: "18", begruendung: "Ohne Spedition keine Auslieferung – zeitkritischer Dienstleister von GP4." }
+    ],
+
+    notbetrieb: {
+      GP4: "Aufträge des Hauptkunden zuerst; mindestens 60 % der normalen Ausbringung",
+      GP1: "Versandpapiere und Auftragsbestätigungen für laufende Aufträge; Angebote zurückgestellt",
+      GP2: "Abschlagszahlung in Höhe des Vormonatsnettos; Korrektur im Folgemonat"
+    },
+
+    spof: [
+      { art: "Wissen (SPoK)", text: "Nur ein Mitarbeiter kann das 5-Achs-Bearbeitungszentrum programmieren." },
+      { art: "Technik (SPoF)", text: "Das ERP-System läuft auf einem einzigen Virtualisierungshost und wird von GP1 und GP4 benötigt (Kumulation)." },
+      { art: "Kontakt (SPoC)", text: "Lieferabrufe des Hauptkunden gehen nur an das persönliche Postfach eines Disponenten." },
+      { art: "Dienstleistung", text: "Eine einzige Spedition übernimmt alle Kundenlieferungen." }
+    ]
   }
 };
 
@@ -413,6 +490,51 @@ GS.inhalte.bcmBao = {
       optionen: ["Die Dauer des Wiederanlaufs", "Den Zeitraum vom Erkennen und Alarmieren über die Konstituierung bis zum Ausrufen des Notfalls", "Die Anfahrtszeit des Dienstleisters", "Die Zeit bis zur Deeskalation"],
       richtig: 1,
       erklaerung: "Sie wird zentral festgelegt, mit Puffer versehen und in der BIA von der maximal tolerierbaren Ausfallzeit abgezogen (Kap. 5.5.1, 7.2.1)."
+    }
+  ]
+};
+
+GS.inhalte.bcmBia = {
+  ziel:
+    "Die Business-Impact-Analyse (BIA) stellt einheitlich fest, welche Geschäftsprozesse zeitkritisch sind und wie lange sie ausfallen dürfen. Sie liefert die Kenngrößen für die weitere " +
+    "Planung – maximal tolerierbare Ausfallzeit (MTPD), geforderte Wiederanlaufzeit (RTO), maximal zulässiger Datenverlust (RPO) und Notbetriebsniveau – sowie die zeitkritischen Ressourcen.",
+  vorgehen: [
+    { titel: "BIA-Vorfilter (nur Reaktiv- und Aufbau-BCMS)", text: "Grobe Vorauswahl der zeitkritischsten Prozesse. Im Standard-BCMS werden alle Prozesse im Geltungsbereich analysiert – Brandtwerk braucht den Vorfilter nicht." },
+    { titel: "Vorbereitung", text: "Geschäftsprozesse erheben; Zeithorizonte, Schadensszenarien, Schadenskategorien und Untragbarkeitsniveau festlegen; Ressourcenkategorien definieren; Erhebung planen." },
+    { titel: "Zeitkritische Prozesse", text: "Schadenspotenzial je Szenario und Zeithorizont bewerten; daraus MTPD, RTO (MTPD minus BAO-Reaktionszeit), Notbetriebsniveau ableiten und begründen." },
+    { titel: "Prozessabhängigkeiten", text: "Unverzichtbare Abhängigkeiten im Notbetrieb erfassen und die RTO des benötigten Prozesses abstimmen – er wird dadurch selbst zeitkritisch." },
+    { titel: "Ressourcen und SPoF", text: "Für den Notbetrieb zwingend erforderliche Ressourcen je Kategorie mit RTO (Minimalprinzip) und RPO erheben; Single Points of Failure identifizieren." },
+    { titel: "Auswertung", text: "Ergebnisse auf Vollständigkeit, Korrektheit und Nachvollziehbarkeit prüfen, zur Gesamtübersicht zusammenfassen und von der Leitung freigeben lassen." }
+  ],
+  praxistipps: [
+    "Die Prozessverantwortlichen bewerten selbst, die BC-Beauftragte moderiert – für die finanziellen Szenarien hilft das Controlling.",
+    "Immer den ungünstigsten Ausfallzeitpunkt bewerten, etwa den Zahltag bei der Personalabrechnung oder das Quartalsende.",
+    "Nur Ressourcen erfassen, die im Notbetrieb zwingend nötig sind; Komfortwerkzeuge des Normalbetriebs bleiben außen vor."
+  ],
+  quiz: [
+    {
+      frage: "Wie wird die geforderte Wiederanlaufzeit (RTO) eines Geschäftsprozesses abgeleitet?",
+      optionen: ["RTO = MTPD + BAO-Reaktionszeit", "RTO = MTPD − BAO-Reaktionszeit (ggf. mit Puffer)", "RTO = RPO", "RTO = abzusichernder Zeitraum"],
+      richtig: 1,
+      erklaerung: "Die Reaktionszeit bis zum Ausrufen des Notfalls wird von der MTPD abgezogen; die RTO muss zwingend kürzer sein als die MTPD (Kap. 7.1.2, 7.2.1)."
+    },
+    {
+      frage: "Mehrere zeitkritische Prozesse benötigen dieselbe Ressource. Welche RTO erhält sie?",
+      optionen: ["Den Durchschnitt", "Die größte RTO", "Die kleinste RTO", "Keine – sie wird doppelt erfasst"],
+      richtig: 2,
+      erklaerung: "Minimalprinzip nach Kap. 7.2.3."
+    },
+    {
+      frage: "Was beschreibt das Notbetriebsniveau?",
+      optionen: ["Den maximal zulässigen Datenverlust", "Wie leistungsfähig der Notbetrieb sein soll, z. B. prozentual oder über priorisierte Aktivitäten", "Die Zahl der Stabsmitglieder", "Den Zeitpunkt der Deeskalation"],
+      richtig: 1,
+      erklaerung: "Minimum Business Continuity Objective (MBCO), je Geschäftsprozess individuell festgelegt."
+    },
+    {
+      frage: "Eine einzige Person kann ein Bearbeitungszentrum programmieren. Welche Art von SPoF ist das?",
+      optionen: ["Single Point of Contact", "Single Point of Knowledge", "Kumulationseffekt", "Kein SPoF"],
+      richtig: 1,
+      erklaerung: "Wissen, das nur eine Person besitzt, ist ein Single Point of Knowledge (Kap. 7.2.4)."
     }
   ]
 };
