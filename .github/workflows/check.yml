@@ -1,7 +1,10 @@
 name: Prüfungen
 
+# Läuft nur für Pull Requests (und manuell), nicht bei Pushes auf main oder auf Feature-Branches.
+# main ist geschützt: Gemergt wird nur, wenn beide Jobs erfolgreich waren. Ihre Namen sind
+# in der Branch-Protection als erforderliche Prüfungen eingetragen – bei Umbenennung dort anpassen.
+# Die Datenprüfung auf main übernimmt zusätzlich der Pages-Workflow vor der Veröffentlichung.
 on:
-  push:
   pull_request:
   workflow_dispatch:
 
@@ -10,6 +13,7 @@ permissions:
 
 jobs:
   check:
+    name: Datenprüfung
     runs-on: ubuntu-latest
     steps:
       # Eigener Checkout: actions/checkout legt immer ein SHA-1-Repository an und

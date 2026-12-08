@@ -91,9 +91,11 @@ npm run test:layout                     # Layout-Regressionstest
 npm run test:a11y                       # Barrierefreiheit (axe-core, WCAG 2.2 AA + Best Practices)
 ```
 
-Der Layout-Test öffnet jede Station und jeden Tab in drei Breiten (390, 1040, 1440 px) und meldet Konsolenfehler, zusammengefallene Tabellen und waagerechten Überlauf. Er läuft in GitHub Actions als eigener Job; ein PR wird erst nach grünem Test gemergt. Mit `CHROME_PATH=/pfad/zu/chrome` lässt sich ein lokal installierter Browser verwenden. Der CI-Runner nutzt breitere Ersatzschriften; `LAYOUT_FONT="DejaVu Sans" npm run test:layout` stellt das lokal nach.
+Der Layout-Test öffnet jede Station und jeden Tab in drei Breiten (390, 1040, 1440 px) und meldet Konsolenfehler, zusammengefallene Tabellen und waagerechten Überlauf. Er läuft in GitHub Actions als eigener Job für jeden Pull Request. Mit `CHROME_PATH=/pfad/zu/chrome` lässt sich ein lokal installierter Browser verwenden. Der CI-Runner nutzt breitere Ersatzschriften; `LAYOUT_FONT="DejaVu Sans" npm run test:layout` stellt das lokal nach.
 
 Der Barrierefreiheitstest prüft jede Station und jeden Tab mit axe-core – einmal im Ausgangszustand und einmal mit angezeigter Lösung – und bedient je Station die Reiterleiste per Tastatur. Er läuft im selben CI-Job wie der Layout-Test.
+
+Branch-Schutz: `main` ist geschützt. Änderungen kommen nur über Pull Requests; gemergt werden kann erst, wenn die Prüfungen „Datenprüfung“ und „Layout- und Barrierefreiheitstest“ (Workflow `check.yml`) erfolgreich waren. Beide laufen nur für Pull Requests, nicht auf `main`.
 
 Veröffentlichung: Jeder Push auf `main` prüft die Daten und stellt die App über GitHub Pages bereit (`.github/workflows/pages.yml`). Ausgeliefert werden nur `index.html`, `css/`, `js/`, `data/` und die Lizenzdateien.
 

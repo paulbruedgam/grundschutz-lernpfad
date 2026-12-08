@@ -2,6 +2,12 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.6.1] – 2026-12-08
+
+### Geändert
+- Der Workflow „Prüfungen“ (Datenprüfung, Layout- und Barrierefreiheitstest) läuft nur noch für Pull Requests und manuell, nicht mehr bei Pushes auf main oder Feature-Branches; doppelte Läufe je PR entfallen.
+- Der Job zur Datenprüfung heißt jetzt „Datenprüfung“; beide Jobs sind die erforderlichen Prüfungen für den geschützten Branch main.
+
 ## [1.6.0] – 2026-12-08
 
 Damit ist das Business Continuity Management nach BSI-Standard 200-4 mit allen zehn Stationen verfügbar.
