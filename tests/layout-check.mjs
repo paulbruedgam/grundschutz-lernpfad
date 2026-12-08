@@ -46,7 +46,10 @@ for (const b of BREITEN) {
   page.on("pageerror", (e) => fehler.push(`[${b.name}] ${ort}: JavaScript-Fehler: ${e.message}`));
 
   await page.goto(base);
-  const seiten = await page.$$eval("#nav a[href]", (as) => [...new Set(as.map((a) => a.getAttribute("href")))]);
+  const navSeiten = await page.$$eval("#nav a[href]", (as) => [...new Set(as.map((a) => a.getAttribute("href")))]);
+  /* Lernkontrolle je Vorgehensweise (nicht im Menü verlinkt) */
+  const methoden = navSeiten.filter((h) => /^#\/[a-z]+$/.test(h) && !["#/vergleich", "#/glossar"].includes(h));
+  const seiten = navSeiten.concat(methoden.flatMap((h) => [h + "/abschlusstest", h + "/wiederholen"]));
 
   for (const hash of seiten) {
     ort = hash;
