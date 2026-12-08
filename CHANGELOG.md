@@ -2,6 +2,13 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.4.0] – 2026-12-08
+
+### Hinzugefügt
+- BCM Station 5 „Soll-Ist-Vergleich“ (BSI-Standard 200-4, Kap. 8): Übung zum Vergleich von RTO mit RTA und RPO mit dem Sicherungszyklus für die zeitkritischen Ressourcen von Brandtwerk, einschließlich unbekannter RTA beim Dienstleister; Ergebnis mit Abweichungstabelle und Kenntnisnahme durch die Leitung; Quiz.
+- BCM Station 6 „BCM-Risikoanalyse“ (Kap. 9): Übung zur Auswahl der verfügbarkeitsrelevanten elementaren Gefährdungen, Übung zur Risikobehandlung (mit eingeschränkter Eignung des Transfers im BCM); Risikoübersicht; Quiz.
+- Datenprüfung: Soll-Werte stimmen mit der BIA überein, Abweichung genau dann, wenn Ist > Soll, alle zeitkritischen Ressourcen verglichen; Relevanz der Gefährdungen aus den betroffenen Grundwerten abgeleitet.
+
 ## [1.3.0] – 2026-12-08
 
 ### Hinzugefügt

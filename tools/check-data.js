@@ -422,6 +422,25 @@ for (const m of GS.methoden)
     if (r.loesung !== erw) fehler.push(`BCM BIA Ressource ${r.id}: RTO erwartet ${erw} (Minimalprinzip), hinterlegt ${r.loesung}`);
   }
   for (const g of Object.keys(mtpd)) if (!D.notbetrieb[g]) fehler.push(`BCM BIA: Notbetriebsniveau für ${g} fehlt`);
+  /* Station 5: Soll-Ist-Vergleich */
+  for (const v of B.sollist) {
+    const r = D.ressourcen.find((x) => x.id === v.res);
+    if (!r) { fehler.push(`BCM Soll-Ist ${v.id}: Ressource ${v.res} nicht in der BIA`); continue; }
+    if (r.loesung === "keine") fehler.push(`BCM Soll-Ist ${v.id}: Ressource ist nicht zeitkritisch`);
+    const soll = v.art === "rpo" ? parseFloat(r.rpo) : Number(r.loesung);
+    if (v.soll !== soll) fehler.push(`BCM Soll-Ist ${v.id}: Soll ${v.soll} weicht von der BIA (${soll}) ab`);
+    const erw = v.ist === null ? "unbekannt" : v.ist > v.soll ? v.art : "ok";
+    if (v.loesung !== erw) fehler.push(`BCM Soll-Ist ${v.id}: erwartet ${erw}, hinterlegt ${v.loesung}`);
+  }
+  for (const r of D.ressourcen.filter((x) => x.loesung !== "keine")) if (!B.sollist.some((v) => v.res === r.id && v.art === "rto")) fehler.push(`BCM Soll-Ist: zeitkritische Ressource ${r.id} fehlt`);
+  /* Station 6: BCM-Risikoanalyse */
+  for (const g of B.risiko.gefaehrdungen) {
+    const ref = GS.gefaehrdungen.find((x) => x.id === g.id);
+    if (!ref) { fehler.push(`BCM Risiko: ${g.id} unbekannt`); continue; }
+    const erw = ref.gw.includes("a") ? "ja" : "nein";
+    if (g.loesung !== erw) fehler.push(`BCM Risiko ${g.id}: nur Gefährdungen mit Bezug zur Verfügbarkeit sind relevant (erwartet ${erw})`);
+  }
+  opt(B.risiko.risiken, ["vermeidung", "reduktion", "transfer", "akzeptanz"], "Risikobehandlung");
 }
 
 /* Station 8: Risiko */

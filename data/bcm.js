@@ -49,13 +49,13 @@ GS.bcm = {
     },
     {
       id: "sollist", nr: 5, titel: "Soll-Ist-Vergleich", quelle: "BSI-Standard 200-4, Kap. 8",
-      status: "geplant", meilenstein: "v1.4", modul: "bcmSollIst",
+      status: "verfuegbar", modul: "bcmSollIst",
       kurz: "Geforderte Wiederanlaufzeiten der Ressourcen mit ihren tatsächlichen Wiederanlaufzeiten vergleichen.",
       eingabe: "BIA-Ergebnisse", ergebnis: "Abweichungen je Ressource"
     },
     {
       id: "risiko", nr: 6, titel: "BCM-Risikoanalyse", quelle: "BSI-Standard 200-4, Kap. 9",
-      status: "geplant", meilenstein: "v1.4", modul: "bcmRisiko",
+      status: "verfuegbar", modul: "bcmRisiko",
       kurz: "Gefährdungen für zeitkritische Prozesse und Ressourcen einschätzen, bewerten und behandeln.",
       eingabe: "Zeitkritische Ressourcen", ergebnis: "Bewertete Risiken mit Behandlung"
     },
@@ -354,6 +354,65 @@ GS.bcm = {
       { art: "Kontakt (SPoC)", text: "Lieferabrufe des Hauptkunden gehen nur an das persönliche Postfach eines Disponenten." },
       { art: "Dienstleistung", text: "Eine einzige Spedition übernimmt alle Kundenlieferungen." }
     ]
+  },
+
+  /* Station 5 – Soll-Ist-Vergleich (Kap. 8); Soll aus der BIA, Ist (RTA/RPA) von den Ressourcenzuständigen */
+  sollist: [
+    { id: "V1", res: "Q1", art: "rto", titel: "ERP-System – Wiederanlauf", zustaendig: "IT-Leitung", soll: 18, ist: 36,
+      nachweis: "Wiederherstellungstest aus der Datensicherung auf neuer Hardware im letzten Jahr",
+      loesung: "rto", begruendung: "RTA 36 Std. > RTO 18 Std.: Der Wiederanlauf dauert doppelt so lange wie gefordert." },
+    { id: "V2", res: "Q1", art: "rpo", titel: "ERP-System – Daten", zustaendig: "IT-Leitung", soll: 4, ist: 24,
+      nachweis: "Betriebshandbuch: Datensicherung einmal täglich um 22 Uhr",
+      loesung: "rpo", begruendung: "Bei täglicher Sicherung gehen bis zu 24 Std. Daten verloren; zulässig sind 4 Std." },
+    { id: "V3", res: "Q2", art: "rto", titel: "CNC-Bearbeitungszentren", zustaendig: "Werksleitung", soll: 18, ist: 120,
+      nachweis: "Wartungsvertrag: Ersatzspindel ab Werk mit fünf Tagen Lieferzeit",
+      loesung: "rto", begruendung: "RTA 120 Std. > RTO 18 Std." },
+    { id: "V4", res: "Q3", art: "rto", titel: "Schichtpersonal mit CNC-Qualifikation", zustaendig: "Leitung Personal", soll: 18, ist: 8,
+      nachweis: "Springerpool und Mehrfachqualifikation; bei der letzten Grippewelle innerhalb eines Arbeitstags umgesetzt",
+      loesung: "ok", begruendung: "RTA 8 Std. ≤ RTO 18 Std." },
+    { id: "V5", res: "Q4", art: "rto", titel: "Externer Lohnabrechnungsdienstleister", zustaendig: "Leitung Einkauf", soll: 162, ist: null,
+      nachweis: "Vertrag ohne Aussage zur Wiederanlaufzeit; kein BCM-Nachweis des Dienstleisters",
+      loesung: "unbekannt", begruendung: "Ohne belastbare RTA ist die Ressource nicht nachweislich abgesichert – im Soll-Ist-Vergleich eine Lücke, die mit dem Dienstleister zu klären ist." },
+    { id: "V6", res: "Q5", art: "rto", titel: "Lohnbuchhaltungssoftware", zustaendig: "IT-Leitung", soll: 162, ist: 24,
+      nachweis: "Funktionstest: Neuinstallation mit Rücksicherung",
+      loesung: "ok", begruendung: "RTA 24 Std. ≤ RTO 162 Std." },
+    { id: "V7", res: "Q7", art: "rto", titel: "Spedition für den Kundenversand", zustaendig: "Leitung Einkauf", soll: 18, ist: 12,
+      nachweis: "Rahmenvertrag mit einer Ersatzspedition, Abholung binnen 12 Std. nach Abruf",
+      loesung: "ok", begruendung: "RTA 12 Std. ≤ RTO 18 Std. – der Ersatzvertrag schließt die Lücke aus der SPoF-Betrachtung." }
+  ],
+
+  /* Station 6 – BCM-Risikoanalyse (Kap. 9) */
+  risiko: {
+    gefaehrdungen: [
+      { id: "G 0.1", loesung: "ja", begruendung: "Feuer beeinträchtigt die Verfügbarkeit von Gebäude, Maschinen und IT." },
+      { id: "G 0.8", loesung: "ja", begruendung: "Stromausfall legt Fertigung und IT lahm – Verfügbarkeit." },
+      { id: "G 0.11", loesung: "ja", begruendung: "Ausfall von Spedition oder Lohndienstleister unterbricht zeitkritische Prozesse." },
+      { id: "G 0.14", loesung: "nein", begruendung: "Spionage betrifft nur die Vertraulichkeit; das behandelt das ISMS." },
+      { id: "G 0.19", loesung: "nein", begruendung: "Offenlegung betrifft nur die Vertraulichkeit." },
+      { id: "G 0.33", loesung: "ja", begruendung: "Personalausfall ist für das BCM direkt relevant." },
+      { id: "G 0.39", loesung: "ja", begruendung: "Schadprogramme wie Ransomware führen zum Verlust der Verfügbarkeit." },
+      { id: "G 0.22", loesung: "nein", begruendung: "Manipulation betrifft die Integrität. Mit etabliertem ISMS behandelt das BCM sie nicht direkt." }
+    ],
+    risiken: [
+      { id: "BR1", titel: "Ausfall des einzigen Virtualisierungshosts", objekt: "ERP-System",
+        text: "SPoF mit Kumulation (GP1, GP4); RTA 36 Std. > RTO 18 Std.; Eintrittshäufigkeit mittel, Schadenspotenzial hoch.",
+        loesung: "reduktion", begruendung: "Hohes Risiko mit fehlender BC-Lösung: Reduktion durch eine BC-Strategie, etwa einen zweiten Host mit Replikation." },
+      { id: "BR2", titel: "Brand in der Fertigungshalle", objekt: "CNC-Bearbeitungszentren",
+        text: "Brandmeldeanlage vorhanden, Häufigkeit selten, Schaden sehr hoch, RTA weit über RTO. Die Geschäftsführung schlägt vor, nur die Feuerversicherung zu erhöhen.",
+        loesung: "reduktion", begruendung: "Transfer ist im BCM nur bedingt geeignet: Die Versicherung zahlt, liefert aber keine Zylinder. Nötig sind reduzierende Strategien, etwa Lohnfertigung bei einem Partnerbetrieb." },
+      { id: "BR3", titel: "Ausfall der Hauptspedition", objekt: "Spedition",
+        text: "Die Ersatzspedition übernimmt binnen 12 Std. (RTA ≤ RTO); Restrisiko gering und innerhalb der Akzeptanzkriterien.",
+        loesung: "akzeptanz", begruendung: "Eine BC-Lösung liegt vor; das geringe Restrisiko wird toleriert und im Bericht an die Leitung ausgewiesen." },
+      { id: "BR4", titel: "Cyberangriff beim Lohndienstleister", objekt: "Lohnabrechnungsdienstleister",
+        text: "RTA unbekannt; im Ernstfall bliebe die Gehaltszahlung aus.",
+        loesung: "reduktion", begruendung: "Vertragliche Zusicherungen und eine Notfalllösung (Abschlagszahlung aus eigener Buchhaltung) verringern Wahrscheinlichkeit und Auswirkung." },
+      { id: "BR5", titel: "Serverraum in den Keller verlegen", objekt: "IT-Systeme",
+        text: "Für den Umbau der Verwaltung ist geplant, den Serverraum in den Keller zu verlegen. Das Gelände liegt in einem Hochwasserrisikogebiet.",
+        loesung: "vermeidung", begruendung: "Die risikobehaftete Maßnahme wird nicht umgesetzt – der Serverraum bleibt im Erdgeschoss oder zieht ins Obergeschoss." },
+      { id: "BR6", titel: "Ausfall des einzigen 5-Achs-Programmierers", objekt: "Schichtpersonal",
+        text: "SPoK: Für Sonderteile kann nur ein Mitarbeiter das 5-Achs-Zentrum programmieren; Häufigkeit mittel, Schaden hoch.",
+        loesung: "reduktion", begruendung: "Wissen verteilen: einen zweiten Mitarbeiter qualifizieren, Programme dokumentieren." }
+    ]
   }
 };
 
@@ -535,6 +594,93 @@ GS.inhalte.bcmBia = {
       optionen: ["Single Point of Contact", "Single Point of Knowledge", "Kumulationseffekt", "Kein SPoF"],
       richtig: 1,
       erklaerung: "Wissen, das nur eine Person besitzt, ist ein Single Point of Knowledge (Kap. 7.2.4)."
+    }
+  ]
+};
+
+GS.inhalte.bcmSollIst = {
+  ziel:
+    "Im Soll-Ist-Vergleich prüfen die Ressourcenzuständigen, ob die in der BIA geforderten Werte mit den vorhandenen Maßnahmen erreicht werden: Die tatsächliche Wiederanlaufzeit (RTA) " +
+    "wird der geforderten (RTO) gegenübergestellt, der tatsächliche Datenverlust (RPA, etwa aus dem Sicherungszyklus) dem zulässigen (RPO).",
+  vorgehen: [
+    { titel: "Ressourcenzuständige identifizieren", text: "Die BC-Beauftragte ermittelt je Ressourcenkategorie die Zuständigen, z. B. IT-Leitung, Leitung Personal, Werksleitung, Einkauf für Dienstleistungen." },
+    { titel: "RTA ermitteln", text: "Am besten aus Übungen und Tests; im ersten Zyklus realistisch geschätzt. Für Dienstleistungen Verträge und SLA prüfen." },
+    { titel: "Vergleichen", text: "RTA ≤ RTO und Sicherungszyklus ≤ RPO? Nachweis und Testergebnis dokumentieren." },
+    { titel: "Auswerten und freigeben", text: "Übersicht der unzureichend abgesicherten Ressourcen und möglicher Risiken mit der Leitung abstimmen; sie nimmt die Ergebnisse zur Kenntnis und bestätigt sie." }
+  ],
+  praxistipps: [
+    "Eine unbekannte RTA ist keine Erfüllung – sie zeigt, dass ein Nachweis fehlt.",
+    "Ein ISMS nach 200-2 hilft: Die Strukturanalyse nennt die Zuständigen für Anwendungen und Systeme.",
+    "Wiederherstellungstests liefern belastbarere RTA-Werte als Herstellerangaben."
+  ],
+  quiz: [
+    {
+      frage: "Was bezeichnet die RTA?",
+      optionen: ["Die geforderte Wiederanlaufzeit", "Die real erreichbare Zeit vom Ausrufen des Notfalls bis zur produktiven BC-Lösung", "Die BAO-Reaktionszeit", "Den maximal tolerierbaren Datenverlust"],
+      richtig: 1,
+      erklaerung: "Recovery Time Actual, tatsächliche Wiederanlaufzeit (Kap. 8)."
+    },
+    {
+      frage: "Womit wird die RPO verglichen?",
+      optionen: ["Mit der MTPD", "Mit dem Datensicherungszyklus bzw. dem tatsächlichen Datenverlust (RPA)", "Mit der RTO", "Mit der Zahl der Server"],
+      richtig: 1,
+      erklaerung: "Kap. 8.2: RPO gegen den vom IT-Betrieb festgelegten Sicherungszyklus."
+    },
+    {
+      frage: "Wie wird die RTA eines externen Dienstleisters ermittelt?",
+      optionen: ["Gar nicht – Dienstleister sind ausgenommen", "Über Verträge und SLA sowie die BCM-Fähigkeit des Dienstleisters", "Durch Raten", "Über die Schutzbedarfsfeststellung"],
+      richtig: 1,
+      erklaerung: "Kap. 8.2 verweist für Dienstleistungen auf Verträge, SLA und vorhandenes BCM des Dienstleisters."
+    },
+    {
+      frage: "Was nimmt die Institutionsleitung nach dem Soll-Ist-Vergleich zur Kenntnis?",
+      optionen: ["Nur die Kosten", "Zeitkritische Prozesse und Ressourcen, unzureichend abgesicherte Ressourcen und mögliche Risiken aus den Lücken", "Die Stabsbesetzung", "Die Übungsplanung"],
+      richtig: 1,
+      erklaerung: "Kap. 8.3."
+    }
+  ]
+};
+
+GS.inhalte.bcmRisiko = {
+  ziel:
+    "Während die BIA die Auswirkungen eines Ausfalls untersucht, betrachtet die BCM-Risikoanalyse dessen Ursachen. Zielobjekte sind die zeitkritischen Ressourcen; " +
+    "bewertet wird, gegen welche Gefährdungen der Geschäftsbetrieb abgesichert werden soll.",
+  vorgehen: [
+    { titel: "Methode wählen und vorbereiten", text: "Zum Beispiel nach BSI-Standard 200-3; vorhandene Risikoanalysen oder eine themenübergreifende Analyse sind möglich, wenn alle zeitkritischen Ressourcen erfasst sind." },
+    { titel: "Gefährdungsübersicht", text: "Aus den elementaren Gefährdungen die auswählen, die die Verfügbarkeit betreffen. Gefährdungen nur für Vertraulichkeit oder Integrität behandelt das ISMS." },
+    { titel: "Risikoeinschätzung", text: "Eintrittshäufigkeit und Schadenspotenzial einschätzen – unter Berücksichtigung vorhandener Maßnahmen und der Wiederanlauffähigkeit (RTA im Vergleich zur RTO)." },
+    { titel: "Risikobewertung", text: "Mit den Akzeptanzkriterien abgleichen; hohe Risiken unbedingt weiter behandeln." },
+    { titel: "Risikobehandlung", text: "Vermeidung, Reduktion, Transfer, Akzeptanz – Transfer ist im BCM nur bedingt geeignet, Akzeptanz genau zu prüfen. Ergebnisse und Restrisiken an die Leitung berichten." }
+  ],
+  praxistipps: [
+    "Die Risikoanalyse direkt nach BIA und Soll-Ist-Vergleich durchführen, solange die Ergebnisse aktuell sind.",
+    "SPoF aus der BIA gezielt betrachten – sie sind besonders verwundbare Stellen.",
+    "Restrisiken sind tolerierbar, wenn Geschäftsfortführungspläne die Folgeschäden begrenzen."
+  ],
+  quiz: [
+    {
+      frage: "Welche Gefährdungen sind für die BCM-Risikoanalyse relevant, wenn ein ISMS etabliert ist?",
+      optionen: ["Alle 47 elementaren Gefährdungen", "Nur solche, die die Verfügbarkeit betreffen", "Nur Naturkatastrophen", "Nur Cyberangriffe"],
+      richtig: 1,
+      erklaerung: "Kap. 9.3: Vertraulichkeit und Integrität deckt das ISMS ab."
+    },
+    {
+      frage: "Warum ist der Risikotransfer im BCM nur bedingt geeignet?",
+      optionen: ["Versicherungen sind verboten", "Er sichert nicht den Geschäftsbetrieb, und gesetzliche oder vertragliche Pflichten bleiben bestehen", "Er ist zu teuer", "Er ist nur im Reaktiv-BCMS erlaubt"],
+      richtig: 1,
+      erklaerung: "Kap. 9.6."
+    },
+    {
+      frage: "Was unterscheidet die BCM-Risikoanalyse von der BIA?",
+      optionen: ["Nichts", "Die BIA betrachtet Auswirkungen, die Risikoanalyse Ursachen eines Ausfalls", "Die Risikoanalyse ersetzt die BIA", "Die BIA betrachtet nur IT"],
+      richtig: 1,
+      erklaerung: "Kap. 9."
+    },
+    {
+      frage: "Was sind die Zielobjekte der BCM-Risikoanalyse?",
+      optionen: ["Alle IT-Systeme", "Die zeitkritischen Ressourcen aus der BIA", "Nur die Gebäude", "Die nicht zeitkritischen Prozesse"],
+      richtig: 1,
+      erklaerung: "Die Risiken der Prozesse werden aus denen der zeitkritischen Ressourcen abgeleitet."
     }
   ]
 };
