@@ -586,6 +586,18 @@ button.gl:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px
 .gl-eintrag.markiert { background: var(--warn-soft); border-radius: 6px; padding: 6px 8px; }
 @media print { .gl-pop { display: none !important; } button.gl { text-decoration: none; } }
 
+/* ---------- Dokumentenmappe ---------- */
+.mappe-deckblatt h3 { font-size: 1.6em; margin: 4px 0 10px; }
+.mappe-station { margin-top: 28px; }
+.mappe-station > h3 { font-size: 1.3em; border-bottom: 2px solid var(--primary); padding-bottom: 4px; margin-bottom: 4px; }
+.mappe-station > .quelle { margin-top: 0; }
+@media print {
+  .keine-mappe { display: none !important; }
+  :focus, :focus-visible { outline: none !important; }
+  .mappe-deckblatt { border: 0 !important; min-height: 60vh; }
+  .mappe-station { break-before: page; margin-top: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }

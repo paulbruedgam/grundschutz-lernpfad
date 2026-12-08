@@ -92,7 +92,7 @@ for (const hash of seiten) {
     }
   }
 }
-/* Lernkontrolle: Abschlusstest offen und ausgewertet, Wiederholungsmodus mit Fragen */
+/* Lernkontrolle (Abschlusstest offen und ausgewertet, Wiederholungsmodus) und Dokumentenmappe */
 for (const h of seiten.filter((x) => /^#\/[a-z]+$/.test(x) && !["#/vergleich", "#/glossar"].includes(x))) {
   await page.goto(base + h + "/abschlusstest");
   await page.waitForTimeout(60);
@@ -105,6 +105,9 @@ for (const h of seiten.filter((x) => /^#\/[a-z]+$/.test(x) && !["#/vergleich", "
   await page.goto(base + h + "/wiederholen");
   await page.waitForTimeout(60);
   await pruefe(h + "/wiederholen");
+  await page.goto(base + h + "/mappe");
+  await page.waitForTimeout(100);
+  await pruefe(h + "/mappe");
 }
 
 /* Glossar: geöffnete Erklärung prüfen, Schließen mit Escape gibt den Fokus an den Begriff zurück */

@@ -194,7 +194,7 @@ GS.app = (function () {
     });
     html += "</ol>" + (m.id === "standard" || m.id === "gspp" || m.id === "bcm" ? vergleichLink() : "") +
       '<div class="actions"><button class="btn secondary danger" data-act="reset">Lernstand dieser Vorgehensweise zurücksetzen</button></div></section>';
-    html += ui.lernkontrolleKarte(m);
+    html += '<div class="grid-2">' + ui.lernkontrolleKarte(m) + ui.mappeKarte(m) + "</div>";
     main.innerHTML = html;
 
     main.querySelector('[data-act="reset"]').addEventListener("click", function () {
@@ -290,6 +290,9 @@ GS.app = (function () {
     } else if (m && teile[1] === "abschlusstest") {
       ui.abschlusstest(main, m);
       setzeTitel(m, "Abschlusstest");
+    } else if (m && teile[1] === "mappe") {
+      ui.mappe(main, m);
+      setzeTitel(m, "Dokumentenmappe");
     } else if (m && teile[1] === "wiederholen") {
       ui.wiederholen(main, m);
       setzeTitel(m, "Wiederholen");
@@ -302,7 +305,7 @@ GS.app = (function () {
     }
     refreshNav();
     if (ui.animationenStarten) ui.animationenStarten(main);
-    if (ui.glossarVerlinken && !lage.glossar && (!teile[3] || /^(grundlagen|ergebnis)$/.test(teile[3]))) ui.glossarVerlinken(main);
+    if (ui.glossarVerlinken && !lage.glossar && teile[1] !== "mappe" && (!teile[3] || /^(grundlagen|ergebnis)$/.test(teile[3]))) ui.glossarVerlinken(main);
     main.focus({ preventScroll: true });
     window.scrollTo(0, 0);
   }
