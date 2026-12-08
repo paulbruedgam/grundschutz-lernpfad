@@ -399,4 +399,81 @@ GS.module = GS.module || {};
       ], tab);
     }
   };
+
+  /* ---------- Station 9: Üben und Testen ---------- */
+  var UE = B.ueben, M9 = "bcmUeben";
+  GS.module[M9] = {
+    teilziele: ["uebungsart", "quiz"],
+    render: function (root, tab) {
+      ui.station(root, M9, [
+        { id: "grundlagen", titel: "Grundlagen", render: function (el) {
+          ui.grundlagen(el, GS.inhalte[M9], '<section class="card"><h3>Übungsarten</h3>' + ui.liste([
+            "Planbesprechung: Pläne mit den Anwendenden theoretisch anhand eines Szenarios durchspielen.",
+            "Stabsübung: Zusammenarbeit und Methoden der Stabsarbeit im geschützten Raum üben.",
+            "Stabsrahmenübung: Stabsübung plus weitere Teams; die Außenwelt wird simuliert.",
+            "Alarmierungsübung: Alarmierungswege und Erreichbarkeit prüfen, möglichst unangekündigt.",
+            "Funktionstest: einzelne Ressourcen oder BC-Lösungen mit messbarem Ergebnis prüfen."
+          ]) + "</section>", { tab: "uebungsart", text: "Weiter zur Übung" });
+        } },
+        { id: "uebungsart", titel: "Übung: Übungsart", prog: "uebungsart", render: function (el) {
+          ui.einordnen(el, {
+            key: "ueben.uebungsart", modul: M9, teilziel: "uebungsart",
+            intro: "<h3>Übung: Welche Übungsart passt zum Ziel?</h3><p>Die BC-Beauftragte plant das erste Übungsjahr nach dem Aufbau des BCMS.</p>",
+            optionen: [{ k: "planbesprechung", label: "Planbesprechung" }, { k: "stabsuebung", label: "Stabsübung" }, { k: "stabsrahmen", label: "Stabsrahmenübung" },
+              { k: "alarmierung", label: "Alarmierungsübung" }, { k: "funktionstest", label: "Funktionstest" }],
+            items: items(UE.ziele)
+          });
+        } },
+        { id: "ergebnis", titel: "Ergebnis", render: function (el) {
+          var html = '<section class="card"><h3>Jahresübungsplan von Brandtwerk</h3></section><div class="table-wrap"><table class="table"><thead><tr><th>Quartal</th><th>Übungsart</th><th>Gegenstand</th><th>Nachweis</th></tr></thead><tbody>';
+          UE.jahresplan.forEach(function (x) { html += "<tr><td>" + x.quartal + "</td><td>" + ui.esc(x.art) + "</td><td>" + ui.esc(x.gegenstand) + "</td><td>" + ui.esc(x.nachweis) + "</td></tr>"; });
+          html += "</tbody></table></div>" + '<div class="callout ok">Jede Übung wird ausgewertet; Korrekturbedarfe und Verbesserungsmöglichkeiten gehen in den BCM-Maßnahmenplan (Station 10). Gemessene RTA ersetzen die Schätzungen im Soll-Ist-Vergleich.</div>';
+          el.innerHTML = html;
+        } },
+        { id: "quiz", titel: "Quiz", render: ui.quizTab(M9), prog: "quiz" }
+      ], tab);
+    }
+  };
+
+  /* ---------- Station 10: Leistungsüberprüfung und Verbesserung ---------- */
+  var VB = B.verbesserung, M10 = "bcmVerbesserung";
+  GS.module[M10] = {
+    teilziele: ["bericht", "befunde", "quiz"],
+    render: function (root, tab) {
+      ui.station(root, M10, [
+        { id: "grundlagen", titel: "Grundlagen", render: function (el) {
+          var gesamt = B.sollist.length, vorher = B.sollist.filter(function (v) { return v.loesung === "ok"; }).length;
+          var nachher = B.sollist.filter(function (v) { return v.loesung === "ok" || B.strategien.kandidaten.some(function (k) { return k.loesung === "geeignet" && k.luecken.indexOf(v.id) >= 0; }); }).length;
+          ui.grundlagen(el, GS.inhalte[M10], '<section class="card hinweis"><h3>Kennzahl im Fallbeispiel</h3><p>Abdeckungsgrad der Soll-Ist-Werte mit Ist ≤ Soll: vor den BC-Strategien ' + vorher + " von " + gesamt +
+            ", nach ihrer Umsetzung " + nachher + " von " + gesamt + ". Funktionstests müssen die neuen Werte noch belegen.</p></section>", { tab: "bericht", text: "Weiter zur Übung" });
+        } },
+        { id: "bericht", titel: "Übung 1: Managementbewertung", prog: "bericht", render: function (el) {
+          ui.einordnen(el, {
+            key: "verbesserung.bericht", modul: M10, teilziel: "bericht",
+            intro: "<h3>Übung 1: Was gehört in den Bericht zur Managementbewertung?</h3><p>Nach dem ersten Jahr berichtet die BC-Beauftragte der Geschäftsführung.</p>",
+            optionen: [{ k: "ja", label: "gehört hinein" }, { k: "nein", label: "gehört nicht hinein" }],
+            items: items(VB.bericht)
+          });
+        } },
+        { id: "befunde", titel: "Übung 2: Korrektur oder Verbesserung", prog: "befunde", render: function (el) {
+          ui.einordnen(el, {
+            key: "verbesserung.befunde", modul: M10, teilziel: "befunde",
+            intro: "<h3>Übung 2: Korrekturbedarf oder Verbesserungsmöglichkeit?</h3><p>Aus Übungen, Revision und Rückmeldungen liegen Befunde vor.</p>",
+            optionen: [{ k: "korrektur", label: "Korrekturbedarf" }, { k: "verbesserung", label: "Verbesserungsmöglichkeit" }],
+            items: items(VB.befunde)
+          });
+        } },
+        { id: "ergebnis", titel: "Ergebnis", render: function (el) {
+          var html = '<section class="card"><h3>BCM-Maßnahmenplan</h3></section><div class="table-wrap"><table class="table"><thead><tr><th>Kennung</th><th>Bedarf</th><th>Ursache</th><th>Maßnahme</th><th>Zuständig</th><th>Termin</th><th>Priorität</th></tr></thead><tbody>';
+          VB.massnahmen.forEach(function (m) {
+            html += '<tr><td class="id">' + m.id + "</td><td>" + ui.esc(m.bedarf) + "</td><td>" + ui.esc(m.ursache) + "</td><td>" + ui.esc(m.massnahme) + "</td><td>" + ui.esc(m.zustaendig) + "</td><td>" + m.termin + "</td><td>" + m.prio + "</td></tr>";
+          });
+          html += "</tbody></table></div>" +
+            '<div class="callout ok">Der nächste Zyklus beginnt: Die Leitung prüft Ziele und Geltungsbereich, die BIA wird mit der neuen BAO-Reaktionszeit aktualisiert, und Funktionstests belegen die RTA der umgesetzten Strategien.</div>';
+          el.innerHTML = html;
+        } },
+        { id: "quiz", titel: "Quiz", render: ui.quizTab(M10), prog: "quiz" }
+      ], tab);
+    }
+  };
 })();

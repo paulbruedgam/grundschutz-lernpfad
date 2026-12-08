@@ -73,13 +73,13 @@ GS.bcm = {
     },
     {
       id: "ueben", nr: 9, titel: "Üben und Testen", quelle: "BSI-Standard 200-4, Kap. 13",
-      status: "geplant", meilenstein: "v1.6", modul: "bcmUeben",
+      status: "verfuegbar", modul: "bcmUeben",
       kurz: "Übungsarten auswählen, Jahresübungsplanung erstellen, Übungen durchführen und auswerten.",
       eingabe: "Pläne und BAO", ergebnis: "Jahresübungsplan, Übungsberichte"
     },
     {
       id: "verbesserung", nr: 10, titel: "Leistungsüberprüfung und Verbesserung", quelle: "BSI-Standard 200-4, Kap. 14 und 15",
-      status: "geplant", meilenstein: "v1.6", modul: "bcmVerbesserung",
+      status: "verfuegbar", modul: "bcmVerbesserung",
       kurz: "BCMS überwachen, prüfen und durch die Leitung bewerten lassen; Korrektur- und Verbesserungsmaßnahmen steuern.",
       eingabe: "Kennzahlen, Übungs- und Prüfberichte", ergebnis: "Managementbewertung, BCM-Maßnahmenplan"
     }
@@ -509,6 +509,65 @@ GS.bcm = {
       { art: "WAP", name: "CNC-Bearbeitungszentren", bezug: "Q2, Strategien K4 und K6", freigabe: "Werksleitung" },
       { art: "WAP", name: "Lohnabrechnung über Dienstleister", bezug: "Q4, Strategie K7", freigabe: "Leitung Einkauf" }
     ]
+  },
+
+  /* Station 9 – Üben und Testen (Kap. 13) */
+  ueben: {
+    ziele: [
+      { id: "U1", titel: "Belegen, dass die Umschaltung des ERP-Systems auf den zweiten Host in 2 Stunden gelingt", loesung: "funktionstest",
+        begruendung: "Funktionstests prüfen einzelne Ressourcen oder BC-Lösungen und liefern einen belastbaren RTA-Nachweis." },
+      { id: "U2", titel: "Prüfen, ob das Kernteam auch nachts erreichbar ist und die BAO-Reaktionszeit von 6 Stunden hält", loesung: "alarmierung",
+        begruendung: "Die Alarmierungsübung prüft Alarmierungswege und präzisiert die BAO-Reaktionszeit; am besten unangekündigt." },
+      { id: "U3", titel: "Den GFP Fertigung mit den Schichtleitungen anhand eines Szenarios auf Verständlichkeit und Vollständigkeit durchsprechen", loesung: "planbesprechung",
+        begruendung: "Planbesprechungen spielen Pläne theoretisch mit den Anwendenden durch und decken Abhängigkeiten und Voraussetzungen auf." },
+      { id: "U4", titel: "Lagebesprechung, Entscheidungsfindung und Protokollierung des Stabs ohne Externe üben", loesung: "stabsuebung",
+        begruendung: "Die Stabsübung übt die Zusammenarbeit in der BAO im geschützten Raum." },
+      { id: "U5", titel: "Zusammenspiel von Stab, Team „Notbetrieb Fertigung“ und IT üben; die Partnerbetriebe spielt die Übungssteuerung", loesung: "stabsrahmen",
+        begruendung: "Die Stabsrahmenübung erweitert die Stabsübung um weitere Teams; die Außenwelt wird simuliert." },
+      { id: "U6", titel: "Ersatzspindel einbauen und die Zeit bis zur kalibrierten Maschine messen", loesung: "funktionstest",
+        begruendung: "Funktionstest einer BC-Lösung mit messbarem Ergebnis (RTA ≤ 18 Std.?)." },
+      { id: "U7", titel: "Unangekündigt am Samstagabend die Alarmierungs-App und die Telefonkette auslösen", loesung: "alarmierung",
+        begruendung: "Über einen festgelegten Zeitraum sollen alle Alarmierungswege getestet werden." }
+    ],
+    jahresplan: [
+      { quartal: "Q1", art: "Alarmierungsübung", gegenstand: "Kernteam und Stellvertretungen, außerhalb der Geschäftszeit", nachweis: "BAO-Reaktionszeit" },
+      { quartal: "Q1", art: "Planbesprechung", gegenstand: "GFP Fertigung und Versand, GFP Auftragsabwicklung", nachweis: "Verständlichkeit, Abhängigkeiten" },
+      { quartal: "Q2", art: "Funktionstest", gegenstand: "Umschaltung ERP-System (WAP ERP)", nachweis: "RTA ≤ 18 Std., RPA ≤ 4 Std." },
+      { quartal: "Q2", art: "Funktionstest", gegenstand: "Ersatzspindel CNC (WAP CNC)", nachweis: "RTA ≤ 18 Std." },
+      { quartal: "Q3", art: "Stabsübung", gegenstand: "Szenario Ransomware, alle Stabsmitglieder und Stellvertretungen", nachweis: "Stabsarbeit, Entscheidungen" },
+      { quartal: "Q4", art: "Stabsrahmenübung", gegenstand: "Szenario Brand Fertigungshalle mit Team Notbetrieb Fertigung", nachweis: "Zusammenspiel, Aktivierung Lohnfertigung" }
+    ]
+  },
+
+  /* Station 10 – Leistungsüberprüfung und Verbesserung (Kap. 14, 15) */
+  verbesserung: {
+    bericht: [
+      { id: "W1", titel: "Stand der beschlossenen BC-Strategien K1, K4, K6 und K7", loesung: "ja", begruendung: "Status von Maßnahmen aus dem vorangegangenen Zyklus und aus Entscheidungen der Leitung." },
+      { id: "W2", titel: "Ergebnisse von BIA und BCM-Risikoanalyse", loesung: "ja", begruendung: "Ausdrücklich genannter Punkt in Kap. 14.4." },
+      { id: "W3", titel: "Ergebnis der Alarmierungsübung: BAO-Reaktionszeit 7,5 statt 6 Stunden", loesung: "ja", begruendung: "Abweichungen und Erkenntnisse aus der Leistungsüberprüfung." },
+      { id: "W4", titel: "Rückmeldung des Hauptkunden zum BCM-Nachweis", loesung: "ja", begruendung: "Rückmeldungen von Interessengruppen zum BCMS." },
+      { id: "W5", titel: "Bewertung, ob Leitlinie und Ziele des BCMS noch angemessen sind", loesung: "ja", begruendung: "Pflichtpunkt der Managementbewertung." },
+      { id: "W6", titel: "Vollständige Alarmierungskontaktliste mit privaten Telefonnummern", loesung: "nein", begruendung: "Arbeitsunterlage der BAO; die Leitung braucht verdichtete Aussagen zum Status." },
+      { id: "W7", titel: "Wortprotokoll jeder Einlage der Stabsübung", loesung: "nein", begruendung: "Der Bericht fasst Erkenntnisse und Handlungsbedarfe zusammen, nicht die Übungsdokumentation." }
+    ],
+    befunde: [
+      { id: "F1", titel: "Alarmierungsübung: BAO-Reaktionszeit 7,5 Stunden statt der festgelegten 6", loesung: "korrektur",
+        begruendung: "Abweichung von einer Vorgabe – mit Folgen: Die RTO von GP4 (24 − 6 = 18 Std.) wäre nicht mehr haltbar, wenn die Reaktionszeit nicht sinkt." },
+      { id: "F2", titel: "Planbesprechung: Der GFP Fertigung verweist auf eine veraltete Kontaktliste", loesung: "korrektur",
+        begruendung: "Mangel an Aktualität – Korrekturbedarf." },
+      { id: "F3", titel: "Schichtleitungen schlagen vor, Notfall-Versandpapiere als vorgedruckten Formularsatz bereitzulegen", loesung: "verbesserung",
+        begruendung: "Keine Abweichung, sondern eine Chance, den Notbetrieb zu beschleunigen." },
+      { id: "F4", titel: "Interne Revision: Die Leitlinie BCMS wurde entgegen der Vorgabe seit zwei Jahren nicht überprüft", loesung: "korrektur",
+        begruendung: "Abweichung von der Dokumentenvorgabe; Ursache untersuchen, ähnliche Fälle prüfen." },
+      { id: "F5", titel: "Die Alarmierungs-App bietet seit dem letzten Update eine automatische Rückmeldung der Ankunftszeit", loesung: "verbesserung",
+        begruendung: "Verbesserungsmöglichkeit für die Konstituierung des Stabs." }
+    ],
+    massnahmen: [
+      { id: "BCM-K-01", bedarf: "BAO-Reaktionszeit 7,5 Std. > 6 Std.", ursache: "Telefonkette startet erst nach Einstufung; zwei Stellvertretungen ohne App", massnahme: "App für alle Stellvertretungen, Alarmierung parallel zur Einstufung; Wiederholungsübung", zustaendig: "BC-Beauftragte", termin: "31.03.", prio: "hoch" },
+      { id: "BCM-K-02", bedarf: "Veraltete Kontaktliste im GFP Fertigung", ursache: "Kein Änderungsanstoß aus der Personalabteilung", massnahme: "Kontaktliste referenzieren statt kopieren; Meldung von Personaländerungen an die BCB", zustaendig: "Werksleitung", termin: "28.02.", prio: "mittel" },
+      { id: "BCM-K-03", bedarf: "Leitlinie nicht überprüft", ursache: "Prüftermin nicht im Dokumentenkalender", massnahme: "Prüftermine aller BCM-Dokumente in den Dokumentenkalender; Leitlinie überprüfen und freigeben", zustaendig: "BC-Beauftragte", termin: "31.01.", prio: "mittel" },
+      { id: "BCM-V-01", bedarf: "Vorgedruckte Notfall-Versandpapiere", ursache: "Vorschlag aus der Planbesprechung", massnahme: "Formularsatz entwerfen, im Versand und im Stabsraum lagern", zustaendig: "Leitung Versand", termin: "30.04.", prio: "niedrig" }
+    ]
   }
 };
 
@@ -864,6 +923,94 @@ GS.inhalte.bcmPlaene = {
       optionen: ["In die Leitlinie BCMS", "In den Geschäftsfortführungsplan", "In den Wiederanlaufplan der Ressource", "In die BIA"],
       richtig: 2,
       erklaerung: "Der GFP beschreibt die Arbeit der Organisationseinheit mit der bereitgestellten Ressource."
+    }
+  ]
+};
+
+GS.inhalte.bcmUeben = {
+  ziel:
+    "Erst Übungen und Tests zeigen, ob BAO, BC-Lösungen und Pläne im Ernstfall funktionieren. Eine Jahresübungsplanung stellt sicher, dass alle Elemente in festgelegten Abständen geübt werden; " +
+    "Auswertungen liefern Korrektur- und Verbesserungsbedarfe.",
+  vorgehen: [
+    { titel: "Rahmenbedingungen festlegen", text: "Übungsarten, Zielgruppen, Häufigkeit und Umfang je Übungsart festlegen und dokumentieren." },
+    { titel: "Jahresübungsplanung", text: "Übungen über das Jahr verteilen, so dass alle relevanten Rollen, Pläne und Ressourcen abgedeckt werden; Ressourcen und Termine abstimmen." },
+    { titel: "Übungsarten", text: "Planbesprechung, Stabsübung, Stabsrahmenübung, Alarmierungsübung, Funktionstest – vom theoretischen Durchsprechen bis zum messbaren Test." },
+    { titel: "Vorbereiten und durchführen", text: "Übungskonzept, Drehbuch und Einlagen; Beobachtende und Übungssteuerung; Sicherheit des Normalbetriebs beachten." },
+    { titel: "Auswerten und nachbereiten", text: "Ergebnisse dokumentieren, Korrekturbedarfe und Verbesserungsmöglichkeiten in den BCM-Maßnahmenplan übernehmen." }
+  ],
+  praxistipps: [
+    "Klein anfangen: Planbesprechungen und Alarmierungsübungen sind mit wenig Aufwand möglich und bringen schnell Erkenntnisse.",
+    "Funktionstests in Wartungsfenster legen, damit der Normalbetrieb nicht gefährdet wird.",
+    "Die gemessene BAO-Reaktionszeit zurück in die BIA spielen – sie bestimmt alle RTO."
+  ],
+  quiz: [
+    {
+      frage: "Was unterscheidet einen Test von einer Übung im Sinne des Standards?",
+      optionen: ["Nichts", "Ein Test erwartet ein objektiv gemessenes Ergebnis „bestanden“ oder „nicht bestanden“", "Tests sind immer unangekündigt", "Übungen betreffen nur IT"],
+      richtig: 1,
+      erklaerung: "Der Standard folgt ISO 22398: Tests sind eine besondere Form der Übung (Kap. 13)."
+    },
+    {
+      frage: "Welche Übungsart prüft das Zusammenspiel von Stab und weiteren Teams und simuliert die Außenwelt?",
+      optionen: ["Planbesprechung", "Stabsübung", "Stabsrahmenübung", "Funktionstest"],
+      richtig: 2,
+      erklaerung: "Kap. 13.7."
+    },
+    {
+      frage: "Womit lässt sich die BAO-Reaktionszeit präzisieren?",
+      optionen: ["Mit der BIA", "Mit Alarmierungsübungen", "Mit der Leitlinie", "Mit Funktionstests der IT"],
+      richtig: 1,
+      erklaerung: "Kap. 5.5.1 und 13.8."
+    },
+    {
+      frage: "Wozu dient eine Planbesprechung?",
+      optionen: ["Pläne mit den Anwendenden theoretisch anhand eines Szenarios durchspielen", "Server umschalten", "Die Presse informieren", "Die BIA ersetzen"],
+      richtig: 0,
+      erklaerung: "Kap. 13.5: Plausibilität, Verständlichkeit, Abhängigkeiten und Voraussetzungen werden geprüft."
+    }
+  ]
+};
+
+GS.inhalte.bcmVerbesserung = {
+  ziel:
+    "Die Leistungsüberprüfung zeigt mit Kennzahlen, Überprüfungen und der Managementbewertung, ob das BCMS geeignet, angemessen und wirksam ist. Die Aufrechterhaltung und Verbesserung " +
+    "steuert die daraus abgeleiteten Korrektur- und Verbesserungsmaßnahmen über einen BCM-Maßnahmenplan – und stößt den nächsten Zyklus an.",
+  vorgehen: [
+    { titel: "Überwachen und messen", text: "Messziele, Kennzahlen und Zielwerte festlegen, etwa den Abdeckungsgrad der Ressourcen mit RTA ≤ RTO; regelmäßig erheben und bewerten." },
+    { titel: "Dienstleister bewerten", text: "Vertraglich zugesicherte BC-Fähigkeit externer Dienstleister bewerten und überwachen." },
+    { titel: "Überprüfungen", text: "Interne Revisionen und externe Audits; Abweichungen zeitnah bewerten, Ursachen untersuchen, ähnliche Fälle prüfen." },
+    { titel: "Managementbewertung", text: "Die BC-Beauftragte berichtet den Status; die Leitung bewertet Eignung, Angemessenheit und Wirksamkeit und trifft Entscheidungen." },
+    { titel: "BCM-Maßnahmenplan", text: "Je Maßnahme Bedarf, Ursache, Maßnahme, Status, Zuständige, Ressourcen und Termin dokumentieren; Umsetzung überwachen." }
+  ],
+  praxistipps: [
+    "Korrekturen und Verbesserungen mit ISMS und Qualitätsmanagement in einem gemeinsamen Werkzeug steuern.",
+    "Veränderungen gegenüber dem letzten Bericht hervorheben – so wird die Reife des BCMS sichtbar.",
+    "Den Revisionsordner aktuell halten: Dokumente, Nachweise, Kennzahlen und geschlossene Abweichungen."
+  ],
+  quiz: [
+    {
+      frage: "Wer bewertet, ob das BCMS geeignet, angemessen und wirksam ist?",
+      optionen: ["Die BC-Beauftragte", "Die Institutionsleitung", "Der externe Auditor allein", "Der Stab"],
+      richtig: 1,
+      erklaerung: "Kap. 14.4: auf Basis des Berichts der BC-Beauftragten."
+    },
+    {
+      frage: "Was gehört mindestens zu jeder Maßnahme im BCM-Maßnahmenplan?",
+      optionen: ["Nur der Titel", "Bedarf, Ursache, Maßnahme, Umsetzungsstatus, Zuständige und benötigte Ressourcen", "Die Kosten des Vorjahres", "Die Namen aller Mitarbeitenden"],
+      richtig: 1,
+      erklaerung: "Kap. 15.2; zusätzlich sollte der Fertigstellungstermin dokumentiert werden."
+    },
+    {
+      frage: "Eine Alarmierungsübung ergibt eine längere BAO-Reaktionszeit als festgelegt. Was folgt daraus?",
+      optionen: ["Nichts", "Korrekturbedarf – und die RTO der zeitkritischen Prozesse sind zu überprüfen", "Die MTPD wird verlängert", "Die Übung wird wiederholt, bis 6 Stunden herauskommen"],
+      richtig: 1,
+      erklaerung: "RTO = MTPD − BAO-Reaktionszeit; entweder die Reaktionszeit sinkt, oder BIA und Strategien müssen angepasst werden."
+    },
+    {
+      frage: "Was ist ein Beispiel für eine Kennzahl des BCMS?",
+      optionen: ["Anzahl der E-Mails pro Tag", "Abdeckungsgrad der zeitkritischen Ressourcen mit RTA ≤ RTO", "Umsatz pro Mitarbeitendem", "Zahl der Serverräume"],
+      richtig: 1,
+      erklaerung: "Der Standard nennt den Abdeckungsgrad ausreichend abgesicherter Ressourcen aus dem Soll-Ist-Vergleich als Kriterium zur Einschätzung der Reife."
     }
   ]
 };
