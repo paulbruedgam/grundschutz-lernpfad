@@ -2,6 +2,27 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.0.0] – 2026-12-08
+
+Erste stabile Version. Der Lernpfad umfasst Basis-, Kern- und Standard-Absicherung nach BSI-Standard 200-2 (mit Risikoanalyse nach 200-3), das Vorgehen nach BSI-Standard 300-1 (Grundschutz++) mit PS1–PS5 und den Vergleich beider Standards – alles an einem durchgehenden Fallbeispiel.
+
+### Hinzugefügt
+- Barrierefreiheitstest mit axe-core über alle Ansichten (WCAG 2.0–2.2 A/AA und Best Practices, jeweils auch mit angezeigter Lösung) einschließlich Tastaturbedienung der Reiter; läuft in der CI.
+- Reiter nach ARIA-Muster: `tabpanel` mit Bezug zum Reiter, Pfeiltasten, Pos1 und Ende, Roving-Tabindex.
+- Druck-Stylesheet und Knopf „Ergebnis drucken oder als PDF speichern“ auf allen Ergebnisseiten und im Vergleich.
+- Import eines exportierten Lernstands (JSON) mit Rückfrage und Prüfung der Datei.
+- Unsichtbare Hauptüberschrift, beschriftete Seitenleiste, sichtbarer Fokusrahmen, Unterstützung von `prefers-reduced-motion`.
+
+### Geändert
+- Kontraste angehoben (Warnfarbe, Prozessleiste, leere Zellen, Risikomatrix).
+- Auswahlgruppen der Übungen tragen die Kennung und den Titel des Eintrags als Namen.
+- Scrollbare Tabellen sind per Tastatur erreichbar und benannt.
+- Versionsanzeige steht im Fußbereich; ihr zugänglicher Name beginnt mit dem sichtbaren Text.
+- Abhängigkeitsgraph als Gruppe statt Bild ausgezeichnet, weil er bedienbare Knoten enthält.
+
+### Behoben
+- Reiter in Basis-, Kern-Absicherung und Grundschutz++ führten auf eine ungültige Route, weil statt der Stations-ID der Modulname verwendet wurde (betraf Klick, Tastatur und „Weiter“-Knöpfe).
+
 ## [0.14.0] – 2026-12-08
 
 ### Hinzugefügt

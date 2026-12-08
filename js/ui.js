@@ -38,18 +38,34 @@ GS.ui = {
 
   /* Tabs innerhalb einer Station */
   tabs: function (container, tabs, activeId, onChange) {
-    var html = '<div class="tabs" role="tablist">';
+    var html = '<div class="tabs" role="tablist" aria-label="Abschnitte der Station">';
     tabs.forEach(function (t) {
-      var done = t.done ? ' <span class="tick" aria-label="erledigt">✓</span>' : "";
+      var aktiv = t.id === activeId;
+      var done = t.done ? ' <span class="tick" aria-hidden="true">✓</span><span class="sr-only">(erledigt)</span>' : "";
       html +=
-        '<button role="tab" class="tab' + (t.id === activeId ? " active" : "") +
-        '" data-tab="' + t.id + '" aria-selected="' + (t.id === activeId) + '">' +
+        '<button type="button" role="tab" id="tab-' + t.id + '" class="tab' + (aktiv ? " active" : "") +
+        '" data-tab="' + t.id + '" aria-selected="' + aktiv + '" tabindex="' + (aktiv ? "0" : "-1") + '">' +
         GS.ui.esc(t.titel) + done + "</button>";
     });
     html += "</div>";
     container.innerHTML = html;
-    container.querySelectorAll(".tab").forEach(function (b) {
+    var knoepfe = Array.prototype.slice.call(container.querySelectorAll(".tab"));
+    knoepfe.forEach(function (b, i) {
       b.addEventListener("click", function () { onChange(b.getAttribute("data-tab")); });
+      /* Pfeiltasten bewegen den Fokus innerhalb der Reiterleiste; Enter/Leertaste aktiviert */
+      b.addEventListener("keydown", function (e) {
+        var ziel = null;
+        if (e.key === "ArrowRight") ziel = knoepfe[(i + 1) % knoepfe.length];
+        else if (e.key === "ArrowLeft") ziel = knoepfe[(i - 1 + knoepfe.length) % knoepfe.length];
+        else if (e.key === "Home") ziel = knoepfe[0];
+        else if (e.key === "End") ziel = knoepfe[knoepfe.length - 1];
+        if (ziel) {
+          e.preventDefault();
+          knoepfe.forEach(function (k) { k.setAttribute("tabindex", "-1"); });
+          ziel.setAttribute("tabindex", "0");
+          ziel.focus();
+        }
+      });
     });
   },
 
@@ -120,7 +136,7 @@ GS.ui = {
           "<h3>" + (x.kennung ? '<span class="id">' + ui.esc(x.kennung) + "</span> " : "") + ui.esc(x.titel) + "</h3>" +
           (x.meta ? '<p class="muted small">' + ui.esc(x.meta) + "</p>" : "") +
           (x.text ? '<p class="interview">' + ui.esc(x.text) + "</p>" : "") +
-          '<div class="status-wahl" role="radiogroup" aria-label="Zuordnung">';
+          '<div class="status-wahl" role="radiogroup" aria-label="' + ui.esc("Zuordnung für " + (x.kennung ? x.kennung + " " : "") + x.titel) + '">';
         cfg.optionen.forEach(function (o) {
           html += '<label class="st-opt st-' + o.k + (a === o.k ? " gewaehlt" : "") + '"><input type="radio" name="eo-' + x.id + '" value="' + o.k + '"' +
             (a === o.k ? " checked" : "") + "> " + ui.esc(o.label) + "</label>";
@@ -176,20 +192,32 @@ GS.ui = {
   /* Gemeinsamer Rahmen für Stationen mit Tabs */
   station: function (root, modul, tabs, tabId) {
     var aktiv = tabId || tabs[0].id;
+    /* Die Route braucht die Stations-ID; Modulname und Stations-ID sind nicht immer gleich (z. B. gsppPs3 ↔ ps3) */
+    var m = (GS.methoden || []).filter(function (x) { return x.id === GS.store.methode(); })[0];
+    var st = m && m.stationen.filter(function (x) { return x.modul === modul; })[0];
+    var stId = st ? st.id : modul;
     var p = GS.store.get("progress." + modul, {});
-    root.innerHTML = '<div class="tabbar"></div><div class="tabpanel"></div>';
+    root.innerHTML = '<div class="tabbar"></div><div class="tabpanel" id="tabpanel" role="tabpanel" tabindex="-1"></div>';
     GS.ui.tabs(root.querySelector(".tabbar"),
       tabs.map(function (t) { return { id: t.id, titel: t.titel, done: t.prog && p[t.prog] }; }),
       aktiv,
-      function (id) { location.hash = GS.ui.stationHref(modul, id); });
+      function (id) { location.hash = GS.ui.stationHref(stId, id); });
     var tab = tabs.filter(function (t) { return t.id === aktiv; })[0] || tabs[0];
     var panel = root.querySelector(".tabpanel");
+    panel.setAttribute("aria-labelledby", "tab-" + tab.id);
+    root.querySelectorAll(".tabbar .tab").forEach(function (b) { b.setAttribute("aria-controls", "tabpanel"); });
     tab.render(panel);
+    if (tab.id === "ergebnis") panel.insertAdjacentHTML("beforeend", GS.ui.druckKnopf());
     var aktivTab = root.querySelector(".tab.active");
     if (aktivTab && aktivTab.scrollIntoView) aktivTab.scrollIntoView({ block: "nearest", inline: "center" });
     panel.querySelectorAll("[data-goto]").forEach(function (b) {
-      b.addEventListener("click", function () { location.hash = GS.ui.stationHref(modul, b.getAttribute("data-goto")); });
+      b.addEventListener("click", function () { location.hash = GS.ui.stationHref(stId, b.getAttribute("data-goto")); });
     });
+  },
+
+  /* Druckknopf für Ergebnisseiten; das Druck-Stylesheet blendet Navigation und Bedienelemente aus */
+  druckKnopf: function () {
+    return '<div class="actions druck"><button type="button" class="btn secondary" onclick="window.print()">Ergebnis drucken oder als PDF speichern</button></div>';
   },
 
   fortschritt: function (modul, key) {

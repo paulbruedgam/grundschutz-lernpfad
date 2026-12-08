@@ -1,0 +1,86 @@
+#!/usr/bin/env node
+/*
+ * Barrierefreiheitsprüfung mit axe-core
+ *
+ * Lädt jede Seite und jeden Reiter der App (aus der Navigation ermittelt) und prüft sie
+ * gegen die axe-Regeln für WCAG 2.0/2.1/2.2 A und AA sowie die Best Practices von axe. Zusätzlich wird jede Übung einmal mit
+ * angezeigter Lösung und geprüftem Ergebnis untersucht, damit auch die Rückmeldungen erfasst sind.
+ * Außerdem wird je Station die Reiterleiste per Tastatur bedient (Pfeil rechts, Enter).
+ *
+ * Aufruf: node tests/a11y-check.mjs
+ * Optional: CHROME_PATH=/pfad/zu/chrome
+ */
+import { chromium } from "playwright";
+import { createRequire } from "node:module";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import path from "node:path";
+
+const require = createRequire(import.meta.url);
+const axePfad = require.resolve("axe-core/axe.min.js");
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const base = pathToFileURL(path.join(root, "index.html")).href;
+const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
+
+const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
+const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+const befunde = new Map();
+let geprueft = 0;
+
+async function pruefe(ort) {
+  await page.addScriptTag({ path: axePfad });
+  const r = await page.evaluate(async (tags) => {
+    const res = await window.axe.run(document, { runOnly: { type: "tag", values: tags }, resultTypes: ["violations"] });
+    return res.violations.map((v) => ({ id: v.id, impact: v.impact, hilfe: v.help, ziele: v.nodes.slice(0, 3).map((n) => n.target.join(" ")) }));
+  }, TAGS);
+  geprueft++;
+  for (const v of r) {
+    const k = v.id;
+    if (!befunde.has(k)) befunde.set(k, { ...v, orte: [] });
+    befunde.get(k).orte.push(ort);
+  }
+}
+
+await page.goto(base);
+const seiten = await page.$$eval("#nav a[href]", (as) => [...new Set(as.map((a) => a.getAttribute("href")))]);
+for (const hash of seiten) {
+  await page.goto(base + hash);
+  await page.waitForTimeout(60);
+  const tabs = await page.$$eval("[role=tab][data-tab]", (ts) => ts.map((t) => t.getAttribute("data-tab")));
+  const ziele = tabs.length ? tabs.map((t) => `${hash.replace(/\/$/, "")}/${t}`) : [hash];
+  /* Tastaturbedienung der Reiter: Pfeil rechts, Enter → zweiter Reiter derselben Station */
+  if (tabs.length > 1) {
+    await page.focus("[role=tab][aria-selected=true]");
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("Enter");
+    await page.waitForTimeout(60);
+    const ist = await page.evaluate(() => location.hash);
+    const soll = `${hash.replace(/\/$/, "")}/${tabs[1]}`;
+    if (ist !== soll) {
+      const k = "reiter-tastatur";
+      if (!befunde.has(k)) befunde.set(k, { id: k, impact: "serious", hilfe: "Reiter sind per Tastatur nicht korrekt bedienbar", ziele: [`erwartet ${soll}, erhalten ${ist}`], orte: [] });
+      befunde.get(k).orte.push(hash);
+    }
+  }
+  for (const ziel of ziele) {
+    await page.goto(base + ziel);
+    await page.waitForTimeout(60);
+    await pruefe(ziel);
+    if (await page.$('[data-act="loesung"]')) {
+      await page.click('[data-act="loesung"]');
+      await page.waitForTimeout(40);
+      if (await page.$('[data-act="pruefen"]')) await page.click('[data-act="pruefen"]');
+      await page.waitForTimeout(40);
+      await pruefe(ziel + " (gelöst)");
+    }
+  }
+}
+await browser.close();
+
+if (befunde.size) {
+  for (const v of befunde.values()) {
+    console.error(`✗ ${v.id} (${v.impact}): ${v.hilfe}\n    z. B. ${v.ziele.join(" | ")}\n    auf ${v.orte.length} Ansicht(en), u. a. ${v.orte.slice(0, 3).join(", ")}`);
+  }
+  console.error(`Barrierefreiheit: ${befunde.size} Regelverstöße in ${geprueft} Ansichten.`);
+  process.exit(1);
+}
+console.log(`Barrierefreiheit ok: ${geprueft} Ansichten ohne Verstoß gegen WCAG 2.2 AA und axe-Best-Practices.`);

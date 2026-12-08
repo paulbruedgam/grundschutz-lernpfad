@@ -72,6 +72,18 @@ GS.store = (function () {
     },
     exportJSON: function () {
       return JSON.stringify(mem, null, 2);
+    },
+    /* Import eines exportierten Lernstands; ersetzt den aktuellen Stand. Gibt false zurück, wenn die Datei ungültig ist. */
+    importJSON: function (text) {
+      var daten;
+      try { daten = JSON.parse(text); } catch (e) { return false; }
+      if (!daten || typeof daten !== "object" || Array.isArray(daten)) return false;
+      var gueltig = Object.keys(daten).every(function (k) { return k === "_schema" || /^[a-z]+\//.test(k); });
+      if (!gueltig) return false;
+      mem = daten;
+      migrieren();
+      save();
+      return true;
     }
   };
 })();

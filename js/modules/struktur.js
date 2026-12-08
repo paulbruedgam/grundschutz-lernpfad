@@ -243,7 +243,7 @@ GS.module.struktur = (function () {
     });
 
     var ks = kanten();
-    var svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Abhängigkeitsgraph des Informationsverbunds">';
+    var svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="group" aria-label="Abhängigkeitsgraph des Informationsverbunds">';
     spalten.forEach(function (sp, ci) {
       svg += '<text class="col-title" x="' + (colX[ci] + nodeW / 2) + '" y="22" text-anchor="middle">' + ui.esc(sp.titel) + "</text>";
     });
