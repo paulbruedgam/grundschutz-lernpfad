@@ -32,9 +32,10 @@ GS.methoden = [
     titel: "Kern-Absicherung",
     standard: "BSI-Standard 200-2",
     quelle: "BSI-Standard 200-2, Kap. 7",
-    status: "geplant",
-    kurz: "Konzentration auf die besonders gefährdeten Geschäftsprozesse und Assets („Kronjuwelen“) – Schutz in der Tiefe.",
-    stationen: []
+    status: "verfuegbar",
+    kurz: "Konzentration auf die besonders gefährdeten Geschäftsprozesse und Informationen („Kronjuwelen“) in einem kleinen, abgeschotteten Bereich – Schutz in der Tiefe.",
+    prozess: GS.kern.prozess,
+    stationen: GS.kern.stationen
   },
   {
     id: "gspp",

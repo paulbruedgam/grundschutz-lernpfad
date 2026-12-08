@@ -2,6 +2,15 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [0.7.0] – 2026-12-07
+
+Kern-Absicherung nach BSI-Standard 200-2, Kap. 7 – mit demselben Fallbeispiel und Anschluss an die Entscheidung aus der Basis-Absicherung.
+
+- Fünf Stationen: Geltungsbereich (7.2), Kronjuwelen (7.3), Strukturanalyse und Schutzbedarf (7.4/7.5), Modellierung und Check (7.6/7.7), Risikoanalyse und Umsetzung (7.8/7.9)
+- Fallbeispiel: Konstruktions- und Kalkulationsdaten werden in eine abgeschottete Konstruktionsumgebung verlagert (PDM-System, eigener Server und Netzsegment, sechs Arbeitsplätze, Bandsicherung)
+- Sieben Übungen: Bereich abgrenzen, Kronjuwelen von wichtigen Informationen und von Objekten unterscheiden, Objekte des Kern-Verbunds, Schutzbedarf je Grundwert, Check- vs. Risikoanalyse-Anforderungen, Soll-Ist-Vergleich mit Basis- und Standard-Anforderungen (einschließlich unzulässigem „entbehrlich“ bei übernommenem Risiko), Maßnahmen aus Check oder Risikoanalyse
+- Datenprüfung und Kompendium-Abgleich decken die Kern-Daten ab
+
 ## [0.6.0] – 2026-12-07
 
 Basis-Absicherung nach BSI-Standard 200-2, Kap. 6 – mit demselben Fallbeispiel.
