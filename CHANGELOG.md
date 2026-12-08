@@ -2,6 +2,12 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.7.0] – 2026-12-08
+
+### Geändert
+- Menü links als Akkordeon: Je Vorgehensweise eine Kopfzeile mit Titel, Standard und Gesamtfortschritt; nur die aktive Vorgehensweise ist aufgeklappt, weitere lassen sich per Pfeil aufklappen (Zustand wird im Browser gemerkt). Statt 39 Stationen sind auf einer Stationsseite höchstens die zehn der aktiven Vorgehensweise sichtbar.
+- Mobiles Menü: Menüknopf mit `aria-expanded`, abgedunkelter Hintergrund zum Schließen, Schließen mit Escape, Fokus springt beim Öffnen ins Menü; die aktive Seite ist mit `aria-current` gekennzeichnet.
+
 ## [1.6.2] – 2026-12-08
 
 ### Behoben

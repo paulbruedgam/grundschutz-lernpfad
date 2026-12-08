@@ -43,20 +43,42 @@ GS.app = (function () {
     var vf = GS.store.getIn("vergleich", "progress.vergleich", {}).uebung;
     html += '<a class="nav-item' + (lage.vergleich ? " active" : "") + '" href="#/vergleich"><span class="t">Vergleich der Vorgehensweisen</span>' +
       (vf ? '<span class="pill ok">1/1</span>' : "") + "</a>";
+    var offen = navOffen();
     GS.methoden.forEach(function (m) {
-      var geplant = m.status === "geplant";
-      html += '<a class="nav-group' + (lage.methode === m.id && !lage.station ? " active" : "") + (geplant ? " geplant" : "") +
-        '" href="' + methodeHref(m) + '"><span>' + ui.esc(m.titel) + "</span>" +
-        (geplant ? '<span class="pill">geplant</span>' : "") + "</a>";
+      var geplant = m.status === "geplant", aktiv = lage.methode === m.id, auf = aktiv || offen.indexOf(m.id) >= 0;
+      var f = methodenFortschritt(m);
+      html += '<div class="nav-methode' + (aktiv ? " aktiv" : "") + '"><div class="nav-kopf">' +
+        '<a class="nav-group' + (aktiv && !lage.station ? " active" : "") + (geplant ? " geplant" : "") + '" href="' + methodeHref(m) + '"' +
+        (aktiv && !lage.station ? ' aria-current="page"' : "") + '><span class="m-titel">' + ui.esc(m.titel) + '</span><small class="m-std">' + ui.esc(m.standard) + "</small></a>" +
+        (geplant ? '<span class="pill">geplant</span>' : pill(f)) +
+        '<button type="button" class="nav-auf" aria-expanded="' + auf + '" aria-controls="nav-st-' + m.id + '" data-methode="' + m.id + '"' +
+        (aktiv ? ' disabled title="Aktive Vorgehensweise"' : "") + '><span class="sr-only">Stationen von ' + ui.esc(m.titel) + " " + (auf ? "zuklappen" : "aufklappen") + "</span></button></div>" +
+        '<div class="nav-stationen" id="nav-st-' + m.id + '"' + (auf ? "" : " hidden") + ">";
       m.stationen.forEach(function (st) {
-        var f = stationsFortschritt(m, st);
-        var meta = st.status === "geplant" ? '<span class="pill">' + st.meilenstein + "</span>" : pill(f);
-        html += '<a class="nav-item' + (lage.methode === m.id && lage.station === st.id ? " active" : "") +
-          (st.status === "geplant" ? " geplant" : "") + '" href="' + stationHref(m, st) + '"><span class="nr">' + st.nr +
-          '</span><span class="t">' + ui.esc(st.titel) + "</span>" + meta + "</a>";
+        var fs = stationsFortschritt(m, st), cur = aktiv && lage.station === st.id;
+        var meta = st.status === "geplant" ? '<span class="pill">' + st.meilenstein + "</span>" : pill(fs);
+        html += '<a class="nav-item' + (cur ? " active" : "") + (st.status === "geplant" ? " geplant" : "") + '" href="' + stationHref(m, st) + '"' +
+          (cur ? ' aria-current="page"' : "") + '><span class="nr">' + st.nr + '</span><span class="t">' + ui.esc(st.titel) + "</span>" + meta + "</a>";
       });
+      html += "</div></div>";
     });
     nav.innerHTML = html;
+  }
+
+  /* Aufgeklappte Vorgehensweisen im Menü (zusätzlich zur aktiven), pro Browser gemerkt */
+  var NAV_KEY = "gs-nav-offen";
+  function navOffen() {
+    try { return JSON.parse(localStorage.getItem(NAV_KEY)) || []; } catch (e) { return []; }
+  }
+  function navUmschalten(id) {
+    var o = navOffen(), i = o.indexOf(id);
+    if (i >= 0) o.splice(i, 1); else o.push(id);
+    try { localStorage.setItem(NAV_KEY, JSON.stringify(o)); } catch (e) { /* ohne Speicher nur für diese Sitzung */ }
+    var btn = document.querySelector('.nav-auf[data-methode="' + id + '"]'), list = document.getElementById("nav-st-" + id);
+    var auf = i < 0;
+    btn.setAttribute("aria-expanded", String(auf));
+    btn.querySelector(".sr-only").textContent = btn.querySelector(".sr-only").textContent.replace(/(auf|zu)klappen$/, auf ? "zuklappen" : "aufklappen");
+    list.hidden = !auf;
   }
 
   function prozessleiste(m, aktivId) {
@@ -278,12 +300,24 @@ GS.app = (function () {
       ver.textContent = "v" + GS.version;
       ver.setAttribute("aria-label", "v" + GS.version + " – Änderungsprotokoll öffnen");
     }
-    document.getElementById("menu-toggle").addEventListener("click", function () {
-      document.body.classList.toggle("nav-open");
+    var toggle = document.getElementById("menu-toggle");
+    function menu(auf) {
+      document.body.classList.toggle("nav-open", auf);
+      toggle.setAttribute("aria-expanded", String(auf));
+      if (auf) { var a = document.querySelector("#nav [aria-current], #nav a"); if (a) a.focus(); }
+    }
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-controls", "nav");
+    toggle.addEventListener("click", function () { menu(!document.body.classList.contains("nav-open")); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && document.body.classList.contains("nav-open")) { menu(false); toggle.focus(); }
     });
     document.getElementById("nav").addEventListener("click", function (e) {
-      if (e.target.closest("a")) document.body.classList.remove("nav-open");
+      var b = e.target.closest(".nav-auf");
+      if (b) { navUmschalten(b.getAttribute("data-methode")); return; }
+      if (e.target.closest("a")) menu(false);
     });
+    document.querySelector(".nav-schleier").addEventListener("click", function () { menu(false); });
     /* Scrollbare Tabellen per Tastatur erreichbar machen (WCAG 2.1.1) */
     var main = document.getElementById("main");
     function tabellenFokus() {

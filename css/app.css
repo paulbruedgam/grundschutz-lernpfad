@@ -73,7 +73,7 @@ main { flex: 1; min-width: 0; padding: 24px 32px 48px; max-width: 1180px; outlin
 .footer { padding: 14px 20px; font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line); background: var(--surface); }
 
 /* ---------- Navigation ---------- */
-.nav-group { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 18px 10px 6px; }
+.nav-group { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 .nav-item {
   display: flex; align-items: center; gap: 10px;
   padding: 8px 10px; border-radius: 6px;
@@ -449,8 +449,7 @@ main h2, main h3, main h4 { hyphens: auto; }
 
 
 /* Methodenauswahl (Übersicht) und Methodengruppen in der Navigation */
-a.nav-group { display: flex; align-items: center; gap: 8px; text-decoration: none; padding: 4px 0; border-radius: 4px; }
-a.nav-group span:first-child { flex: 1; min-width: 0; }
+a.nav-group { display: flex; flex-direction: column; flex: 1; min-width: 0; text-decoration: none; padding: 4px 0; border-radius: 4px; }
 a.nav-group:hover, a.nav-group.active { color: var(--primary); }
 a.nav-group.geplant { opacity: .75; }
 a.nav-group .pill { text-transform: none; letter-spacing: 0; }
@@ -509,3 +508,23 @@ label.btn.datei:focus-within { outline: 3px solid var(--primary); outline-offset
 .kategorien h4 { margin-top: 0; }
 details.hilfsmittel { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
 details.hilfsmittel summary { cursor: pointer; }
+
+/* ---------- Menü als Akkordeon ---------- */
+.nav-methode { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 6px; }
+.nav-kopf { display: flex; align-items: center; gap: 8px; padding: 2px 6px 2px 10px; }
+.nav-kopf .m-titel { font-weight: 700; color: var(--text); text-transform: none; letter-spacing: 0; font-size: .92rem; }
+.nav-kopf .m-std { text-transform: none; letter-spacing: 0; font-size: .72rem; color: var(--muted); }
+.nav-methode.aktiv .m-titel, a.nav-group.active .m-titel { color: var(--primary); }
+.nav-kopf .pill { flex-shrink: 0; }
+.nav-auf { flex-shrink: 0; width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); cursor: pointer; display: grid; place-items: center; }
+.nav-auf::before { content: ""; width: 7px; height: 7px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform .15s; }
+.nav-auf[aria-expanded="true"]::before { transform: rotate(45deg); }
+.nav-auf:disabled { opacity: .45; cursor: default; }
+.nav-auf:hover:not(:disabled) { border-color: var(--primary); }
+.nav-stationen { padding: 4px 0 2px; }
+.nav-stationen .nav-item { padding: 6px 10px; font-size: .9rem; }
+.nav-schleier { display: none; }
+@media (max-width: 900px) {
+  body.nav-open .nav-schleier { display: block; position: fixed; inset: 56px 0 0 0; background: rgba(15, 23, 42, .35); z-index: 3; }
+  .sidebar { width: min(320px, 86vw); }
+}
