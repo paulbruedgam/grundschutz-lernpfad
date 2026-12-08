@@ -18,7 +18,7 @@ Ein durchgehendes, **fiktives** Fallbeispiel (Brandtwerk Hydraulik GmbH) verbind
 
 - [x] Standard-Absicherung nach BSI 200-2 (Stationen 1–10: Initiierung, Organisation, Dokumentation, Kernschritte nach Kap. 8, Umsetzung, Aufrechterhaltung) mit Risikoanalyse nach BSI 200-3
 - [x] Basis-Absicherung nach BSI 200-2 (Kap. 6)
-- [x] Kern-Absicherung nach BSI 200-2 (Kap. 7)
+- [x] Kern-Absicherung nach BSI 200-2 (Stationen 1–8 nach Kap. 7.2–7.9: Geltungsbereich, Kronjuwelen, Strukturanalyse, Schutzbedarf, Modellierung, Check, Risikoanalyse, Umsetzung)
 - [x] Vorgehen nach BSI-Standard 300-1 (Grundschutz++) als eigene Vorgehensweise – PS1 bis PS5
 - [x] Vergleichsansicht BSI-Standard 200-2 ↔ 300-1 und ISMS ↔ BCM (`#/vergleich`)
 - [x] Release 1.0: Barrierefreiheit (WCAG 2.2 AA, automatisiert geprüft), Druckansicht, Import und Export des Lernstands

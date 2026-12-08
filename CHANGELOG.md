@@ -2,6 +2,18 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.8.0] – 2026-12-08
+
+### Geändert
+- Kern-Absicherung in acht Stationen analog zur Standard-Absicherung, je Station ein Abschnitt aus BSI-Standard 200-2, Kap. 7.2–7.9: Geltungsbereich, Kronjuwelen, Strukturanalyse, Schutzbedarfsfeststellung, Modellierung, IT-Grundschutz-Check, Risikoanalyse sowie Umsetzung und weitere Schritte. Bisher waren Strukturanalyse und Schutzbedarf, Modellierung und Check sowie Risikoanalyse und Umsetzung jeweils zusammengefasst.
+- Jede Station hat eigene Grundlagen, Übungen mit Hilfsmitteln, ein Ergebnis und ein Quiz.
+- Lernfortschritt: Die Teilziele „Schutzbedarf“ (bisher Station 3) werden der neuen Station 4 zugeordnet und müssen einmal neu abgeschlossen werden; die Antworten bleiben erhalten.
+
+### Hinzugefügt
+- Station 5 „Modellierung“: Übung „Bausteine zuordnen“ mit 13 Bausteinen, darunter fünf, die im Kern-Verbund nicht modelliert werden.
+- Station 8 „Umsetzung und weitere Schritte“: Übung zur Umsetzungsreihenfolge nach Kap. 9 (Basis, Standard, zusätzliche Maßnahmen) und Übung zu Aufrechterhaltung, Ausweitung und Zertifizierung; Ergebnis als Umsetzungsplan in drei Wellen.
+- Datenprüfung: acht Kern-Stationen mit Quelle Kap. 7.2–7.9, Modellierungsübung passend zur Modellierung, Wellenfolge nach Kap. 9.
+
 ## [1.7.0] – 2026-12-08
 
 ### Geändert

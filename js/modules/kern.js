@@ -1,4 +1,4 @@
-/* Kern-Absicherung (BSI-Standard 200-2, Kap. 7) – Module der Stationen 1–5 */
+/* Kern-Absicherung (BSI-Standard 200-2, Kap. 7) – Module der Stationen 1–8 */
 window.GS = window.GS || {};
 GS.module = GS.module || {};
 
@@ -79,56 +79,101 @@ GS.module = GS.module || {};
     { id: "quiz", titel: "Quiz", render: ui.quizTab("kernKronjuwelen"), prog: "quiz" }
   ], ["kandidaten", "quiz"]);
 
-  /* ---------- Station 3: Strukturanalyse und Schutzbedarf ---------- */
+  /* ---------- Station 3: Strukturanalyse ---------- */
   station("kernStruktur", [
     { id: "grundlagen", titel: "Grundlagen", render: function (el) {
       ui.grundlagen(el, GS.inhalte.kernStruktur, null, { tab: "objekte", text: "Weiter zur Übung" });
     } },
-    { id: "objekte", titel: "Übung 1: Objekte", prog: "objekte", render: function (el) {
+    { id: "objekte", titel: "Übung: Objekte abgrenzen", prog: "objekte", render: function (el) {
       ui.einordnen(el, {
         key: "struktur.objekte", modul: "kernStruktur", teilziel: "objekte",
         hilfsmittel: ["gehört dazu: verarbeitet, speichert oder transportiert die Kronjuwelen oder beherbergt solche Komponenten.", "Schnittstelle: Übergang zur Umgebung außerhalb des Kern-Verbunds.", "gehört nicht dazu: kein Bezug zu den Kronjuwelen."],
-        intro: "<h3>Übung 1: Was gehört zum Kern-Verbund?</h3><p>Brandtwerk hat die abgeschottete Konstruktionsumgebung (V3) gewählt. Ordne die Objekte zu.</p>",
+        intro: "<h3>Übung: Was gehört zum Kern-Verbund?</h3><p>Brandtwerk hat die abgeschottete Konstruktionsumgebung (V3) gewählt. Ordne die Objekte zu.</p>",
         optionen: [{ k: "dazu", label: "gehört dazu" }, { k: "schnittstelle", label: "Schnittstelle" }, { k: "nicht", label: "gehört nicht dazu" }],
         items: K.objekte.map(function (o) { return { id: o.id, kennung: o.id, titel: o.name, meta: o.typ, loesung: o.loesung, begruendung: o.begruendung }; })
       });
     } },
-    { id: "schutzbedarf", titel: "Übung 2: Schutzbedarf", prog: "schutzbedarf", render: function (el) {
-      var kat = GS.fallbeispiel.schutzbedarf.kategorien;
-      var t = '<div class="table-wrap"><table class="table"><thead><tr><th>Kategorie</th><th>finanziell</th><th>Aufgabenerfüllung</th></tr></thead><tbody>';
-      kat.forEach(function (k) { t += "<tr><td>" + SB[k.stufe] + "</td><td>" + ui.esc(k.finanziell) + "</td><td>" + ui.esc(k.aufgaben) + "</td></tr>"; });
-      t += "</tbody></table></div>";
-      ui.einordnen(el, {
-        key: "struktur.schutzbedarf", modul: "kernStruktur", teilziel: "schutzbedarf",
-        intro: "<h3>Übung 2: Schutzbedarf der Kronjuwelen</h3><p>Bewerte jeden Grundwert anhand der Schadensszenarien. Es gelten die Schutzbedarfskategorien des Fallbeispiels (Auszug):</p>" + t,
-        optionen: [{ k: "n", label: "normal" }, { k: "h", label: "hoch" }, { k: "sh", label: "sehr hoch" }],
-        items: K.schutzbedarf.map(function (x) { return { id: x.id, titel: x.titel, text: x.text, loesung: x.loesung, begruendung: x.begruendung }; })
-      });
-    } },
     { id: "ergebnis", titel: "Ergebnis", render: function (el) {
-      var html = '<section class="card"><h3>Objekte und Schutzbedarf</h3><p>Nach dem Maximumprinzip erben PDM-System, Server, Arbeitsplätze, Sicherung und Räume den Schutzbedarf der Kronjuwelen: ' +
-        "<b>Vertraulichkeit sehr hoch, Integrität sehr hoch, Verfügbarkeit sehr hoch</b> (bestimmt durch KJ1).</p></section>";
+      var html = '<section class="card"><h3>Objekte des Kern-Verbunds</h3><p>' + K.objekte.filter(function (o) { return o.loesung === "dazu"; }).length + ' Objekte gehören zum eingeschränkten Informationsverbund; eine Verbindung bildet die einzige Schnittstelle ins Büronetz.</p></section>';
       html += '<div class="table-wrap"><table class="table"><thead><tr><th>Objekt</th><th>Art</th><th>Rolle im Kern-Verbund</th></tr></thead><tbody>';
       K.objekte.filter(function (o) { return o.loesung !== "nicht"; }).forEach(function (o) {
-        html += '<tr><td><span class="id">' + o.id + "</span> " + ui.esc(o.name) + "</td><td>" + ui.esc(o.typ) + '</td><td class="small">' + ui.esc(o.begruendung) + "</td></tr>";
+        html += '<tr><td><span class="id">' + o.id + "</span> " + ui.esc(o.name) + "</td><td>" + ui.esc(o.typ) + (o.loesung === "schnittstelle" ? " (Schnittstelle)" : "") + '</td><td class="small">' + ui.esc(o.begruendung) + "</td></tr>";
       });
       html += "</tbody></table></div>" +
         '<div class="callout ok">Hinweis zum Serverraum R1: Er beherbergt auch Systeme der übrigen Verwaltung. Für den Kern-Verbund zählt er wegen des PDM-Servers – seine Maßnahmen schützen damit auch die anderen Systeme.</div>';
       el.innerHTML = html;
     } },
     { id: "quiz", titel: "Quiz", render: ui.quizTab("kernStruktur"), prog: "quiz" }
-  ], ["objekte", "schutzbedarf", "quiz"]);
+  ], ["objekte", "quiz"]);
 
-  /* ---------- Station 4: Modellierung und Check ---------- */
-  station("kernCheck", [
+  /* ---------- Station 4: Schutzbedarfsfeststellung ---------- */
+  function kategorienTabelle() {
+    var t = '<div class="table-wrap"><table class="table"><thead><tr><th>Kategorie</th><th>finanziell</th><th>Aufgabenerfüllung</th></tr></thead><tbody>';
+    GS.fallbeispiel.schutzbedarf.kategorien.forEach(function (k) { t += "<tr><td>" + SB[k.stufe] + "</td><td>" + ui.esc(k.finanziell) + "</td><td>" + ui.esc(k.aufgaben) + "</td></tr>"; });
+    return t + "</tbody></table></div>";
+  }
+  station("kernSchutzbedarf", [
     { id: "grundlagen", titel: "Grundlagen", render: function (el) {
-      var t = '<section class="card"><h3>Modellierung des Kern-Verbunds</h3><div class="table-wrap"><table class="table"><thead><tr><th>Zielobjekt</th><th>Bausteine</th><th>Hinweis</th></tr></thead><tbody>';
+      ui.grundlagen(el, GS.inhalte.kernSchutzbedarf, null, { tab: "kronjuwelen", text: "Weiter zur Übung" });
+    } },
+    { id: "kronjuwelen", titel: "Übung: Schutzbedarf bewerten", prog: "kronjuwelen", render: function (el) {
+      ui.einordnen(el, {
+        key: "struktur.schutzbedarf", modul: "kernSchutzbedarf", teilziel: "kronjuwelen",
+        hilfsmittel: kategorienTabelle(), hilfsmittelTitel: "Hilfsmittel: Schutzbedarfskategorien des Fallbeispiels (Auszug)",
+        intro: "<h3>Übung: Schutzbedarf der Kronjuwelen</h3><p>Bewerte jeden Grundwert anhand der Schadensszenarien. Maßgeblich ist der schwerste realistische Schaden.</p>",
+        optionen: [{ k: "n", label: "normal" }, { k: "h", label: "hoch" }, { k: "sh", label: "sehr hoch" }],
+        items: K.schutzbedarf.map(function (x) { return { id: x.id, titel: x.titel, text: x.text, loesung: x.loesung, begruendung: x.begruendung }; })
+      });
+    } },
+    { id: "ergebnis", titel: "Ergebnis", render: function (el) {
+      var kj = {};
+      K.schutzbedarf.forEach(function (x) { var p = x.id.split("-"); (kj[p[0]] = kj[p[0]] || {})[p[1]] = x.loesung; });
+      var html = '<section class="card"><h3>Schutzbedarf der Kronjuwelen</h3><div class="table-wrap"><table class="table"><thead><tr><th>Kronjuwel</th><th>Vertraulichkeit</th><th>Integrität</th><th>Verfügbarkeit</th></tr></thead><tbody>';
+      Object.keys(kj).forEach(function (id) {
+        var k = ui.byId(K.kandidaten, id);
+        html += '<tr><td><span class="id">' + id + "</span> " + ui.esc(k ? k.titel : id) + "</td><td>" + SB[kj[id].v] + "</td><td>" + SB[kj[id].i] + "</td><td>" + SB[kj[id].a] + "</td></tr>";
+      });
+      html += "</tbody></table></div></section>" +
+        '<section class="card"><h3>Vererbung auf die Objekte</h3><p>Nach dem Maximumprinzip erben PDM-System, Server, Arbeitsplätze, Firewall, Sicherung und Räume den Schutzbedarf der Kronjuwelen: ' +
+        "<b>Vertraulichkeit sehr hoch, Integrität sehr hoch, Verfügbarkeit sehr hoch</b> (bestimmt durch KJ1).</p></section>" +
+        '<div class="callout ok">Damit reichen Basis- und Standard-Anforderungen allein nicht aus – für alle Objekte des Kern-Verbunds folgt nach dem Check eine Risikoanalyse.</div>';
+      el.innerHTML = html;
+    } },
+    { id: "quiz", titel: "Quiz", render: ui.quizTab("kernSchutzbedarf"), prog: "quiz" }
+  ], ["kronjuwelen", "quiz"]);
+
+  /* ---------- Station 5: Modellierung ---------- */
+  var ZIELE = K.modellierung.map(function (m) { return m.id; });
+  station("kernModellierung", [
+    { id: "grundlagen", titel: "Grundlagen", render: function (el) {
+      ui.grundlagen(el, GS.inhalte.kernModellierung, null, { tab: "zuordnung", text: "Weiter zur Übung" });
+    } },
+    { id: "zuordnung", titel: "Übung: Bausteine zuordnen", prog: "zuordnung", render: function (el) {
+      ui.einordnen(el, {
+        key: "kmod.zuordnung", modul: "kernModellierung", teilziel: "zuordnung",
+        hilfsmittel: ["IV: eingeschränkter Informationsverbund – Ziel der Prozessbausteine (ISMS, ORP, CON, OPS, DER).", "A5: PDM-System (kein spezifischer Baustein).", "S5: PDM-Server, eigene Hardware, Linux.", "C4: sechs stationäre Windows-11-Clients im Konstruktionsbüro.", "N1: Firewall zwischen Konstruktionssegment und Büronetz.", "R1: vorhandener Serverraum; R5: Konstruktionsbüro mit Ausdrucken.", "nicht modelliert: Der Baustein passt zu keinem Zielobjekt des Kern-Verbunds."],
+        hilfsmittelTitel: "Hilfsmittel: Zielobjekte aus der Strukturanalyse",
+        intro: "<h3>Übung: Auf welches Zielobjekt wird der Baustein modelliert?</h3><p>Ordne jeden Baustein einem Zielobjekt des Kern-Verbunds zu – oder entscheide, dass er nicht modelliert wird. Der Ausschnitt zeigt je Zielobjekt einen kennzeichnenden Baustein.</p>",
+        optionen: ZIELE.map(function (z) { return { k: z, label: z }; }).concat([{ k: "nicht", label: "nicht modelliert" }]),
+        items: K.modellierungUebung.map(function (x) { return { id: x.id, kennung: x.id, titel: bTitel(x.id), loesung: x.loesung, begruendung: x.begruendung }; })
+      });
+    } },
+    { id: "ergebnis", titel: "Ergebnis", render: function (el) {
+      var t = '<section class="card"><h3>Modellierung des Kern-Verbunds</h3><p>Diese Zuordnung ist der Prüfplan für den IT-Grundschutz-Check.</p></section><div class="table-wrap"><table class="table"><thead><tr><th>Zielobjekt</th><th>Bausteine</th><th>Hinweis</th></tr></thead><tbody>';
       K.modellierung.forEach(function (m) {
         t += "<tr><td>" + ui.esc(objName(m.id)) + "</td><td>" + m.bausteine.map(function (b) { return '<span class="tag" title="' + ui.esc(bTitel(b)) + '">' + b + "</span>"; }).join(" ") +
           '</td><td class="small">' + ui.esc(m.hinweis) + "</td></tr>";
       });
-      t += "</tbody></table></div></section>";
-      ui.grundlagen(el, GS.inhalte.kernCheck, t, { tab: "typen", text: "Weiter zur Übung" });
+      t += "</tbody></table></div>" + '<div class="callout ok">Das PDM-System ist nur über APP.6 modelliert und deshalb für die Risikoanalyse vorgemerkt.</div>';
+      el.innerHTML = t;
+    } },
+    { id: "quiz", titel: "Quiz", render: ui.quizTab("kernModellierung"), prog: "quiz" }
+  ], ["zuordnung", "quiz"]);
+
+  /* ---------- Station 6: IT-Grundschutz-Check ---------- */
+  station("kernCheck", [
+    { id: "grundlagen", titel: "Grundlagen", render: function (el) {
+      ui.grundlagen(el, GS.inhalte.kernCheck, null, { tab: "typen", text: "Weiter zur Übung" });
     } },
     { id: "typen", titel: "Übung 1: Was wird geprüft?", prog: "typen", render: function (el) {
       ui.einordnen(el, {
@@ -166,7 +211,7 @@ GS.module = GS.module || {};
     { id: "quiz", titel: "Quiz", render: ui.quizTab("kernCheck"), prog: "quiz" }
   ], ["typen", "sollist", "quiz"]);
 
-  /* ---------- Station 5: Risikoanalyse und Umsetzung ---------- */
+  /* ---------- Station 7: Risikoanalyse ---------- */
   station("kernRisiko", [
     { id: "grundlagen", titel: "Grundlagen", render: function (el) {
       ui.grundlagen(el, GS.inhalte.kernRisiko, null, { tab: "massnahmen", text: "Weiter zur Übung" });
@@ -187,14 +232,62 @@ GS.module = GS.module || {};
       K.risiken.forEach(function (r) {
         html += '<tr><td><span class="id">' + r.g + "</span> " + ui.esc(gef(r.g)) + '</td><td class="small">' + ui.esc(r.ziel) + '</td><td class="small">' + ui.esc(r.text) + '</td><td class="small">' + ui.esc(r.massnahmen) + "</td></tr>";
       });
-      html += "</tbody></table></div>" +
-        '<section class="card"><h3>Umsetzung und weitere Schritte</h3>' + ui.liste([
-          "Defizite aus dem Check und die zusätzlichen Maßnahmen M2–M5 und M7 werden konsolidiert und nach Kap. 9 umgesetzt.",
-          "Die Wirksamkeit wird jährlich und bei Änderungen der Gefährdungslage überprüft.",
-          "Nächster Schritt: das Sicherheitskonzept mit der Standard-Absicherung auf die gesamte Verwaltung ausweiten."
-        ]) + '<div class="actions"><a class="btn secondary" href="#/standard">Zur Standard-Absicherung</a></div></section>';
+      html += "</tbody></table></div>";
       el.innerHTML = html;
     } },
     { id: "quiz", titel: "Quiz", render: ui.quizTab("kernRisiko"), prog: "quiz" }
   ], ["massnahmen", "quiz"]);
+
+  /* ---------- Station 8: Umsetzung und weitere Schritte ---------- */
+  /* Offene Punkte: Defizite aus dem Check (Welle nach Anforderungstyp) und zusätzliche Maßnahmen aus der Risikoanalyse */
+  function offenePunkte() {
+    var welle = {};
+    K.wellen.forEach(function (w) { welle[w.typ] = w.k; });
+    var l = K.check.filter(function (c) { return c.status === "nein" || c.status === "teilweise"; }).map(function (c) {
+      return { id: c.id, kennung: c.id, titel: c.titel, meta: "Defizit aus dem Check · " + c.typ + "-Anforderung · Status " + c.status, loesung: welle[c.typ],
+        begruendung: c.typ === "Basis" ? "Basis-Anforderungen haben Vorrang und werden zuerst umgesetzt." : "Standard-Anforderungen folgen nach den Basis-Anforderungen." };
+    });
+    return l.concat(K.massnahmen.filter(function (m) { return m.loesung === "zusaetzlich"; }).map(function (m) {
+      return { id: m.id, kennung: m.id, titel: m.titel, meta: "Zusätzliche Maßnahme aus der Risikoanalyse · " + m.meta, loesung: welle.zusaetzlich,
+        begruendung: "Maßnahmen für den erhöhten Schutzbedarf werden nach Basis und Standard angepasst und umgesetzt." };
+    }));
+  }
+  station("kernUmsetzung", [
+    { id: "grundlagen", titel: "Grundlagen", render: function (el) {
+      ui.grundlagen(el, GS.inhalte.kernUmsetzung, null, { tab: "reihenfolge", text: "Weiter zur Übung" });
+    } },
+    { id: "reihenfolge", titel: "Übung 1: Reihenfolge", prog: "reihenfolge", render: function (el) {
+      ui.einordnen(el, {
+        key: "umsetzung.reihenfolge", modul: "kernUmsetzung", teilziel: "reihenfolge",
+        hilfsmittel: ["Grundsätzlich werden zuerst die Maßnahmen aus Basis-Anforderungen umgesetzt, dann die aus Standard-Anforderungen.", "Zusätzliche Maßnahmen für den erhöhten Schutzbedarf werden erst anschließend angepasst und realisiert (BSI-Standard 200-2, Kap. 9).", "Innerhalb einer Welle: Server vor Clients, Bausteine mit vielen Defiziten bevorzugt."],
+        intro: "<h3>Übung 1: In welcher Welle wird umgesetzt?</h3><p>Die Defizite aus dem Check und die zusätzlichen Maßnahmen aus der Risikoanalyse sind konsolidiert. Lege für jeden Punkt die Umsetzungswelle fest.</p>",
+        optionen: K.wellen.map(function (w) { return { k: w.k, label: w.label }; }),
+        items: offenePunkte()
+      });
+    } },
+    { id: "weiter", titel: "Übung 2: Weitere Schritte", prog: "weiter", render: function (el) {
+      ui.einordnen(el, {
+        key: "umsetzung.weiter", modul: "kernUmsetzung", teilziel: "weiter",
+        hilfsmittel: ["aufrechterhalten: regelmäßig prüfen, ob die Maßnahmen wirksam sind und zur Gefährdungslage passen (Kap. 10).", "ausweiten: weitere Bereiche mit Basis- oder Standard-Absicherung schützen oder den Kern-Verbund erweitern (Kap. 7.9).", "zertifizieren: die umgesetzte Kern-Absicherung nach ISO 27001 auf Basis von IT-Grundschutz nachweisen (Kap. 11)."],
+        intro: "<h3>Übung 2: Wie geht es nach der Umsetzung weiter?</h3><p>Ordne die geplanten Schritte zu.</p>",
+        optionen: [{ k: "aufrechterhalten", label: "aufrechterhalten" }, { k: "ausweiten", label: "ausweiten" }, { k: "zertifizieren", label: "zertifizieren" }],
+        items: K.weitereSchritte.map(function (x) { return { id: x.id, kennung: x.id, titel: x.titel, loesung: x.loesung, begruendung: x.begruendung }; })
+      });
+    } },
+    { id: "ergebnis", titel: "Ergebnis", render: function (el) {
+      var punkte = offenePunkte();
+      var html = '<section class="card"><h3>Umsetzungsplan in Wellen</h3><p>Reihenfolge nach Kap. 9: Basis, Standard, dann zusätzliche Maßnahmen. Verantwortliche und Termine legt der ISB mit der IT-Leitung fest.</p></section>' +
+        '<div class="table-wrap"><table class="table"><thead><tr><th>Welle</th><th>Punkte</th></tr></thead><tbody>';
+      K.wellen.forEach(function (w) {
+        html += "<tr><td>" + ui.esc(w.label) + "</td><td>" + punkte.filter(function (p) { return p.loesung === w.k; }).map(function (p) {
+          return '<span class="tag" title="' + ui.esc(p.titel) + '">' + p.id + "</span>";
+        }).join(" ") + "</td></tr>";
+      });
+      html += "</tbody></table></div>" +
+        '<section class="card"><h3>Weitere Schritte</h3>' + ui.liste(K.weitereSchritte.map(function (x) { return x.titel; })) +
+        '<div class="actions"><a class="btn secondary" href="#/standard">Zur Standard-Absicherung</a></div></section>';
+      el.innerHTML = html;
+    } },
+    { id: "quiz", titel: "Quiz", render: ui.quizTab("kernUmsetzung"), prog: "quiz" }
+  ], ["reihenfolge", "weiter", "quiz"]);
 })();
