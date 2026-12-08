@@ -540,7 +540,7 @@ label.btn.datei:focus-within { outline: 3px solid var(--primary); outline-offset
 .anim .a-band.b-bao { fill: #d9e3ef; }
 .anim .a-band.b-rto { fill: #cfe7df; }
 .anim .a-band.b-rta { fill: #f8d7d5; }
-.anim .a-grenztext, .anim .a-marketext, .anim .a-name { paint-order: stroke; stroke: #fbfcfd; stroke-width: 4px; stroke-linejoin: round; }
+.anim .a-grenztext, .anim .a-marketext, .anim .a-name, .anim .a-spalte { paint-order: stroke; stroke: #fbfcfd; stroke-width: 4px; stroke-linejoin: round; }
 .anim .a-bandtext { font-size: 11.5px; font-weight: 600; fill: var(--text); }
 .anim g.a-hervor .a-band, .anim g.a-hervor > line { stroke: var(--primary); stroke-width: 2; }
 .anim .a-zelle { stroke: #fff; stroke-width: 2; }
@@ -574,6 +574,17 @@ label.btn.datei:focus-within { outline: 3px solid var(--primary); outline-offset
 .anim .a-feld.voll.e-basis { fill: #9cc5a1; }
 .anim .a-feld.voll.e-standard { fill: #6fa7c9; }
 .anim .a-feld.voll.e-hoch { fill: #d08a84; }
+.anim .a-rp { fill: none; stroke: #7a8796; stroke-width: 1.2; transition: opacity .5s ease, stroke .5s, stroke-width .5s; }
+.anim .a-rp.immer { stroke-dasharray: 5 4; }
+.anim .a-rp.immer.blass { opacity: .3; }
+.anim .a-rp.immer.impfad { stroke: #c0502a; stroke-width: 1.8; }
+.anim .a-rp.immer.blass.a-aus, .anim .a-rp.a-aus { opacity: 0; }
+.anim .a-rp.normalgp { stroke-dasharray: 1.5 4; stroke-width: 1.6; }
+.anim .a-rp.hoch { stroke: #c0502a; stroke-width: 2.4; }
+.anim .a-pfeilspitze.hoch { fill: #c0502a; }
+.anim .a-knoten.rp.s-hoch > rect, .anim .a-knoten.rp.s-pfad > rect { fill: #fbe3da; stroke: #c0502a; stroke-width: 1.6; }
+.anim .a-knoten.rp.s-geteilt > rect { fill: #fdf0d2; stroke: #9a6200; stroke-width: 2; }
+.anim .a-knoten.rp.a-hervor > rect { stroke-width: 3; }
 .anim-text { min-height: 4.8em; padding: 8px 12px; border-left: 4px solid var(--primary); background: var(--primary-soft); border-radius: 0 var(--radius) var(--radius) 0; }
 .anim-text p { margin: 4px 0 0; }
 .anim-steuerung { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }

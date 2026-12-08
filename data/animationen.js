@@ -489,3 +489,159 @@ GS.animationen.absicherungen = function () {
     ]
   };
 };
+
+/*
+ * Grundschutz++, PS2: Wie der Schutzbedarf der Geschäftsprozesse über die Abhängigkeiten auf die Assets wirkt.
+ * BSI-Standard 300-1 stellt den Schutzbedarf nur für Geschäftsprozesse fest (Kap. 2.6); die Assets erhalten keine eigene
+ * Einstufung, tragen aber die Folgen: Dokumentationstiefe (Kap. 3.2), Anforderungsniveau (Kap. 3.4.2) und Risikobetrachtung
+ * entlang des Ressourcenpfads (Kap. 4.2.1, Mindestkriterien 13 und 32). Hierarchie: Prozesse oben, Räume unten.
+ */
+GS.animationen.ressourcenpfad = function () {
+  var fb = GS.fallbeispiel, P2 = GS.gspp.ps2, e = GS.anim.esc;
+  var sbGp = {}; GS.gspp.ps1.schutzbedarf.forEach(function (s) { sbGp[s.id] = s; });
+  var asset = function (id) { var a = P2.assets.filter(function (x) { return x.id === id; })[0]; if (!a) throw new Error("Asset " + id + " fehlt in PS2"); return a; };
+  var abh = function (id) { var d = P2.abhaengigkeiten.filter(function (x) { return x.id === id; })[0]; if (!d) throw new Error("Abhängigkeit " + id + " fehlt in PS2"); return d; };
+  var ohneKlammer = function (s) { return s.replace(/\s*\(.*\)\s*$/, ""); };
+  var NAME = {};
+  fb.prozesse.forEach(function (p) { NAME[p.id] = p.name; });
+  NAME.GP3 = sbGp.GP3.titel.replace(/^GP3\s+/, "");
+  fb.anwendungen.forEach(function (a) { NAME[a.id] = a.name; });
+  fb.systeme.forEach(function (s) { NAME[s.id] = s.name; });
+  fb.raeume.forEach(function (r) { NAME[r.id] = r.name; });
+  ["A5", "S5", "C4", "R5", "I1"].forEach(function (id) { NAME[id] = ohneKlammer(asset(id).titel); });
+
+  /* Abhängigkeiten aus den Falldaten */
+  var immer = [];
+  Object.keys(fb.anwendungSysteme).forEach(function (a) { fb.anwendungSysteme[a].forEach(function (s) { immer.push([a, s]); }); });
+  fb.systeme.forEach(function (s) { if (s.laeuftAuf) immer.push([s.id, s.laeuftAuf]); if (s.raum) immer.push([s.id, s.raum]); });
+  /* GP3: PDM-System auf PDM-Server (D1), PDM-Server im Serverraum (D2), Arbeitsplätze im Konstruktionsbüro (D3);
+     die Arbeitsplätze sind der einzige Zugang zum PDM-System (Strukturanalyse der Kern-Absicherung) */
+  abh("D1"); abh("D2"); abh("D3");
+  immer.push(["A5", "S5"], ["A5", "C4"], ["S5", "R1"], ["C4", "R5"]);
+  var normalGp = [];
+  fb.prozesse.forEach(function (p) { p.anwendungen.forEach(function (a) { normalGp.push([p.id, a]); }); });
+  abh("D4"); abh("D5");
+
+  /* Ebenen und Anordnung (Prozesse oben, Räume unten) */
+  var EB = [["P", "Geschäftsprozesse", 40], ["A", "Informationen und Anwendungen", 178], ["S", "IT-Systeme", 330], ["H", "Host", 476], ["R", "Räume", 590]];
+  var LAGE = {
+    GP1: ["P", 110, 150], GP2: ["P", 380, 150], GP3: ["P", 625, 150],
+    A1: ["A", 10, 120], A4: ["A", 160, 120], A2: ["A", 310, 120], A3: ["A", 460, 120], I1: ["A", 640, 120], A5: ["A", 800, 120],
+    C1: ["S", 6, 96], C3: ["S", 110, 96], C2: ["S", 214, 96], S2: ["S", 318, 96], S4: ["S", 422, 96], S3: ["S", 526, 96], N1: ["S", 630, 96], S5: ["S", 734, 96], C4: ["S", 838, 96],
+    S1: ["H", 410, 120],
+    R2: ["R", 46, 120], R3: ["R", 202, 120], R1: ["R", 560, 120], R5: ["R", 814, 120]
+  };
+  var TRENN = {
+    "Auftragsabwicklung": "Auftrags-|abwicklung", "Personalabrechnung": "Personal-|abrechnung", "Verzeichnisdienst": "Verzeichnis-|dienst",
+    "Lohnbuchhaltung": "Lohn-|buchhaltung", "Datenbankserver": "Datenbank-|server", "Domänencontroller": "Domänen-|controller",
+    "Virtualisierungshost": "Virtualisierungs-|host", "Personalabteilung": "Personal-|abteilung", "Konstruktionsarbeitsplätze": "Konstruktions-|arbeitsplätze",
+    "Konstruktionsbüro": "Konstruktions-|büro", "Konstruktionszeichnungen": "Konstruktions-|zeichnungen", "Kalkulationsgrundlagen": "Kalkulations-|grundlagen",
+    "Außendienst": "Außen-|dienst", "Groupware": "Group-|ware"
+  };
+  function zeilen(text, w) {
+    var max = Math.floor((w - 8) / 6.6), teile = [];
+    text.split(" ").forEach(function (wort) { (TRENN[wort] && wort.length > max ? TRENN[wort] : wort).split("|").forEach(function (t) { teile.push(t); }); });
+    var z = [], akt = "";
+    teile.forEach(function (t) {
+      var neu = akt ? (/-$/.test(akt) ? akt + t : akt + " " + t) : t;
+      if (akt && neu.length > max) { z.push(akt); akt = t; } else akt = neu;
+    });
+    if (akt) z.push(akt);
+    return z;
+  }
+  var pos = {}, hoehe = {};
+  Object.keys(LAGE).forEach(function (id) {
+    if (!NAME[id]) throw new Error("Objekt " + id + " fehlt im Fallbeispiel");
+    var l = LAGE[id], z = zeilen(NAME[id], l[2]);
+    pos[id] = { eb: l[0], x: l[1], w: l[2], z: z };
+    hoehe[l[0]] = Math.max(hoehe[l[0]] || 0, 26 + z.length * 15 + (l[0] === "P" ? 16 : 0));
+  });
+  var y = {}; EB.forEach(function (eb) { y[eb[0]] = eb[2]; });
+  Object.keys(pos).forEach(function (id) { var p = pos[id]; p.y = y[p.eb]; p.h = hoehe[p.eb]; });
+
+  var svg = '<defs><marker id="rp-pfeil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="a-pfeilspitze"/></marker>' +
+    '<marker id="rp-pfeil-hoch" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="a-pfeilspitze hoch"/></marker></defs>';
+  EB.forEach(function (eb) { svg += '<text class="a-spalte" x="6" y="' + (eb[2] - 9) + '">' + e(eb[1]) + "</text>"; });
+  var kantenImmer = [], kantenNormal = [];
+  function kante(k, d, art) {
+    return '<path data-a="' + k + '" class="a-aus a-rp ' + art + '" d="' + d + '" marker-end="url(#' + (art === "hoch" ? "rp-pfeil-hoch" : "rp-pfeil") + ')"/>';
+  }
+  function senkrecht(a, b, art) {
+    var p = pos[a], q = pos[b];
+    if (!p || !q) throw new Error("Abhängigkeit " + a + "–" + b + " nicht darstellbar");
+    var k = "e-" + a + "-" + b;
+    return kante(k, "M" + (p.x + p.w / 2) + "," + (p.y + p.h) + " L" + (q.x + q.w / 2) + "," + (q.y - 3), art);
+  }
+  immer.forEach(function (x) { kantenImmer.push("e-" + x[0] + "-" + x[1]); svg += senkrecht(x[0], x[1], "immer"); });
+  normalGp.forEach(function (x) { kantenNormal.push("e-" + x[0] + "-" + x[1]); svg += senkrecht(x[0], x[1], "normalgp"); });
+  svg += senkrecht("GP3", "I1", "hoch");
+  var i1 = pos.I1, a5 = pos.A5;
+  svg += kante("e-I1-A5", "M" + (i1.x + i1.w) + "," + (i1.y + i1.h / 2) + " L" + (a5.x - 3) + "," + (a5.y + a5.h / 2), "hoch");
+  var s5 = pos.S5, n1 = pos.N1, yn = s5.y + s5.h + 12;
+  svg += kante("e-S5-N1", "M" + (s5.x + s5.w / 2) + "," + (s5.y + s5.h) + " L" + (s5.x + s5.w / 2) + "," + yn + " L" + (n1.x + n1.w / 2) + "," + yn + " L" + (n1.x + n1.w / 2) + "," + (n1.y + n1.h + 3), "hoch");
+  Object.keys(pos).forEach(function (id) {
+    var p = pos[id], cx = p.x + p.w / 2;
+    svg += '<g data-a="n-' + id + '" class="a-knoten rp"><rect x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '" rx="6"/>' +
+      '<text class="a-id" x="' + cx + '" y="' + (p.y + 18) + '" text-anchor="middle">' + e(id) + "</text>";
+    p.z.forEach(function (z, k) { svg += '<text class="a-name" x="' + cx + '" y="' + (p.y + 34 + k * 15) + '" text-anchor="middle">' + e(z) + "</text>"; });
+    if (p.eb === "P") svg += '<text class="a-name" x="' + cx + '" y="' + (p.y + p.h - 8) + '" text-anchor="middle">Schutzbedarf ' + e(sbGp[id].loesung) + "</text>";
+    svg += "</g>";
+  });
+  var ly = pos.R1.y + pos.R1.h + 32;
+  svg += '<line class="a-rp immer" x1="6" y1="' + ly + '" x2="36" y2="' + ly + '"/><text class="a-name" x="42" y="' + (ly + 4) + '">immer zu dokumentieren</text>' +
+    '<line class="a-rp normalgp" x1="250" y1="' + ly + '" x2="280" y2="' + ly + '"/><text class="a-name" x="286" y="' + (ly + 4) + '">bei normalem Schutzbedarf nicht erforderlich</text>' +
+    '<line class="a-rp hoch" x1="610" y1="' + ly + '" x2="640" y2="' + ly + '"/><text class="a-name" x="646" y="' + (ly + 4) + '">nur bei hohem Schutzbedarf</text>';
+
+  /* Ressourcenpfad von GP3: alles, was von GP3 aus über die Abhängigkeiten erreichbar ist, dazu die Firewall vor dem Segment */
+  var pfad = ["GP3", "I1", "A5"], kanten = immer.concat([["GP3", "I1"], ["I1", "A5"]]);
+  for (var neu = true; neu;) {
+    neu = false;
+    kanten.forEach(function (x) { if (pfad.indexOf(x[0]) >= 0 && pfad.indexOf(x[1]) < 0) { pfad.push(x[1]); neu = true; } });
+  }
+  pfad.push("N1");
+  /* Geteilte Assets: auf dem Pfad von GP3 und zugleich von GP1/GP2 aus erreichbar */
+  var andere = normalGp.map(function (x) { return x[1]; });
+  for (neu = true; neu;) {
+    neu = false;
+    immer.forEach(function (x) { if (andere.indexOf(x[0]) >= 0 && andere.indexOf(x[1]) < 0) { andere.push(x[1]); neu = true; } });
+  }
+  var geteilt = pfad.filter(function (id) { return andere.indexOf(id) >= 0; });
+  function klassen(liste, k) { var m = {}; liste.forEach(function (id) { m["n-" + id] = k; }); return m; }
+  function mische() {
+    var m = {};
+    Array.prototype.forEach.call(arguments, function (o) { Object.keys(o).forEach(function (k) { m[k] = o[k]; }); });
+    return m;
+  }
+  var leer = klassen(Object.keys(pos), "");
+  var kPfad = mische(leer, klassen(pfad, "s-pfad"));
+  /* Ab dem Ressourcenpfad: Kanten auf dem Pfad hervorheben, alle übrigen zurücknehmen */
+  var blass = {}; immer.forEach(function (x) { blass["e-" + x[0] + "-" + x[1]] = pfad.indexOf(x[0]) >= 0 && pfad.indexOf(x[1]) >= 0 ? "impfad" : "blass"; });
+  var voll = {}; kantenImmer.forEach(function (k) { voll[k] = "voll"; });
+  var nm = function (ids) { return ids.map(function (id) { return id + " " + NAME[id]; }).join(", "); };
+  var assetsPfad = pfad.filter(function (id) { return id !== "GP3"; });
+
+  return {
+    id: "ressourcenpfad", breite: 940, hoehe: ly + 18, minBreite: 760,
+    titel: "Animation: Wie der Schutzbedarf der Geschäftsprozesse auf die Assets wirkt",
+    einleitung: "Das Fallbeispiel als Hierarchie – Geschäftsprozesse oben, Räume unten. In Grundschutz++ erhalten die Assets keine eigene Einstufung; sie tragen die Folgen des Schutzbedarfs ihrer Prozesse.",
+    quelle: "Nach BSI-Standard 300-1, Kap. 2.6, 3.2, 3.4.2 und 4.2.1 sowie Anhang 3; Objekte und Abhängigkeiten aus dem Fallbeispiel. Mobile Arbeitsplätze, Netzsegment und Außenverbindungen sind ausgeblendet.",
+    svg: svg,
+    schritte: [
+      { titel: "Schutzbedarf nur für Geschäftsprozesse", klassen: mische(leer, { "n-GP3": "s-hoch" }), hervor: ["n-GP1", "n-GP2", "n-GP3"],
+        text: "Grundschutz++ stellt den Schutzbedarf je Geschäftsprozess fest: GP1 " + NAME.GP1 + " " + sbGp.GP1.loesung + ", GP2 " + NAME.GP2 + " " + sbGp.GP2.loesung +
+          ", GP3 " + NAME.GP3 + " " + sbGp.GP3.loesung + ". Die Ebenen darunter erhalten keine eigene Einstufung." },
+      { titel: "Abhängigkeiten, die immer gelten", an: kantenImmer, klassen: voll,
+        text: "Für alle Prozesse sind mindestens die Abhängigkeiten zwischen Anwendungen und IT-Systemen (physisch und virtuell) sowie zwischen IT-Systemen und Räumen zu dokumentieren – das Strukturbild des Fallbeispiels." },
+      { titel: "Zugehörigkeit zum Prozess – nur bei hohem Schutzbedarf", an: kantenNormal.concat(["e-GP3-I1", "e-I1-A5"]),
+        klassen: mische(klassen(["I1", "A5"], "s-pfad")), hervor: ["e-GP3-I1", "e-I1-A5", "n-I1", "n-A5"],
+        text: "Für GP3 wird zusätzlich dokumentiert, welche Assets zum Prozess gehören: " + abh("D5").titel + "; " + abh("D4").titel.replace(/^GP3/, "GP3") +
+          ". Für GP1 und GP2 mit normalem Schutzbedarf ist diese Zuordnung nicht erforderlich (gepunktet)." },
+      { titel: "Der Ressourcenpfad von GP3", an: ["e-S5-N1"], aus: kantenNormal, klassen: mische(kPfad, blass), hervor: assetsPfad.map(function (id) { return "n-" + id; }),
+        text: "Von oben nach unten ergibt sich, worauf GP3 angewiesen ist: " + nm(assetsPfad) + ". Die Firewall gehört dazu, weil sie das Konstruktionssegment abtrennt. Diese Assets tragen den hohen Schutzbedarf mit, ohne selbst eingestuft zu werden." },
+      { titel: "Was das für die Assets auf dem Pfad bedeutet",
+        text: "Ihre Anforderungen gelten auf dem Niveau normal-SdT; die KANN-Anforderungen des Niveaus erhöht sind Kandidaten für die Risikobetrachtung. Die Risikobetrachtung läuft auf Ebene von GP3 entlang dieses Pfads; kritische Assets wie der PDM-Server oder der Zeichnungsbestand werden bei Bedarf einzeln betrachtet (Mindestkriterien 13 und 32)." },
+      { titel: "Assets, die sich Prozesse teilen (Interpretation)", klassen: mische(kPfad, blass, klassen(geteilt, "s-geteilt")), hervor: geteilt.map(function (id) { return "n-" + id; }),
+        text: nm(geteilt) + " liegen auf dem Pfad von GP3 und werden auch für GP1 und GP2 gebraucht. Der Standard regelt dafür keine Vererbung. Auslegung in dieser App: Sie werden in der Risikobetrachtung von GP3 mitbetrachtet – die Maßnahmen wirken dann auch für GP1 und GP2." }
+    ]
+  };
+};
