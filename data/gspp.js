@@ -30,13 +30,13 @@ GS.gspp = {
     },
     {
       id: "ps4", nr: 4, titel: "Überwachung", quelle: "BSI-Standard 300-1, Kap. 5 (PS4)",
-      status: "geplant", meilenstein: "v0.13", modul: "gsppPs4",
+      status: "verfuegbar", modul: "gsppPs4",
       kurz: "Leistung bewerten, intern auditieren, Managementbewertung, Monitoring, Anforderungen validieren.",
       eingabe: "Umgesetzte Maßnahmen", ergebnis: "Audit- und Managementbericht"
     },
     {
       id: "ps5", nr: 5, titel: "Kontinuierliche Verbesserung", quelle: "BSI-Standard 300-1, Kap. 6 (PS5)",
-      status: "geplant", meilenstein: "v0.13", modul: "gsppPs5",
+      status: "verfuegbar", modul: "gsppPs5",
       kurz: "Nicht-Konformitäten analysieren, Verbesserungen planen und ihre Wirksamkeit bewerten.",
       eingabe: "Ergebnisse der Überwachung", ergebnis: "Korrektur- und Verbesserungsplan"
     }
@@ -337,6 +337,96 @@ GS.gspp = {
         loesung: "ok", begruendung: "Vollständig – der Transfer ist dem Risiko RI-4 zugeordnet." }
     ]
   }
+  ,
+
+  ps4: {
+    ausgangslage:
+      "Ein halbes Jahr nach Beginn der Umsetzung sind die Maßnahmen M-01 bis M-07 überwiegend abgeschlossen. Der ISB plant die Überwachung des ISMS für die Konstruktionsumgebung.",
+    instrumente: [
+      { id: "U1", titel: "Termintreue im Umsetzungsplan",
+        text: "Quartalsweise ermittelt der ISB den Anteil der termingerecht abgeschlossenen Maßnahmen und legt die Kennzahl der Geschäftsführung vor.",
+        loesung: "leistung", begruendung: "Leistungsbewertung (5.1): Sie zeigt den Fortschritt des ISMS und wird nachvollziehbar der Leitung vorgelegt. Die Kennzahlen kann die Institution frei gestalten." },
+      { id: "U2", titel: "Stichprobe zum Wiederherstellungstest",
+        text: "Eine Kollegin aus dem Qualitätsmanagement prüft im Mai nach Auditplan, ob M-03 wirksam umgesetzt ist, und sucht dabei nach Verbesserungspotenzial.",
+        loesung: "audit", begruendung: "Internes Audit (5.2): Selbstkontrolle der Institution mit Fokus auf Verbesserungspotenziale. Eine Auditorin außerhalb der IT sichert die Unparteilichkeit." },
+      { id: "U3", titel: "Jährliche Bewertung durch die Geschäftsführung",
+        text: "Die Geschäftsführung prüft anhand des Managementberichts, ob das ISMS geeignet, angemessen und wirksam ist.",
+        loesung: "management", begruendung: "Managementbewertung (5.3) – die Leitung übernimmt damit sichtbar Verantwortung für das ISMS." },
+      { id: "U4", titel: "Kritische Schwachstelle im PDM-System",
+        text: "Eine Herstellerwarnung meldet eine kritische Schwachstelle im PDM-System. Der ISB bewertet sie und nimmt sie in die Risikobetrachtung auf.",
+        loesung: "monitoring", begruendung: "Monitoring (5.4): Pflichtverfahren für den Umgang mit Schwachstellen und ihre Berücksichtigung in der Risikobetrachtung." },
+      { id: "U5", titel: "Schadprogramm-Meldung",
+        text: "Der Virenschutz eines Konstruktionsrechners meldet ein Schadprogramm; die Meldung erreicht automatisch den ISB.",
+        loesung: "monitoring", begruendung: "Monitoring (5.4): Pflichtverfahren zur Erkennung und Meldung von Sicherheitsvorfällen." },
+      { id: "U6", titel: "Neuer Anwenderkatalog und neuer Cloud-Dienst",
+        text: "Das BSI veröffentlicht eine neue Version des Anwenderkatalogs. Gleichzeitig führt die Konstruktion einen Cloud-Dienst für Simulationen ein. Der ISB prüft, ob das Anforderungspaket noch passt.",
+        loesung: "validierung", begruendung: "Validierung der Anforderungen (5.5): Änderungen im Informationsverbund und in der Stand-der-Technik-Bibliothek führen zur Anpassung des Anforderungspakets." }
+    ],
+    monitoring: [
+      "Verfahren zur Erkennung von Sicherheitsvorfällen",
+      "Verfahren für den Umgang mit Schwachstellen und ihre Berücksichtigung in der Risikobetrachtung",
+      "Verfahren für die Erfassung neu auftretender Bedrohungen und ihre Berücksichtigung in der Risikobetrachtung"
+    ],
+    /* 5.3 Managementbewertung */
+    bericht: [
+      { id: "MB1", titel: "Ergebnisse des internen Audits vom Mai", aspekt: "Ergebnisse von Audits", loesung: "pflicht",
+        begruendung: "Ergebnisse von Audits sind ausdrücklich zu berücksichtigen." },
+      { id: "MB2", titel: "Stand der Behandlung von RI-1 bis RI-5", aspekt: "Status der Risikobehandlung", loesung: "pflicht",
+        begruendung: "Der Status der Risikobehandlung gehört in die Managementbewertung." },
+      { id: "MB3", titel: "Schadprogramm-Fund auf einem Konstruktionsrechner", aspekt: "Sicherheitsvorfälle", loesung: "pflicht",
+        begruendung: "Sicherheitsvorfälle sind zu berücksichtigen." },
+      { id: "MB4", titel: "Stand der Cyberversicherung, die die Geschäftsführung beschlossen hat", aspekt: "Status früherer Managemententscheidungen", loesung: "pflicht",
+        begruendung: "Der Status früherer Managemententscheidungen ist ein Pflichtaspekt." },
+      { id: "MB5", titel: "Neuer Simulations-Cloud-Dienst und gestiegene Angriffe auf Lizenzserver", aspekt: "Änderung in der Institution oder in der Bedrohungslage", loesung: "pflicht",
+        begruendung: "Änderungen in der Institution oder in der Bedrohungslage sind zu berücksichtigen." },
+      { id: "MB6", titel: "Termintreue-Kennzahl aus der Leistungsbewertung", aspekt: "Ergebnisse der Leistungsbewertung des ISMS", loesung: "pflicht",
+        begruendung: "Die Ergebnisse der Leistungsbewertung fließen ein." },
+      { id: "MB7", titel: "Vollständige Konfigurationslisten aller Konstruktionsrechner", aspekt: "", loesung: "nein",
+        begruendung: "Technische Detailnachweise gehören nicht in den Managementbericht. Die Leitung braucht verdichtete Aussagen." },
+      { id: "MB8", titel: "Wortprotokolle der Interviews zum Umsetzungsstatus", aspekt: "", loesung: "nein",
+        begruendung: "Arbeitsunterlagen des ISB. Der Bericht fasst nur deren Ergebnis zusammen." }
+    ],
+    berichtAspekte: ["Ergebnisse von Audits", "Ergebnisse der Leistungsbewertung des ISMS", "Sicherheitsvorfälle", "Status der Risikobehandlung",
+      "Änderung in der Institution oder in der Bedrohungslage", "Status früherer Managemententscheidungen", "Regelmäßigkeit der Bewertung"]
+  },
+
+  ps5: {
+    ausgangslage:
+      "Das interne Audit stellt fest: Der für Februar geplante Wiederherstellungstest (M-03) hat nicht stattgefunden. Die Geschäftsführung beauftragt den ISB, die Abweichung aufzuarbeiten und die Verbesserung zu steuern.",
+    ursachen: [
+      { id: "UA1", titel: "Eine Rücksicherung des PDM-Systems ist weiterhin ungetestet.",
+        loesung: "feststellung", begruendung: "Das ist die festgestellte Abweichung von NOT.4.16.1 und M-03 – noch keine Ursache." },
+      { id: "UA2", titel: "Der Administrator war im Februar durch einen Serverumzug ausgelastet.",
+        loesung: "unmittelbar", begruendung: "Unmittelbarer Anlass. Allein daran anzusetzen, würde die Abweichung beim nächsten Engpass wiederholen." },
+      { id: "UA3", titel: "Bei der Umsetzungsplanung wurde für M-03 keine Arbeitszeit eingeplant und freigegeben.",
+        loesung: "grund", begruendung: "Zugrunde liegende Ursache: Die Ressourcen wurden nicht bereitgestellt (4.4). Hier setzt die Korrektur an." },
+      { id: "UA4", titel: "Die Fortschrittsverfolgung kannte keinen Eskalationspfad für verzögerte Maßnahmen.",
+        loesung: "grund", begruendung: "Systemische Schwäche im ISMS: 4.5 sieht Eskalationspfade vor. Die Verzögerung blieb deshalb bis zum Audit unbemerkt." }
+    ],
+    schritte: [
+      { id: "V1", titel: "Gleiche Ursache bei anderen Maßnahmen?",
+        text: "Der ISB prüft, ob auch für M-02 (Patchprozess) keine Arbeitszeit eingeplant ist.",
+        loesung: "nk", begruendung: "Teil der Überprüfung von Nicht-Konformitäten (6.1): Bestehen ähnliche Abweichungen in anderen Bereichen?" },
+      { id: "V2", titel: "Vorschlag aus der Konstruktion",
+        text: "Konstrukteure schlagen vor, Zeichnungen an Kunden künftig über das vorhandene Kundenportal statt per E-Mail auszutauschen.",
+        loesung: "potenzial", begruendung: "Verbesserungspotenzial aus Vorschlägen der Mitarbeitenden (6.2); zu bewerten nach Risikoreduktion, Aufwand und Synergien." },
+      { id: "V3", titel: "Angriffe auf Lizenzserver nehmen zu",
+        text: "Die Bewertung der Bedrohungslage zeigt gezielte Angriffe auf Lizenzserver von CAD-Herstellern.",
+        loesung: "potenzial", begruendung: "Die Bewertung der Bedrohungslage liefert Verbesserungspotenzial (6.2). Sie wird in der Risikobetrachtung berücksichtigt und löst dort einen neuen Zyklus aus." },
+      { id: "V4", titel: "Priorisieren und einplanen",
+        text: "Der ISB ordnet die Korrekturen nach Quick-Wins und verfügbaren Ressourcen und übernimmt sie mit Termin in den Umsetzungsplan.",
+        loesung: "plan", begruendung: "Korrektur- und Verbesserungsplan (6.3) – er wird in den Umsetzungsplan aufgenommen." },
+      { id: "V5", titel: "Wirkt die Zutrittsregelung?",
+        text: "Drei Monate nach M-04 prüft der ISB in zehn Stichproben, ob Arbeitsplätze unbeaufsichtigt und ungesperrt sind. Kriterium: kein Fund.",
+        loesung: "evaluation", begruendung: "Evaluation (6.4): messbares Wirksamkeitskriterium, gezielte Prüfung nach der Umsetzung, Ergebnis dokumentieren." }
+    ],
+    plan: [
+      { id: "K-01", massnahme: "Wiederherstellungstest nachholen, Arbeitszeit fest einplanen", bezug: "M-03, NOT.4.16.1", ursache: "UA3", termin: "30.06.", zustaendig: "IT-Administration", pruefer: "ISB" },
+      { id: "K-02", massnahme: "Eskalationspfad in der Fortschrittsverfolgung festlegen: Verzug > 2 Wochen an die Geschäftsführung", bezug: "Kap. 4.5", ursache: "UA4", termin: "15.06.", zustaendig: "ISB", pruefer: "Geschäftsführung" },
+      { id: "K-03", massnahme: "Zeichnungsaustausch über das Kundenportal einführen", bezug: "V2", ursache: "", termin: "30.09.", zustaendig: "Leiterin Konstruktion", pruefer: "ISB" },
+      { id: "K-04", massnahme: "Risikobetrachtung um Angriffe auf den Lizenzserver ergänzen", bezug: "V3, RI-2", ursache: "", termin: "31.07.", zustaendig: "ISB", pruefer: "Leiterin Konstruktion" }
+    ]
+  }
 };
 
 GS.inhalte = GS.inhalte || {};
@@ -489,6 +579,85 @@ GS.inhalte.gsppPs3 = {
       optionen: ["Nur bei Zertifizierungsaudits", "Mindestens jährlich sowie bei wesentlichen Änderungen", "Alle drei Jahre", "Nur nach Sicherheitsvorfällen"],
       richtig: 1,
       erklaerung: "Mindestkriterium 35 und Kap. 4.2.3."
+    }
+  ]
+};
+
+GS.inhalte.gsppPs4 = {
+  ziel:
+    "Die Überwachung prüft regelmäßig und anlassbezogen, ob das ISMS und die umgesetzten Maßnahmen wirksam sind. Sie liefert die Grundlage für Verbesserungsentscheidungen.",
+  vorgehen: [
+    { titel: "Leistungsbewertung", text: "Wirksamkeit und Ziele des ISMS messen und der Leitung nachvollziehbar vorlegen. Die Ausgestaltung ist frei, einheitliche Vorgaben stehen noch aus." },
+    { titel: "Internes Audit", text: "Auditprogramm mit Zielen, Risiken, Umfang und Ressourcen planen. Unparteiisches Auditteam, Fokus auf Verbesserungspotenziale, Bericht an die Leitung." },
+    { titel: "Managementbewertung", text: "Die Leitung prüft anhand des Managementberichts, ob das ISMS geeignet, angemessen und wirksam ist." },
+    { titel: "Monitoring", text: "Drei Pflichtverfahren verankern: Vorfallerkennung, Umgang mit Schwachstellen, neue Bedrohungen – die beiden letzten fließen in die Risikobetrachtung." },
+    { titel: "Validierung", text: "Prüfen, ob das Anforderungspaket bei Änderungen im Verbund, im Katalog, in Blaupausen oder in der Methodik noch passt." }
+  ],
+  praxistipps: [
+    "Das interne Audit soll Verbesserungspotenziale zeigen und nicht vor allem Abweichungen sammeln. So kündigen Sie es an, dann sind die Gespräche offener.",
+    "Der ISB auditiert nicht seine eigene Arbeit – eine Kollegin aus dem Qualitätsmanagement ist im Mittelstand oft die naheliegende Wahl.",
+    "Der Managementbericht verdichtet: wenige Kennzahlen, offene Risiken, Entscheidungsbedarf."
+  ],
+  quiz: [
+    {
+      frage: "Worauf liegt der Fokus des internen Audits nach 300-1?",
+      optionen: ["Auf möglichst vielen Nichtkonformitäten", "Auf Verbesserungspotenzialen", "Auf der Zertifikatsvorbereitung", "Auf der Bewertung einzelner Mitarbeitender"],
+      richtig: 1,
+      erklaerung: "Das interne Audit dient der Selbstkontrolle und dem Aufweisen von Verbesserungspotenzialen (Kap. 5.2)."
+    },
+    {
+      frage: "Welche Monitoring-Verfahren müssen verankert werden?",
+      optionen: ["Nur ein SIEM", "Vorfallerkennung, Umgang mit Schwachstellen, Umgang mit neuen Bedrohungen", "Penetrationstests und Phishing-Simulationen", "Keine, Monitoring ist optional"],
+      richtig: 1,
+      erklaerung: "Kap. 5.4 nennt drei Pflichtverfahren; die Umsetzung reicht von manuellen Prozessen bis zu automatisierten Systemen."
+    },
+    {
+      frage: "Wer führt die Managementbewertung durch?",
+      optionen: ["Der ISB", "Die Institutionsleitung", "Ein externer Auditor", "Der Datenschutzbeauftragte"],
+      richtig: 1,
+      erklaerung: "Die Institutionsleitung prüft auf Basis des Managementberichts Eignung, Angemessenheit und Wirksamkeit."
+    },
+    {
+      frage: "Was löst eine Validierung der Anforderungen typischerweise aus?",
+      optionen: ["Eine neue Schutzbedarfsfeststellung für alle Prozesse", "Eine Anpassung des Anforderungspakets", "Die Kündigung von Dienstleistern", "Eine Zertifizierung"],
+      richtig: 1,
+      erklaerung: "Die Validierung prüft, ob die Anforderungen noch angemessen und aktuell sind, und passt bei Bedarf das Anforderungspaket an (Kap. 5.5)."
+    }
+  ]
+};
+
+GS.inhalte.gsppPs5 = {
+  ziel:
+    "Die kontinuierliche Verbesserung macht aus den Erkenntnissen der Überwachung konkrete Korrekturen und Verbesserungen und prüft deren Wirkung. Schwachstellen und veränderte Bedrohungen lösen einen neuen Zyklus der Risikobetrachtung aus.",
+  vorgehen: [
+    { titel: "Nicht-Konformitäten", text: "Erfassen, Ursachen bis zur Wurzel analysieren (Root Cause), Wiederauftreten bewerten, ähnliche Fälle suchen, systemische Schwächen erkennen, Korrekturen vorschlagen." },
+    { titel: "Verbesserungspotenziale", text: "Aus Bedrohungslage, Audits, Vorfällen und Vorschlägen der Mitarbeitenden; bewerten nach Risikoreduktion, Aufwand, strategischer Bedeutung, Synergien, Nachhaltigkeit." },
+    { titel: "Korrektur- und Verbesserungsplan", text: "Nach Ressourcen, Quick-Wins und Verbesserungspotenzial priorisieren und in den Umsetzungsplan aufnehmen." },
+    { titel: "Evaluation", text: "Mit messbaren Kriterien und gezielten Prüfungen feststellen, ob die Maßnahmen wirken; Ergebnis dokumentieren." }
+  ],
+  praxistipps: [
+    "Eine Korrektur nur am unmittelbaren Anlass („Admin hatte keine Zeit“) verhindert keine Wiederholung – fragen Sie mehrmals nach dem Warum.",
+    "Wirksamkeitskriterien schon beim Einplanen der Maßnahme festlegen, nicht erst bei der Evaluation.",
+    "Der Zyklus beginnt neu: Nach GP3 folgen laut Festlegung aus PS1 die Geschäftsprozesse GP1 und GP2."
+  ],
+  quiz: [
+    {
+      frage: "Wohin wird der Korrektur- und Verbesserungsplan aufgenommen?",
+      optionen: ["In die Leitlinie", "In den Umsetzungsplan", "In das Risikoregister", "In den Auditbericht"],
+      richtig: 1,
+      erklaerung: "Kap. 6.3: Der Korrektur- und Verbesserungsplan wird in den Umsetzungsplan aufgenommen."
+    },
+    {
+      frage: "Was gehört zur Überprüfung einer Nicht-Konformität?",
+      optionen: ["Nur die Behebung des Einzelfalls", "Ursachenanalyse einschließlich der zugrunde liegenden Ursachen und Suche nach ähnlichen Fällen", "Die Abmahnung der verantwortlichen Person", "Eine neue Schutzbedarfsfeststellung"],
+      richtig: 1,
+      erklaerung: "Kap. 6.1 verlangt eine Root-Cause-Analyse und prüft, ob die Nicht-Konformität auf systemische Schwächen hinweist."
+    },
+    {
+      frage: "Was ist das Ergebnis von PS5 im Hinblick auf die Risikobetrachtung?",
+      optionen: ["Sie entfällt im nächsten Zyklus", "Schwachstellen und geänderte Bedrohungslagen werden berücksichtigt und lösen einen neuen Zyklus der Risikobetrachtung aus", "Sie wird an den Auditor übergeben", "Sie wird nur noch alle drei Jahre durchgeführt"],
+      richtig: 1,
+      erklaerung: "So werden Risiken behandelt und das ISMS an veränderte Rahmenbedingungen angepasst."
     }
   ]
 };

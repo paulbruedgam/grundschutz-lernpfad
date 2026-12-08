@@ -329,6 +329,25 @@ for (const m of GS.methoden)
   }
 }
 
+/* Grundschutz++ PS4 und PS5 */
+{
+  const U4 = GS.gspp.ps4, V5 = GS.gspp.ps5, R3 = GS.gspp.ps3;
+  for (const x of U4.instrumente) if (!["leistung", "audit", "management", "monitoring", "validierung"].includes(x.loesung)) fehler.push(`GS++ PS4 ${x.id}: ungültig`);
+  if (U4.monitoring.length !== 3) fehler.push("GS++ PS4: Kap. 5.4 nennt drei Monitoring-Verfahren");
+  for (const b of U4.bericht) {
+    if (b.loesung === "pflicht" && !U4.berichtAspekte.includes(b.aspekt)) fehler.push(`GS++ PS4 ${b.id}: Aspekt nicht aus Kap. 5.3`);
+    if (b.loesung === "nein" && b.aspekt) fehler.push(`GS++ PS4 ${b.id}: kein Pflichtinhalt, aber Aspekt gesetzt`);
+  }
+  for (const x of V5.ursachen) if (!["feststellung", "unmittelbar", "grund"].includes(x.loesung)) fehler.push(`GS++ PS5 ${x.id}: ungültig`);
+  for (const x of V5.schritte) if (!["nk", "potenzial", "plan", "evaluation"].includes(x.loesung)) fehler.push(`GS++ PS5 ${x.id}: ungültig`);
+  const bekannt = new Set([...R3.plan.map((m) => m.id), ...R3.risiken.map((r) => r.id), ...V5.schritte.map((v) => v.id)]);
+  for (const k of V5.plan) {
+    for (const ref of k.bezug.split(/,\s*/)) if (/^(M|RI|V)-?\d/.test(ref) && !bekannt.has(ref)) fehler.push(`GS++ PS5 ${k.id}: Bezug ${ref} unbekannt`);
+    if (k.ursache && !V5.ursachen.some((u) => u.id === k.ursache && u.loesung === "grund")) fehler.push(`GS++ PS5 ${k.id}: Korrektur muss an einer zugrunde liegenden Ursache ansetzen`);
+    if (k.zustaendig === k.pruefer) fehler.push(`GS++ PS5 ${k.id}: Rollenkonflikt`);
+  }
+}
+
 /* Station 8: Risiko */
 const gids = new Set(GS.gefaehrdungen.map((g) => g.id));
 if (GS.gefaehrdungen.length !== 47) fehler.push(`Es müssen 47 elementare Gefährdungen sein, gefunden: ${GS.gefaehrdungen.length}`);

@@ -279,4 +279,90 @@ GS.module = GS.module || {};
       ], tab);
     }
   };
+
+  /* ---------- PS4 Überwachung ---------- */
+  var U4 = GS.gspp.ps4, M4 = "gsppPs4";
+  GS.module[M4] = {
+    teilziele: ["instrumente", "bericht", "quiz"],
+    render: function (root, tab) {
+      ui.station(root, M4, [
+        { id: "grundlagen", titel: "Grundlagen", render: function (el) {
+          ui.grundlagen(el, GS.inhalte[M4], '<section class="card hinweis"><h3>Ausgangslage</h3><p>' + ui.esc(U4.ausgangslage) + "</p></section>",
+            { tab: "instrumente", text: "Weiter zur Übung" });
+        } },
+        { id: "instrumente", titel: "Übung 1: Instrumente", prog: "instrumente", render: function (el) {
+          ui.einordnen(el, {
+            key: "ps4.instrumente", modul: M4, teilziel: "instrumente",
+            intro: "<h3>Übung 1: Welches Überwachungsinstrument greift?</h3><p>Ordne jede Situation dem passenden Element aus Kap. 5 zu.</p>",
+            optionen: [{ k: "leistung", label: "Leistungsbewertung" }, { k: "audit", label: "Internes Audit" }, { k: "management", label: "Managementbewertung" },
+              { k: "monitoring", label: "Monitoring" }, { k: "validierung", label: "Validierung" }],
+            items: items(U4.instrumente)
+          });
+        } },
+        { id: "bericht", titel: "Übung 2: Managementbericht", prog: "bericht", render: function (el) {
+          ui.einordnen(el, {
+            key: "ps4.bericht", modul: M4, teilziel: "bericht",
+            intro: "<h3>Übung 2: Was gehört in den Managementbericht?</h3><p>Der ISB stellt den Bericht für die Managementbewertung zusammen. Welche Inhalte deckt ein Pflichtaspekt aus Kap. 5.3 ab?</p>",
+            optionen: [{ k: "pflicht", label: "Pflichtaspekt" }, { k: "nein", label: "gehört nicht hinein" }],
+            items: U4.bericht.map(function (x) { return { id: x.id, kennung: x.id, titel: x.titel, loesung: x.loesung, begruendung: x.begruendung }; })
+          });
+        } },
+        { id: "ergebnis", titel: "Ergebnis", render: function (el) {
+          var html = '<section class="card"><h3>Gliederung des Managementberichts</h3><ul>';
+          U4.berichtAspekte.forEach(function (a) {
+            var b = U4.bericht.filter(function (x) { return x.aspekt === a; });
+            html += "<li><strong>" + ui.esc(a) + "</strong>" + (b.length ? ": " + b.map(function (x) { return ui.esc(x.titel); }).join("; ") : ": jährliche Bewertung, nächster Termin im Managementbericht festhalten") + "</li>";
+          });
+          html += '</ul></section><section class="card"><h3>Verankerte Monitoring-Verfahren</h3><ul>';
+          U4.monitoring.forEach(function (m) { html += "<li>" + ui.esc(m) + "</li>"; });
+          html += '</ul></section><div class="callout ok">Die Ergebnisse von Audit, Leistungsbewertung und Monitoring gehen in PS5 ein – die Feststellung zu M-03 wird dort aufgearbeitet.</div>';
+          el.innerHTML = html;
+        } },
+        { id: "quiz", titel: "Quiz", render: ui.quizTab(M4), prog: "quiz" }
+      ], tab);
+    }
+  };
+
+  /* ---------- PS5 Kontinuierliche Verbesserung ---------- */
+  var V5 = GS.gspp.ps5, M5 = "gsppPs5";
+  GS.module[M5] = {
+    teilziele: ["ursachen", "schritte", "quiz"],
+    render: function (root, tab) {
+      ui.station(root, M5, [
+        { id: "grundlagen", titel: "Grundlagen", render: function (el) {
+          ui.grundlagen(el, GS.inhalte[M5], '<section class="card hinweis"><h3>Ausgangslage</h3><p>' + ui.esc(V5.ausgangslage) + "</p></section>",
+            { tab: "ursachen", text: "Weiter zur Übung" });
+        } },
+        { id: "ursachen", titel: "Übung 1: Ursachenanalyse", prog: "ursachen", render: function (el) {
+          ui.einordnen(el, {
+            key: "ps5.ursachen", modul: M5, teilziel: "ursachen",
+            intro: "<h3>Übung 1: Ursachenanalyse zur Abweichung bei M-03</h3><p>Unterscheide Feststellung, unmittelbare Ursache und zugrunde liegende Ursache (Root Cause, Kap. 6.1).</p>",
+            optionen: [{ k: "feststellung", label: "Feststellung" }, { k: "unmittelbar", label: "unmittelbare Ursache" }, { k: "grund", label: "zugrunde liegende Ursache" }],
+            items: V5.ursachen.map(function (x) { return { id: x.id, kennung: x.id, titel: x.titel, loesung: x.loesung, begruendung: x.begruendung }; })
+          });
+        } },
+        { id: "schritte", titel: "Übung 2: Verbesserungsprozess", prog: "schritte", render: function (el) {
+          ui.einordnen(el, {
+            key: "ps5.schritte", modul: M5, teilziel: "schritte",
+            intro: "<h3>Übung 2: Welcher Schritt der Verbesserung?</h3><p>Ordne jede Tätigkeit dem Abschnitt aus Kap. 6 zu.</p>",
+            optionen: [{ k: "nk", label: "Nicht-Konformität" }, { k: "potenzial", label: "Verbesserungspotenzial" }, { k: "plan", label: "Korrektur-/Verbesserungsplan" }, { k: "evaluation", label: "Evaluation" }],
+            items: items(V5.schritte)
+          });
+        } },
+        { id: "ergebnis", titel: "Ergebnis", render: function (el) {
+          var html = '<section class="card"><h3>Korrektur- und Verbesserungsplan</h3><p>Aufgenommen in den Umsetzungsplan aus PS3.</p></section>' +
+            '<div class="table-wrap"><table class="table"><thead><tr><th>Maßnahme</th><th>Bezug</th><th>Ursache</th><th>Zuständig</th><th>Prüft</th><th>Termin</th></tr></thead><tbody>';
+          V5.plan.forEach(function (k) {
+            html += '<tr><td><span class="id">' + k.id + "</span> " + ui.esc(k.massnahme) + "</td><td>" + ui.esc(k.bezug) + "</td><td>" + (k.ursache || "–") + "</td><td>" +
+              ui.esc(k.zustaendig) + "</td><td>" + ui.esc(k.pruefer) + "</td><td>" + k.termin + "</td></tr>";
+          });
+          html += "</tbody></table></div>" +
+            '<div class="callout ok">Der Zyklus schließt sich: K-04 ergänzt die Risikobetrachtung (PS3), die Validierung (PS4) prüft das Anforderungspaket für den neuen Cloud-Dienst, ' +
+            "und im nächsten PDCA-Durchlauf folgen GP1 und GP2 gemäß der Reihenfolge aus PS1.</div>";
+          el.innerHTML = html;
+        } },
+        { id: "quiz", titel: "Quiz", render: ui.quizTab(M5), prog: "quiz" }
+      ], tab);
+    }
+  };
 })();
