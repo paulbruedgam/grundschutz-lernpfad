@@ -638,6 +638,26 @@ button.gl:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px
   .mappe-station { break-before: page; margin-top: 0; }
 }
 
+/* ---------- Vortragsmodus (js/vortrag.js) ---------- */
+.vortrag-knopf { margin-left: auto; font: inherit; font-size: .85rem; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.6);
+  border-radius: 999px; padding: 4px 12px; cursor: pointer; white-space: nowrap; }
+.vortrag-knopf:hover, .vortrag-knopf[aria-pressed=true] { background: #fff; color: var(--primary); }
+.vortrag-knopf:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.vortrag-leiste { position: fixed; right: 14px; bottom: 10px; z-index: 7; display: flex; gap: 12px; align-items: center; white-space: nowrap;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 13px; opacity: .92; box-shadow: 0 2px 8px rgba(16,24,40,.12); }
+.vortrag-leiste[hidden] { display: none; }
+.vortrag-leiste kbd { font-family: var(--mono); font-size: 12px; border: 1px solid #8a96a6; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: #fff; }
+html.vortrag { font-size: 125%; }
+body.vortrag .sidebar, body.vortrag .menu-toggle, body.vortrag .footer, body.vortrag .version, body.vortrag .prozess { display: none !important; }
+body.vortrag main { max-width: none; padding: 28px 5vw 90px; }
+body.vortrag .page-head h2 { font-size: 2.3rem; }
+body.vortrag .lead { font-size: 1.3rem; max-width: none; }
+body.vortrag .anim-buehne svg { min-height: 52vh; max-height: 68vh; }
+body.vortrag .anim-text { font-size: 1.2rem; min-height: 6em; }
+body.vortrag .anim-alle, body.vortrag details.stufen-info { display: none; }
+@media (max-width: 760px) { .vortrag-knopf { display: none; } html.vortrag { font-size: 100%; } }
+@media print { .vortrag-knopf, .vortrag-leiste { display: none !important; } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }

@@ -11,6 +11,8 @@ GS.store = (function () {
   var SCHEMA = 2;
   var mem = {};
   var methode = "standard";
+  /* Im Vortragsmodus arbeitet die App mit einem leeren, flüchtigen Stand; der Lernstand bleibt unberührt */
+  var fluechtig = false;
 
   function load() {
     try {
@@ -35,6 +37,7 @@ GS.store = (function () {
   }
 
   function save() {
+    if (fluechtig) return;
     try {
       window.localStorage.setItem(KEY, JSON.stringify(mem));
     } catch (e) {
@@ -48,6 +51,13 @@ GS.store = (function () {
 
   return {
     setMethode: function (id) { methode = id; },
+    /* Vortragsmodus: true = leerer Stand nur im Speicher, false = gespeicherten Lernstand wieder laden */
+    fluechtig: function (an) {
+      if (an === fluechtig) return;
+      fluechtig = an;
+      if (an) mem = { _schema: SCHEMA }; else load();
+    },
+    istFluechtig: function () { return fluechtig; },
     methode: function () { return methode; },
     get: function (key, fallback) {
       var k = methode + "/" + key;
