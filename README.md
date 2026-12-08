@@ -22,6 +22,7 @@ Ein durchgehendes, **fiktives** Fallbeispiel (Brandtwerk Hydraulik GmbH) verbind
 - [x] Vorgehen nach BSI-Standard 300-1 (Grundschutz++) als eigene Vorgehensweise – PS1 bis PS5
 - [x] Vergleichsansicht BSI-Standard 200-2 ↔ 300-1 (`#/vergleich`)
 - [x] Release 1.0: Barrierefreiheit (WCAG 2.2 AA, automatisiert geprüft), Druckansicht, Import und Export des Lernstands
+- [ ] Business Continuity Management nach BSI-Standard 200-4 (10 Stationen) – Initiierung und Konzeption umgesetzt; BAO, BIA, Soll-Ist-Vergleich, Risikoanalyse, Strategien, Pläne, Üben und Verbesserung folgen in 1.2–1.6
 
 ## Nutzung
 
@@ -60,7 +61,9 @@ data/kern.js            Kern-Absicherung: Stationen, Übungen, Inhalte
 js/modules/kern.js      Module der Kern-Absicherung
 data/gspp.js            Grundschutz++ (BSI 300-1): Prozessschritte PS1–PS5, Übungen, Inhalte
 data/vergleich.js       Gegenüberstellung 200-2 ↔ 300-1 und Übung
+data/bcm.js             BCM nach BSI-Standard 200-4: Stationen, Fallbeispiel, Übungen, Inhalte
 js/modules/gspp.js      Module von Grundschutz++
+js/modules/bcm.js       Module des BCM (BSI-Standard 200-4)
 data/methoden.js        Vorgehensweisen (Standard, Basis, Kern, Grundschutz++) mit ihren Stationen
 js/version.js           Versionsnummer
 tools/check-data.js     Konsistenzprüfung der Daten (Node, ohne Abhängigkeiten)
@@ -97,7 +100,7 @@ Veröffentlichung: Jeder Push auf `main` prüft die Daten und stellt die App üb
 Routen:
 
 - `#/` – Übersicht mit Methodenauswahl
-- `#/<methode>` – Startseite einer Vorgehensweise (`standard`, `basis`, `kern`, `gspp`)
+- `#/<methode>` – Startseite einer Vorgehensweise (`standard`, `basis`, `kern`, `gspp`, `bcm`)
 - `#/<methode>/station/<id>/<tab>` – Station; alte Links `#/station/…` werden auf `#/standard/station/…` umgeleitet
 - `#/vergleich` – Vergleich BSI-Standard 200-2 ↔ 300-1
 
@@ -119,7 +122,7 @@ Neue Station hinzufügen:
 
 ## Hinweise
 
-- Die Texte sind eigene Zusammenfassungen. Maßgeblich sind die BSI-Standards 200-1, 200-2, 200-3, 300-1, das IT-Grundschutz-Kompendium und der Anwenderkatalog Grundschutz++.
+- Die Texte sind eigene Zusammenfassungen. Maßgeblich sind die BSI-Standards 200-1, 200-2, 200-3, 200-4, 300-1, das IT-Grundschutz-Kompendium und der Anwenderkatalog Grundschutz++.
 - Kein offizielles Angebot des BSI.
 - Unternehmen und Daten des Fallbeispiels sind frei erfunden.
 

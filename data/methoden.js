@@ -46,5 +46,15 @@ GS.methoden = [
     kurz: "Die neue Methodik im PDCA-Zyklus mit den Prozessschritten PS1–PS5, Zielobjektkategorien und Anwenderkatalog – am selben Fallbeispiel.",
     prozess: GS.gspp.prozess,
     stationen: GS.gspp.stationen
+  },
+  {
+    id: "bcm",
+    titel: "Business Continuity Management",
+    standard: "BSI-Standard 200-4",
+    quelle: "BSI-Standard 200-4 (Business Continuity Management)",
+    status: "verfuegbar",
+    kurz: "Notfallvorsorge und -bewältigung für zeitkritische Geschäftsprozesse: Initiierung, BAO, Business-Impact-Analyse, Strategien, Pläne, Übungen – am selben Fallbeispiel.",
+    prozess: GS.bcm.prozess,
+    stationen: GS.bcm.stationen
   }
 ];

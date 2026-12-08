@@ -13,7 +13,7 @@ const ctx = { window: {} };
 ctx.window.GS = {};
 ctx.GS = ctx.window.GS;
 vm.createContext(ctx);
-for (const f of ["data/fallbeispiel.js", "data/fall_modellierung_check.js", "data/fall_risiko.js", "data/bausteine_auszug.js", "data/gefaehrdungen_g0.js", "data/stationen.js", "data/rahmen.js", "data/basis.js", "data/kern.js", "data/gspp.js", "data/methoden.js", "data/vergleich.js"]) {
+for (const f of ["data/fallbeispiel.js", "data/fall_modellierung_check.js", "data/fall_risiko.js", "data/bausteine_auszug.js", "data/gefaehrdungen_g0.js", "data/stationen.js", "data/rahmen.js", "data/basis.js", "data/kern.js", "data/gspp.js", "data/bcm.js", "data/methoden.js", "data/vergleich.js"]) {
   vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), ctx, { filename: f });
 }
 
@@ -362,6 +362,28 @@ for (const m of GS.methoden)
   for (const x of V.uebung) if (!["s200", "s300", "beide"].includes(x.loesung)) fehler.push(`Vergleich Übung ${x.id}: ungültig`);
   const sb = V.zeilen.find((z) => z.id === "schutzbedarf");
   if (!sb || !/sehr hoch/.test(sb.a200) || /sehr hoch/.test(sb.a300)) fehler.push("Vergleich: Schutzbedarfskategorien widersprechen 200-2 Kap. 8.2 bzw. 300-1 Kap. 2.6");
+}
+
+/* BCM nach BSI-Standard 200-4 */
+{
+  const B = GS.bcm;
+  const opt = (arr, erlaubt, name) => { for (const x of arr) if (!erlaubt.includes(x.loesung)) fehler.push(`BCM ${name} ${x.id}: Lösung ${x.loesung} ungültig`); };
+  if (B.stationen.length !== 10) fehler.push("BCM: 10 Stationen erwartet");
+  B.stationen.forEach((s, i) => { if (s.nr !== i + 1) fehler.push(`BCM: Station ${s.id} hat Nr. ${s.nr}`); if (!/^BSI-Standard 200-4/.test(s.quelle)) fehler.push(`BCM ${s.id}: Quelle`); });
+  if (B.prozesse.map((p) => p.id).join() !== "GP1,GP2,GP3,GP4") fehler.push("BCM: Geschäftsprozesse GP1–GP4 erwartet");
+  /* Station 1 */
+  opt(B.init.stufen, ["reaktiv", "aufbau", "standard"], "Stufe");
+  opt(B.init.vorlage, ["ok", "korrektur"], "Vorlage");
+  const bw = B.init.stufen.find((x) => x.titel.includes("Brandtwerk"));
+  if (!bw || bw.loesung !== "standard") fehler.push("BCM: Brandtwerk baut ein Standard-BCMS auf (Fallbeispiel)");
+  const zeitraum = B.init.entscheidungen.find((e) => e.startsWith("Abzusichernder Zeitraum"));
+  const tage = zeitraum && Number((zeitraum.match(/(\d+) Tage/) || [])[1]);
+  if (!(tage >= 14 && tage <= 30)) fehler.push("BCM: abzusichernder Zeitraum außerhalb des üblichen Rahmens 14–30 Tage (Kap. 3.2.3)");
+  /* Station 2 */
+  opt(B.konzeption.ereignisse, ["stoerung", "notfall", "krise"], "Ereignis");
+  opt(B.konzeption.rollen, ["leitung", "bcb", "bck", "bao"], "Rolle");
+  opt(B.konzeption.leitlinie, ["ja", "nein"], "Leitlinie");
+  for (const k of ["stoerung", "notfall", "krise"]) if (!B.konzeption.ereignisse.some((e) => e.loesung === k)) fehler.push(`BCM: Übung Eskalationsstufen ohne Beispiel für ${k}`);
 }
 
 /* Station 8: Risiko */
