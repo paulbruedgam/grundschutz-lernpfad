@@ -221,4 +221,87 @@ GS.module = GS.module || {};
       ], tab);
     }
   };
+
+  /* ---------- Station 5: Soll-Ist-Vergleich ---------- */
+  var SI = B.sollist, M5 = "bcmSollIst";
+  var SI_LABEL = { ok: "erfüllt", rto: "Abweichung RTO", rpo: "Abweichung RPO", unbekannt: "Lücke: RTA unbekannt" };
+  function wert(x) { return x === null ? "unbekannt" : x + " Std."; }
+  GS.module[M5] = {
+    teilziele: ["vergleich", "quiz"],
+    render: function (root, tab) {
+      ui.station(root, M5, [
+        { id: "grundlagen", titel: "Grundlagen", render: function (el) {
+          ui.grundlagen(el, GS.inhalte[M5], "", { tab: "vergleich", text: "Weiter zur Übung" });
+        } },
+        { id: "vergleich", titel: "Übung: Soll-Ist", prog: "vergleich", render: function (el) {
+          ui.einordnen(el, {
+            key: "sollist.vergleich", modul: M5, teilziel: "vergleich",
+            intro: "<h3>Übung: Reichen die vorhandenen Maßnahmen?</h3><p>Die Ressourcenzuständigen haben die tatsächlichen Werte geliefert. Vergleiche mit den Soll-Werten aus der BIA.</p>",
+            optionen: [{ k: "ok", label: "erfüllt" }, { k: "rto", label: "Abweichung RTO" }, { k: "rpo", label: "Abweichung RPO" }, { k: "unbekannt", label: "Lücke: RTA unbekannt" }],
+            items: SI.map(function (x) {
+              return { id: x.id, kennung: x.id, titel: x.titel,
+                meta: (x.art === "rpo" ? "RPO " + x.soll + " Std. · Sicherungszyklus " : "RTO " + x.soll + " Std. · RTA ") + wert(x.ist) + " · zuständig: " + x.zustaendig,
+                text: "Nachweis: " + x.nachweis, loesung: x.loesung, begruendung: x.begruendung };
+            })
+          });
+        } },
+        { id: "ergebnis", titel: "Ergebnis", render: function (el) {
+          var html = '<section class="card"><h3>Soll-Ist-Vergleich der zeitkritischen Ressourcen</h3></section><div class="table-wrap"><table class="table"><thead><tr>' +
+            "<th>Ressource</th><th>Wert</th><th>Soll</th><th>Ist</th><th>Ergebnis</th></tr></thead><tbody>";
+          SI.forEach(function (x) {
+            html += "<tr><td>" + ui.esc(x.titel) + "</td><td>" + x.art.toUpperCase() + "</td><td>" + x.soll + " Std.</td><td>" + wert(x.ist) + "</td><td>" +
+              (x.loesung === "ok" ? "erfüllt" : "<strong>" + SI_LABEL[x.loesung] + "</strong>") + "</td></tr>";
+          });
+          html += "</tbody></table></div>" +
+            '<div class="callout ok">Die Geschäftsführung nimmt die zeitkritischen Prozesse und Ressourcen, die unzureichend abgesicherten Ressourcen (ERP-System, CNC-Bearbeitungszentren, Lohndienstleister) ' +
+            "und die möglichen Risiken daraus zur Kenntnis und bestätigt sie. Die Lücken gehen in die BCM-Risikoanalyse und die BC-Strategien ein.</div>";
+          el.innerHTML = html;
+        } },
+        { id: "quiz", titel: "Quiz", render: ui.quizTab(M5), prog: "quiz" }
+      ], tab);
+    }
+  };
+
+  /* ---------- Station 6: BCM-Risikoanalyse ---------- */
+  var RA = B.risiko, M6 = "bcmRisiko";
+  var OPTION = { vermeidung: "Vermeidung", reduktion: "Reduktion", transfer: "Transfer", akzeptanz: "Akzeptanz" };
+  GS.module[M6] = {
+    teilziele: ["gefaehrdungen", "behandlung", "quiz"],
+    render: function (root, tab) {
+      ui.station(root, M6, [
+        { id: "grundlagen", titel: "Grundlagen", render: function (el) {
+          ui.grundlagen(el, GS.inhalte[M6], "", { tab: "gefaehrdungen", text: "Weiter zur Übung" });
+        } },
+        { id: "gefaehrdungen", titel: "Übung 1: Gefährdungen", prog: "gefaehrdungen", render: function (el) {
+          ui.einordnen(el, {
+            key: "risiko.gefaehrdungen", modul: M6, teilziel: "gefaehrdungen",
+            intro: "<h3>Übung 1: Gehört die Gefährdung in die BCM-Risikoanalyse?</h3><p>Brandtwerk hat ein ISMS nach IT-Grundschutz. Wähle aus den elementaren Gefährdungen die für das BCM relevanten aus.</p>",
+            optionen: [{ k: "ja", label: "relevant" }, { k: "nein", label: "nicht relevant" }],
+            items: RA.gefaehrdungen.map(function (x) {
+              var g = (GS.gefaehrdungen || []).filter(function (y) { return y.id === x.id; })[0];
+              return { id: x.id.replace(/\W/g, ""), kennung: x.id, titel: g ? g.titel : x.id, loesung: x.loesung, begruendung: x.begruendung };
+            })
+          });
+        } },
+        { id: "behandlung", titel: "Übung 2: Behandlung", prog: "behandlung", render: function (el) {
+          ui.einordnen(el, {
+            key: "risiko.behandlung", modul: M6, teilziel: "behandlung",
+            intro: "<h3>Übung 2: Welche Risikobehandlung?</h3><p>Die Risiken sind eingeschätzt und bewertet. Akzeptabel sind geringe Risiken, für die eine BC-Lösung vorliegt.</p>",
+            optionen: [{ k: "vermeidung", label: "Vermeidung" }, { k: "reduktion", label: "Reduktion" }, { k: "transfer", label: "Transfer" }, { k: "akzeptanz", label: "Akzeptanz" }],
+            items: RA.risiken.map(function (x) { return { id: x.id, kennung: x.id, titel: x.titel, meta: "Zielobjekt: " + x.objekt, text: x.text, loesung: x.loesung, begruendung: x.begruendung }; })
+          });
+        } },
+        { id: "ergebnis", titel: "Ergebnis", render: function (el) {
+          var html = '<section class="card"><h3>Risikoübersicht</h3></section><div class="table-wrap"><table class="table"><thead><tr><th>Risiko</th><th>Zielobjekt</th><th>Behandlung</th></tr></thead><tbody>';
+          RA.risiken.forEach(function (x) {
+            html += '<tr><td><span class="id">' + x.id + "</span> " + ui.esc(x.titel) + "</td><td>" + ui.esc(x.objekt) + "</td><td>" + OPTION[x.loesung] + "</td></tr>";
+          });
+          html += "</tbody></table></div>" +
+            '<div class="callout ok">Der Bericht an die Geschäftsführung fasst die Ergebnisse zusammen und weist Restrisiken ausdrücklich aus. Alle zu behandelnden Risiken gehen in die BC-Strategien ein (Station 7).</div>';
+          el.innerHTML = html;
+        } },
+        { id: "quiz", titel: "Quiz", render: ui.quizTab(M6), prog: "quiz" }
+      ], tab);
+    }
+  };
 })();
