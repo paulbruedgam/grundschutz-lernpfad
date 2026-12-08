@@ -15,6 +15,37 @@ GS.module = GS.module || {};
       '<p class="small">Anders als in den ISMS-Beispielen gehört hier die Fertigung dazu: Für die Lieferfähigkeit ist sie der entscheidende Prozess.</p></section>';
   }
 
+  /* ---------- BCMS-Stufen: Geltung je Station (Kopf jeder Station) und Übersicht ---------- */
+  var STU = B.stufen;
+  function giltText(g) {
+    if (g === "RAS") return "alle Stufen";
+    return g.split("").map(function (k) { return STU.namen[k]; }).join(" und ").replace(/-BCMS und /g, "- und ");
+  }
+  function stufenTabelle(teile, mitStation) {
+    var html = '<div class="table-wrap"><table class="table"><thead><tr>' + (mitStation ? '<th scope="col">Station</th>' : "") + '<th scope="col">Prozessschritt</th>' +
+      ["R", "A", "S"].map(function (k) { return '<th scope="col" class="st">' + STU.namen[k].replace("-BCMS", "") + "</th>"; }).join("") + "</tr></thead><tbody>";
+    teile.forEach(function (t) {
+      html += "<tr>" + (mitStation ? "<td>" + t.nr + "</td>" : "") + "<td>" + ui.esc(t.teil) + (t.reaktiv ? '<br><span class="small muted">' + ui.esc(t.reaktiv) + "</span>" : "") + "</td>" +
+        ["R", "A", "S"].map(function (k) {
+          var ja = t.gilt.indexOf(k) >= 0;
+          return '<td class="st"><span class="' + (ja ? "ja" : "nein") + '" aria-hidden="true">' + (ja ? "✓" : "–") + '</span><span class="sr-only">' + (ja ? "gilt" : "gilt nicht") + "</span></td>";
+        }).join("") + "</tr>";
+    });
+    return html + "</tbody></table></div>";
+  }
+  GS.ui.stufenInfo = function (teile) {
+    var alle = teile.every(function (t) { return t.gilt === "RAS"; });
+    var gleich = teile.every(function (t) { return t.gilt === teile[0].gilt; });
+    var kurz = alle ? "alle BCMS-Stufen" : gleich ? "nur " + giltText(teile[0].gilt) : "je nach BCMS-Stufe unterschiedlich";
+    return '<details class="stufen-info"><summary>Gilt für: <strong>' + ui.esc(kurz) + "</strong></summary>" + stufenTabelle(teile, false) +
+      '<p class="quelle">Zuordnung nach BSI-Standard 200-4, Abbildung 11 und Kap. 2.6.2. Brandtwerk baut ein Standard-BCMS auf.</p></details>';
+  };
+  function stufenUebersicht() {
+    var teile = [];
+    B.stationen.forEach(function (st) { (st.stufen || []).forEach(function (t) { teile.push({ nr: st.nr, teil: t.teil, gilt: t.gilt, reaktiv: t.reaktiv }); }); });
+    return stufenTabelle(teile, true);
+  }
+
   /* ---------- Station 1: Initiierung ---------- */
   var I = B.init, M1 = "bcmInit";
   GS.module[M1] = {
@@ -27,16 +58,28 @@ GS.module = GS.module || {};
               "Das ISMS schützt Vertraulichkeit, Integrität und Verfügbarkeit von Informationen; das BCM sichert die Fortführung zeitkritischer Geschäftsprozesse bei Ausfällen jeder Art – auch ohne IT-Bezug, etwa bei Personalausfall oder Brand.",
               "Beide nutzen dieselben Strukturen: Geschäftsprozesse, Ressourcen und Abhängigkeiten. Ein vorhandenes ISMS ist eine gute Ausgangsbasis.",
               "Grundlage hier: BSI-Standard 200-4 (Business Continuity Management)."
-            ]) + "</section>", { tab: "stufen", text: "Weiter zur Übung" });
+            ]) + "</section>" +
+            '<section class="card"><h3>BCMS-Stufen in zwei Dimensionen</h3><div class="table-wrap"><table class="table"><thead><tr><th scope="col">Stufe</th><th scope="col">Methodik</th><th scope="col">Umfang der Geschäftsprozesse</th><th scope="col">Vorteil</th><th scope="col">Nachteil</th></tr></thead><tbody>' +
+            STU.dimensionen.map(function (d) {
+              var v = STU.vergleich.filter(function (x) { return x.stufe === d.stufe; })[0];
+              return "<tr><th scope=\"row\">" + ui.esc(STU.namen[d.stufe]) + "</th><td>" + ui.esc(d.methodik) + "</td><td>" + ui.esc(d.umfang) + "</td><td>" + ui.esc(v.vorteil) + "</td><td>" + ui.esc(v.nachteil) + "</td></tr>";
+            }).join("") + '</tbody></table></div><p class="quelle">BSI-Standard 200-4, Kap. 2.6 und 2.6.1 (Tabelle 2)</p></section>' +
+            ui.animation("bcmsStufen") +
+            '<section class="card"><h3>Welche Prozessschritte gelten in welcher Stufe?</h3><p>Die Stationen dieser App folgen dem Standard-BCMS. Im Reaktiv-BCMS entfallen einige Schritte oder werden vereinfacht; jede Station zeigt das oben unter „Gilt für“.</p>' +
+            stufenUebersicht() + '<p class="quelle">Nach BSI-Standard 200-4, Abbildung 11 (BCM-Prozess Gesamtübersicht) und Kap. 2.6.2</p></section>',
+            { tab: "stufen", text: "Weiter zur Übung" });
         } },
         { id: "stufen", titel: "Übung 1: BCMS-Stufe", prog: "stufen", render: function (el) {
           ui.einordnen(el, {
             key: "init.stufen", modul: M1, teilziel: "stufen",
-            intro: "<h3>Übung 1: Welche Einstiegsstufe passt?</h3><p>Der Standard unterscheidet drei Stufen. Welche würdest du der jeweiligen Institution empfehlen?</p>" + ui.liste([
-              "Reaktiv-BCMS: schnelle Fähigkeit zur Notfallbewältigung mit vorhandenen Mitteln, Lücken in der Absicherung",
-              "Aufbau-BCMS: schrittweiser, ressourcenschonender Aufbau mit eingeschränktem GP-Umfang",
-              "Standard-BCMS: vollständige Absicherung aller Geschäftsprozesse im Geltungsbereich, höherer Ressourcenbedarf"
-            ]),
+            intro: "<h3>Übung 1: Welche Einstiegsstufe passt?</h3><p>Der Standard unterscheidet drei Stufen. Welche würdest du der jeweiligen Institution empfehlen?</p>",
+            hilfsmittelTitel: "Hilfsmittel: Stufen, Vor- und Nachteile, Auswahlkriterien (Kap. 2.6.1)",
+            hilfsmittel: ui.liste(STU.dimensionen.map(function (d) {
+              var v = STU.vergleich.filter(function (x) { return x.stufe === d.stufe; })[0];
+              return STU.namen[d.stufe] + ": Methodik " + d.methodik + ", Umfang " + d.umfang + ". Vorteil: " + v.vorteil + ". Nachteil: " + v.nachteil + ".";
+            }).concat(["Ein Reaktiv-BCMS setzt nichts voraus und eignet sich für den Einstieg, sofern keine regulatorischen Anforderungen dagegensprechen. Mit Aufbau- oder Standard-BCMS einzusteigen empfiehlt sich, wenn die angekreuzten Kriterien zutreffen; Ziel ist immer das Standard-BCMS."])) +
+              '<div class="table-wrap"><table class="table"><caption class="small">Gegenüberstellung der BCMS-Stufen anhand verschiedener Kriterien (Kap. 2.6.1, Tabelle 3)</caption><thead><tr><th scope="col">Kriterium</th><th scope="col">Aufbau-BCMS</th><th scope="col">Standard-BCMS</th></tr></thead><tbody>' +
+              STU.kriterienTabelle.map(function (k) { return "<tr><td>" + ui.esc(k.kriterium) + "</td><td>" + ui.esc(k.A || "–") + "</td><td>" + ui.esc(k.S || "–") + "</td></tr>"; }).join("") + "</tbody></table></div>",
             optionen: [{ k: "reaktiv", label: "Reaktiv-BCMS" }, { k: "aufbau", label: "Aufbau-BCMS" }, { k: "standard", label: "Standard-BCMS" }],
             items: items(I.stufen)
           });

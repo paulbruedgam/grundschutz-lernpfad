@@ -206,7 +206,8 @@ GS.app = (function () {
     var html = prozessleiste(m, st.id);
     html += '<header class="page-head"><p class="kicker">' + ui.esc(m.titel) + " · Station " + st.nr + " · " + ui.esc(st.quelle) + "</p>" +
       "<h2>" + ui.esc(st.titel) + '</h2><p class="lead">' + ui.esc(st.kurz) + "</p>" +
-      '<div class="io"><div><span>Eingabe</span>' + ui.esc(st.eingabe) + '</div><div><span>Ergebnis</span>' + ui.esc(st.ergebnis) + "</div></div></header>" +
+      '<div class="io"><div><span>Eingabe</span>' + ui.esc(st.eingabe) + '</div><div><span>Ergebnis</span>' + ui.esc(st.ergebnis) + "</div></div>" +
+      (st.stufen && ui.stufenInfo ? ui.stufenInfo(st.stufen) : "") + "</header>" +
       '<div id="station"></div>';
     main.innerHTML = html;
     var root = main.querySelector("#station");

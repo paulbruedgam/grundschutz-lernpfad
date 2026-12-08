@@ -645,3 +645,57 @@ GS.animationen.ressourcenpfad = function () {
     ]
   };
 };
+
+/* BCM, Station 1: BCMS-Stufen in zwei Dimensionen und die Wege zum Standard-BCMS (BSI-Standard 200-4, Kap. 2.6) */
+GS.animationen.bcmsStufen = function () {
+  var ST = GS.bcm.stufen, e = GS.anim.esc;
+  var dim = {}; ST.dimensionen.forEach(function (d) { dim[d.stufe] = d; });
+  var x0 = 215, y0 = 40, cw = 315, ch = 130;
+  /* Zelle je Stufe: Spalte nach Umfang (eingeschränkt | alle), Zeile nach Methodik (vollständig oben | vereinfacht unten) */
+  function zelle(k) { var d = dim[k]; return [d.umfang === "eingeschränkt" ? 0 : 1, d.methodik === "vollständig" ? 0 : 1]; }
+  var svg = '<defs><marker id="st-pfeil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="a-pfeilspitze st"/></marker></defs>';
+  for (var c = 0; c < 2; c++) for (var r = 0; r < 2; r++) svg += '<rect class="a-feldrahmen" x="' + (x0 + c * cw) + '" y="' + (y0 + r * ch) + '" width="' + cw + '" height="' + ch + '"/>';
+  svg += '<text class="a-spalte" x="' + (x0 + cw / 2) + '" y="' + (y0 - 12) + '" text-anchor="middle">eingeschränkter Umfang</text>' +
+    '<text class="a-spalte" x="' + (x0 + 1.5 * cw) + '" y="' + (y0 - 12) + '" text-anchor="middle">alle Geschäftsprozesse</text>' +
+    '<text class="a-spalte" x="' + (x0 - 12) + '" y="' + (y0 + ch / 2 + 4) + '" text-anchor="end">vollständige Methodik</text>' +
+    '<text class="a-spalte" x="' + (x0 - 12) + '" y="' + (y0 + 1.5 * ch + 4) + '" text-anchor="end">vereinfachte Methodik</text>';
+  var mitte = {};
+  ["R", "A", "S"].forEach(function (k) {
+    var z = zelle(k), x = x0 + z[0] * cw + 75, y = y0 + z[1] * ch + 42;
+    mitte[k] = [x + 90, y + 23];
+    svg += GS.anim.knoten("s-" + k, x, y, k === "S" ? "Ziel für jede Institution" : "Einstiegsstufe", { gw: false, kennung: ST.namen[k], breite: 180, aus: true });
+  });
+  svg += '<text data-a="leer" class="a-name a-aus" x="' + (x0 + 1.5 * cw) + '" y="' + (y0 + 1.5 * ch + 4) + '" text-anchor="middle">im Stufenmodell nicht vorgesehen</text>';
+  function pfeil(p) {
+    var a = mitte[p.von], b = mitte[p.nach], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.sqrt(dx * dx + dy * dy);
+    var k1 = [a[0] + dx / l * 70, a[1] + dy / l * 30], k2 = [b[0] - dx / l * 98, b[1] - dy / l * 30];
+    if (Math.abs(dy) < 1) { k1 = [a[0] + 92, a[1]]; k2 = [b[0] - 94, b[1]]; }
+    if (Math.abs(dx) < 1) { k1 = [a[0], a[1] - 25]; k2 = [b[0], b[1] + 27]; }
+    var lx = (k1[0] + k2[0]) / 2, ly = (k1[1] + k2[1]) / 2;
+    return '<g data-a="p-' + p.id + '" class="a-aus a-stpfad"><line x1="' + k1[0] + '" y1="' + k1[1] + '" x2="' + k2[0] + '" y2="' + k2[1] + '" marker-end="url(#st-pfeil)"/>' +
+      '<circle cx="' + (lx + (Math.abs(dx) < 1 ? -16 : 0)) + '" cy="' + (ly + (Math.abs(dy) < 1 ? -14 : 0)) + '" r="11"/><text x="' + (lx + (Math.abs(dx) < 1 ? -16 : 0)) + '" y="' + (ly + (Math.abs(dy) < 1 ? -10 : 4)) + '" text-anchor="middle">' + p.id + "</text></g>";
+  }
+  ST.pfade.forEach(function (p) { svg += pfeil(p); });
+  svg += '<text data-a="zyklen" class="a-name a-aus" x="' + ((mitte.A[0] + mitte.S[0]) / 2) + '" y="' + (mitte.A[1] - 38) + '" text-anchor="middle">Umfang wächst mit jedem Zyklus</text>';
+  var pf = {}; ST.pfade.forEach(function (p) { pf[p.id] = p; });
+  return {
+    id: "bcmsStufen", breite: 860, hoehe: 310, minBreite: 620,
+    titel: "Animation: Die BCMS-Stufen und die Wege zum Standard-BCMS",
+    einleitung: "Die drei Stufen unterscheiden sich in zwei Dimensionen: wie vollständig die Methodik ist und wie viele Geschäftsprozesse betrachtet werden.",
+    quelle: "Nach BSI-Standard 200-4, Kap. 2.6 und 2.6.1 (Abbildungen 8 und 9, eigene Darstellung).",
+    svg: svg,
+    schritte: [
+      { titel: "Zwei Dimensionen", text: "Methodik: vollständig oder vereinfacht – vereinfacht heißt, detaillierte Analysen der Rahmenbedingungen und der Notfallvorsorge werden zurückgestellt. Umfang: eingeschränkt auf ausgewählte Geschäftsprozesse oder alle im Geltungsbereich." },
+      { titel: ST.namen.S, an: ["s-S"], hervor: ["s-S"],
+        text: "Vollständige Methodik, " + dim.S.umfang + ". Das Standard-BCMS sichert alle zeitkritischen Geschäftsprozesse angemessen ab; nur damit ist das sicher gewährleistet." },
+      { titel: ST.namen.A, an: ["s-A"], hervor: ["s-A"],
+        text: "Vollständige Methodik, aber zunächst ein eingeschränkter Umfang mit möglichst vielen der zeitkritischsten Geschäftsprozesse (BIA-Vorfilter). Die betrachteten Prozesse werden wirksam abgesichert." },
+      { titel: ST.namen.R, an: ["s-R", "leer"], hervor: ["s-R"],
+        text: "Vereinfachte Methodik und eingeschränkter Umfang: schnell eine Fähigkeit zur Notfallbewältigung mit vorhandenen Mitteln. Eine vereinfachte Methodik für alle Prozesse sieht das Modell nicht vor." },
+      { titel: "Weg a", an: ["p-a"], hervor: ["p-a"], text: pf.a.text + "." },
+      { titel: "Weg b", an: ["p-b"], hervor: ["p-b"], text: pf.b.text + ". Das Reaktiv-BCMS muss nach einem einzigen Zyklus weiterentwickelt werden." },
+      { titel: "Weg c", an: ["p-c", "zyklen"], hervor: ["p-c"], text: pf.c.text + ". Die Ressourcen lassen sich mit jedem Zyklus anhand der Erfahrungen anpassen." },
+      { titel: "Brandtwerk", hervor: ["s-S"], text: "Brandtwerk steigt direkt mit dem Standard-BCMS ein: Der Vertrag verlangt den Nachweis für alle lieferrelevanten Prozesse, und die Ressourcen reichen für den vollständigen Aufbau." }
+    ]
+  };
+};

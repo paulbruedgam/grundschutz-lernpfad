@@ -92,14 +92,14 @@ GS.bcm = {
         text: "Keine Vorerfahrung mit Managementsystemen, keine gesetzlichen Vorgaben zum BCM, kaum Budget. Der Vorstand möchte möglichst schnell auf Notfälle reagieren können.",
         loesung: "reaktiv", begruendung: "Das Reaktiv-BCMS setzt nichts voraus und schafft schnell eine Fähigkeit zur Notfallbewältigung – mit vorhandenen Mitteln für ausgewählte zeitkritische Prozesse. Nach einem Zyklus wird es zum Aufbau- oder Standard-BCMS weiterentwickelt." },
       { id: "I2", titel: "Kommunaler Versorger mit etabliertem ISMS",
-        text: "Erfahrung mit einem ISMS nach IT-Grundschutz, aber wenig Personal für das BCM. Die Leitung möchte die zeitkritischsten Prozesse wirksam absichern und das BCMS über mehrere Zyklen ausbauen.",
+        text: "Erfahrung mit einem ISMS nach IT-Grundschutz, aber wenig Personal für das BCM. Gesetzliche oder regulatorische Vorgaben zum BCM bestehen nicht. Die Leitung möchte die zeitkritischsten Prozesse wirksam absichern und das BCMS über mehrere Zyklen ausbauen.",
         loesung: "aufbau", begruendung: "Das Aufbau-BCMS sichert zunächst einen eingeschränkten Umfang mit möglichst vielen zeitkritischen Prozessen vollständig ab und skaliert mit jedem Zyklus – passend bei Erfahrung mit Managementsystemen und knappen Ressourcen." },
       { id: "I3", titel: "Bank mit BCMS nach ISO 22301",
         text: "Ein BCMS ist bereits etabliert, die Aufsicht erwartet die Absicherung aller Geschäftsprozesse, erfahrenes Personal ist vorhanden.",
         loesung: "standard", begruendung: "Etabliertes BCMS, regulatorische Anforderungen an alle Prozesse und gute Ressourcen sprechen für den direkten Einstieg mit dem Standard-BCMS." },
-      { id: "I4", titel: "Brandtwerk Hydraulik GmbH",
-        text: "Der Rahmenvertrag verlangt den Nachweis eines BCM für alle lieferrelevanten Prozesse. Ein ISMS besteht. Die Geschäftsführung stellt ein Projektbudget und eine halbe Stelle für die BC-Beauftragte bereit.",
-        loesung: "standard", begruendung: "Die vertragliche Anforderung umfasst alle lieferrelevanten Prozesse; mit ISMS-Erfahrung und bereitgestellten Ressourcen wählt die Geschäftsführung das Standard-BCMS. (Annahme des Fallbeispiels: Die Ressourcen reichen für den vollständigen Aufbau in einem Projekt.)" },
+      { id: "I4", titel: "Klinikum mit gesetzlichen Vorgaben",
+        text: "Gesetzliche Vorgaben verlangen, dass alle Behandlungs- und Versorgungsprozesse zeitnah untersucht und abgesichert werden. Ein Krisenstab existiert, Personal und Budget für das BCM sind ausreichend vorhanden.",
+        loesung: "standard", begruendung: "Die gesetzlichen Vorgaben betreffen alle Prozesse – ein eingeschränkter Umfang reicht nicht. Zusammen mit der guten Ressourcenausstattung spricht das für den direkten Einstieg mit dem Standard-BCMS (Tabelle 3)." },
       { id: "I5", titel: "Start-up mit Onlineshop",
         text: "Zwölf Beschäftigte, keine Vorerfahrung, keine regulatorischen Vorgaben. Der Shop soll nach einem Ausfall schnell wieder laufen; mehr Aufwand ist derzeit nicht drin.",
         loesung: "reaktiv", begruendung: "Einstieg ohne Voraussetzungen; der Rest des BCM wird bewusst zurückgestellt und im nächsten Zyklus nachgeholt." }
@@ -134,7 +134,7 @@ GS.bcm = {
       "Ziel: Lieferfähigkeit im Notbetrieb erhalten, vertragliche Liefertermine einhalten",
       "Abzusichernder Zeitraum: 30 Tage",
       "Geltungsbereich: Standort mit Verwaltung und Fertigung, Geschäftsprozesse GP1–GP4; ausgeschlossen: verpachtete Kantine (begründet)",
-      "Stufe: Standard-BCMS, Aufbau als Projekt, Zyklus am Geschäftsjahr ausgerichtet",
+      "Stufe: Standard-BCMS, Aufbau als Projekt, Zyklus am Geschäftsjahr ausgerichtet – Begründung: gute Ressourcenausstattung (Projektbudget, eigene Stelle) und der Kundenwunsch nach einem vollständigen Nachweis; nach Tabelle 3 wäre wegen der ISMS-Erfahrung auch das Aufbau-BCMS mit den lieferrelevanten Prozessen vertretbar gewesen",
       "BC-Beauftragte: Leiterin Qualitätsmanagement als Stabsstelle (50 %), Vertretung aus der Fertigungsplanung",
       "Verantwortung: verbleibt bei der Geschäftsführung"
     ]
@@ -571,6 +571,80 @@ GS.bcm = {
   }
 };
 
+/*
+ * BCMS-Stufenmodell (BSI-Standard 200-4, Kap. 2.6): zwei Dimensionen und Geltung je Prozessschritt.
+ * Codes: R = Reaktiv-BCMS, A = Aufbau-BCMS, S = Standard-BCMS. Die Zuordnung folgt Abbildung 11 (BCM-Prozess Gesamtübersicht)
+ * und Kap. 2.6.2; die Teilschritte sind den Stationen dieser App zugeordnet.
+ */
+GS.bcm.stufen = {
+  namen: { R: "Reaktiv-BCMS", A: "Aufbau-BCMS", S: "Standard-BCMS" },
+  dimensionen: [
+    { stufe: "R", methodik: "vereinfacht", umfang: "eingeschränkt" },
+    { stufe: "A", methodik: "vollständig", umfang: "eingeschränkt" },
+    { stufe: "S", methodik: "vollständig", umfang: "alle Geschäftsprozesse im Geltungsbereich" }
+  ],
+  /* Übergänge zwischen den Stufen (Kap. 2.6.1, Abbildung 9) */
+  pfade: [
+    { id: "a", von: "R", nach: "S", text: "Vom Reaktiv-BCMS nach einem Zyklus direkt zum Standard-BCMS" },
+    { id: "b", von: "R", nach: "A", text: "Vom Reaktiv-BCMS nach einem Zyklus zum Aufbau-BCMS" },
+    { id: "c", von: "A", nach: "S", text: "Vom Aufbau-BCMS mit jedem Zyklus den Umfang an Geschäftsprozessen erweitern, bis alle betrachtet werden" }
+  ],
+  /* Vor- und Nachteile (Kap. 2.6.1, Tabelle 2) */
+  vergleich: [
+    { stufe: "R", vorteil: "Schnelle Fähigkeit zur Notfallbewältigung", nachteil: "Lücken in der Absicherung von Bereichen, die nicht oder nur teilweise betrachtet werden" },
+    { stufe: "A", vorteil: "Schrittweiser und damit ressourcenschonender Aufbau", nachteil: "Bereiche außerhalb des eingeschränkten Umfangs werden nicht betrachtet" },
+    { stufe: "S", vorteil: "Vollständige Absicherung und damit gesteigerte Resilienz", nachteil: "Größerer Ressourcenbedarf in einem Zyklus als bei den Einstiegsstufen" }
+  ],
+  /* Kriterien, bei denen eher Aufbau- oder Standard-BCMS zum Einstieg empfohlen werden (Kap. 2.6.1) */
+  kriterien: [
+    "Gesetzliche oder regulatorische Anforderungen, die eine zeitnahe Absicherung aller betroffenen Geschäftsprozesse voraussetzen",
+    "Vorerfahrung mit Managementsystemen, z. B. ein etabliertes ISMS nach IT-Grundschutz oder ISO 27001",
+    "Vorerfahrung in einzelnen Aspekten des BCM oder der Krisenbewältigung, z. B. eine bereits etablierte BAO",
+    "Ein BCMS ist bereits etabliert, z. B. nach BSI-Standard 100-4 oder ISO 22301",
+    "Gute Ressourcenausstattung, z. B. ausreichend Personal mit Wissen und Erfahrung im BCM"
+  ],
+  /* Gegenüberstellung der Stufen anhand der Kriterien (Kap. 2.6.1, Tabelle 3); leer = nicht angekreuzt */
+  kriterienTabelle: [
+    { kriterium: "Es existieren gesetzliche bzw. regulatorische Anforderungen", A: "X (sofern alle regulierten Geschäftsprozesse im GP-Umfang liegen)", S: "X" },
+    { kriterium: "Es existiert solide Vorerfahrung mit Managementsystemen", A: "X", S: "" },
+    { kriterium: "Es existiert Vorerfahrung in einzelnen Aspekten des BCM oder der Krisenbewältigung", A: "X", S: "" },
+    { kriterium: "BCMS ist bereits etabliert", A: "", S: "X" },
+    { kriterium: "Ressourcenausstattung ist gut", A: "X", S: "X" }
+  ],
+  /* Geltung der Prozessschritte je Station (Abbildung 11) */
+  schritte: {
+    initiierung: [{ teil: "Initiierung des BCMS", gilt: "RAS" }],
+    konzeption: [
+      { teil: "Definition und Abgrenzung, BC-Aufbauorganisation, Leitlinie", gilt: "RAS" },
+      { teil: "Dokumentation (formale Vorgaben an die Dokumente nur im Aufbau- und Standard-BCMS)", gilt: "RAS" },
+      { teil: "Analyse der erweiterten Rahmenbedingungen und der Interessengruppen", gilt: "AS" }
+    ],
+    bao: [
+      { teil: "Aufbau der BAO, Detektion, Alarmierung und Eskalation, Sofortmaßnahmen, Fähigkeit zur Stabsarbeit, Notfallkommunikation, Störbetrieb und Deeskalation, Analyse der Bewältigung", gilt: "RAS" },
+      { teil: "Geschäftsordnung des Stabs", gilt: "AS" },
+      { teil: "Grundsätze der Stabsarbeit (statt Geschäftsordnung)", gilt: "R" }
+    ],
+    bia: [
+      { teil: "BIA-Vorfilter", gilt: "RA" },
+      { teil: "Business-Impact-Analyse", gilt: "RAS" }
+    ],
+    sollist: [{ teil: "Soll-Ist-Vergleich", gilt: "RAS" }],
+    risiko: [{ teil: "BCM-Risikoanalyse", gilt: "AS", reaktiv: "Entfällt im Reaktiv-BCMS: Es greift auf vorhandene Sicherheits- und Vorsorgemaßnahmen zurück und geht nach dem Soll-Ist-Vergleich direkt zur einfachen Geschäftsfortführungsplanung über." }],
+    strategien: [{ teil: "Business-Continuity-Strategien und -Lösungen", gilt: "AS", reaktiv: "Entfällt im Reaktiv-BCMS: Statt BC-Strategien werden mit vorhandenen Mitteln oder kleinen Investitionen Notfallmaßnahmen im Geschäftsfortführungsplan festgelegt (Kap. 11.2.2)." }],
+    plaene: [
+      { teil: "Geschäftsfortführungsplanung", gilt: "RAS", reaktiv: "Im Reaktiv-BCMS rudimentär: vorhandene Lösungen sowie schnell und einfach umsetzbare Notfallmaßnahmen." },
+      { teil: "Wiederanlauf- und Wiederherstellungsplanung", gilt: "AS" }
+    ],
+    ueben: [{ teil: "Üben und Testen", gilt: "RAS", reaktiv: "Auch im Reaktiv-BCMS unverzichtbar, dort mit einfachen Übungs- und Testarten (Kap. 13.1)." }],
+    verbesserung: [
+      { teil: "Leistungsüberprüfung und Berichterstattung", gilt: "AS" },
+      { teil: "Aufrechterhaltung und Verbesserung", gilt: "RAS" },
+      { teil: "Weiterentwicklung des Reaktiv-BCMS (Übergang in die nächste Stufe planen)", gilt: "R" }
+    ]
+  }
+};
+GS.bcm.stationen.forEach(function (st) { st.stufen = GS.bcm.stufen.schritte[st.id]; });
+
 GS.inhalte = GS.inhalte || {};
 
 GS.inhalte.bcmInit = {
@@ -608,6 +682,12 @@ GS.inhalte.bcmInit = {
       optionen: ["Es verzichtet auf die BIA", "Es analysiert und sichert zunächst nur einen eingeschränkten Umfang an Geschäftsprozessen ab", "Es braucht keine Leitlinie", "Es ist nur für Behörden gedacht"],
       richtig: 1,
       erklaerung: "Das Aufbau-BCMS betrachtet einen eingeschränkten GP-Umfang mit möglichst vielen zeitkritischen Prozessen und wird schrittweise erweitert (Kap. 2.6)."
+    },
+    {
+      frage: "In welchen beiden Dimensionen vereinfachen die Einstiegsstufen das Standard-BCMS?",
+      optionen: ["Budget und Personal", "Methodik und Umfang der Geschäftsprozesse", "Dokumentation und Übungen", "Geltungsbereich und Leitlinie"],
+      richtig: 1,
+      erklaerung: "Das Reaktiv-BCMS vereinfacht die Methodik und schränkt den Umfang ein; das Aufbau-BCMS nutzt die vollständige Methodik mit eingeschränktem Umfang (Kap. 2.6)."
     },
     {
       frage: "Wo sollte die Rolle der BC-Beauftragten organisatorisch angesiedelt sein?",
@@ -813,6 +893,12 @@ GS.inhalte.bcmRisiko = {
     "Restrisiken sind tolerierbar, wenn Geschäftsfortführungspläne die Folgeschäden begrenzen."
   ],
   quiz: [
+    {
+      frage: "In welchen BCMS-Stufen wird eine BCM-Risikoanalyse durchgeführt?",
+      optionen: ["In allen drei Stufen", "Nur im Aufbau- und Standard-BCMS", "Nur im Standard-BCMS", "Nur im Reaktiv-BCMS"],
+      richtig: 1,
+      erklaerung: "Das Reaktiv-BCMS geht nach dem Soll-Ist-Vergleich direkt zu einer einfachen Geschäftsfortführungsplanung mit vorhandenen Mitteln über (Kap. 2.6.2)."
+    },
     {
       frage: "Welche Gefährdungen sind für die BCM-Risikoanalyse relevant, wenn ein ISMS etabliert ist?",
       optionen: ["Alle 47 elementaren Gefährdungen", "Nur solche, die die Verfügbarkeit betreffen", "Nur Naturkatastrophen", "Nur Cyberangriffe"],
