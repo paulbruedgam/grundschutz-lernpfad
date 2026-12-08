@@ -92,6 +92,21 @@ for (const hash of seiten) {
     }
   }
 }
+/* Lernkontrolle: Abschlusstest offen und ausgewertet, Wiederholungsmodus mit Fragen */
+for (const h of seiten.filter((x) => /^#\/[a-z]+$/.test(x) && !["#/vergleich", "#/glossar"].includes(x))) {
+  await page.goto(base + h + "/abschlusstest");
+  await page.waitForTimeout(60);
+  await pruefe(h + "/abschlusstest");
+  const n = await page.$$eval("form.test fieldset", (l) => l.length);
+  for (let i = 0; i < n; i++) await page.check(`input[name="t${i}"][value="0"]`);
+  await page.click('[data-test="auswerten"]');
+  await page.waitForTimeout(40);
+  await pruefe(h + "/abschlusstest (ausgewertet)");
+  await page.goto(base + h + "/wiederholen");
+  await page.waitForTimeout(60);
+  await pruefe(h + "/wiederholen");
+}
+
 /* Glossar: geöffnete Erklärung prüfen, Schließen mit Escape gibt den Fokus an den Begriff zurück */
 await page.goto(base + "#/standard/station/schutzbedarf/grundlagen");
 await page.waitForTimeout(60);

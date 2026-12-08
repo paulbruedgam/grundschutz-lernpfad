@@ -194,6 +194,7 @@ GS.app = (function () {
     });
     html += "</ol>" + (m.id === "standard" || m.id === "gspp" || m.id === "bcm" ? vergleichLink() : "") +
       '<div class="actions"><button class="btn secondary danger" data-act="reset">Lernstand dieser Vorgehensweise zurücksetzen</button></div></section>';
+    html += ui.lernkontrolleKarte(m);
     main.innerHTML = html;
 
     main.querySelector('[data-act="reset"]').addEventListener("click", function () {
@@ -286,6 +287,12 @@ GS.app = (function () {
       lage.station = st.id;
       renderStation(main, m, st, teile[3]);
       setzeTitel(m, st.titel);
+    } else if (m && teile[1] === "abschlusstest") {
+      ui.abschlusstest(main, m);
+      setzeTitel(m, "Abschlusstest");
+    } else if (m && teile[1] === "wiederholen") {
+      ui.wiederholen(main, m);
+      setzeTitel(m, "Wiederholen");
     } else if (m) {
       renderMethode(main, m);
       setzeTitel(m, null);

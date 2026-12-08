@@ -104,6 +104,9 @@ GS.ui = {
           var i = Number(inp.name.slice(1));
           antworten[i] = Number(inp.value);
           GS.store.set(storeKey, antworten);
+          /* Falsche Antworten für den Wiederholungsmodus merken (nur Stationsquizze: Schlüssel <modul>.quiz) */
+          var modul = storeKey.replace(/\.quiz$/, "");
+          if (GS.ui.merken && GS.inhalte && GS.inhalte[modul] && GS.inhalte[modul].quiz === fragen) GS.ui.merken(modul, i, antworten[i] === fragen[i].richtig);
           render();
           if (Object.keys(antworten).length === fragen.length && onDone) onDone();
         });

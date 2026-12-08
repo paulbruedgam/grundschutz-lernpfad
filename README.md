@@ -25,7 +25,8 @@ Ein durchgehendes, **fiktives** Fallbeispiel (Brandtwerk Hydraulik GmbH) verbind
 - [x] Business Continuity Management nach BSI-Standard 200-4 (10 Stationen: Initiierung, Konzeption, BAO, BIA, Soll-Ist-Vergleich, Risikoanalyse, Strategien, Pläne, Üben, Verbesserung)
 - [x] Schrittweise Animationen: Schutzbedarfsvererbung (1.9), BIA-Zeitachse (1.10), Risikobehandlung und Abschottung (1.11), Gruppenbildung, GS++-Hierarchie, Vergleich (1.12)
 - [x] Glossar mit verlinkten Fachbegriffen (`#/glossar`)
-- [ ] Abschlusstest mit Wiederholungsmodus, Dokumentenmappe je Vorgehensweise
+- [x] Abschlusstest und Wiederholungsmodus je Vorgehensweise
+- [ ] Dokumentenmappe je Vorgehensweise
 
 ## Nutzung
 
@@ -52,6 +53,7 @@ js/store.js             Lernstand im localStorage, getrennt je Vorgehensweise
 js/ui.js                Helfer (Escaping, Tabs, Quiz)
 js/animation.js         Schrittweise Animationen (SVG, Steuerung, Barrierefreiheit)
 js/glossar.js           Glossarseite und Verlinkung der Fachbegriffe
+js/lernkontrolle.js     Abschlusstest und Wiederholungsmodus
 js/modules/<station>.js Interaktive Module je Station (struktur, schutzbedarf, modellierung, check, risiko)
 data/fallbeispiel.js    Fallbeispiel inkl. Musterlösungen (Stationen 4–5)
 data/fall_*.js          Fallbeispiel-Daten für Modellierung, Check, Risikoanalyse
@@ -110,6 +112,7 @@ Routen:
 
 - `#/` – Übersicht mit Methodenauswahl
 - `#/glossar`, `#/glossar/<begriff>` – Glossar
+- `#/<methode>/abschlusstest`, `#/<methode>/wiederholen` – Lernkontrolle
 - `#/<methode>` – Startseite einer Vorgehensweise (`standard`, `basis`, `kern`, `gspp`, `bcm`)
 - `#/<methode>/station/<id>/<tab>` – Station; alte Links `#/station/…` werden auf `#/standard/station/…` umgeleitet
 - `#/vergleich` – Vergleich BSI-Standard 200-2 ↔ 300-1 und ISMS ↔ BCM

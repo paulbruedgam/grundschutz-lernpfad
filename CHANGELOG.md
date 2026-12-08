@@ -2,6 +2,14 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.14.0] – 2026-12-08
+
+### Hinzugefügt
+- Abschlusstest je Vorgehensweise (`#/<methode>/abschlusstest`): zwölf gemischte Fragen aus den Quizzen aller Stationen; Auswertung mit Ergebnis je Station und Link zu den Grundlagen der Stationen mit Fehlern. „Andere Fragen“ und „Neuen Test zusammenstellen“ mischen neu; die Auswahl bleibt im Lernstand gespeichert.
+- Wiederholungsmodus (`#/<methode>/wiederholen`): sammelt alle in Stationsquizzen und im Abschlusstest falsch beantworteten Fragen; eine richtig beantwortete Frage verlässt die Liste.
+- Startseite jeder Vorgehensweise: Karte „Lernkontrolle“ mit Abschlusstest und Anzahl der Fragen zum Wiederholen.
+- Layout- und Barrierefreiheitstest prüfen Abschlusstest (offen und ausgewertet) und Wiederholungsmodus aller Vorgehensweisen.
+
 ## [1.13.0] – 2026-12-08
 
 ### Hinzugefügt
