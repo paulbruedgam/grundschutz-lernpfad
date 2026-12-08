@@ -2,6 +2,12 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.11.0] – 2026-12-08
+
+### Hinzugefügt
+- Standard-Absicherung, Station 8 (Reiter Risikoregister): Animation „Risiken vor und nach der Behandlung“ – die vier Risiken des Fallbeispiels erscheinen in der Risikomatrix nach BSI-Standard 200-3 und wandern, vom höchsten Risiko an, nach der Behandlung in ihr neues Feld; je Schritt Behandlungsoption, Maßnahme und Restrisiko aus dem Risikoregister.
+- Kern-Absicherung, Station 1 (Reiter Ergebnis): Animation „Die Kronjuwelen abschotten“ – Kronjuwelen im ERP mit Zugriff aller 53 Clients, neues Segment hinter der Firewall, Umzug ins PDM-System, nur noch sechs Konstruktionsarbeitsplätze, eine einzige Schnittstelle K3. Zahlen aus den Falldaten.
+
 ## [1.10.0] – 2026-12-08
 
 ### Hinzugefügt

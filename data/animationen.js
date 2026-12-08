@@ -180,3 +180,122 @@ GS.animationen.bia = function () {
     ]
   };
 };
+
+/* Standard-Absicherung, Station 8: Risiken vor und nach der Behandlung in der Matrix nach BSI-Standard 200-3 */
+GS.animationen.risikobehandlung = function () {
+  var MX = GS.risikoMatrix, RI = GS.fallbeispiel.risiko, e = GS.anim.esc;
+  var OPT = { A: "vermeiden", B: "reduzieren", C: "übertragen", D: "akzeptieren" };
+  var x0 = 190, y0 = 34, cw = 165, ch = 78;
+  var spalte = function (h) { return MX.haeufigkeit.indexOf(h); };
+  var zeile = function (s) { return MX.schaden.length - 1 - MX.schaden.indexOf(s); };
+  var svg = '<text class="a-spalte" x="' + (x0 + 2 * cw) + '" y="16" text-anchor="middle">Eintrittshäufigkeit →</text>';
+  MX.schaden.forEach(function (s) {
+    var r = zeile(s);
+    svg += '<text class="a-name" x="' + (x0 - 10) + '" y="' + (y0 + r * ch + ch / 2 + 4) + '" text-anchor="end">' + e(MX.namen[s]) + "</text>";
+    MX.haeufigkeit.forEach(function (h) {
+      var k = GS.risikoKategorie(h, s), c = spalte(h);
+      svg += '<rect class="a-zelle rk-' + k + '" x="' + (x0 + c * cw) + '" y="' + (y0 + r * ch) + '" width="' + cw + '" height="' + ch + '"/>' +
+        '<text class="a-zelltext" x="' + (x0 + c * cw + cw - 6) + '" y="' + (y0 + r * ch + ch - 7) + '" text-anchor="end">' + e(MX.kategorien[k]) + "</text>";
+    });
+  });
+  MX.haeufigkeit.forEach(function (h) {
+    svg += '<text class="a-name" x="' + (x0 + spalte(h) * cw + cw / 2) + '" y="' + (y0 + 4 * ch + 18) + '" text-anchor="middle">' + e(MX.namen[h]) + "</text>";
+  });
+  svg += '<text class="a-spalte" x="14" y="' + (y0 + 2 * ch) + '" transform="rotate(-90 14 ' + (y0 + 2 * ch) + ')" text-anchor="middle">Schadenshöhe →</text>';
+  /* Marken: am Ursprung gezeichnet, per Verschiebung in ihr Feld gesetzt; feste Position je Risiko innerhalb des Felds */
+  var slots = [[34, 26], [80, 26], [34, 56], [80, 56]];
+  function ort(i, h, s) { return [x0 + spalte(h) * cw + slots[i][0], y0 + zeile(s) * ch + slots[i][1]]; }
+  RI.risiken.forEach(function (r) {
+    svg += '<g data-a="m-' + r.id + '" class="a-aus a-marker"><circle cx="0" cy="0" r="18"/><text x="0" y="4" text-anchor="middle">' + e(r.id) + "</text></g>";
+  });
+  var vorher = { pos: {}, an: [] };
+  RI.risiken.forEach(function (r, i) { vorher.pos["m-" + r.id] = ort(i, r.h, r.s); vorher.an.push("m-" + r.id); });
+  function kat(h, s) { return MX.kategorien[GS.risikoKategorie(h, s)]; }
+  /* Behandlung in absteigender Reihenfolge der Ausgangskategorie */
+  var rang = { gering: 1, mittel: 2, hoch: 3, sehrhoch: 4 };
+  var reihe = RI.register.slice().sort(function (a, b) {
+    var ra = RI.risiken.filter(function (r) { return r.id === a.id; })[0], rb = RI.risiken.filter(function (r) { return r.id === b.id; })[0];
+    return rang[GS.risikoKategorie(rb.h, rb.s)] - rang[GS.risikoKategorie(ra.h, ra.s)];
+  });
+  var schritte = [
+    { titel: "Die Risikomatrix", text: "Jedes Risiko wird nach Eintrittshäufigkeit und Schadenshöhe eingestuft; die Matrix des Fallbeispiels (nach BSI-Standard 200-3) ergibt daraus die Risikokategorie." },
+    { titel: "Risiken vor der Behandlung", an: vorher.an, pos: vorher.pos, hervor: vorher.an,
+      text: RI.risiken.map(function (r) { return r.id + " " + r.szenario + ": " + kat(r.h, r.s); }).join("; ") + "." }
+  ];
+  reihe.forEach(function (rg) {
+    var i = RI.risiken.map(function (r) { return r.id; }).indexOf(rg.id), r = RI.risiken[i], p = {};
+    var bewegt = rg.nachher.h !== r.h || rg.nachher.s !== r.s;
+    p["m-" + r.id] = ort(i, rg.nachher.h, rg.nachher.s);
+    schritte.push({ titel: r.id + ": " + rg.optionen.map(function (o) { return OPT[o]; }).join(" und "), pos: p, hervor: ["m-" + r.id],
+      text: rg.massnahme + " " + (bewegt ? "Neue Einstufung: " + MX.namen[rg.nachher.h] + " × " + MX.namen[rg.nachher.s] + " = " + kat(rg.nachher.h, rg.nachher.s) + ". " : "Die Einstufung bleibt. ") + rg.restrisiko });
+  });
+  schritte.push({ titel: "Ergebnis: Restrisiken", hervor: RI.register.filter(function (rg) { return GS.risikoKategorie(rg.nachher.h, rg.nachher.s) !== "gering"; }).map(function (rg) { return "m-" + rg.id; }),
+    text: "Kein Risiko bleibt hoch oder sehr hoch. Die verbleibenden mittleren Restrisiken legt der ISB der Geschäftsführung zur Akzeptanz vor; das Risikoregister wird regelmäßig fortgeschrieben." });
+  return {
+    id: "risikobehandlung", breite: 870, hoehe: 400, minBreite: 620,
+    titel: "Animation: Risiken vor und nach der Behandlung",
+    einleitung: "Die vier Risiken des Fallbeispiels in der Risikomatrix – und wie sie sich durch die Behandlung verschieben.",
+    quelle: "Nach BSI-Standard 200-3, Kap. 5 und 6; Einstufungen aus dem Risikoregister dieser Station.",
+    svg: svg, schritte: schritte
+  };
+};
+
+/* Kern-Absicherung, Station 1: Abschottung der Kronjuwelen in einen eingeschränkten Informationsverbund */
+GS.animationen.abschottung = function () {
+  var K = GS.kern, e = GS.anim.esc;
+  var alle = +(/(\d+) Clients/.exec(K.ausgangslage) || [0, 53])[1];
+  var c4 = K.objekte.filter(function (o) { return o.id === "C4"; })[0];
+  var kern = +(/(\d+) Clients/.exec(c4.name) || [0, 6])[1];
+  var kj = K.kandidaten.filter(function (k) { return k.loesung === "kronjuwel"; }).slice(0, 2);
+  /* Büronetz links, Konstruktionssegment rechts */
+  var svg = '<rect class="a-zone" x="10" y="10" width="500" height="380" rx="8"/><text class="a-spalte" x="24" y="32">Büronetz der Verwaltung</text>' +
+    '<g data-a="segment" class="a-aus"><rect class="a-zone kern" x="560" y="10" width="320" height="380" rx="8"/><text class="a-spalte" x="574" y="32">Konstruktionssegment</text></g>' +
+    '<g data-a="firewall" class="a-aus"><rect class="a-fw" x="526" y="60" width="18" height="280" rx="3"/><text class="a-name" x="535" y="54" text-anchor="middle">N1</text></g>' +
+    GS.anim.knoten("A1", 40, 50, "ERP-System", { gw: false, kennung: "A1", breite: 170 }) +
+    GS.anim.knoten("A5", 600, 50, "PDM-System", { gw: false, kennung: "A5 / S5", breite: 170, aus: true });
+  kj.forEach(function (k, i) {
+    svg += '<g data-a="kj-' + k.id + '" class="a-kj"><rect x="' + (225 + i * 70) + '" y="58" width="60" height="30" rx="4"/><text x="' + (255 + i * 70) + '" y="78" text-anchor="middle">' + e(k.id) + "</text></g>";
+  });
+  /* Clients als Raster; die ersten 'kern' Clients wandern ins Segment */
+  var cols = 11, cs = 32, cx0 = 40, cy0 = 150, ziel = [620, 165];
+  var anPos = {}, keys = [], kernKeys = [];
+  for (var i = 0; i < alle; i++) {
+    var x = cx0 + (i % cols) * cs, y = cy0 + Math.floor(i / cols) * cs, k = "c" + i;
+    svg += '<rect data-a="' + k + '" class="a-client" x="' + x + '" y="' + y + '" width="24" height="20" rx="3"/>';
+    keys.push(k);
+    if (i < kern) { kernKeys.push(k); anPos[k] = [ziel[0] + (i % 3) * 44 - x, ziel[1] + Math.floor(i / 3) * 34 - y]; }
+  }
+  svg += '<text data-a="rest-label" class="a-name" x="40" y="' + (cy0 + Math.ceil(alle / cols) * cs + 14) + '">' + alle + " Clients mit Zugriff auf die Kronjuwelen</text>";
+  svg += '<text data-a="kern-label" class="a-name a-aus" x="620" y="246">' + kern + " Konstruktionsarbeitsplätze (C4)</text>";
+  svg += A_kante();
+  function A_kante() {
+    return '<g data-a="k3" class="a-aus">' + GS.anim.pfeilMarker().replace('id="a-pfeil"', 'id="a-pfeil2"') +
+      '<line class="a-kante dick" x1="598" y1="73" x2="214" y2="73" marker-end="url(#a-pfeil2)"/><text class="a-marketext" x="405" y="64" text-anchor="middle">K3: nur freigegebene PDF</text></g>';
+  }
+  var kjPos = {}, kjKeys = kj.map(function (k) { return "kj-" + k.id; });
+  kj.forEach(function (k) { kjPos["kj-" + k.id] = [385, 50]; });
+  var rot = {}; keys.forEach(function (k) { rot[k] = "zugriff"; });
+  var neutral = {}; keys.forEach(function (k) { neutral[k] = kernKeys.indexOf(k) >= 0 ? "zugriff" : "ohne"; });
+  return {
+    id: "abschottung", breite: 890, hoehe: 400, minBreite: 620,
+    titel: "Animation: Die Kronjuwelen abschotten",
+    einleitung: "Wie der gewählte Vorschlag V3 den Kern-Verbund klein und überschaubar macht.",
+    quelle: "Nach BSI-Standard 200-2, Kap. 7.2; Zahlen aus dem Fallbeispiel der Kern-Absicherung.",
+    svg: svg,
+    schritte: [
+      { titel: "Heute: Kronjuwelen im ERP", hervor: ["A1"].concat(kjKeys), klassen: rot,
+        text: "Konstruktionszeichnungen (" + kj[0].id + ") und Kalkulationsgrundlagen (" + kj[1].id + ") liegen als Anhänge im ERP-System. Alle " + alle + " Clients der Verwaltung können darauf zugreifen – sie alle müssten auf das hohe Niveau gebracht werden." },
+      { titel: "Ein eigenes Segment", an: ["segment", "firewall", "A5"], hervor: ["segment", "firewall", "A5"],
+        text: "Ein eigenes PDM-System auf eigenem Server entsteht in einem eigenen Netzsegment; die Firewall N1 trennt es vom Büronetz." },
+      { titel: "Die Kronjuwelen ziehen um", pos: kjPos, hervor: kjKeys,
+        text: "Zeichnungen und Kalkulationsgrundlagen werden in das PDM-System verlagert und aus dem ERP entfernt." },
+      { titel: "Nur noch " + kern + " Arbeitsplätze", pos: anPos, klassen: neutral, an: ["kern-label"], hervor: kernKeys,
+        werte: { "rest-label": (alle - kern) + " Clients ohne Zugriff" },
+        text: "Zugriff gibt es nur noch von " + kern + " Arbeitsplätzen im Konstruktionsbüro. Die übrigen " + (alle - kern) + " Clients haben keinen Zugang mehr und liegen außerhalb des Kern-Verbunds." },
+      { titel: "Eine einzige Schnittstelle", an: ["k3"], hervor: ["k3"],
+        text: "In das ERP gelangen nur freigegebene Zeichnungsstände als PDF. Diese Verbindung K3 ist beschrieben und kontrolliert." },
+      { titel: "Ergebnis: ein kleiner Kern-Verbund", hervor: ["segment"],
+        text: "Die Abschottung ist selbst eine Sicherheitsmaßnahme: Statt " + alle + " Clients müssen nur " + kern + " Arbeitsplätze, ein Server, die Firewall, die Sicherung und zwei Räume auf das hohe Niveau gebracht werden." }
+    ]
+  };
+};

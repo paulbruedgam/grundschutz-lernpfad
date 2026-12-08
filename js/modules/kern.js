@@ -44,7 +44,7 @@ GS.module = GS.module || {};
       var v = ui.byId(K.geltungVorschlaege, "V3");
       el.innerHTML = '<section class="card"><h3>Eingeschränkter Informationsverbund: ' + ui.esc(v.titel) + "</h3><p>" + ui.esc(v.text) + "</p>" +
         "<p>Die Verlagerung ist selbst eine Sicherheitsmaßnahme: Die Kronjuwelen verlassen die Büroumgebung, und nur noch sechs Arbeitsplätze müssen auf das hohe Niveau gebracht werden.</p></section>" +
-        '<div class="callout ok">Anforderungsniveau: Basis- und Standard-Anforderungen der relevanten Bausteine vollständig, dazu eine Risikoanalyse für den erhöhten Schutzbedarf.</div>';
+        '<div class="callout ok">Anforderungsniveau: Basis- und Standard-Anforderungen der relevanten Bausteine vollständig, dazu eine Risikoanalyse für den erhöhten Schutzbedarf.</div>' + ui.animation("abschottung");
     } },
     { id: "quiz", titel: "Quiz", render: ui.quizTab("kernGeltung"), prog: "quiz" }
   ], ["vorschlaege", "quiz"]);
