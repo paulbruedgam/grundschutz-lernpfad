@@ -92,6 +92,7 @@ GS.module.schutzbedarf = (function () {
     html += '<section class="card"><h3>Vererbung des Schutzbedarfs</h3><div class="effekte">';
     inh.effekte.forEach(function (e) { html += '<div class="effekt"><strong>' + ui.esc(e.titel) + "</strong><p>" + ui.esc(e.text) + "</p></div>"; });
     html += "</div></section>";
+    html += ui.animation("vererbung");
 
     html += '<div class="grid-2"><section class="card"><h3>Schadensszenarien</h3><p>Für jeden Grundwert wird geprüft, welche Schäden in diesen Szenarien entstehen können:</p><ul>';
     inh.szenarien.forEach(function (s) { html += "<li>" + ui.esc(s) + "</li>"; });
