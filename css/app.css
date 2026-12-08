@@ -527,6 +527,26 @@ label.btn.datei:focus-within { outline: 3px solid var(--primary); outline-offset
 .anim .a-grenztext, .anim .a-marketext, .anim .a-name { paint-order: stroke; stroke: #fbfcfd; stroke-width: 4px; stroke-linejoin: round; }
 .anim .a-bandtext { font-size: 11.5px; font-weight: 600; fill: var(--text); }
 .anim g.a-hervor .a-band, .anim g.a-hervor > line { stroke: var(--primary); stroke-width: 2; }
+.anim .a-zelle { stroke: #fff; stroke-width: 2; }
+.anim .a-zelle.rk-gering { fill: #dcebdd; } .anim .a-zelle.rk-mittel { fill: #fbecc0; }
+.anim .a-zelle.rk-hoch { fill: #f8cfa9; } .anim .a-zelle.rk-sehrhoch { fill: #f1aba5; }
+.anim .a-zelltext { font-size: 11px; fill: #3d4652; }
+.anim .a-marker circle { fill: var(--primary); stroke: #fff; stroke-width: 2; }
+.anim .a-marker text { font-size: 11px; font-weight: 700; fill: #fff; }
+.anim .a-marker.a-hervor circle { fill: #0f2f4d; stroke: #ffd24d; stroke-width: 4; }
+.anim .a-zone { fill: #f2f4f7; stroke: #c4ccd6; stroke-width: 1.5; }
+.anim .a-zone.kern { fill: #e6f1ee; stroke: var(--accent); stroke-width: 2; }
+.anim g.a-hervor .a-zone.kern { stroke-width: 4; }
+.anim .a-fw { fill: #5d6877; }
+.anim g.a-hervor .a-fw { fill: var(--primary); }
+.anim .a-kj rect { fill: #f1aba5; stroke: #9b1c15; stroke-width: 1.5; }
+.anim .a-kj text { font-size: 12px; font-weight: 700; fill: #6e140f; }
+.anim .a-kj.a-hervor rect { stroke-width: 3.5; }
+.anim .a-client { fill: #c9d1db; transition: fill .5s, transform .9s ease, opacity .5s; }
+.anim .a-client.zugriff { fill: #e59a94; }
+.anim .a-client.ohne { fill: #d8dde3; }
+.anim .a-client.a-hervor { stroke: var(--primary); stroke-width: 2.5; }
+.anim .a-kante.dick { stroke-width: 2.5; stroke: var(--primary); }
 .anim-text { min-height: 4.8em; padding: 8px 12px; border-left: 4px solid var(--primary); background: var(--primary-soft); border-radius: 0 var(--radius) var(--radius) 0; }
 .anim-text p { margin: 4px 0 0; }
 .anim-steuerung { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }

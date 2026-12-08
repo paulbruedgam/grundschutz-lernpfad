@@ -283,6 +283,7 @@ GS.module.risiko = (function () {
     html += "</tbody></table></div>";
 
     html += '<div class="grid-2 matrizen"><section class="card">' + matrix(vor, "Vor der Behandlung") + '</section><section class="card">' + matrix(nach, "Nach der Behandlung") + "</section></div>";
+    html += ui.animation("risikobehandlung");
 
     html += '<section class="card"><h3>Wie geht es weiter?</h3>' + ui.liste([
       "Konsolidierung: Maßnahmen auf Eignung, Zusammenwirken, Benutzerfreundlichkeit und Angemessenheit prüfen.",
