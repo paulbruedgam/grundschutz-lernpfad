@@ -13,7 +13,7 @@ const ctx = { window: {} };
 ctx.window.GS = {};
 ctx.GS = ctx.window.GS;
 vm.createContext(ctx);
-for (const f of ["data/fallbeispiel.js", "data/fall_modellierung_check.js", "data/fall_risiko.js", "data/bausteine_auszug.js", "data/gefaehrdungen_g0.js", "data/stationen.js", "data/rahmen.js", "data/basis.js", "data/basis_rahmen.js", "data/kern.js", "data/kern_rahmen.js", "data/gspp.js", "data/bcm.js", "data/methoden.js", "data/vergleich.js", "data/animationen.js", "js/animation.js", "data/glossar.js", "data/lernziele.js"]) {
+for (const f of ["data/fallbeispiel.js", "data/fall_modellierung_check.js", "data/fall_risiko.js", "data/bausteine_auszug.js", "data/gefaehrdungen_g0.js", "data/stationen.js", "data/rahmen.js", "data/basis.js", "data/basis_rahmen.js", "data/kern.js", "data/kern_rahmen.js", "data/gspp.js", "data/bcm.js", "data/methoden.js", "data/vergleich.js", "data/animationen.js", "js/animation.js", "data/glossar.js", "data/lernziele.js", "data/pfad.js"]) {
   vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), ctx, { filename: f });
 }
 
@@ -229,6 +229,20 @@ for (const m of GS.methoden)
   for (const k of BA.konsolidierung) if (!pk.has(k.loesung)) fehler.push(`Basis Realisierung ${k.id}: unbekanntes Paket ${k.loesung}`);
   const pos = BA.realisierungsSchritte.map((s) => s.loesung).sort().join();
   if (pos !== "1,2,3,4,5,6") fehler.push("Basis Realisierung: Schrittpositionen müssen 1–6 genau einmal belegen");
+}
+
+/* Gesamtpfad */
+{
+  const P = GS.pfad, ids = GS.methoden.map((m) => m.id);
+  if (P.phasen.map((p) => p.methode).join() !== "basis,kern,standard") fehler.push("Gesamtpfad: Reihenfolge Basis, Kern, Standard erwartet");
+  for (const p of P.phasen) if (!ids.includes(p.methode) || !p.ziel || !p.uebergabe) fehler.push(`Gesamtpfad: Phase ${p.methode} unvollständig`);
+  for (const u of P.uebergaben) {
+    for (const p of P.phasen) if (!["neu", "nutzt", "erweitert", ""].includes(u[p.methode] ?? "x")) fehler.push(`Gesamtpfad: ${u.was} hat ungültigen Wert für ${p.methode}`);
+    const werte = P.phasen.map((p) => u[p.methode]).filter(Boolean);
+    if (werte[0] !== "neu") fehler.push(`Gesamtpfad: ${u.was} muss zuerst entstehen („neu“)`);
+    if (werte.filter((w) => w === "neu").length !== 1) fehler.push(`Gesamtpfad: ${u.was} entsteht mehr als einmal`);
+    if (!u.text) fehler.push(`Gesamtpfad: ${u.was} ohne Erläuterung`);
+  }
 }
 
 /* Lernziele und Wegempfehlung */

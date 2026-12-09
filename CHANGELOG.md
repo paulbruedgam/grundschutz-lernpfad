@@ -2,6 +2,18 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.22.0] – 2026-12-09
+
+### Hinzugefügt
+- Gesamtpfad Basis → Kern → Standard (`#/pfad`, `data/pfad.js`, `js/pfad.js`) nach BSI-Standard 200-2, Kap. 3.3, 6.5, 7.1 und 7.9: drei Phasen mit Rolle, Ziel, Zeitbedarf, Fortschritt und Übergabe; Tabelle „Was wird übergeben?“ mit neun Arbeitsergebnissen (entsteht, übernommen, erweitert); Hinweis, wie die eigenständig aufgebaute Standard-Absicherung im Gesamtpfad als Ausbau zu lesen ist.
+- Gemeinsame Mappe (`#/pfad/mappe`): Ergebnisse aller drei Vorgehensweisen in der Reihenfolge des Gesamtpfads, mit Deckblatt und Inhaltsverzeichnis, druckbar.
+- Navigation, Startseite und die Lernpfade von Basis-, Kern- und Standard-Absicherung verweisen auf den Gesamtpfad; die Wegempfehlung verlinkt ihn bei den Empfehlungen „Basis → Kern → Standard“.
+- Tests: Layout-, Umbruch- und Barrierefreiheitsprüfung decken die gemeinsame Mappe ab; der Gesamtpfad wird nicht als Vorgehensweise behandelt.
+- Datenprüfung für den Gesamtpfad: Reihenfolge der Phasen, gültige Werte, jedes Ergebnis entsteht genau einmal und zuerst.
+
+### Geändert
+- `js/mappe.js`: Die Ergebnisse einer Vorgehensweise lassen sich unabhängig von der gerade geöffneten Vorgehensweise aufbauen (`GS.ui.mappeTeile`).
+
 ## [1.21.0] – 2026-12-09
 
 ### Hinzugefügt

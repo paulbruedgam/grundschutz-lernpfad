@@ -229,7 +229,7 @@ GS.einstieg = {
     { wenn: { ziel: "isms", vorwissen: "neu" }, weg: ["standard", "basis", "kern"],
       grund: "Die Standard-Absicherung zeigt alle Schritte eines Sicherheitskonzepts vollständig. Basis- und Kern-Absicherung sind danach leichter einzuordnen, weil sie Schritte weglassen oder bündeln." },
     { wenn: { ziel: "isms", lage: "start" }, weg: ["basis", "kern", "standard"], pfad: true,
-      grund: "So geht eine Institution ohne Sicherheitskonzept typischerweise vor: schnell in der Breite (Basis), dann die Kronjuwelen in der Tiefe (Kern), mittelfristig vollständig (Standard)." },
+      grund: "So geht eine Institution ohne Sicherheitskonzept typischerweise vor: schnell in der Breite (Basis), dann die Kronjuwelen in der Tiefe (Kern), mittelfristig vollständig (Standard). Der Gesamtpfad zeigt, was dabei übergeben wird." },
     { wenn: { ziel: "isms", lage: "bestand" }, weg: ["standard", "kern"],
       grund: "Ein vorhandenes Sicherheitskonzept wird in der Regel nach der Standard-Absicherung fortgeschrieben; die Kern-Absicherung zeigt, wie besonders schützenswerte Bereiche vertieft werden." },
     { wenn: { ziel: "isms", lage: "methode" }, weg: ["basis", "kern", "standard"], pfad: true,
