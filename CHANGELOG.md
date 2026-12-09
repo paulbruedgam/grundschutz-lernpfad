@@ -2,6 +2,19 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.20.0] – 2026-12-09
+
+### Hinzugefügt
+- Kern-Absicherung mit Rahmenschritten nach BSI-Standard 200-2, zugeschnitten auf den Schritt von der Basis- zur Kern-Absicherung (`data/kern_rahmen.js`, `js/modules/kern_rahmen.js`). Neue Reihenfolge: 1 Initiierung, 2 Organisation, 3 Dokumentation, 4–11 Geltungsbereich bis Umsetzung, 12 Aufrechterhaltung.
+  - Initiierung (Kap. 3, 7.1): Was aus der Basis-Absicherung wird übernommen, angepasst oder neu erstellt; Aussagen zur Entscheidung für die Kern-Absicherung (Kap. 3.3.2, 7.1, 7.2); Ergebnis Managemententscheidung mit Zielen und Ressourcen.
+  - Organisation (Kap. 4, 7.8): Projektorganisation mit IS-Management-Team, Koordinierungsausschuss, Fachverantwortung für die Kronjuwelen und externer Unterstützung für die Risikoanalyse; Wer macht was im Kern-Projekt.
+  - Dokumentation (Kap. 5): Welche Dokumente neu hinzukommen, übernommen werden oder erst in der Standard-Absicherung entstehen; Bericht an die Geschäftsführung nach der Risikoanalyse.
+  - Aufrechterhaltung (Kap. 7.9, 10): Kennzahlen für die Kronjuwelen und Anlässe für eine Überprüfung außerhalb des Routinetermins; Messplan und Weg zur Standard-Absicherung.
+  - Je Station Grundlagen, Ergebnis und Quiz; Datenprüfung für die neuen Übungen und die Stationsnummern, die Regel „Stationen nach Kap. 7.2–7.9“ gilt jetzt für die Stationen 4–11.
+
+### Geändert
+- Kern-Absicherung: Ausgangslage endet mit der Absicht der Geschäftsführung, die Entscheidung fällt in Station 1; die Prozessleiste zeigt keine vorgelagerten Schritte mehr, Quelle der Vorgehensweise „Kap. 3–5, 7 und 10“. Gespeicherter Lernstand und Adressen der bisherigen Stationen bleiben gültig.
+
 ## [1.19.0] – 2026-12-09
 
 ### Hinzugefügt

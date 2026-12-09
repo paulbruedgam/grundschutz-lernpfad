@@ -7,76 +7,102 @@
 window.GS = window.GS || {};
 
 GS.kern = {
-  prozess: {
-    vorher: ["Initiierung", "Organisation"],
-    nachher: ["Aufrechterhaltung", "Ausweitung zur Standard-Absicherung"]
-  },
+  /* Rahmenschritte sind eigene Stationen (Initiierung, Organisation, Dokumentation, Aufrechterhaltung) */
+  prozess: { vorher: [], nachher: ["Ausweitung zur Standard-Absicherung"] },
 
   ausgangslage:
-    "Die Basis-Absicherung ist umgesetzt. Die Geschäftsführung hat entschieden, als Zwischenschritt die Kronjuwelen abzusichern: " +
+    "Die Basis-Absicherung ist umgesetzt. Als nächsten Schritt will die Geschäftsführung die Kronjuwelen absichern: " +
     "den Gesamtbestand der Konstruktionszeichnungen und Kalkulationsgrundlagen. Heute liegen diese Daten als Anhänge im ERP-System " +
     "und sind von allen 53 Clients der Verwaltung aus erreichbar.",
 
   stationen: [
     {
-      id: "geltungsbereich", nr: 1, titel: "Geltungsbereich festlegen", quelle: "BSI-Standard 200-2, Kap. 7.2",
+      id: "initiierung", nr: 1, titel: "Initiierung", quelle: "BSI-Standard 200-2, Kap. 3 und 7.1",
+      status: "verfuegbar", modul: "kernInitiierung",
+      kurz: "Was bringt Brandtwerk aus der Basis-Absicherung mit, und passt die Kern-Absicherung?",
+      eingabe: "Umgesetzte Basis-Absicherung, Empfehlung zur folgenden Vorgehensweise",
+      ergebnis: "Managemententscheidung mit Zielen und Ressourcen, ergänzte Ersterfassung"
+    },
+    {
+      id: "organisation", nr: 2, titel: "Organisation", quelle: "BSI-Standard 200-2, Kap. 4 und 7.8",
+      status: "verfuegbar", modul: "kernOrganisation",
+      kurz: "Wie wächst die Sicherheitsorganisation für das Kern-Projekt, und wer macht was?",
+      eingabe: "Managemententscheidung und Organisation der Basis-Absicherung",
+      ergebnis: "Projektorganisation mit IS-Management-Team, Ausschuss und Fachverantwortung"
+    },
+    {
+      id: "dokumentation", nr: 3, titel: "Dokumentation", quelle: "BSI-Standard 200-2, Kap. 5",
+      status: "verfuegbar", modul: "kernDokumentation",
+      kurz: "Welche Dokumente kommen hinzu, und worüber entscheidet die Leitung?",
+      eingabe: "Projektorganisation, Dokumentation der Basis-Absicherung",
+      ergebnis: "Dokumentenplan mit Zugriff, Gliederung des Berichts nach der Risikoanalyse"
+    },
+    {
+      id: "geltungsbereich", nr: 4, titel: "Geltungsbereich festlegen", quelle: "BSI-Standard 200-2, Kap. 7.2",
       status: "verfuegbar", modul: "kernGeltung",
       kurz: "Welcher bewusst kleine, abgeschottete Bereich umfasst alles, was die Kronjuwelen verarbeitet?",
       eingabe: "Entscheidung für die Kern-Absicherung, Ersterfassung",
       ergebnis: "Eingeschränkter Informationsverbund mit wenigen Schnittstellen"
     },
     {
-      id: "kronjuwelen", nr: 2, titel: "Kronjuwelen identifizieren", quelle: "BSI-Standard 200-2, Kap. 7.3",
+      id: "kronjuwelen", nr: 5, titel: "Kronjuwelen identifizieren", quelle: "BSI-Standard 200-2, Kap. 7.3",
       status: "verfuegbar", modul: "kernKronjuwelen",
       kurz: "Welche Informationen und Geschäftsprozesse sind für den Fortbestand des Unternehmens entscheidend?",
       eingabe: "Geschäftsprozesse und Informationen des Geltungsbereichs",
       ergebnis: "Von der Leitung festgelegte Kronjuwelen"
     },
     {
-      id: "struktur", nr: 3, titel: "Strukturanalyse", quelle: "BSI-Standard 200-2, Kap. 7.4",
+      id: "struktur", nr: 6, titel: "Strukturanalyse", quelle: "BSI-Standard 200-2, Kap. 7.4",
       status: "verfuegbar", modul: "kernStruktur",
       kurz: "Welche Anwendungen, IT-Systeme, Verbindungen und Räume verarbeiten die Kronjuwelen?",
       eingabe: "Kronjuwelen und eingeschränkter Informationsverbund",
       ergebnis: "Objektliste des Kern-Verbunds mit der Schnittstelle nach außen"
     },
     {
-      id: "schutzbedarf", nr: 4, titel: "Schutzbedarfsfeststellung", quelle: "BSI-Standard 200-2, Kap. 7.5",
+      id: "schutzbedarf", nr: 7, titel: "Schutzbedarfsfeststellung", quelle: "BSI-Standard 200-2, Kap. 7.5",
       status: "verfuegbar", modul: "kernSchutzbedarf",
       kurz: "Wie hoch ist der Schutzbedarf der Kronjuwelen je Grundwert, und was erben die Objekte?",
       eingabe: "Kronjuwelen und Objektliste",
       ergebnis: "Begründeter Schutzbedarf (hoch oder sehr hoch) für Kronjuwelen und Objekte"
     },
     {
-      id: "modellierung", nr: 5, titel: "Modellierung", quelle: "BSI-Standard 200-2, Kap. 7.6",
+      id: "modellierung", nr: 8, titel: "Modellierung", quelle: "BSI-Standard 200-2, Kap. 7.6",
       status: "verfuegbar", modul: "kernModellierung",
       kurz: "Welche Bausteine des IT-Grundschutz-Kompendiums gelten für die Zielobjekte des Kern-Verbunds?",
       eingabe: "Objektliste mit Schutzbedarf",
       ergebnis: "Modellierung als Prüfplan für den IT-Grundschutz-Check"
     },
     {
-      id: "check", nr: 6, titel: "IT-Grundschutz-Check", quelle: "BSI-Standard 200-2, Kap. 7.7",
+      id: "check", nr: 9, titel: "IT-Grundschutz-Check", quelle: "BSI-Standard 200-2, Kap. 7.7",
       status: "verfuegbar", modul: "kernCheck",
       kurz: "Sind die Basis- und Standard-Anforderungen für die Kronjuwelen vollständig erfüllt?",
       eingabe: "Modellierung",
       ergebnis: "Soll-Ist-Vergleich mit Basis- und Standard-Anforderungen, Defizitliste"
     },
     {
-      id: "risiko", nr: 7, titel: "Risikoanalyse", quelle: "BSI-Standard 200-2, Kap. 7.8",
+      id: "risiko", nr: 10, titel: "Risikoanalyse", quelle: "BSI-Standard 200-2, Kap. 7.8",
       status: "verfuegbar", modul: "kernRisiko",
       kurz: "Welche zusätzlichen Maßnahmen braucht der sehr hohe Schutzbedarf?",
       eingabe: "Defizite und Schutzbedarf",
       ergebnis: "Zusätzliche Maßnahmen aus der Risikoanalyse"
     },
     {
-      id: "umsetzung", nr: 8, titel: "Umsetzung und weitere Schritte", quelle: "BSI-Standard 200-2, Kap. 7.9",
+      id: "umsetzung", nr: 11, titel: "Umsetzung und weitere Schritte", quelle: "BSI-Standard 200-2, Kap. 7.9",
       status: "verfuegbar", modul: "kernUmsetzung",
       kurz: "In welcher Reihenfolge werden die Maßnahmen umgesetzt, und wie geht es nach der Kern-Absicherung weiter?",
       eingabe: "Defizite aus dem Check und zusätzliche Maßnahmen",
       ergebnis: "Umsetzungsplan in Wellen, Plan für Aufrechterhaltung und Ausweitung"
+    },
+    {
+      id: "aufrechterhaltung", nr: 12, titel: "Aufrechterhaltung", quelle: "BSI-Standard 200-2, Kap. 7.9 und 10",
+      status: "verfuegbar", modul: "kernAufrechterhaltung",
+      kurz: "Wirken die Maßnahmen für die Kronjuwelen, und was löst eine Überprüfung aus?",
+      eingabe: "Umsetzungsplan und umgesetzte Maßnahmen",
+      ergebnis: "Messplan, Anlässe für Überprüfungen, Weg zur Standard-Absicherung"
     }
   ],
 
-  /* Station 1: Vorschläge für den eingeschränkten Informationsverbund */
+  /* Station 4: Vorschläge für den eingeschränkten Informationsverbund */
   geltungVorschlaege: [
     {
       id: "V1", titel: "Gesamte Verwaltung",
@@ -104,7 +130,7 @@ GS.kern = {
     }
   ],
 
-  /* Station 2: Kandidaten für Kronjuwelen */
+  /* Station 5: Kandidaten für Kronjuwelen */
   kandidaten: [
     { id: "KJ1", titel: "Gesamtbestand der Konstruktionszeichnungen", loesung: "kronjuwel",
       begruendung: "Vollständig bei einem Wettbewerber, könnte er die Produktlinie nachbauen – existenzbedrohend. Der Standard nennt Baupläne ausdrücklich als typisches Beispiel." },
@@ -122,7 +148,7 @@ GS.kern = {
       begruendung: "Für den Vertrieb wichtig, ein Abfluss wäre ärgerlich, aber nicht existenzbedrohend." }
   ],
 
-  /* Station 3: Objekte des Kern-Informationsverbunds */
+  /* Station 6: Objekte des Kern-Informationsverbunds */
   objekte: [
     { id: "A5", typ: "Anwendung", name: "PDM-System (Konstruktions- und Kalkulationsarchiv)", loesung: "dazu", begruendung: "Verarbeitet die Kronjuwelen." },
     { id: "S5", typ: "IT-System", name: "PDM-Server (eigene Hardware, Linux)", loesung: "dazu", begruendung: "Speichert die Kronjuwelen." },
@@ -136,7 +162,7 @@ GS.kern = {
     { id: "C1", typ: "IT-System", name: "Clients der Verwaltung", loesung: "nicht", begruendung: "Haben keinen Zugriff mehr auf das PDM-System." }
   ],
 
-  /* Station 4: Schutzbedarf der Kronjuwelen je Grundwert */
+  /* Station 7: Schutzbedarf der Kronjuwelen je Grundwert */
   schutzbedarf: [
     { id: "KJ1-v", titel: "Konstruktionszeichnungen – Vertraulichkeit", text: "Ein vollständiger Abfluss an einen Wettbewerber würde Umsätze weit über 500.000 € kosten und die Existenz gefährden.", loesung: "sh",
       begruendung: "Existenzbedrohender Schaden – sehr hoch." },
@@ -152,7 +178,7 @@ GS.kern = {
       begruendung: "Ausfall höchstens ein Arbeitstag tolerierbar – hoch." }
   ],
 
-  /* Station 5: Modellierung des Kern-Verbunds */
+  /* Station 8: Modellierung des Kern-Verbunds */
   modellierung: [
     { id: "IV", bausteine: ["ISMS.1", "ORP.1", "ORP.2", "ORP.3", "ORP.4", "CON.3", "OPS.1.1.3", "OPS.1.1.4", "DER.2.1", "NET.1.1"], hinweis: "Prozessbausteine gelten für den eingeschränkten Verbund; Ergebnisse der Basis-Absicherung werden übernommen." },
     { id: "A5", bausteine: ["APP.6"], hinweis: "Kein spezifischer Baustein für PDM – zusätzlich Risikoanalyse." },
@@ -163,7 +189,7 @@ GS.kern = {
     { id: "R5", bausteine: ["INF.7"], hinweis: "Büroraum mit vertraulichen Ausdrucken." }
   ],
 
-  /* Station 5, Übung: Bausteine dem Kern-Verbund zuordnen (Lösung muss zur Modellierung passen; "nicht" = nicht modelliert) */
+  /* Station 8, Übung: Bausteine dem Kern-Verbund zuordnen (Lösung muss zur Modellierung passen; "nicht" = nicht modelliert) */
   modellierungUebung: [
     { id: "ISMS.1", loesung: "IV", begruendung: "Prozessbausteine werden einmal für den gesamten (eingeschränkten) Informationsverbund modelliert." },
     { id: "CON.3", loesung: "IV", begruendung: "Das Datensicherungskonzept gilt für den Verbund; die Sicherung des PDM-Servers ist Teil davon." },
@@ -180,7 +206,7 @@ GS.kern = {
     { id: "INF.8", loesung: "nicht", begruendung: "Der Zugriff ist nur von den sechs Arbeitsplätzen im Konstruktionsbüro möglich; häusliche Arbeitsplätze gehören nicht zum Kern-Verbund." }
   ],
 
-  /* Station 8: Umsetzungsreihenfolge nach Kap. 9 – zuerst Basis, dann Standard, dann zusätzliche Maßnahmen */
+  /* Station 11: Umsetzungsreihenfolge nach Kap. 9 – zuerst Basis, dann Standard, dann zusätzliche Maßnahmen */
   wellen: [
     { k: "w1", label: "Welle 1: Basis", typ: "Basis" },
     { k: "w2", label: "Welle 2: Standard", typ: "Standard" },
@@ -199,7 +225,7 @@ GS.kern = {
       begruendung: "Eine erfolgreich umgesetzte Kern-Absicherung kann nach Kap. 11 zertifiziert werden." }
   ],
 
-  /* Station 6, Übung 1: Welche Anforderungen umfasst der Kern-Check? */
+  /* Station 9, Übung 1: Welche Anforderungen umfasst der Kern-Check? */
   typFilter: [
     { id: "SYS.1.1.A2", baustein: "SYS.1.1", titel: "Authentisierung an Servern", typ: "Basis" },
     { id: "SYS.1.1.A24", baustein: "SYS.1.1", titel: "Sicherheitsprüfungen für Server", typ: "Standard" },
@@ -211,7 +237,7 @@ GS.kern = {
     { id: "CON.3.A5", baustein: "CON.3", titel: "Regelmäßige Datensicherung", typ: "Basis" }
   ],
 
-  /* Station 6, Übung 2: Soll-Ist-Vergleich mit Basis- und Standard-Anforderungen */
+  /* Station 9, Übung 2: Soll-Ist-Vergleich mit Basis- und Standard-Anforderungen */
   check: [
     {
       id: "SYS.1.1.A2", baustein: "SYS.1.1", ziel: "S5", typ: "Basis",
@@ -258,7 +284,7 @@ GS.kern = {
     }
   ],
 
-  /* Station 7: Maßnahmen – aus dem Check abgedeckt oder zusätzlich aus der Risikoanalyse? */
+  /* Station 10: Maßnahmen – aus dem Check abgedeckt oder zusätzlich aus der Risikoanalyse? */
   massnahmen: [
     { id: "M1", titel: "Allowlist-Regelwerk zwischen Konstruktionssegment und Büronetz", meta: "NET.3.2.A2 (Basis)", loesung: "abgedeckt",
       begruendung: "Basis-Anforderung, bereits Teil des Checks." },
