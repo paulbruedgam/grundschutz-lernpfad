@@ -2,6 +2,11 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.20.1] – 2026-12-09
+
+### Geändert
+- Übersicht: Quelle der Standard-Absicherung lautet jetzt „BSI-Standard 200-2, Kap. 3–5 und 8–10, Risikoanalyse nach BSI-Standard 200-3“, passend zu den Stationen (Rahmenschritte Kap. 3–5, 9, 10).
+
 ## [1.20.0] – 2026-12-09
 
 ### Hinzugefügt
