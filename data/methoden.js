@@ -11,7 +11,7 @@ GS.methoden = [
     id: "standard",
     titel: "Standard-Absicherung",
     standard: "BSI-Standard 200-2",
-    quelle: "BSI-Standard 200-2, Kap. 8, Risikoanalyse nach BSI-Standard 200-3",
+    quelle: "BSI-Standard 200-2, Kap. 3–5 und 8–10, Risikoanalyse nach BSI-Standard 200-3",
     status: "verfuegbar",
     kurz: "Umfassender Schutz aller Prozesse und Bereiche des Informationsverbunds – die Vorgehensweise für ein vollständiges Sicherheitskonzept.",
     prozess: GS.prozess,
