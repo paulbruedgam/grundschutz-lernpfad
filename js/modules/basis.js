@@ -145,7 +145,7 @@ GS.module = GS.module || {};
           key: "check.sollist", modul: M, teilziel: "sollist",
           hilfsmittel: ["ja: Alle Teile der Anforderung sind vollständig, wirksam und angemessen umgesetzt.", "teilweise: Ein Teil ist umgesetzt, ein anderer nicht.", "nein: Die Anforderung ist nicht oder nur in unwesentlichen Teilen umgesetzt.", "entbehrlich: Die Anforderung ist nicht relevant oder anders gleichwertig erfüllt – mit Begründung. Bei Basis-Anforderungen ist eine Risikoübernahme ausgeschlossen (BSI-Standard 200-2, Kap. 8.4)."],
           intro: "<h3>Übung 2: Soll-Ist-Vergleich der Basis-Anforderungen</h3><p>Lies die Interviewaussagen und Stichproben und lege den Umsetzungsstatus fest. " +
-            "Für „ja“ müssen alle MUSS-Teile der Anforderung erfüllt sein.</p>" +
+            "Für „ja“ müssen alle Teile der Anforderung umgesetzt sein – auch die SOLLTE-Sätze. Fehlt ein Teil, ist der Status „teilweise“.</p>" +
             '<p class="muted small">Kennungen, Titel und Typ nach IT-Grundschutz-Kompendium Edition 2023; geprüft wird der Kern der Anforderung, sinngemäß gekürzt.</p>',
           optionen: STATUS,
           items: B.check.map(function (x) {
@@ -186,7 +186,7 @@ GS.module = GS.module || {};
         var akut = ui.byId(B.pakete, "M3");
         ui.einordnen(el, {
           key: "real.konsolidierung", modul: M, teilziel: "konsolidierung",
-          intro: "<h3>Übung 1: Defizite zu Maßnahmenpaketen bündeln</h3><p>Der Basis-Check hat vier Defizite ergeben. Ordne jedes einem Maßnahmenpaket zu.</p><ul>" +
+          intro: "<h3>Übung 1: Defizite zu Maßnahmenpaketen bündeln</h3><p>Der Basis-Check hat fünf Defizite ergeben. Ordne jedes einem Maßnahmenpaket zu.</p><ul>" +
             B.pakete.filter(function (p) { return p.welle > 0; }).map(function (p) { return "<li><b>" + p.id + " " + ui.esc(p.titel) + ":</b> " + ui.esc(p.massnahme) + "</li>"; }).join("") +
             '</ul><p class="muted small">Bereits erledigt als Sofortmaßnahme ' + akut.id + ": " + ui.esc(akut.massnahme) + ".</p>",
           optionen: B.pakete.filter(function (p) { return p.welle > 0; }).map(function (p) { return { k: p.id, label: p.id + " " + p.titel }; }),

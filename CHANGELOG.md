@@ -2,6 +2,15 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.18.1] – 2026-12-09
+
+### Geändert
+- Fachliche Prüfung aller Stationen gegen BSI 200-2, 200-3, 200-4, 300-1, Kompendium 2023 und Anwenderkatalog GS++; Korrekturen:
+  - Basis, Station Check, Übung 2: „ja“ heißt vollständig umgesetzt, auch die SOLLTE-Sätze (BSI 200-2, Kap. 8.4). INF.1.A5 Handfeuerlöscher ist ohne Einweisung der Beschäftigten jetzt „teilweise“ und ein Defizit; es wird in Station Realisierung dem Paket M2 zugeordnet (jetzt fünf Defizite). Praxistipp entsprechend angepasst.
+  - „Entbehrlich“ umfasst auch die gleichwertige Alternative (Standard, Praxistipp Soll-Ist-Vergleich; Kern, Begründung zu nicht benötigten Diensten).
+  - Glossar: BIA, MTPD, RTO, RPO und Notbetrieb verweisen auf 200-4 Kap. 7 statt Kap. 6 (BIA-Vorfilter); Basis-Anforderung auf 200-2 Kap. 8.4; elementare Gefährdung auf 200-3 Kap. 3 und 4; Geschäftsfortführungsplan auf Kap. 11, Wiederanlaufplan auf Kap. 12.
+  - Vergleich und GS++: Mindestkriterium 32 mit Anhang 3; Hinweis, dass der Anwenderkatalog derzeit einzelne SOLLTE-Anforderungen mit Niveau „erhöht“ enthält; KONF.11.8 bleibt optional und wird bei GP3 als Maßnahme aus der Risikobehandlung übernommen.
+
 ## [1.18.0] – 2026-12-08
 
 ### Hinzugefügt

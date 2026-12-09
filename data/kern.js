@@ -226,7 +226,7 @@ GS.kern = {
       aspekt: "Nicht benötigte Rollen, Dienste und Firmware-Funktionen sind deaktiviert oder deinstalliert.",
       interview: "Administrator: „Auf dem Server laufen noch Druck- und Dateifreigabedienste aus der Grundinstallation. Der Server steht ja im eigenen Segment – das Risiko nehmen wir in Kauf, ich würde die Anforderung auf entbehrlich setzen.“",
       status: "nein",
-      begruendung: "Die Dienste sind vorhanden und nicht benötigt. „Entbehrlich“ passt nur, wenn eine Anforderung nicht relevant ist; das Risiko einer Basis-Anforderung darf nicht übernommen werden (BSI-Standard 200-2, Kap. 8.4)."
+      begruendung: "Die Dienste sind vorhanden und nicht benötigt. „Entbehrlich“ passt nur, wenn eine Anforderung nicht relevant ist oder gleichwertig anders erfüllt wird – das eigene Segment ersetzt die Deaktivierung nicht. Das Risiko einer Basis-Anforderung darf nicht übernommen werden (BSI-Standard 200-2, Kap. 8.4)."
     },
     {
       id: "SYS.1.1.A24", baustein: "SYS.1.1", ziel: "S5", typ: "Standard",

@@ -194,10 +194,10 @@ GS.basis = {
     {
       id: "INF.1.A5", baustein: "INF.1", ziel: "IV", typ: "Basis",
       titel: "Handfeuerlöscher",
-      aspekt: "Geeignete Handfeuerlöscher sind in ausreichender Zahl vorhanden und werden regelmäßig geprüft.",
+      aspekt: "Geeignete Handfeuerlöscher sind in ausreichender Zahl vorhanden und werden regelmäßig geprüft; die Beschäftigten sind in die Benutzung eingewiesen.",
       interview: "Hausmeister: „Feuerlöscher hängen auf jeder Etage, geprüft werden sie alle zwei Jahre vom Fachbetrieb.“ Die Prüfplaketten sind aktuell. Eine Einweisung der Beschäftigten gab es bisher nicht.",
-      status: "ja", begruendung: "Die MUSS-Teile sind erfüllt. Die fehlende Einweisung ist eine SOLLTE-Empfehlung und wird als Bemerkung aufgenommen.",
-      bemerkung: "Einweisung in die Benutzung bei der nächsten Brandschutzunterweisung nachholen."
+      status: "teilweise", begruendung: "Ausstattung und Prüfung sind erfüllt. Die Anforderung verlangt aber auch eine Einweisung der Beschäftigten (SOLLTE) – sie fehlt, also ist die Anforderung nur teilweise umgesetzt (BSI-Standard 200-2, Kap. 8.4: „ja“ heißt vollständig umgesetzt).",
+      verantwortlich: "Hausmeister mit Fachkraft für Arbeitssicherheit", termin: "Q1", bemerkung: "Einweisung in die Benutzung bei der nächsten Brandschutzunterweisung nachholen und regelmäßig wiederholen."
     }
   ],
 
@@ -205,7 +205,7 @@ GS.basis = {
   pakete: [
     { id: "M1", titel: "Geregelter Austritt", massnahme: "Austritts-Checkliste um IT- und VPN-Zugänge erweitern, Meldung an die IT mit Frist, halbjährliche Prüfung der VPN-Konten",
       aufwand: "3 Personentage, keine Investition", verantwortlich: "Personalleitung mit IT-Leitung", welle: 1 },
-    { id: "M2", titel: "Sensibilisierung und Regeln", massnahme: "IT-Nutzungsrichtlinie und Merkblatt „Mobiles Arbeiten“ erstellen, Phishing-Sensibilisierung für alle Beschäftigten",
+    { id: "M2", titel: "Sensibilisierung und Regeln", massnahme: "IT-Nutzungsrichtlinie und Merkblatt „Mobiles Arbeiten“ erstellen, Phishing-Sensibilisierung für alle Beschäftigten, Einweisung in die Handfeuerlöscher in die Brandschutzunterweisung aufnehmen",
       aufwand: "8 Personentage, ca. 2.500 € für ein E-Learning", verantwortlich: "ISB", welle: 1 },
     { id: "M3", titel: "Sofortmaßnahme VPN", massnahme: "Die drei VPN-Konten ausgeschiedener Personen sofort sperren",
       aufwand: "unter 1 Stunde", verantwortlich: "Administration", welle: 0 }
@@ -216,7 +216,8 @@ GS.basis = {
     { id: "ORP.2.A2", loesung: "M1", begruendung: "Der Entzug der Zugänge gehört in den Austrittsprozess." },
     { id: "NET.3.3.A5", loesung: "M1", begruendung: "Die regelmäßige Prüfung der VPN-Konten lässt sich mit dem Austrittsprozess verbinden; die akute Sperrung ist zusätzlich Sofortmaßnahme M3." },
     { id: "ORP.3.A3", loesung: "M2", begruendung: "Richtlinie und Sensibilisierung bilden ein Paket." },
-    { id: "INF.9.A3", loesung: "M2", begruendung: "Die Regeln für den mobilen Arbeitsplatz werden mit derselben Sensibilisierung vermittelt." }
+    { id: "INF.9.A3", loesung: "M2", begruendung: "Die Regeln für den mobilen Arbeitsplatz werden mit derselben Sensibilisierung vermittelt." },
+    { id: "INF.1.A5", loesung: "M2", begruendung: "Die fehlende Einweisung ist eine Schulungsmaßnahme und gehört zu den Unterweisungen der Beschäftigten." }
   ],
 
   /* Station 4, Übung 2: Schritte der Realisierung in die richtige Reihenfolge bringen */
@@ -337,7 +338,7 @@ GS.inhalte.basisCheck = {
   ],
   praxistipps: [
     "Zum Abschluss jedes Bausteins den Befragten das Ergebnis mitteilen und erläutern.",
-    "SOLLTE-Teile einer Basis-Anforderung, die nicht umgesetzt sind, als Bemerkung festhalten – sie sind spätestens in der Standard-Absicherung wieder Thema.",
+    "Auch die SOLLTE-Sätze einer Basis-Anforderung zählen: Fehlt einer, lautet der Status „teilweise“, und die Lücke wird zum Defizit mit Maßnahme.",
     "Ergebnisse gleich in einem Format erfassen, das die Standard-Anforderungen später aufnehmen kann."
   ],
   quiz: [

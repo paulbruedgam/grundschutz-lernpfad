@@ -342,7 +342,7 @@ GS.inhalte.check = {
   ],
   praxistipps: [
     "Nie nur auf Aussagen verlassen – eine kurze Stichprobe entlarvt viele „Ja“-Antworten.",
-    "„Entbehrlich“ ist kein Ausweg für unbequeme Anforderungen; Basis-Anforderungen sind nur entbehrlich, wenn sie fachlich wirklich nicht zutreffen.",
+    "„Entbehrlich“ ist kein Ausweg für unbequeme Anforderungen; entbehrlich ist eine Anforderung nur, wenn sie nicht relevant ist oder nachweislich gleichwertig anders erfüllt wird – immer mit Begründung. Bei Basis-Anforderungen ist eine Risikoübernahme ausgeschlossen.",
     "Bei „teilweise“ konkret festhalten, was fehlt – das ist später die Maßnahme.",
     "Interviews kurz halten und nach Bausteinen bündeln."
   ],

@@ -165,7 +165,7 @@ GS.module = GS.module || {};
             hilfsmittel: ["Methodik-Anforderungen gelten für jeden Informationsverbund und sind verpflichtend.",
               "Technische und organisatorische Anforderungen ohne Zielobjektkategorie sind verpflichtend ins Paket aufzunehmen.",
               "Anforderungen mit Zielobjektkategorie kommen ins Paket, wenn ein Asset dieser Kategorie (oder einem Kindknoten) zugeordnet ist.",
-              "Anforderungen mit Niveau „erhöht“ tragen KANN und sind optional; sie können in der Risikobetrachtung herangezogen werden.",
+              "Anforderungen mit Niveau „erhöht“ tragen laut Standard KANN und sind optional; sie können in der Risikobetrachtung herangezogen werden. Der Anwenderkatalog enthält derzeit einzelne Ausnahmen mit SOLLTE.",
               "Ohne passendes Asset (Kategorie nicht zugeordnet) gelangt die Anforderung nicht ins Paket (Kap. 3.4).",
               "Zugeordnete Kategorien der Konstruktionsumgebung (Ergebnis aus Übung 2, einschließlich Elternknoten): " + (function () {
                 var set = [];
