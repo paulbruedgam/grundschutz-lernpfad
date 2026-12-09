@@ -76,6 +76,23 @@ for (const b of BREITEN) {
           else if (par > 0 && w < 0.6 * par) probleme.push(`Tabelle .${t.className} nur ${Math.round(w)} von ${Math.round(par)} px breit`);
           if (/mono/i.test(cs.fontFamily)) probleme.push(`Tabelle .${t.className} in Monospace-Schrift`);
         });
+        /* Karten, die untereinander stehen, brauchen sichtbaren Abstand */
+        const karten = [...document.querySelectorAll("main .card")].filter((k) => k.offsetParent && !k.closest(".card:not(:scope)") );
+        karten.forEach((a) => {
+          const ra = a.getBoundingClientRect();
+          let naechste = null;
+          karten.forEach((c) => {
+            if (c === a || a.contains(c) || c.contains(a)) return;
+            const rc = c.getBoundingClientRect();
+            const ueberlapp = Math.min(ra.right, rc.right) - Math.max(ra.left, rc.left);
+            if (ueberlapp < 20 || rc.top < ra.bottom - 1) return;
+            if (!naechste || rc.top < naechste.top) naechste = rc;
+          });
+          if (naechste && naechste.top - ra.bottom < 8) {
+            const titel = (a.querySelector("h2, h3, .kicker") || a).textContent.trim().slice(0, 40);
+            probleme.push(`Karte „${titel}“ hat nur ${Math.round(naechste.top - ra.bottom)} px Abstand zur nächsten Karte`);
+          }
+        });
         const doc = document.documentElement;
         if (doc.scrollWidth > window.innerWidth + 1) probleme.push(`Seite läuft waagerecht über (${doc.scrollWidth} > ${window.innerWidth} px)`);
         return probleme;
