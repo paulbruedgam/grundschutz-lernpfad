@@ -108,6 +108,14 @@ for (const h of seiten.filter((x) => /^#\/[a-z]+$/.test(x) && !["#/vergleich", "
   await page.goto(base + h + "/mappe");
   await page.waitForTimeout(100);
   await pruefe(h + "/mappe");
+  await page.goto(base + h + "/audit");
+  await page.waitForTimeout(80);
+  await pruefe(h + "/audit");
+  if (await page.$('[data-act="loesung"]')) {
+    await page.click('[data-act="loesung"]');
+    await page.waitForTimeout(60);
+    await pruefe(h + "/audit (gelöst)");
+  }
 }
 /* Gemeinsame Mappe des Gesamtpfads */
 await page.goto(base + "#/pfad/mappe");
