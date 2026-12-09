@@ -2,6 +2,16 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.18.0] – 2026-12-08
+
+### Hinzugefügt
+- Vortragsmodus für Schulungen und Webinare (`js/vortrag.js`): Knopf „Vortrag“ in der Kopfzeile oder Adresse mit `?vortrag`.
+  - Große Schrift, volle Breite ohne Seitenleiste und Prozessleiste, Animationen und ihre Schritttexte groß.
+  - Blättern mit Pfeiltasten, Bild auf/ab oder Leertaste (auch mit Präsentations-Clickern): erst durch die Schritte der sichtbaren Animation, dann durch die Reiter, dann zur nächsten oder vorherigen Station.
+  - Taste L blendet die Lösung der Übung ein und wieder aus; V oder Esc beendet den Modus.
+  - Eigener, flüchtiger Stand: Antworten und eingeblendete Lösungen im Vortrag verändern den gespeicherten Lernstand nicht.
+- Barrierefreiheitstest prüft den Vortragsmodus mit Animation und mit eingeblendeter Lösung.
+
 ## [1.17.1] – 2026-12-08
 
 ### Hinzugefügt

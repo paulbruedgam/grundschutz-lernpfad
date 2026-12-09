@@ -119,6 +119,17 @@ await pruefe("Glossar-Erklärung geöffnet");
 await page.keyboard.press("Escape");
 const glOk = await page.evaluate(() => document.activeElement.classList.contains("gl") && !document.querySelector(".gl-pop:not([hidden])"));
 if (!glOk) befunde.set("glossar-tastatur", { id: "glossar-tastatur", impact: "serious", hilfe: "Glossar-Erklärung lässt sich nicht per Tastatur schließen", ziele: [], orte: ["#/standard/station/schutzbedarf/grundlagen"] });
+/* Vortragsmodus (zuletzt, weil er für die Sitzung gemerkt wird): Animation und Übung mit eingeblendeter Lösung */
+await page.goto(base + "#/standard/station/schutzbedarf/grundlagen");
+await page.waitForTimeout(60);
+await page.click(".vortrag-knopf");
+await page.waitForTimeout(150);
+await pruefe("Vortragsmodus: Grundlagen mit Animation");
+await page.goto(base + "#/standard/station/struktur/gruppen");
+await page.waitForTimeout(80);
+await page.keyboard.press("l");
+await page.waitForTimeout(80);
+await pruefe("Vortragsmodus: Übung mit eingeblendeter Lösung");
 await browser.close();
 
 if (befunde.size) {
