@@ -130,6 +130,7 @@ GS.app = (function () {
       '<p class="lead">Interaktiver Lernpfad durch die Vorgehensweisen des BSI. Wähle eine Vorgehensweise – ' +
       "ein durchgehendes Fallbeispiel verbindet die Stationen: Das Ergebnis eines Schritts ist die Eingabe des nächsten.</p></header>";
 
+    if (ui.einstiegKarte) html += ui.einstiegKarte();
     html += '<section class="card"><h3>Vorgehensweisen</h3><ul class="methoden">';
     GS.methoden.forEach(function (m) {
       var f = methodenFortschritt(m), geplant = m.status === "geplant";
@@ -150,6 +151,7 @@ GS.app = (function () {
       '<label class="btn secondary datei">Lernstand importieren<input type="file" accept="application/json,.json" data-act="import" class="sr-only"></label>' +
       '<button class="btn secondary danger" data-act="reset">Gesamten Lernstand zurücksetzen</button></div></section>';
     main.innerHTML = html;
+    if (ui.einstiegBinden) ui.einstiegBinden(main);
 
     main.querySelector('[data-act="reset"]').addEventListener("click", function () {
       if (window.confirm("Gesamten Lernstand aller Vorgehensweisen in diesem Browser löschen?")) { GS.store.reset(); route(); }
@@ -173,7 +175,8 @@ GS.app = (function () {
   function renderMethode(main, m) {
     var html = m.stationen.length ? prozessleiste(m, null) : "";
     html += '<header class="page-head"><p class="kicker">' + ui.esc(m.quelle) + "</p><h2>" + ui.esc(m.titel) + "</h2>" +
-      '<p class="lead">' + ui.esc(m.kurz) + "</p></header>";
+      '<p class="lead">' + ui.esc(m.kurz) + "</p>" +
+      (m.stationen.length && ui.methodenDauer ? '<p class="muted small">' + m.stationen.length + " Stationen · Zeitbedarf " + ui.esc(ui.dauer(ui.methodenDauer(m))) + " (Richtwert)</p>" : "") + "</header>";
 
     if (m.status === "geplant") {
       html += '<section class="card geplant-box"><h3>In Vorbereitung</h3><p>Diese Vorgehensweise wird in einer der nächsten Versionen ergänzt. ' +
@@ -188,7 +191,7 @@ GS.app = (function () {
     m.stationen.forEach(function (st) {
       var f = stationsFortschritt(m, st);
       html += '<li class="' + st.status + '"><a href="' + stationHref(m, st) + '"><span class="nr">' + st.nr + "</span>" +
-        "<span><strong>" + ui.esc(st.titel) + "</strong><small>" + ui.esc(st.kurz) + "</small></span>" +
+        "<span><strong>" + ui.esc(st.titel) + "</strong><small>" + ui.esc(st.kurz) + (ui.minuten && ui.minuten(m, st) ? " · " + ui.esc(ui.dauer(ui.minuten(m, st))) : "") + "</small></span>" +
         (st.status === "geplant" ? '<span class="pill">folgt in ' + st.meilenstein + "</span>" : pill(f, " erledigt")) +
         "</a></li>";
     });
@@ -207,7 +210,7 @@ GS.app = (function () {
     html += '<header class="page-head"><p class="kicker">' + ui.esc(m.titel) + " · Station " + st.nr + " · " + ui.esc(st.quelle) + "</p>" +
       "<h2>" + ui.esc(st.titel) + '</h2><p class="lead">' + ui.esc(st.kurz) + "</p>" +
       '<div class="io"><div><span>Eingabe</span>' + ui.esc(st.eingabe) + '</div><div><span>Ergebnis</span>' + ui.esc(st.ergebnis) + "</div></div>" +
-      (st.stufen && ui.stufenInfo ? ui.stufenInfo(st.stufen) : "") + "</header>" +
+      (st.stufen && ui.stufenInfo ? ui.stufenInfo(st.stufen) : "") + (ui.lernzieleBox ? ui.lernzieleBox(m, st) : "") + "</header>" +
       '<div id="station"></div>';
     main.innerHTML = html;
     var root = main.querySelector("#station");

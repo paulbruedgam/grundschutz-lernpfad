@@ -28,6 +28,7 @@ Ein durchgehendes, **fiktives** Fallbeispiel (Brandtwerk Hydraulik GmbH) verbind
 - [x] Abschlusstest und Wiederholungsmodus je Vorgehensweise
 - [x] Dokumentenmappe je Vorgehensweise (Druck/PDF)
 - [x] Vortragsmodus für Schulungen und Webinare (Knopf „Vortrag“ oder `?vortrag`)
+- [x] Lernziele und Zeitbedarf je Station, Wegempfehlung für den Einstieg
 
 ## Nutzung
 
@@ -57,6 +58,8 @@ js/typografie.js        Verhindert Umbrüche in Angaben wie „BSI-Standard 200-
 js/glossar.js           Glossarseite und Verlinkung der Fachbegriffe
 js/lernkontrolle.js     Abschlusstest und Wiederholungsmodus
 js/mappe.js             Dokumentenmappe aus den Ergebnis-Reitern
+js/lernpfad.js          Lernziele, Zeitbedarf und Wegempfehlung
+data/lernziele.js       Lernziele je Station, Fragen und Regeln der Wegempfehlung
 js/vortrag.js           Vortragsmodus für Schulungen (Tastatur, eigener Stand)
 js/modules/<station>.js Interaktive Module je Station (struktur, schutzbedarf, modellierung, check, risiko)
 data/fallbeispiel.js    Fallbeispiel inkl. Musterlösungen (Stationen 4–5)

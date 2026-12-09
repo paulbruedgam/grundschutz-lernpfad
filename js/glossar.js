@@ -7,7 +7,7 @@ window.GS = window.GS || {};
 
 (function () {
   var ui = GS.ui;
-  var AUSSCHLUSS = "a, button, label, select, option, summary, h1, h2, h3, h4, h5, h6, th, svg, code, .anim, .status-wahl, .tabbar, .id, .tag, .chip, .chips-wahl, .quelle, .kicker, .gl-w, .glossar-seite, .feedback, .pill, .badge, .sb, .st, .io, .prozess";
+  var AUSSCHLUSS = "details.lernziele, a, button, label, select, option, summary, h1, h2, h3, h4, h5, h6, th, svg, code, .anim, .status-wahl, .tabbar, .id, .tag, .chip, .chips-wahl, .quelle, .kicker, .gl-w, .glossar-seite, .feedback, .pill, .badge, .sb, .st, .io, .prozess";
   var regex = null, index = {};
 
   function bauen() {

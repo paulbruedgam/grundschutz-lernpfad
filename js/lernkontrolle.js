@@ -21,6 +21,11 @@ window.GS = window.GS || {};
   function frage(modul, i) { var inh = GS.inhalte[modul]; return inh && inh.quiz && inh.quiz[i]; }
   function station(m, modul) { return m.stationen.filter(function (s) { return s.modul === modul; })[0]; }
   function href(m, st) { return "#/" + m.id + "/station/" + st.id + "/quiz"; }
+  /* Lernziele einer Station, deren Fragen nicht alle richtig beantwortet wurden */
+  function zieleHtml(m, st) {
+    var z = GS.ui.lernziele ? GS.ui.lernziele(m, st) : [];
+    return z.length ? '<p class="small muted">Lernziele dieser Station:</p>' + GS.ui.liste(z) : "";
+  }
 
   /* Falsch beantwortete Fragen merken bzw. nach richtiger Antwort entfernen (aufgerufen von ui.quiz und vom Test) */
   GS.ui.merken = function (modul, i, richtig) {
@@ -77,7 +82,7 @@ window.GS = window.GS || {};
           var x = proSt[st.modul];
           if (!x) return;
           html += "<tr><td>" + st.nr + " " + ui.esc(st.titel) + "</td><td>" + x.r + " von " + x.n + "</td><td>" +
-            (x.r === x.n ? '<span class="muted">sicher</span>' : '<a href="' + href(m, st).replace(/\/quiz$/, "/grundlagen") + '">Grundlagen wiederholen</a>') + "</td></tr>";
+            (x.r === x.n ? '<span class="muted">sicher</span>' : '<a href="' + href(m, st).replace(/\/quiz$/, "/grundlagen") + '">Grundlagen wiederholen</a>' + zieleHtml(m, st)) + "</td></tr>";
         });
         html += "</tbody></table></div>" + '<div class="actions"><a class="btn secondary" href="#/' + m.id + '/wiederholen">Falsche Fragen wiederholen (' + GS.ui.wiederholenAnzahl() + ")</a>" +
           '<button type="button" class="btn" data-test="neu">Neuen Test zusammenstellen</button></div></section>';

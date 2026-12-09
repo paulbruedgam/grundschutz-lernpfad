@@ -13,7 +13,7 @@ const ctx = { window: {} };
 ctx.window.GS = {};
 ctx.GS = ctx.window.GS;
 vm.createContext(ctx);
-for (const f of ["data/fallbeispiel.js", "data/fall_modellierung_check.js", "data/fall_risiko.js", "data/bausteine_auszug.js", "data/gefaehrdungen_g0.js", "data/stationen.js", "data/rahmen.js", "data/basis.js", "data/basis_rahmen.js", "data/kern.js", "data/kern_rahmen.js", "data/gspp.js", "data/bcm.js", "data/methoden.js", "data/vergleich.js", "data/animationen.js", "js/animation.js", "data/glossar.js"]) {
+for (const f of ["data/fallbeispiel.js", "data/fall_modellierung_check.js", "data/fall_risiko.js", "data/bausteine_auszug.js", "data/gefaehrdungen_g0.js", "data/stationen.js", "data/rahmen.js", "data/basis.js", "data/basis_rahmen.js", "data/kern.js", "data/kern_rahmen.js", "data/gspp.js", "data/bcm.js", "data/methoden.js", "data/vergleich.js", "data/animationen.js", "js/animation.js", "data/glossar.js", "data/lernziele.js"]) {
   vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), ctx, { filename: f });
 }
 
@@ -229,6 +229,36 @@ for (const m of GS.methoden)
   for (const k of BA.konsolidierung) if (!pk.has(k.loesung)) fehler.push(`Basis Realisierung ${k.id}: unbekanntes Paket ${k.loesung}`);
   const pos = BA.realisierungsSchritte.map((s) => s.loesung).sort().join();
   if (pos !== "1,2,3,4,5,6") fehler.push("Basis Realisierung: Schrittpositionen müssen 1–6 genau einmal belegen");
+}
+
+/* Lernziele und Wegempfehlung */
+{
+  const LZ = GS.lernziele || {};
+  for (const m of GS.methoden) {
+    const lz = LZ[m.id] || {};
+    for (const st of m.stationen) {
+      if (st.status !== "verfuegbar") continue;
+      const e = lz[st.id];
+      if (!e || !Array.isArray(e.ziele) || !e.ziele.length) fehler.push(`Lernziele: ${m.id}/${st.id} fehlt`);
+      else {
+        if (e.ziele.length > 3) fehler.push(`Lernziele: ${m.id}/${st.id} hat mehr als drei Lernziele`);
+        for (const z of e.ziele) if (!/^Du kannst /.test(z) || !z.endsWith(".")) fehler.push(`Lernziele: ${m.id}/${st.id} „${z.slice(0, 40)}…“ ist kein prüfbares Lernziel („Du kannst … .“)`);
+        if (e.minuten !== undefined && !(e.minuten >= 10 && e.minuten <= 120)) fehler.push(`Lernziele: ${m.id}/${st.id} Minuten unplausibel`);
+      }
+    }
+    for (const id of Object.keys(lz)) if (!m.stationen.some((s) => s.id === id)) fehler.push(`Lernziele: ${m.id}/${id} gehört zu keiner Station`);
+  }
+  const E = GS.einstieg, ids = GS.methoden.map((m) => m.id);
+  const kombis = E.fragen.reduce((acc, f) => acc.flatMap((a) => f.optionen.map((o) => Object.assign({}, a, { [f.id]: o.k }))), [{}]);
+  for (const w of kombis) {
+    const r = E.regeln.find((r) => Object.keys(r.wenn).every((k) => r.wenn[k] === "*" || r.wenn[k] === w[k]));
+    if (!r) fehler.push(`Wegempfehlung: keine Regel für ${JSON.stringify(w)}`);
+  }
+  for (const r of E.regeln) {
+    for (const id of r.weg) if (!ids.includes(id)) fehler.push(`Wegempfehlung: unbekannte Vorgehensweise ${id}`);
+    for (const k of Object.keys(r.wenn)) { const f = E.fragen.find((x) => x.id === k); if (!f || (r.wenn[k] !== "*" && !f.optionen.some((o) => o.k === r.wenn[k]))) fehler.push(`Wegempfehlung: Bedingung ${k}=${r.wenn[k]} ungültig`); }
+    if (!r.grund) fehler.push("Wegempfehlung: Begründung fehlt");
+  }
 }
 
 /* Basis-Absicherung: Rahmenschritte */
