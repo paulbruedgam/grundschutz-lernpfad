@@ -2,6 +2,17 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.23.1] – 2026-12-09
+
+### Fachliche Korrekturen (Prüfdurchgang 2)
+- Grundschutz++ PS1, Übung 3: Hilfsmittel mit den wesentlichen Inhalten aus Anhang 2 (Definition, vier Kriterien, Granularität, Quellen, Dokumentationsangaben).
+- Grundschutz++: „hoch“ nach Kap. 2.6 beschrieben (beträchtliche Auswirkungen, Schadensszenarien als Hilfestellung).
+- Grundschutz++: Praxistipp zur Freigabe des Restrisikos bei temporärer Nichterfüllung (Kap. 2.11); Bezugsfehler im Ziel von PS1 behoben; Sicherungsparameter des PDM-Servers an die Kern-Absicherung angeglichen.
+- Standard-Absicherung: Eintrittshäufigkeit des Firewall-Risikos über die aktive Ausnutzung begründet.
+- Kern-Absicherung: Schutzbedarf der Kronjuwelen „mindestens hoch, oft sehr hoch“.
+- BCM: Begründung zum abzusichernden Zeitraum geschärft; BIA-Animation nennt den Wiederherstellungsplan als optional.
+- Auditübung: Eintrag zum Verteilungseffekt nutzt C1 aus dem Fallbeispiel; ERP-Werte an das Fallbeispiel angeglichen.
+
 ## [1.23.0] – 2026-12-09
 
 ### Hinzugefügt

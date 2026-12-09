@@ -11,7 +11,7 @@ GS.module = GS.module || {};
   function grundlagenExtra() {
     return '<section class="card hinweis"><h3>Ausgangslage im Fallbeispiel</h3><p>' + ui.esc(P.ausgangslage) + "</p></section>" +
       '<section class="card"><h3>Was ist anders als bei BSI-Standard 200-2?</h3>' + ui.liste([
-        "Zwei Schutzbedarfskategorien (normal, hoch) statt drei – und „hoch“ ist für existenzbedrohende Schäden, Gefahr für Leib und Leben oder nachhaltige Reputationsschäden reserviert.",
+        "Zwei Schutzbedarfskategorien (normal, hoch) statt drei. „Hoch“ heißt: Die Auswirkungen können beträchtlich sein. Als Hilfestellung nennt das BSI Schadensszenarien wie existenzbedrohende Folgen, eine Beeinträchtigung der persönlichen Unversehrtheit oder nachhaltige Reputationsschäden – die Schwelle liegt damit deutlich höher als bei BSI-Standard 200-2.",
         "Der Schutzbedarf wird für Geschäftsprozesse festgestellt; Assets folgen in PS2.",
         "Für normalen Schutzbedarf hat das BSI die Risikobetrachtung bereits vorgenommen; eine eigene ist nur in festgelegten Fällen nötig.",
         "Die Methodik ist auf die ISO/IEC 27001 ausgerichtet: PS1 deckt deren Kapitel 4 und 5 ab."
@@ -46,7 +46,19 @@ GS.module = GS.module || {};
         { id: "prozesse", titel: "Übung 3: Geschäftsprozesse", prog: "prozesse", render: function (el) {
           ui.einordnen(el, {
             key: "ps1.prozesse", modul: M, teilziel: "prozesse",
-            intro: "<h3>Übung 3: Ist das ein Geschäftsprozess?</h3><p>Brandtwerk hat keine Prozesslandkarte und nutzt die vereinfachte Geschäftsprozessanalyse (Anhang 2). Ein Geschäftsprozess ist wiederkehrend, wesentlich für den Auftrag, hat ein nachvollziehbares Ergebnis und besteht aus mehreren zusammenhängenden Tätigkeiten.</p>",
+            hilfsmittelTitel: "Vereinfachte Geschäftsprozessanalyse (BSI-Standard 300-1, Anhang 2)",
+            hilfsmittel: [
+              "Geschäftsprozesse sind wesentliche, zielgerichtete und wiederkehrende Abläufe, die zur Erfüllung des Auftrags oder zur Erbringung der Leistungen beitragen.",
+              "Ein Ablauf ist ein Geschäftsprozess, wenn alle vier Kriterien zutreffen:",
+              "– er wird wiederkehrend durchgeführt, regelmäßig oder anlassbezogen,",
+              "– er ist für die Erfüllung des Auftrags oder die Erbringung der Leistungen wesentlich,",
+              "– er führt zu einem nachvollziehbaren Ergebnis,",
+              "– er besteht aus mehreren sachlich zusammenhängenden Tätigkeiten.",
+              "Einzelne Tätigkeiten oder Arbeitsschritte sind keine Geschäftsprozesse, sondern Teil eines größeren Prozesses. Die Granularität sinnvoll wählen und nicht zu fein aufgliedern.",
+              "Quellen zum Identifizieren: Organigramme und Geschäftsverteilungspläne, gesetzliche oder satzungsmäßige Aufgaben, Verzeichnis von Verarbeitungstätigkeiten, Anwendungs- und Systemübersichten (CMDB), Prozessverzeichnisse, ISMS-Tools, Vertrags- und Dienstleisterübersichten – und vor allem das Gespräch mit den Zuständigen.",
+              "Je Prozess dokumentieren: Kennung, Name, fachlich Verantwortliche (Person, Rolle oder Organisationseinheit), Kurzbeschreibung mit Zweck, Ergebnis und Beitrag zu den Institutionszielen, wesentliche Anwendungen. So einfach wie möglich, so genau wie nötig."
+            ],
+            intro: "<h3>Übung 3: Ist das ein Geschäftsprozess?</h3><p>Brandtwerk hat keine Prozesslandkarte und nutzt die vereinfachte Geschäftsprozessanalyse nach Anhang 2. Prüfe jeden Kandidaten gegen die vier Kriterien.</p>",
             optionen: [{ k: "ja", label: "Geschäftsprozess" }, { k: "nein", label: "kein Geschäftsprozess" }],
             items: items(P.prozesskandidaten)
           });

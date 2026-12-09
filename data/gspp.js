@@ -222,7 +222,7 @@ GS.gspp = {
     /* 3.5 Gestaltungsentscheidungen: Parameter, die Brandtwerk festlegt */
     parameter: [
       { id: "BER.3.12", text: "Sperre bei Inaktivität nach [einer Frist] aktivieren", zok: "IT-Systeme", wert: "10 Minuten" },
-      { id: "NOT.4.2", text: "Datensicherung der IT-Systeme [regelmäßig] ausführen", zok: "IT-Systeme", wert: "täglich, zusätzlich wöchentliche Vollsicherung" },
+      { id: "NOT.4.2", text: "Datensicherung der IT-Systeme [regelmäßig] ausführen", zok: "IT-Systeme", wert: "täglich vollständig, mit Wochen- und Monatsbändern" },
       { id: "NOT.4.16.1", text: "Wiederherstellung anhand von Stichproben [regelmäßig] überprüfen", zok: "Daten", wert: "halbjährlich" },
       { id: "DET.3.2", text: "Sicherheitsrelevante Ereignisse mindestens für [eine bestimmte Frist] protokollieren", zok: "IT-Systeme", wert: "90 Tage" }
     ]
@@ -434,7 +434,7 @@ GS.inhalte = GS.inhalte || {};
 GS.inhalte.gsppPs1 = {
   ziel:
     "Der erste Prozessschritt schafft die organisatorischen und rechtlichen Grundlagen des ISMS und ein gemeinsames Verständnis seines Zwecks. " +
-    "Die Institutionsleitung legt fest, welche Bereiche das ISMS abdeckt. Er entspricht den Kapiteln 4 und 5 der ISO/IEC 27001.",
+    "Die Institutionsleitung legt fest, welche Bereiche das ISMS abdeckt. Der Schritt entspricht den Kapiteln 4 und 5 der ISO/IEC 27001.",
   vorgehen: [
     { titel: "Kontext feststellen", text: "Externe Faktoren (Geopolitik, Recht, Technik, Wirtschaft, Gesellschaft, Umwelt) und interne Faktoren (Strategie, Struktur, Prozesse, IT, Kultur, Ressourcen) knapp festhalten." },
     { titel: "Compliance einbinden", text: "Gesetze, Verträge und interne Regelwerke analysieren; die Pflichten fließen später ins Anforderungspaket." },
@@ -541,6 +541,7 @@ GS.inhalte.gsppPs3 = {
     "Dauerhafte Nichterfüllung ist die Ausnahme. Häufen sich solche Fälle, wird der Stand der Technik insgesamt verfehlt – bei einer Zertifizierung droht eine erhebliche Abweichung.",
     "Automatisierte Prüfungen nachvollziehbar festhalten: Werkzeug, Zeitpunkt und Ergebnis.",
     "Den Risikoeigentümer nicht vergessen: Ohne andere Festlegung ist es der Geschäftsprozesseigentümer.",
+    "Kap. 2.11 verlangt für eingeplante, noch nicht erfüllte SOLLTE-Anforderungen die Freigabe des Restrisikos durch die Leitung – die Mitteilung deshalb mit Kenntnisnahme und Freigabe dokumentieren.",
     "Zuständigkeiten und Fristen gleich im Ticketsystem führen – das erleichtert die Fortschrittsverfolgung und den Statusbericht an die Leitung."
   ],
   quiz: [
