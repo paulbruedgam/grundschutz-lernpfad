@@ -2,6 +2,12 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.23.2] – 2026-12-09
+
+### Behoben
+- Gesamtpfad: Abstand zwischen den Phasenkarten und der folgenden Karte (16 px wie bei allen Karten).
+- Layout-Prüfung erkennt jetzt Karten ohne sichtbaren Abstand zur nächsten Karte.
+
 ## [1.23.1] – 2026-12-09
 
 ### Fachliche Korrekturen (Prüfdurchgang 2)

@@ -716,7 +716,7 @@ details.lernziele ul { margin: 8px 0 4px; }
 @media print { details.lernziele { display: none; } }
 
 /* Gesamtpfad */
-.pfad-phasen { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); counter-reset: none; }
+.pfad-phasen { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); counter-reset: none; }
 .pfad-phase { margin: 0; display: flex; flex-direction: column; }
 .pfad-phase .actions { margin-top: auto; }
 .pfad-uebergabe { border-left: 3px solid var(--line); padding-left: 10px; }
