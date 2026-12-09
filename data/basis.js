@@ -7,47 +7,73 @@
 window.GS = window.GS || {};
 
 GS.basis = {
-  prozess: {
-    vorher: ["Initiierung", "Organisation", "Ersterfassung"],
-    nachher: ["Weiter mit Kern- oder Standard-Absicherung"]
-  },
+  /* Rahmenschritte sind eigene Stationen (Initiierung, Organisation, Dokumentation, Aufrechterhaltung) */
+  prozess: { vorher: [], nachher: ["Weiter mit Kern- oder Standard-Absicherung"] },
 
   ausgangslage:
     "Ein Zulieferer von Brandtwerk wurde durch eine Phishing-Mail mit Ransomware lahmgelegt. Die Geschäftsführung will " +
-    "deshalb schnell eine breite Grundabsicherung erreichen und hat die Basis-Absicherung als Einstieg gewählt. " +
-    "Leitlinie, ISB-Rolle und eine Ersterfassung der Prozesse, Anwendungen und IT-Systeme liegen vor.",
+    "deshalb schnell eine breite Grundabsicherung erreichen. Ein Sicherheitskonzept gibt es bisher nicht. " +
+    "Der Sicherheitsprozess beginnt mit der Initiierung: Ersterfassung, Wahl der Vorgehensweise und Leitlinie.",
 
   stationen: [
     {
-      id: "geltungsbereich", nr: 1, titel: "Geltungsbereich festlegen", quelle: "BSI-Standard 200-2, Kap. 6.1",
+      id: "initiierung", nr: 1, titel: "Initiierung", quelle: "BSI-Standard 200-2, Kap. 3",
+      status: "verfuegbar", modul: "basisInitiierung",
+      kurz: "Was gehört in die Ersterfassung, und passt die Basis-Absicherung als Einstieg?",
+      eingabe: "Entschluss der Leitung nach dem Vorfall beim Zulieferer",
+      ergebnis: "Ersterfassung, Managemententscheidung für die Basis-Absicherung, Leitlinie"
+    },
+    {
+      id: "organisation", nr: 2, titel: "Organisation", quelle: "BSI-Standard 200-2, Kap. 4",
+      status: "verfuegbar", modul: "basisOrganisation",
+      kurz: "Wie viel Sicherheitsorganisation braucht der Einstieg, und wer macht was?",
+      eingabe: "Managemententscheidung und Leitlinie",
+      ergebnis: "Schlanke Sicherheitsorganisation mit ISB, Vertretung und Fachverantwortlichen"
+    },
+    {
+      id: "dokumentation", nr: 3, titel: "Dokumentation", quelle: "BSI-Standard 200-2, Kap. 5",
+      status: "verfuegbar", modul: "basisDokumentation",
+      kurz: "Welche Dokumente entstehen in der Basis-Absicherung, und was erfährt die Leitung?",
+      eingabe: "Sicherheitsorganisation",
+      ergebnis: "Dokumentenplan mit Einstufung, Gliederung des Berichts an die Leitung"
+    },
+    {
+      id: "geltungsbereich", nr: 4, titel: "Geltungsbereich festlegen", quelle: "BSI-Standard 200-2, Kap. 6.1",
       status: "verfuegbar", modul: "basisGeltung",
       kurz: "Für welchen Bereich gilt die Sicherheitskonzeption – klar abgegrenzt und mit wenigen Schnittstellen?",
       eingabe: "Sicherheitsleitlinie und Ersterfassung der Prozesse, Anwendungen und IT-Systeme",
       ergebnis: "Abgegrenzter Informationsverbund mit definierten Schnittstellen"
     },
     {
-      id: "auswahl", nr: 2, titel: "Auswahl und Priorisierung", quelle: "BSI-Standard 200-2, Kap. 6.2",
+      id: "auswahl", nr: 5, titel: "Auswahl und Priorisierung", quelle: "BSI-Standard 200-2, Kap. 6.2",
       status: "verfuegbar", modul: "basisAuswahl",
       kurz: "Welche Bausteine bilden den Informationsverbund ab, und in welcher Reihenfolge werden sie umgesetzt?",
       eingabe: "Informationsverbund und Ersterfassung",
       ergebnis: "Modellierungstabelle mit Umsetzungsreihenfolge R1–R3"
     },
     {
-      id: "check", nr: 3, titel: "IT-Grundschutz-Check (Basis)", quelle: "BSI-Standard 200-2, Kap. 6.3",
+      id: "check", nr: 6, titel: "IT-Grundschutz-Check (Basis)", quelle: "BSI-Standard 200-2, Kap. 6.3",
       status: "verfuegbar", modul: "basisCheck",
       kurz: "Welche Basis-Anforderungen sind erfüllt, welche nicht?",
       eingabe: "Modellierung als Prüfplan, nur Basis-Anforderungen",
       ergebnis: "Soll-Ist-Vergleich mit Verantwortlichen und Bemerkungen"
     },
     {
-      id: "realisierung", nr: 4, titel: "Realisierung", quelle: "BSI-Standard 200-2, Kap. 6.4",
+      id: "realisierung", nr: 7, titel: "Realisierung", quelle: "BSI-Standard 200-2, Kap. 6.4",
       status: "verfuegbar", modul: "basisRealisierung",
       kurz: "Wie werden die fehlenden Basis-Anforderungen effizient umgesetzt?",
       eingabe: "Defizite aus dem IT-Grundschutz-Check",
       ergebnis: "Realisierungsplan mit Maßnahmenpaketen, Aufwand, Reihenfolge und Verantwortung"
     },
     {
-      id: "folge", nr: 5, titel: "Folgende Vorgehensweise", quelle: "BSI-Standard 200-2, Kap. 6.5 und 3.3",
+      id: "aufrechterhaltung", nr: 8, titel: "Aufrechterhaltung", quelle: "BSI-Standard 200-2, Kap. 10",
+      status: "verfuegbar", modul: "basisAufrechterhaltung",
+      kurz: "Wirken die Maßnahmen? Mit welchen Kennzahlen und Prüfungen wird die Basis-Absicherung überwacht?",
+      eingabe: "Realisierungsplan und umgesetzte Maßnahmenpakete",
+      ergebnis: "Messplan und Bewertung durch die Geschäftsführung"
+    },
+    {
+      id: "folge", nr: 9, titel: "Folgende Vorgehensweise", quelle: "BSI-Standard 200-2, Kap. 6.5 und 3.3",
       status: "verfuegbar", modul: "basisFolge",
       kurz: "Wie geht es nach der Basis-Absicherung weiter – Kern- oder Standard-Absicherung?",
       eingabe: "Umgesetzte Basis-Absicherung, Sicherheitsansprüche und Ressourcen",
@@ -55,7 +81,7 @@ GS.basis = {
     }
   ],
 
-  /* Station 1, Übung 1: Vorschläge für den Geltungsbereich */
+  /* Station 4, Übung 1: Vorschläge für den Geltungsbereich */
   geltungVorschlaege: [
     {
       id: "V1", titel: "Gesamte Verwaltung am Standort",
@@ -89,7 +115,7 @@ GS.basis = {
     }
   ],
 
-  /* Station 1, Übung 2: Was gehört zum Informationsverbund V1? */
+  /* Station 4, Übung 2: Was gehört zum Informationsverbund V1? */
   geltungObjekte: [
     { id: "E1", titel: "ERP-System (A1)", loesung: "dazu", begruendung: "Kernanwendung der Auftragsabwicklung." },
     { id: "E2", titel: "Notebooks im Außendienst (C3)", loesung: "dazu", begruendung: "Gehören zur Verwaltung; dass sie auch unterwegs genutzt werden, ändert daran nichts." },
@@ -101,7 +127,7 @@ GS.basis = {
     { id: "E8", titel: "Serverraum (R1)", loesung: "dazu", begruendung: "Hier stehen Host und Firewall." }
   ],
 
-  /* Station 2: Reihenfolge der Bausteine (r aus GS.bausteine) */
+  /* Station 5: Reihenfolge der Bausteine (r aus GS.bausteine) */
   reihenfolgeBausteine: ["ISMS.1", "ORP.4", "CON.3", "OPS.1.1.3", "DER.2.1", "CON.6", "SYS.1.5", "APP.6", "INF.2", "NET.3.2", "CON.2", "CON.1", "OPS.1.2.5", "CON.9"],
   reihenfolgeHinweis: {
     R1: "R1-Bausteine bilden die Grundlage für einen effektiven Sicherheitsprozess und werden vorrangig umgesetzt.",
@@ -109,13 +135,13 @@ GS.basis = {
     R3: "R3-Bausteine werden ebenfalls benötigt, aber erst nach den übrigen betrachtet."
   },
 
-  /* Station 2: Ansprechpartner und Hinweise für die Modellierungstabelle */
+  /* Station 5: Ansprechpartner und Hinweise für die Modellierungstabelle */
   ansprechpartner: {
     ISMS: "Geschäftsführung / ISB", ORP: "Personalleitung", CON: "IT-Leitung", OPS: "IT-Leitung", DER: "ISB",
     APP: "Fachverantwortliche der Anwendung", SYS: "Administration", NET: "Administration", INF: "Haustechnik"
   },
 
-  /* Station 3, Übung 1: Gehört die Anforderung in den Basis-Check? */
+  /* Station 6, Übung 1: Gehört die Anforderung in den Basis-Check? */
   basisFilter: [
     { id: "ISMS.1.A4", baustein: "ISMS.1", titel: "Benennung eines oder einer Informationssicherheitsbeauftragten", typ: "Basis" },
     { id: "ISMS.1.A10", baustein: "ISMS.1", titel: "Erstellung eines Sicherheitskonzepts", typ: "Standard" },
@@ -129,7 +155,7 @@ GS.basis = {
     { id: "NET.3.3.A12", baustein: "NET.3.3", titel: "Konten- und Zugriffsverwaltung bei Fernzugriff-VPNs", typ: "Standard" }
   ],
 
-  /* Station 3, Übung 2: Soll-Ist-Vergleich der Basis-Anforderungen */
+  /* Station 6, Übung 2: Soll-Ist-Vergleich der Basis-Anforderungen */
   check: [
     {
       id: "ISMS.1.A4", baustein: "ISMS.1", ziel: "IV", typ: "Basis",
@@ -201,7 +227,7 @@ GS.basis = {
     }
   ],
 
-  /* Station 4: Maßnahmenpakete (Konsolidierung der Defizite) */
+  /* Station 7: Maßnahmenpakete (Konsolidierung der Defizite) */
   pakete: [
     { id: "M1", titel: "Geregelter Austritt", massnahme: "Austritts-Checkliste um IT- und VPN-Zugänge erweitern, Meldung an die IT mit Frist, halbjährliche Prüfung der VPN-Konten",
       aufwand: "3 Personentage, keine Investition", verantwortlich: "Personalleitung mit IT-Leitung", welle: 1 },
@@ -211,7 +237,7 @@ GS.basis = {
       aufwand: "unter 1 Stunde", verantwortlich: "Administration", welle: 0 }
   ],
 
-  /* Station 4, Übung 1: Defizit → Maßnahmenpaket */
+  /* Station 7, Übung 1: Defizit → Maßnahmenpaket */
   konsolidierung: [
     { id: "ORP.2.A2", loesung: "M1", begruendung: "Der Entzug der Zugänge gehört in den Austrittsprozess." },
     { id: "NET.3.3.A5", loesung: "M1", begruendung: "Die regelmäßige Prüfung der VPN-Konten lässt sich mit dem Austrittsprozess verbinden; die akute Sperrung ist zusätzlich Sofortmaßnahme M3." },
@@ -220,7 +246,7 @@ GS.basis = {
     { id: "INF.1.A5", loesung: "M2", begruendung: "Die fehlende Einweisung ist eine Schulungsmaßnahme und gehört zu den Unterweisungen der Beschäftigten." }
   ],
 
-  /* Station 4, Übung 2: Schritte der Realisierung in die richtige Reihenfolge bringen */
+  /* Station 7, Übung 2: Schritte der Realisierung in die richtige Reihenfolge bringen */
   realisierungsSchritte: [
     { id: "S1", titel: "Untersuchungsergebnisse sichten", loesung: "1", begruendung: "Zuerst wird ausgewertet, welche Basis-Anforderungen fehlen oder nur teilweise erfüllt sind." },
     { id: "S2", titel: "Basis-Anforderungen konsolidieren", loesung: "2", begruendung: "Zusammengehörige Defizite werden zu Maßnahmenpaketen gebündelt." },
@@ -230,7 +256,7 @@ GS.basis = {
     { id: "S6", titel: "Realisierungsbegleitende Maßnahmen einplanen", loesung: "6", begruendung: "Schulungen und Einweisungen rechtzeitig konzipieren, damit die Maßnahmen angenommen werden." }
   ],
 
-  /* Station 5: Aussagen zur Wahl der folgenden Vorgehensweise */
+  /* Station 9: Aussagen zur Wahl der folgenden Vorgehensweise */
   folgeAussagen: [
     { id: "F1", titel: "Der Gesamtbestand an Konstruktionszeichnungen und Kalkulationsgrundlagen ist das Know-how des Unternehmens. Gelangte er vollständig zu einem Wettbewerber, wäre das existenzbedrohend – der Abfluss einzelner Zeichnungen dagegen nicht.", loesung: "kern",
       begruendung: "Eindeutig benennbare Kronjuwelen sind das zentrale Kriterium für die Kern-Absicherung." },

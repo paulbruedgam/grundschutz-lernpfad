@@ -13,7 +13,7 @@ const ctx = { window: {} };
 ctx.window.GS = {};
 ctx.GS = ctx.window.GS;
 vm.createContext(ctx);
-for (const f of ["data/fallbeispiel.js", "data/fall_modellierung_check.js", "data/fall_risiko.js", "data/bausteine_auszug.js", "data/gefaehrdungen_g0.js", "data/stationen.js", "data/rahmen.js", "data/basis.js", "data/kern.js", "data/gspp.js", "data/bcm.js", "data/methoden.js", "data/vergleich.js", "data/animationen.js", "js/animation.js", "data/glossar.js"]) {
+for (const f of ["data/fallbeispiel.js", "data/fall_modellierung_check.js", "data/fall_risiko.js", "data/bausteine_auszug.js", "data/gefaehrdungen_g0.js", "data/stationen.js", "data/rahmen.js", "data/basis.js", "data/basis_rahmen.js", "data/kern.js", "data/gspp.js", "data/bcm.js", "data/methoden.js", "data/vergleich.js", "data/animationen.js", "js/animation.js", "data/glossar.js"]) {
   vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), ctx, { filename: f });
 }
 
@@ -229,6 +229,24 @@ for (const m of GS.methoden)
   for (const k of BA.konsolidierung) if (!pk.has(k.loesung)) fehler.push(`Basis Realisierung ${k.id}: unbekanntes Paket ${k.loesung}`);
   const pos = BA.realisierungsSchritte.map((s) => s.loesung).sort().join();
   if (pos !== "1,2,3,4,5,6") fehler.push("Basis Realisierung: Schrittpositionen müssen 1–6 genau einmal belegen");
+}
+
+/* Basis-Absicherung: Rahmenschritte */
+{
+  const BR = GS.basisRahmen;
+  const nur = (arr, erlaubt, was) => { const ids = new Set(); for (const x of arr) { if (!erlaubt.includes(x.loesung)) fehler.push(`Basis-Rahmen ${was} ${x.id}: ungültige Lösung ${x.loesung}`); if (ids.has(x.id)) fehler.push(`Basis-Rahmen ${was} ${x.id}: doppelt`); ids.add(x.id); if (!x.begruendung) fehler.push(`Basis-Rahmen ${was} ${x.id}: Begründung fehlt`); } };
+  nur(BR.ersterfassung, ["dazu", "nicht"], "Ersterfassung");
+  nur(BR.kriterien, ["fuer", "gegen"], "Kriterium");
+  nur(BR.organisation, ["jetzt", "spaeter", "nicht"], "Organisation");
+  nur(BR.aufgaben, ["leitung", "isb", "fach", "it"], "Aufgabe");
+  nur(BR.dokumente, ["basis", "spaeter"], "Dokument");
+  nur(BR.bericht, ["bericht", "technik"], "Bericht");
+  nur(BR.pruefung, ["geeignet", "ungeeignet"], "Prüfung");
+  if (!BR.kriterien.some((x) => x.loesung === "gegen")) fehler.push("Basis-Rahmen: Die Kronjuwelen sprechen gegen die Basis-Absicherung (Fallbeispiel)");
+  const defizite = GS.basis.check.filter((c) => ["teilweise", "nein"].includes(c.status)).length;
+  if (!BR.bericht.some((x) => x.titel.startsWith(["Null", "Ein", "Zwei", "Drei", "Vier", "Fünf", "Sechs", "Sieben"][defizite] + " Defizite"))) fehler.push(`Basis-Rahmen Bericht: Anzahl der Defizite passt nicht zum Check (${defizite})`);
+  const nrs = GS.basis.stationen.map((s) => s.nr).join();
+  if (nrs !== "1,2,3,4,5,6,7,8,9") fehler.push(`Basis: Stationsnummern ${nrs}`);
 }
 
 /* Kern-Absicherung */

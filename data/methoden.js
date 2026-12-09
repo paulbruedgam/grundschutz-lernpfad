@@ -21,7 +21,7 @@ GS.methoden = [
     id: "basis",
     titel: "Basis-Absicherung",
     standard: "BSI-Standard 200-2",
-    quelle: "BSI-Standard 200-2, Kap. 6",
+    quelle: "BSI-Standard 200-2, Kap. 3–6 und 10",
     status: "verfuegbar",
     kurz: "Einstieg ohne Strukturanalyse und Schutzbedarfsfeststellung: nur die Basis-Anforderungen – schnelle Erstabsicherung in der Breite.",
     prozess: GS.basis.prozess,

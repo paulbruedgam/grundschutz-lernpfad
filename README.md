@@ -17,7 +17,7 @@ Ein durchgehendes, **fiktives** Fallbeispiel (Brandtwerk Hydraulik GmbH) verbind
 ## Roadmap
 
 - [x] Standard-Absicherung nach BSI 200-2 (Stationen 1–10: Initiierung, Organisation, Dokumentation, Kernschritte nach Kap. 8, Umsetzung, Aufrechterhaltung) mit Risikoanalyse nach BSI 200-3
-- [x] Basis-Absicherung nach BSI 200-2 (Kap. 6)
+- [x] Basis-Absicherung nach BSI 200-2 (Kap. 6, mit den Rahmenschritten Kap. 3–5 und 10)
 - [x] Kern-Absicherung nach BSI 200-2 (Stationen 1–8 nach Kap. 7.2–7.9: Geltungsbereich, Kronjuwelen, Strukturanalyse, Schutzbedarf, Modellierung, Check, Risikoanalyse, Umsetzung)
 - [x] Vorgehen nach BSI-Standard 300-1 (Grundschutz++) als eigene Vorgehensweise – PS1 bis PS5
 - [x] Vergleichsansicht BSI-Standard 200-2 ↔ 300-1 und ISMS ↔ BCM (`#/vergleich`)
@@ -68,6 +68,8 @@ data/rahmen.js          Rahmenschritte der Standard-Absicherung (Kap. 3–5, 9�
 js/modules/rahmen.js    Module der Rahmenschritte
 data/basis.js           Basis-Absicherung: Stationen, Übungen, Inhalte
 js/modules/basis.js     Module der Basis-Absicherung
+data/basis_rahmen.js    Rahmenschritte der Basis-Absicherung (Kap. 3–5, 10)
+js/modules/basis_rahmen.js  Module der Rahmenschritte der Basis-Absicherung
 data/kern.js            Kern-Absicherung: Stationen, Übungen, Inhalte
 js/modules/kern.js      Module der Kern-Absicherung
 data/gspp.js            Grundschutz++ (BSI 300-1): Prozessschritte PS1–PS5, Übungen, Inhalte
