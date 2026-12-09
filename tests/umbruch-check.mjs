@@ -32,7 +32,7 @@ for (const a of ANSICHTEN) {
   await page.waitForTimeout(100);
   const nav = await page.$$eval("#nav a[href]", (as) => [...new Set(as.map((x) => x.getAttribute("href")))]);
   const methoden = nav.filter((h) => /^#\/[a-z]+$/.test(h) && !["#/vergleich", "#/glossar", "#/pfad"].includes(h));
-  const seiten = nav.concat(methoden.flatMap((h) => [h + "/abschlusstest", h + "/wiederholen", h + "/mappe"]), ["#/pfad/mappe"]);
+  const seiten = nav.concat(methoden.flatMap((h) => [h + "/abschlusstest", h + "/wiederholen", h + "/mappe", h + "/audit"]), ["#/pfad/mappe"]);
   const ziele = [];
   for (const h of seiten) {
     await page.goto(base + h);

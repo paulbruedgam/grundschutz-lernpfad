@@ -30,6 +30,7 @@ Ein durchgehendes, **fiktives** Fallbeispiel (Brandtwerk Hydraulik GmbH) verbind
 - [x] Vortragsmodus für Schulungen und Webinare (Knopf „Vortrag“ oder `?vortrag`)
 - [x] Lernziele und Zeitbedarf je Station, Wegempfehlung für den Einstieg
 - [x] Gesamtpfad Basis → Kern → Standard mit Übergaben und gemeinsamer Mappe
+- [x] Auditübung „Fehler finden“ je Vorgehensweise
 
 ## Nutzung
 
@@ -61,6 +62,8 @@ js/lernkontrolle.js     Abschlusstest und Wiederholungsmodus
 js/mappe.js             Dokumentenmappe aus den Ergebnis-Reitern
 js/lernpfad.js          Lernziele, Zeitbedarf und Wegempfehlung
 js/pfad.js              Gesamtpfad Basis → Kern → Standard und gemeinsame Mappe
+js/audit.js             Auditübung „Fehler finden“
+data/audit.js           Auszüge für die Auditübung (200-2, 300-1, 200-4)
 data/pfad.js            Phasen und Übergaben des Gesamtpfads
 data/lernziele.js       Lernziele je Station, Fragen und Regeln der Wegempfehlung
 js/vortrag.js           Vortragsmodus für Schulungen (Tastatur, eigener Stand)

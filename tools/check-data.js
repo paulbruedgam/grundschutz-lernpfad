@@ -13,7 +13,7 @@ const ctx = { window: {} };
 ctx.window.GS = {};
 ctx.GS = ctx.window.GS;
 vm.createContext(ctx);
-for (const f of ["data/fallbeispiel.js", "data/fall_modellierung_check.js", "data/fall_risiko.js", "data/bausteine_auszug.js", "data/gefaehrdungen_g0.js", "data/stationen.js", "data/rahmen.js", "data/basis.js", "data/basis_rahmen.js", "data/kern.js", "data/kern_rahmen.js", "data/gspp.js", "data/bcm.js", "data/methoden.js", "data/vergleich.js", "data/animationen.js", "js/animation.js", "data/glossar.js", "data/lernziele.js", "data/pfad.js"]) {
+for (const f of ["data/fallbeispiel.js", "data/fall_modellierung_check.js", "data/fall_risiko.js", "data/bausteine_auszug.js", "data/gefaehrdungen_g0.js", "data/stationen.js", "data/rahmen.js", "data/basis.js", "data/basis_rahmen.js", "data/kern.js", "data/kern_rahmen.js", "data/gspp.js", "data/bcm.js", "data/methoden.js", "data/vergleich.js", "data/animationen.js", "js/animation.js", "data/glossar.js", "data/lernziele.js", "data/pfad.js", "data/audit.js"]) {
   vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), ctx, { filename: f });
 }
 
@@ -229,6 +229,23 @@ for (const m of GS.methoden)
   for (const k of BA.konsolidierung) if (!pk.has(k.loesung)) fehler.push(`Basis Realisierung ${k.id}: unbekanntes Paket ${k.loesung}`);
   const pos = BA.realisierungsSchritte.map((s) => s.loesung).sort().join();
   if (pos !== "1,2,3,4,5,6") fehler.push("Basis Realisierung: Schrittpositionen müssen 1–6 genau einmal belegen");
+}
+
+/* Auditübung */
+{
+  const A = GS.audit;
+  for (const [m, k] of Object.entries(A.methoden)) { if (!GS.methoden.some((x) => x.id === m)) fehler.push(`Audit: unbekannte Vorgehensweise ${m}`); if (!A.saetze[k]) fehler.push(`Audit: Satz ${k} fehlt`); }
+  for (const [k, s] of Object.entries(A.saetze)) {
+    const ids = new Set();
+    for (const e of s.eintraege) {
+      if (ids.has(e.id)) fehler.push(`Audit ${k}: ${e.id} doppelt`); ids.add(e.id);
+      if (!["ok", "fehler"].includes(e.loesung)) fehler.push(`Audit ${k}: ${e.id} ungültige Lösung`);
+      if (!e.dokument || !e.eintrag || !e.begruendung) fehler.push(`Audit ${k}: ${e.id} unvollständig`);
+      if (!/\((BSI-Standard |Kap\. |Anhang )[^)]*\)\.?$/.test(e.begruendung)) fehler.push(`Audit ${k}: ${e.id} ohne Fundstelle am Ende der Begründung`);
+    }
+    const ok = s.eintraege.filter((e) => e.loesung === "ok").length;
+    if (ok < 2 || ok > s.eintraege.length - 4) fehler.push(`Audit ${k}: Verhältnis in Ordnung/fehlerhaft unausgewogen (${ok} in Ordnung)`);
+  }
 }
 
 /* Gesamtpfad */

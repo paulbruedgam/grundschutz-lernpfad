@@ -198,7 +198,7 @@ GS.app = (function () {
     });
     html += "</ol>" + (ui.pfadLink && (m.id === "basis" || m.id === "kern" || m.id === "standard") ? ui.pfadLink() : "") + (m.id === "standard" || m.id === "gspp" || m.id === "bcm" ? vergleichLink() : "") +
       '<div class="actions"><button class="btn secondary danger" data-act="reset">Lernstand dieser Vorgehensweise zurücksetzen</button></div></section>';
-    html += '<div class="grid-2">' + ui.lernkontrolleKarte(m) + ui.mappeKarte(m) + "</div>";
+    html += '<div class="grid-2">' + ui.lernkontrolleKarte(m) + ui.mappeKarte(m) + (ui.auditKarte ? ui.auditKarte(m) : "") + "</div>";
     main.innerHTML = html;
 
     main.querySelector('[data-act="reset"]').addEventListener("click", function () {
@@ -303,6 +303,9 @@ GS.app = (function () {
     } else if (m && teile[1] === "mappe") {
       ui.mappe(main, m);
       setzeTitel(m, "Dokumentenmappe");
+    } else if (m && teile[1] === "audit" && ui.auditVorhanden && ui.auditVorhanden(m)) {
+      ui.audit(main, m);
+      setzeTitel(m, "Fehler finden");
     } else if (m && teile[1] === "wiederholen") {
       ui.wiederholen(main, m);
       setzeTitel(m, "Wiederholen");

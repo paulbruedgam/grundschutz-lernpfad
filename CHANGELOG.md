@@ -2,6 +2,16 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.23.0] – 2026-12-09
+
+### Hinzugefügt
+- Auditübung „Fehler finden“ (`#/<methode>/audit`, `data/audit.js`, `js/audit.js`): Auszüge aus einem absichtlich fehlerhaften Sicherheitskonzept des Fallbeispiels, je Auszug „in Ordnung“ oder „fehlerhaft“ mit Auflösung und Fundstelle.
+  - BSI-Standard 200-2/200-3 (für Standard-, Basis- und Kern-Absicherung, 12 Auszüge): u. a. Leitlinie nicht von der Leitung verabschiedet, Maximumprinzip ohne Begründung unterlaufen, nicht modellierbares Objekt ohne Risikoanalyse, „entbehrlich“ ohne tragfähige Begründung, Status widerspricht Bemerkung, Risikoübernahme bei Basis-Anforderung, Restrisiko vom ISB statt von der Leitung übernommen.
+  - BSI-Standard 300-1 (10 Auszüge): u. a. hoher Schutzbedarf ohne explizite Risikobetrachtung, übergeordnete Zielobjektkategorien fehlen, MUSS-Anforderung per Risikoakzeptanz übergangen, dauerhafte SOLLTE-Nichterfüllung ohne Risikobetrachtung, Risiko ohne Risikoeigentümer, Maßnahme ohne Mindestangaben.
+  - BSI-Standard 200-4 (9 Auszüge): u. a. RTO über MTPD, BIA-Vorfilter im Standard-BCMS, Soll-Ist-Abweichung übersehen, Vertraulichkeitsrisiko in der BCM-Risikoanalyse, Reaktiv-BCMS nicht weiterentwickelt.
+- Karte „Fehler finden“ auf der Seite jeder Vorgehensweise.
+- Datenprüfung: gültige Lösungen, Fundstelle am Ende jeder Begründung, ausgewogenes Verhältnis von korrekten und fehlerhaften Auszügen. Layout-, Umbruch- und Barrierefreiheitstest prüfen die Auditseiten, auch mit eingeblendeter Lösung.
+
 ## [1.22.0] – 2026-12-09
 
 ### Hinzugefügt
