@@ -704,3 +704,13 @@ details.hilfsmittel summary { cursor: pointer; }
   body.nav-open .nav-schleier { display: block; position: fixed; inset: 56px 0 0 0; background: rgba(15, 23, 42, .35); z-index: 3; }
   .sidebar { width: min(320px, 86vw); }
 }
+
+/* Lernziele im Stationskopf und Wegempfehlung auf der Startseite */
+details.lernziele { margin-top: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 12px; }
+details.lernziele summary { cursor: pointer; font-size: .9rem; }
+details.lernziele ul { margin: 8px 0 4px; }
+.einstieg-form { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 8px; }
+.einstieg-frage { border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 12px; margin: 0; }
+.einstieg-frage legend { font-weight: 600; padding: 0 4px; }
+.einstieg-ergebnis { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 8px; }
+@media print { details.lernziele { display: none; } }

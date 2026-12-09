@@ -2,6 +2,16 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.21.0] – 2026-12-09
+
+### Hinzugefügt
+- Lernziele je Station (`data/lernziele.js`): 1–3 prüfbare Lernziele („Du kannst …“) für alle 46 Stationen, aufklappbar im Stationskopf; Übungen und Quiz der Station prüfen sie.
+- Zeitbedarf als Richtwert je Station und je Vorgehensweise (Lernpfad-Seite, Stationsliste). Er wird aus der Zahl der Übungen berechnet (Grundlagen und Ergebnis 10 Min., je Übung 12 Min., Quiz 5 Min.) und ist für umfangreiche Stationen (Strukturanalyse, Schutzbedarf, Risikoanalyse, BIA) fest angegeben.
+- Wegempfehlung „Welcher Weg passt zu dir?“ auf der Startseite: drei Fragen (Ziel, Vorwissen, Lage), daraus ein Vorschlag für die Reihenfolge der Vorgehensweisen mit Begründung und Zeitbedarf; die Antworten bleiben im Browser gespeichert.
+- Abschlusstest: Bei Stationen, deren Fragen nicht alle richtig beantwortet wurden, nennt die Auswertung die Lernziele dieser Station.
+- Glossarbegriffe werden im Lernziele-Kasten nicht verlinkt (der Kasten ist anfangs zugeklappt).
+- Datenprüfung: Lernziele für jede verfügbare Station, Form „Du kannst … .“, höchstens drei je Station; die Wegempfehlung hat für jede Antwortkombination eine Regel.
+
 ## [1.20.1] – 2026-12-09
 
 ### Geändert
