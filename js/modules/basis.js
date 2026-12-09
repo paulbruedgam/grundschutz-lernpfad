@@ -1,4 +1,4 @@
-/* Basis-Absicherung (BSI-Standard 200-2, Kap. 6) – Module der Stationen 1–5 */
+/* Basis-Absicherung (BSI-Standard 200-2, Kap. 6) – Module der Stationen 4–7 und 9 */
 window.GS = window.GS || {};
 GS.module = GS.module || {};
 
@@ -24,7 +24,7 @@ GS.module = GS.module || {};
     };
   }
 
-  /* ---------- Station 1: Geltungsbereich ---------- */
+  /* ---------- Station 4: Geltungsbereich ---------- */
   (function () {
     var M = "basisGeltung";
     station(M, [
@@ -70,7 +70,7 @@ GS.module = GS.module || {};
     ], ["vorschlaege", "objekte", "quiz"]);
   })();
 
-  /* ---------- Station 2: Auswahl und Priorisierung ---------- */
+  /* ---------- Station 5: Auswahl und Priorisierung ---------- */
   (function () {
     var M = "basisAuswahl";
     station(M, [
@@ -97,7 +97,7 @@ GS.module = GS.module || {};
         GS.fallbeispiel.modellierung.forEach(function (x) { x.loesung.forEach(function (b) { (zuordnung[b] = zuordnung[b] || []).push(x.id); }); });
         var liste = GS.bausteine.filter(function (b) { return zuordnung[b.id]; })
           .sort(function (a, b) { return a.r === b.r ? 0 : a.r < b.r ? -1 : 1; });
-        var html = '<section class="card"><h3>Modellierungstabelle</h3><p>Die Bausteine entsprechen der Modellierung der Standard-Absicherung (Station 6) – das Modell hängt nicht von der Vorgehensweise ab. ' +
+        var html = '<section class="card"><h3>Modellierungstabelle</h3><p>Die Bausteine entsprechen der Modellierung der Standard-Absicherung (dort Station 6) – das Modell hängt nicht von der Vorgehensweise ab. ' +
           "Die Spalte Ansprechpartner bleibt bei der Modellierung ein Platzhalter; der Vorschlag ergibt sich aus den Rollen und wird bei der Vorbereitung des Checks bestätigt.</p></section>";
         html += '<div class="table-wrap"><table class="table"><thead><tr><th>Baustein</th><th>Zielobjekte</th><th>Ansprechpartner (Vorschlag)</th><th>Reihenfolge</th></tr></thead><tbody>';
         liste.forEach(function (b) {
@@ -117,7 +117,7 @@ GS.module = GS.module || {};
     ], ["reihenfolge", "quiz"]);
   })();
 
-  /* ---------- Station 3: IT-Grundschutz-Check (Basis) ---------- */
+  /* ---------- Station 6: IT-Grundschutz-Check (Basis) ---------- */
   (function () {
     var M = "basisCheck";
     station(M, [
@@ -173,7 +173,7 @@ GS.module = GS.module || {};
     ], ["filter", "sollist", "quiz"]);
   })();
 
-  /* ---------- Station 4: Realisierung ---------- */
+  /* ---------- Station 7: Realisierung ---------- */
   (function () {
     var M = "basisRealisierung";
     function anf(id) { return ui.byId(B.check, id); }
@@ -223,7 +223,7 @@ GS.module = GS.module || {};
     ], ["konsolidierung", "schritte", "quiz"]);
   })();
 
-  /* ---------- Station 5: Folgende Vorgehensweise ---------- */
+  /* ---------- Station 9: Folgende Vorgehensweise ---------- */
   (function () {
     var M = "basisFolge";
     station(M, [

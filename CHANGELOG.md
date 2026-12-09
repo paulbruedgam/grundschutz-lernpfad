@@ -2,6 +2,19 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.19.0] – 2026-12-09
+
+### Hinzugefügt
+- Basis-Absicherung mit Rahmenschritten nach BSI-Standard 200-2, zugeschnitten auf den Einstieg (`data/basis_rahmen.js`, `js/modules/basis_rahmen.js`). Neue Reihenfolge: 1 Initiierung, 2 Organisation, 3 Dokumentation, 4–7 Geltungsbereich bis Realisierung, 8 Aufrechterhaltung, 9 Folgende Vorgehensweise.
+  - Initiierung (Kap. 3): Übung „Was gehört in die Ersterfassung?“ (Kap. 3.2.4) und „Passt die Basis-Absicherung?“ mit den Kriterien aus Kap. 3.3.1 – die Kronjuwelen sprechen dagegen, die Geschäftsführung wählt die Basis bewusst als Einstieg und legt die Kern-Absicherung als nächsten Schritt fest; Ergebnis Managemententscheidung (Kap. 3.3.5).
+  - Organisation (Kap. 4): Wie viel Organisation braucht der Einstieg (Kap. 4.1, 4.2, 4.4, 4.5, 4.8) und wer macht was in der Basis-Absicherung.
+  - Dokumentation (Kap. 5): Welche Dokumente entstehen in der Basis-Absicherung, welche erst in Kern- oder Standard-Absicherung; Inhalte des Berichts an die Geschäftsführung (Kap. 5.2.1).
+  - Aufrechterhaltung (Kap. 10): Kennzahlen und Prüfungen für die Basis-Absicherung mit Messplan.
+  - Je Station Grundlagen, Ergebnis und Quiz; Datenprüfung für die neuen Übungen, die Stationsnummern und die Zahl der Defizite im Bericht.
+
+### Geändert
+- Basis-Absicherung: Ausgangslage beginnt jetzt mit der Initiierung; die Prozessleiste zeigt keine vorgelagerten Schritte mehr, Quelle der Vorgehensweise „Kap. 3–6 und 10“. Gespeicherter Lernstand und Adressen der bisherigen Stationen bleiben gültig.
+
 ## [1.18.1] – 2026-12-09
 
 ### Geändert
