@@ -42,9 +42,20 @@ window.GS = window.GS || {};
     return html;
   }
 
+  /* Ergebnisse aller Stationen einer Vorgehensweise; der Lernstand-Kontext wird dafür kurz auf diese Vorgehensweise gesetzt */
+  GS.ui.mappeTeile = function (m) {
+    var vorher = GS.store.methode();
+    if (vorher !== m.id) GS.store.setMethode(m.id);
+    try {
+      return m.stationen.map(function (st) { return { st: st, html: ergebnisHtml(st) }; });
+    } finally {
+      if (vorher !== m.id) GS.store.setMethode(vorher);
+    }
+  };
+
   GS.ui.mappe = function (main, m) {
     var fb = GS.fallbeispiel, heute = new Date().toLocaleDateString("de-DE", { day: "2-digit", month: "long", year: "numeric" });
-    var teile = m.stationen.map(function (st) { return { st: st, html: ergebnisHtml(st) }; });
+    var teile = GS.ui.mappeTeile(m);
     var html = '<header class="page-head keine-mappe"><p class="kicker">' + ui.esc(m.titel) + " · Dokumentation</p><h2>Dokumentenmappe</h2>" +
       '<p class="lead">Alle Ergebnisse der Stationen als ein Dokument – zum Durchsehen oder zum Drucken bzw. Speichern als PDF.</p>' +
       '<div class="actions"><button type="button" class="btn" onclick="window.print()">Mappe drucken oder als PDF speichern</button>' +

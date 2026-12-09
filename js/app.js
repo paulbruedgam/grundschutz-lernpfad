@@ -39,7 +39,8 @@ GS.app = (function () {
 
   function refreshNav() {
     var nav = document.getElementById("nav");
-    var html = '<a class="nav-item' + (!lage.methode && !lage.vergleich && !lage.glossar ? " active" : "") + '" href="#/">Übersicht &amp; Fallbeispiel</a>';
+    var html = '<a class="nav-item' + (!lage.methode && !lage.vergleich && !lage.glossar && !lage.pfad ? " active" : "") + '" href="#/">Übersicht &amp; Fallbeispiel</a>';
+    if (GS.pfad) html += '<a class="nav-item' + (lage.pfad ? " active" : "") + '" href="#/pfad"' + (lage.pfad ? ' aria-current="page"' : "") + '><span class="t">Gesamtpfad Basis → Kern → Standard</span></a>';
     var vf = GS.store.getIn("vergleich", "progress.vergleich", {}).uebung;
     html += '<a class="nav-item' + (lage.vergleich ? " active" : "") + '" href="#/vergleich"><span class="t">Vergleich der Vorgehensweisen</span>' +
       (vf ? '<span class="pill ok">1/1</span>' : "") + "</a>";
@@ -139,7 +140,7 @@ GS.app = (function () {
         "<small>" + ui.esc(m.kurz) + "</small>" +
         (geplant ? '<span class="pill">in Vorbereitung</span>' : pill(f, " Teilziele")) + "</a></li>";
     });
-    html += "</ul>" + vergleichLink() + "</section>";
+    html += "</ul>" + (ui.pfadLink ? ui.pfadLink() : "") + vergleichLink() + "</section>";
 
     html += '<div class="grid-2">' + steckbrief() + kennzahlen() + "</div>";
 
@@ -195,7 +196,7 @@ GS.app = (function () {
         (st.status === "geplant" ? '<span class="pill">folgt in ' + st.meilenstein + "</span>" : pill(f, " erledigt")) +
         "</a></li>";
     });
-    html += "</ol>" + (m.id === "standard" || m.id === "gspp" || m.id === "bcm" ? vergleichLink() : "") +
+    html += "</ol>" + (ui.pfadLink && (m.id === "basis" || m.id === "kern" || m.id === "standard") ? ui.pfadLink() : "") + (m.id === "standard" || m.id === "gspp" || m.id === "bcm" ? vergleichLink() : "") +
       '<div class="actions"><button class="btn secondary danger" data-act="reset">Lernstand dieser Vorgehensweise zurücksetzen</button></div></section>';
     html += '<div class="grid-2">' + ui.lernkontrolleKarte(m) + ui.mappeKarte(m) + "</div>";
     main.innerHTML = html;
@@ -277,10 +278,14 @@ GS.app = (function () {
     }
 
     var m = teile[0] && methodeVon(teile[0]);
-    lage = { methode: m ? m.id : null, station: null, vergleich: teile[0] === "vergleich", glossar: teile[0] === "glossar" };
+    lage = { methode: m ? m.id : null, station: null, vergleich: teile[0] === "vergleich", glossar: teile[0] === "glossar", pfad: teile[0] === "pfad" && !!GS.pfad };
     if (m) GS.store.setMethode(m.id);
 
-    if (lage.glossar) {
+    if (lage.pfad) {
+      GS.store.setMethode("pfad");
+      if (teile[1] === "mappe") { ui.pfadMappe(main); setzeTitel(null, "Gemeinsame Mappe"); }
+      else { ui.pfadSeite(main); setzeTitel(null, "Gesamtpfad Basis → Kern → Standard"); }
+    } else if (lage.glossar) {
       ui.glossarSeite(main, teile[1]);
       setzeTitel(null, "Glossar");
     } else if (lage.vergleich) {

@@ -29,6 +29,7 @@ Ein durchgehendes, **fiktives** Fallbeispiel (Brandtwerk Hydraulik GmbH) verbind
 - [x] Dokumentenmappe je Vorgehensweise (Druck/PDF)
 - [x] Vortragsmodus für Schulungen und Webinare (Knopf „Vortrag“ oder `?vortrag`)
 - [x] Lernziele und Zeitbedarf je Station, Wegempfehlung für den Einstieg
+- [x] Gesamtpfad Basis → Kern → Standard mit Übergaben und gemeinsamer Mappe
 
 ## Nutzung
 
@@ -59,6 +60,8 @@ js/glossar.js           Glossarseite und Verlinkung der Fachbegriffe
 js/lernkontrolle.js     Abschlusstest und Wiederholungsmodus
 js/mappe.js             Dokumentenmappe aus den Ergebnis-Reitern
 js/lernpfad.js          Lernziele, Zeitbedarf und Wegempfehlung
+js/pfad.js              Gesamtpfad Basis → Kern → Standard und gemeinsame Mappe
+data/pfad.js            Phasen und Übergaben des Gesamtpfads
 data/lernziele.js       Lernziele je Station, Fragen und Regeln der Wegempfehlung
 js/vortrag.js           Vortragsmodus für Schulungen (Tastatur, eigener Stand)
 js/modules/<station>.js Interaktive Module je Station (struktur, schutzbedarf, modellierung, check, risiko)

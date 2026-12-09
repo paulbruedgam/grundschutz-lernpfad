@@ -93,7 +93,7 @@ for (const hash of seiten) {
   }
 }
 /* Lernkontrolle (Abschlusstest offen und ausgewertet, Wiederholungsmodus) und Dokumentenmappe */
-for (const h of seiten.filter((x) => /^#\/[a-z]+$/.test(x) && !["#/vergleich", "#/glossar"].includes(x))) {
+for (const h of seiten.filter((x) => /^#\/[a-z]+$/.test(x) && !["#/vergleich", "#/glossar", "#/pfad"].includes(x))) {
   await page.goto(base + h + "/abschlusstest");
   await page.waitForTimeout(60);
   await pruefe(h + "/abschlusstest");
@@ -109,6 +109,10 @@ for (const h of seiten.filter((x) => /^#\/[a-z]+$/.test(x) && !["#/vergleich", "
   await page.waitForTimeout(100);
   await pruefe(h + "/mappe");
 }
+/* Gemeinsame Mappe des Gesamtpfads */
+await page.goto(base + "#/pfad/mappe");
+await page.waitForTimeout(150);
+await pruefe("#/pfad/mappe");
 
 /* Glossar: geöffnete Erklärung prüfen, Schließen mit Escape gibt den Fokus an den Begriff zurück */
 await page.goto(base + "#/standard/station/schutzbedarf/grundlagen");
