@@ -63,7 +63,7 @@ GS.module = GS.module || {};
     { id: "kandidaten", titel: "Übung: Kronjuwel oder nicht?", prog: "kandidaten", render: function (el) {
       ui.einordnen(el, {
         key: "kj.kandidaten", modul: "kernKronjuwelen", teilziel: "kandidaten",
-        hilfsmittel: ["Kronjuwelen sind Geschäftsprozesse oder Informationen, deren Verlust von Vertraulichkeit, Integrität oder Verfügbarkeit existenzbedrohend wäre (sehr hoher Schutzbedarf).", "Nur wenige Assets ragen deutlich heraus; „wichtig“ reicht nicht.", "Anwendungen und IT-Systeme können keine Kronjuwelen sein – sie verarbeiten sie und erben ihren Schutzbedarf."],
+        hilfsmittel: ["Kronjuwelen sind Geschäftsprozesse oder Informationen, deren Verlust von Vertraulichkeit, Integrität oder Verfügbarkeit existenzbedrohend wäre (Schutzbedarf mindestens hoch, oft sehr hoch).", "Nur wenige Assets ragen deutlich heraus; „wichtig“ reicht nicht.", "Anwendungen und IT-Systeme können keine Kronjuwelen sein – sie verarbeiten sie und erben ihren Schutzbedarf."],
         intro: "<h3>Übung: Kandidaten bewerten</h3><p>Der ISB hat Vorschläge gesammelt. Welche sind Kronjuwelen, welche nur wichtig – und welche können gar keine Kronjuwelen sein?</p>",
         optionen: [{ k: "kronjuwel", label: "Kronjuwel" }, { k: "wichtig", label: "wichtig, aber kein Kronjuwel" }, { k: "objekt", label: "kann kein Kronjuwel sein" }],
         items: K.kandidaten.map(function (x) { return { id: x.id, kennung: x.id, titel: x.titel, loesung: x.loesung, begruendung: x.begruendung }; })

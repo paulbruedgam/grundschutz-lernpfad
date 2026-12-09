@@ -174,7 +174,7 @@ GS.animationen.bia = function () {
       { titel: "Notbetriebsniveau", an: ["notbetrieb"], hervor: ["notbetrieb"],
         text: "Innerhalb der RTO muss der Notbetrieb laufen – nicht der Normalbetrieb: " + nb + "." },
       { titel: "Zurück zum Normalbetrieb", an: ["normal"],
-        text: "Danach wird der Normalbetrieb wiederhergestellt. Dafür setzt die BIA keine Frist; der Ablauf steht im Wiederherstellungsplan." },
+        text: "Danach wird der Normalbetrieb wiederhergestellt. Dafür setzt die BIA keine Frist; der Ablauf kann in einem Wiederherstellungsplan vorbereitet werden; zwingend ist das nicht." },
       { titel: "Ausblick: Soll-Ist-Vergleich", an: ["rta"], hervor: ["rta", "rto"],
         text: "Die IT-Leitung meldet für das ERP-System eine tatsächliche Wiederanlaufzeit (RTA) von " + v1.ist + " Stunden – mehr als die geforderten " + v1.soll + " Stunden. Diese Lücke deckt Station 5 auf." }
     ]

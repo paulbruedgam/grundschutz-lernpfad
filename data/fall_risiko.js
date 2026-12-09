@@ -81,7 +81,7 @@ GS.fallbeispiel.risiko = {
         "Ein Angreifer im internen Netz könnte Ransomware verteilen; Wiederherstellung und Betriebsunterbrechung werden auf über 600.000 € geschätzt."
       ],
       h: "haeufig", s: "existenzbedrohend",
-      begruendung: "Mehrere ausnutzbare Schwachstellen pro Jahr = „häufig“. Über 500.000 € gelten nach den Kategorien der Geschäftsführung als existenzbedrohend."
+      begruendung: "Schwachstellen dieses Modells werden mehrmals im Jahr veröffentlicht und kurz danach aktiv ausgenutzt; mit einer erfolgreichen Ausnutzung ist daher mehrmals im Jahr zu rechnen = „häufig“. Über 500.000 € gelten nach den Kategorien der Geschäftsführung als existenzbedrohend."
     },
     {
       id: "RS4", ziel: "C3", g: "G 0.17",
