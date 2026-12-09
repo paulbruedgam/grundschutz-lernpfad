@@ -26,7 +26,7 @@ GS.module = GS.module || {};
     return '<section class="card hinweis"><h3>Ausgangslage im Fallbeispiel</h3><p>' + ui.esc(K.ausgangslage) + "</p></section>";
   }
 
-  /* ---------- Station 1: Geltungsbereich ---------- */
+  /* ---------- Station 4: Geltungsbereich ---------- */
   station("kernGeltung", [
     { id: "grundlagen", titel: "Grundlagen", render: function (el) {
       ui.grundlagen(el, GS.inhalte.kernGeltung, ausgangslage(), { tab: "vorschlaege", text: "Weiter zur Übung" });
@@ -49,7 +49,7 @@ GS.module = GS.module || {};
     { id: "quiz", titel: "Quiz", render: ui.quizTab("kernGeltung"), prog: "quiz" }
   ], ["vorschlaege", "quiz"]);
 
-  /* ---------- Station 2: Kronjuwelen ---------- */
+  /* ---------- Station 5: Kronjuwelen ---------- */
   station("kernKronjuwelen", [
     { id: "grundlagen", titel: "Grundlagen", render: function (el) {
       var bsp = '<section class="card"><h3>Typische Beispiele aus der Praxis</h3>' + ui.liste([
@@ -79,7 +79,7 @@ GS.module = GS.module || {};
     { id: "quiz", titel: "Quiz", render: ui.quizTab("kernKronjuwelen"), prog: "quiz" }
   ], ["kandidaten", "quiz"]);
 
-  /* ---------- Station 3: Strukturanalyse ---------- */
+  /* ---------- Station 6: Strukturanalyse ---------- */
   station("kernStruktur", [
     { id: "grundlagen", titel: "Grundlagen", render: function (el) {
       ui.grundlagen(el, GS.inhalte.kernStruktur, null, { tab: "objekte", text: "Weiter zur Übung" });
@@ -106,7 +106,7 @@ GS.module = GS.module || {};
     { id: "quiz", titel: "Quiz", render: ui.quizTab("kernStruktur"), prog: "quiz" }
   ], ["objekte", "quiz"]);
 
-  /* ---------- Station 4: Schutzbedarfsfeststellung ---------- */
+  /* ---------- Station 7: Schutzbedarfsfeststellung ---------- */
   function kategorienTabelle() {
     var t = '<div class="table-wrap"><table class="table"><thead><tr><th>Kategorie</th><th>finanziell</th><th>Aufgabenerfüllung</th></tr></thead><tbody>';
     GS.fallbeispiel.schutzbedarf.kategorien.forEach(function (k) { t += "<tr><td>" + SB[k.stufe] + "</td><td>" + ui.esc(k.finanziell) + "</td><td>" + ui.esc(k.aufgaben) + "</td></tr>"; });
@@ -142,7 +142,7 @@ GS.module = GS.module || {};
     { id: "quiz", titel: "Quiz", render: ui.quizTab("kernSchutzbedarf"), prog: "quiz" }
   ], ["kronjuwelen", "quiz"]);
 
-  /* ---------- Station 5: Modellierung ---------- */
+  /* ---------- Station 8: Modellierung ---------- */
   var ZIELE = K.modellierung.map(function (m) { return m.id; });
   station("kernModellierung", [
     { id: "grundlagen", titel: "Grundlagen", render: function (el) {
@@ -170,7 +170,7 @@ GS.module = GS.module || {};
     { id: "quiz", titel: "Quiz", render: ui.quizTab("kernModellierung"), prog: "quiz" }
   ], ["zuordnung", "quiz"]);
 
-  /* ---------- Station 6: IT-Grundschutz-Check ---------- */
+  /* ---------- Station 9: IT-Grundschutz-Check ---------- */
   station("kernCheck", [
     { id: "grundlagen", titel: "Grundlagen", render: function (el) {
       ui.grundlagen(el, GS.inhalte.kernCheck, null, { tab: "typen", text: "Weiter zur Übung" });
@@ -211,7 +211,7 @@ GS.module = GS.module || {};
     { id: "quiz", titel: "Quiz", render: ui.quizTab("kernCheck"), prog: "quiz" }
   ], ["typen", "sollist", "quiz"]);
 
-  /* ---------- Station 7: Risikoanalyse ---------- */
+  /* ---------- Station 10: Risikoanalyse ---------- */
   station("kernRisiko", [
     { id: "grundlagen", titel: "Grundlagen", render: function (el) {
       ui.grundlagen(el, GS.inhalte.kernRisiko, null, { tab: "massnahmen", text: "Weiter zur Übung" });
@@ -238,7 +238,7 @@ GS.module = GS.module || {};
     { id: "quiz", titel: "Quiz", render: ui.quizTab("kernRisiko"), prog: "quiz" }
   ], ["massnahmen", "quiz"]);
 
-  /* ---------- Station 8: Umsetzung und weitere Schritte ---------- */
+  /* ---------- Station 11: Umsetzung und weitere Schritte ---------- */
   /* Offene Punkte: Defizite aus dem Check (Welle nach Anforderungstyp) und zusätzliche Maßnahmen aus der Risikoanalyse */
   function offenePunkte() {
     var welle = {};

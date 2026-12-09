@@ -31,7 +31,7 @@ GS.methoden = [
     id: "kern",
     titel: "Kern-Absicherung",
     standard: "BSI-Standard 200-2",
-    quelle: "BSI-Standard 200-2, Kap. 7",
+    quelle: "BSI-Standard 200-2, Kap. 3–5, 7 und 10",
     status: "verfuegbar",
     kurz: "Konzentration auf die besonders gefährdeten Geschäftsprozesse und Informationen („Kronjuwelen“) in einem kleinen, abgeschotteten Bereich – Schutz in der Tiefe.",
     prozess: GS.kern.prozess,

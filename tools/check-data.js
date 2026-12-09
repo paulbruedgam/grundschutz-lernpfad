@@ -13,7 +13,7 @@ const ctx = { window: {} };
 ctx.window.GS = {};
 ctx.GS = ctx.window.GS;
 vm.createContext(ctx);
-for (const f of ["data/fallbeispiel.js", "data/fall_modellierung_check.js", "data/fall_risiko.js", "data/bausteine_auszug.js", "data/gefaehrdungen_g0.js", "data/stationen.js", "data/rahmen.js", "data/basis.js", "data/basis_rahmen.js", "data/kern.js", "data/gspp.js", "data/bcm.js", "data/methoden.js", "data/vergleich.js", "data/animationen.js", "js/animation.js", "data/glossar.js"]) {
+for (const f of ["data/fallbeispiel.js", "data/fall_modellierung_check.js", "data/fall_risiko.js", "data/bausteine_auszug.js", "data/gefaehrdungen_g0.js", "data/stationen.js", "data/rahmen.js", "data/basis.js", "data/basis_rahmen.js", "data/kern.js", "data/kern_rahmen.js", "data/gspp.js", "data/bcm.js", "data/methoden.js", "data/vergleich.js", "data/animationen.js", "js/animation.js", "data/glossar.js"]) {
   vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), ctx, { filename: f });
 }
 
@@ -277,11 +277,13 @@ for (const m of GS.methoden)
     if (!c.id.startsWith(c.baustein + ".A")) fehler.push(`Kern-Check ${c.id}: Kennung passt nicht zu ${c.baustein}`);
     if (!(kmod[c.ziel] || []).includes(c.baustein)) fehler.push(`Kern-Check ${c.id}: ${c.baustein} ist für ${c.ziel} nicht modelliert`);
   }
-  if (KE.stationen.length !== 8) fehler.push("Kern: 8 Stationen nach Kap. 7.2–7.9 erwartet");
-  KE.stationen.forEach((st, i) => {
-    if (st.nr !== i + 1) fehler.push(`Kern-Station ${st.id}: Nummer ${st.nr} statt ${i + 1}`);
+  /* Stationen 4–11 folgen Kap. 7.2–7.9; davor und danach die Rahmenschritte */
+  const kap7 = KE.stationen.filter((st) => /Kap\. 7\.[2-9]$/.test(st.quelle));
+  if (kap7.length !== 8) fehler.push("Kern: 8 Stationen nach Kap. 7.2–7.9 erwartet");
+  kap7.forEach((st, i) => {
     if (!st.quelle.endsWith(`Kap. 7.${i + 2}`)) fehler.push(`Kern-Station ${st.id}: Quelle muss Kap. 7.${i + 2} sein`);
   });
+  KE.stationen.forEach((st, i) => { if (st.nr !== i + 1) fehler.push(`Kern-Station ${st.id}: Nummer ${st.nr} statt ${i + 1}`); });
   for (const x of KE.modellierungUebung) {
     if (!bst.has(x.id)) fehler.push(`Kern Modellierungsübung: unbekannter Baustein ${x.id}`);
     if (x.loesung === "nicht") { if (Object.values(kmod).some((l) => l.includes(x.id))) fehler.push(`Kern Modellierungsübung ${x.id}: ist modelliert, Lösung „nicht“ falsch`); }
@@ -293,6 +295,24 @@ for (const m of GS.methoden)
   nur(KE.weitereSchritte, ["aufrechterhalten", "ausweiten", "zertifizieren"], "Weiterer Schritt");
   for (const r of KE.risiken) if (!gids_kern(r.g)) fehler.push(`Kern Risiko: unbekannte Gefährdung ${r.g}`);
   function gids_kern(id) { return GS.gefaehrdungen.some((g) => g.id === id); }
+}
+
+/* Kern-Absicherung: Rahmenschritte */
+{
+  const KR = GS.kernRahmen;
+  const nur = (arr, erlaubt, was) => { const ids = new Set(); for (const x of arr) { if (!erlaubt.includes(x.loesung)) fehler.push(`Kern-Rahmen ${was} ${x.id}: ungültige Lösung ${x.loesung}`); if (ids.has(x.id)) fehler.push(`Kern-Rahmen ${was} ${x.id}: doppelt`); ids.add(x.id); if (!x.begruendung) fehler.push(`Kern-Rahmen ${was} ${x.id}: Begründung fehlt`); } };
+  nur(KR.vorhanden, ["uebernehmen", "anpassen", "neu"], "Bestand");
+  nur(KR.aussagen, ["richtig", "falsch"], "Aussage");
+  nur(KR.organisation, ["sinnvoll", "nicht"], "Organisation");
+  nur(KR.aufgaben, ["leitung", "isb", "fach", "it", "extern"], "Aufgabe");
+  nur(KR.dokumente, ["neu", "uebernommen", "standard"], "Dokument");
+  nur(KR.bericht, ["bericht", "technik"], "Bericht");
+  nur(KR.pruefung, ["geeignet", "ungeeignet"], "Prüfung");
+  nur(KR.anlaesse, ["ja", "nein"], "Anlass");
+  const mids = new Set(GS.kern.massnahmen.map((m) => m.id));
+  for (const m of ["M1", "M2", "M3", "M5", "M7"]) if (!mids.has(m)) fehler.push(`Kern-Rahmen: Maßnahme ${m} fehlt in der Kern-Absicherung`);
+  const nrs = GS.kern.stationen.map((s) => s.nr).join();
+  if (nrs !== "1,2,3,4,5,6,7,8,9,10,11,12") fehler.push(`Kern: Stationsnummern ${nrs}`);
 }
 
 /* Grundschutz++ PS1 */
