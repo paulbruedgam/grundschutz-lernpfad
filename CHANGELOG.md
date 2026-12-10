@@ -2,6 +2,17 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.26.0] – 2026-12-10
+
+### Geändert (Checkliste, erste Runde)
+- Einleitungstexte (`.lead`) nutzen die volle Breite des Inhaltsbereichs; auf großen Bildschirmen bleibt rechts kein Leerraum mehr.
+- Vergleich der Vorgehensweisen, Animation „Breite gegen Tiefe“: Basis-Anforderungen sind sichtbar eingefärbt (Petrol hell); leere Felder sind heller und umrandet.
+- Grundschutz++, Station 2, Grundlagen und Hilfsmittel der Übungen: Zielobjektkategorien als Baum mit einem Kasten je Wurzelkategorie und Verbindungslinien statt einer eingerückten Liste.
+
+### Behoben
+- Karten direkt nach einer Tabelle hatten keinen Abstand, unter anderem „ISMS und Business Continuity Management“ (Vergleich), „Gestaltungsentscheidungen“ (GS++ Station 2), „Umsetzungsplan (korrigiert)“ (GS++ Station 3), „Weitere Schritte“ (Kern) und „Zeitkritische Ressourcen“ (BCM) sowie in den Mappen.
+- Die Layout-Prüfung meldet jetzt jede Karte ohne Abstand zum Element davor, nicht nur zu einer anderen Karte.
+
 ## [1.25.1] – 2026-12-10
 
 ### Behoben

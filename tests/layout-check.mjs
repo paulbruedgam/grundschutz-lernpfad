@@ -84,6 +84,18 @@ for (const b of BREITEN) {
           const lose = [...o.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
           if (lose || o.children.length !== 2) probleme.push(`Antwortoption „${o.textContent.trim().slice(0, 30)}“ ist nicht in Auswahlfeld und Text gegliedert`);
         });
+        /* Eine Karte braucht Abstand zum sichtbaren Element direkt davor (Tabelle, Animation, Text) */
+        document.querySelectorAll("main .card").forEach((k) => {
+          if (!k.offsetParent) return;
+          let v = k.previousElementSibling;
+          while (v && (!v.offsetParent || getComputedStyle(v).position === "absolute")) v = v.previousElementSibling;
+          if (!v) return;
+          const luecke = k.getBoundingClientRect().top - v.getBoundingClientRect().bottom;
+          if (luecke >= 0 && luecke < 8) {
+            const titel = (k.querySelector("h2, h3, .kicker") || k).textContent.trim().slice(0, 40);
+            probleme.push(`Karte „${titel}“ hat nur ${Math.round(luecke)} px Abstand zum Element davor (${v.tagName.toLowerCase()}.${v.className})`);
+          }
+        });
         /* Karten, die untereinander stehen, brauchen sichtbaren Abstand */
         const karten = [...document.querySelectorAll("main .card")].filter((k) => k.offsetParent && !k.closest(".card:not(:scope)") );
         karten.forEach((a) => {
