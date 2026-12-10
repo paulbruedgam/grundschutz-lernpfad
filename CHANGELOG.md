@@ -2,6 +2,12 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.25.1] – 2026-12-10
+
+### Behoben
+- Antwortoptionen in Einstiegsfragen, Quiz und Abschlusstest: Der Text steht wieder geschlossen neben dem Auswahlfeld. Angaben wie „BSI-Standard 200-2“ rutschten bisher in eine eigene Zeile.
+- Layout-Prüfung erkennt Antwortoptionen, deren Text nicht als ein Block neben dem Auswahlfeld steht.
+
 ## [1.25.0] – 2026-12-10
 
 ### Gestaltung

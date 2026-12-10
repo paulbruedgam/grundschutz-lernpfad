@@ -83,7 +83,7 @@ window.GS = window.GS || {};
     E.fragen.forEach(function (f) {
       html += '<fieldset class="einstieg-frage"><legend>' + ui.esc(f.frage) + "</legend>";
       f.optionen.forEach(function (o) {
-        html += '<label class="quiz-option"><input type="radio" name="ein-' + f.id + '" value="' + o.k + '"' + (w[f.id] === o.k ? " checked" : "") + "> " + ui.esc(o.label) + "</label>";
+        html += '<label class="quiz-option"><input type="radio" name="ein-' + f.id + '" value="' + o.k + '"' + (w[f.id] === o.k ? " checked" : "") + "> <span>" + ui.esc(o.label) + "</span></label>";
       });
       html += "</fieldset>";
     });

@@ -48,7 +48,7 @@ window.GS = window.GS || {};
     var html = '<fieldset class="quiz-frage"><legend>' + nr + ". " + ui.esc(f.frage) + "</legend>" + (meta ? '<p class="muted small">' + meta + "</p>" : "");
     f.optionen.forEach(function (o, j) {
       var cls = zeigen ? (j === f.richtig ? " richtig" : j === a ? " falsch" : "") : "";
-      html += '<label class="quiz-option' + cls + '"><input type="radio" name="' + name + '" value="' + j + '"' + (a === j ? " checked" : "") + (zeigen ? " disabled" : "") + "> " + ui.esc(o) + "</label>";
+      html += '<label class="quiz-option' + cls + '"><input type="radio" name="' + name + '" value="' + j + '"' + (a === j ? " checked" : "") + (zeigen ? " disabled" : "") + "> <span>" + ui.esc(o) + "</span></label>";
     });
     if (zeigen) html += '<p class="feedback ' + (a === f.richtig ? "ok" : "nok") + '"><strong>' + (a === f.richtig ? "Richtig." : a === undefined ? "Nicht beantwortet." : "Nicht ganz.") + "</strong> " + ui.esc(f.erklaerung) + "</p>";
     return html + "</fieldset>";
