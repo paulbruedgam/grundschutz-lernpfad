@@ -2,6 +2,12 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.24.1] – 2026-12-10
+
+### Gestaltung
+- Eigenes Tool-Monogramm „gs“ für Kopfzeile und Favicon, abgeleitet vom Markenmonogramm „pb“ (gleiche Geometrie, IBM Plex Mono Medium, orangefarbener Cursorblock); Varianten hell, Bühne und einfarbig in `img/`.
+- Markenmonogramm „pb“ aus dem Repository entfernt.
+
 ## [1.24.0] – 2026-12-09
 
 ### Gestaltung
