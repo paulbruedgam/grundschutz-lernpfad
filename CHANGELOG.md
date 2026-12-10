@@ -2,6 +2,11 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.27.1] – 2026-12-10
+
+### Gestaltung
+- Monogramm „gs“ mit Lernpfad-Cursor: Der Cursorblock besteht aus drei Abschnitten (oben Terrakotta für die aktuelle Station, darunter zweimal Petrol hell für erledigte Stationen); Ecken auf den Kartenradius des Design Systems abgerundet (Radius 24 von 96).
+
 ## [1.27.0] – 2026-12-10
 
 ### Neu
