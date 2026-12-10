@@ -84,7 +84,7 @@ GS.ui = {
           }
           html +=
             '<label class="quiz-option' + cls + '"><input type="radio" name="q' + i + '" value="' + j + '"' +
-            (a === j ? " checked" : "") + (a !== undefined ? " disabled" : "") + "> " + GS.ui.esc(o) + "</label>";
+            (a === j ? " checked" : "") + (a !== undefined ? " disabled" : "") + "> <span>" + GS.ui.esc(o) + "</span></label>";
         });
         if (a !== undefined) {
           html += '<p class="feedback ' + (a === f.richtig ? "ok" : "nok") + '"><strong>' +

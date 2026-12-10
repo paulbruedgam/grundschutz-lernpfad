@@ -79,6 +79,11 @@ for (const b of BREITEN) {
           else if (par > 0 && w < 0.6 * par) probleme.push(`Tabelle .${t.className} nur ${Math.round(w)} von ${Math.round(par)} px breit`);
           if (/mono/i.test(cs.fontFamily)) probleme.push(`Tabelle .${t.className} in Monospace-Schrift`);
         });
+        /* Antwortoptionen: Auswahlfeld und Text als genau zwei Rasterzellen, sonst zerfällt die Zeile */
+        document.querySelectorAll("main .quiz-option").forEach((o) => {
+          const lose = [...o.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+          if (lose || o.children.length !== 2) probleme.push(`Antwortoption „${o.textContent.trim().slice(0, 30)}“ ist nicht in Auswahlfeld und Text gegliedert`);
+        });
         /* Karten, die untereinander stehen, brauchen sichtbaren Abstand */
         const karten = [...document.querySelectorAll("main .card")].filter((k) => k.offsetParent && !k.closest(".card:not(:scope)") );
         karten.forEach((a) => {
