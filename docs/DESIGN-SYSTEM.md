@@ -91,10 +91,10 @@ Ergänzungen ohne Vorlage: `--warning` `#8A5A00` / `#FBF0D6` und `--error` `#A31
 
 ## 8. Monogramm
 
-„gs“ in IBM Plex Mono Medium mit Cursorblock, Quadrat 96 × 96 mit Radius 16. Dateien in `img/`:
+„gs“ in IBM Plex Mono Medium mit Lernpfad-Cursor, Quadrat 96 × 96 mit Radius 24 (entspricht `--radius-md` bei 40 px Anzeigegröße). Der Cursor stammt aus dem Markenmonogramm „pb“ und besteht hier aus drei Abschnitten von je 10 × 9 mit 2,5 Abstand: oben die aktuelle Station in Terrakotta, darunter zwei erledigte Stationen in Petrol hell (`--badge-done-border`). Dateien in `img/`:
 
-- `monogramm-gs-standard.svg`: Stahlblau, Schrift Weiß, Cursor Terrakotta (Kopfzeile, Favicon)
-- `monogramm-gs-einfarbig.svg`: Stahlblau, Schrift und Cursor Weiß
+- `monogramm-gs-standard.svg`: Stahlblau, Schrift Weiß, Cursor Terrakotta und Petrol hell (Kopfzeile, Favicon)
+- `monogramm-gs-einfarbig.svg`: Stahlblau, Schrift und alle drei Abschnitte Weiß
 
 Das Monogramm ist nicht Teil der MIT-Lizenz.
 
