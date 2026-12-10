@@ -2,6 +2,25 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.25.0] – 2026-12-10
+
+### Gestaltung
+- Neues Design System „Resiliente Klarheit“ (beschrieben in `docs/DESIGN-SYSTEM.md`): helle Flächen, Stahlblau für Struktur, Petrol für Fortschritt, Terrakotta für Hauptaktion und Fokus; Typoskala 12–24 px, Radien 6/10/12 px, Badges für Status, Schutzbedarf und Risiko.
+- Kopfzeile in zwei Ebenen: Monogramm, Titel und Gesamtfortschritt über alle Vorgehensweisen; Funktionsleiste mit Lernpfad, Fallbeispiel, Methoden & Standards, Glossar und Dokumentenmappe.
+- Seitenleiste mit Fortschritt der aktiven Vorgehensweise und Status je Station (Abgeschlossen, In Bearbeitung, Offen, Aktuell, Geplant).
+- Stationen mit Brotkrümelpfad, Titel „Station n: …“, Tags für Vorgehensweise und Quelle, Status-Badge und einer Karte „Referenz & Kontext“; ab 1500 px Fensterbreite steht sie als eigene Spalte neben der Übung.
+- Monogramm „gs“ in Stahlblau mit Cursor in Terrakotta.
+
+### Neu
+- Bereich „Fallbeispiel“ (`#/fallbeispiel`): Steckbrief, Kennzahlen, Geschäftsprozesse und Anwendungen der Brandtwerk Hydraulik GmbH.
+- Übersicht der Dokumentenmappen aller Vorgehensweisen (`#/mappen`).
+
+### Barrierefreiheit
+- Primär-Button in `#BD432A` statt `#D95338` (Kontrast 5,3 : 1 statt 4,0 : 1); eigene Kontur für Bedienelemente (`#64748B`, 4,8 : 1).
+
+### Prüfung
+- Layout-Prüfung zusätzlich in 1680 px Breite; Farbprüfung auf die Tokens von „Resiliente Klarheit“ umgestellt; Terrakotta `#D95338` als Schriftfarbe wird gemeldet.
+
 ## [1.24.1] – 2026-12-10
 
 ### Gestaltung

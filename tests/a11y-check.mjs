@@ -95,7 +95,7 @@ for (const hash of seiten) {
   }
 }
 /* Lernkontrolle (Abschlusstest offen und ausgewertet, Wiederholungsmodus) und Dokumentenmappe */
-for (const h of seiten.filter((x) => /^#\/[a-z]+$/.test(x) && !["#/vergleich", "#/glossar", "#/pfad"].includes(x))) {
+for (const h of seiten.filter((x) => /^#\/[a-z]+$/.test(x) && !["#/vergleich", "#/glossar", "#/pfad", "#/fallbeispiel", "#/mappen"].includes(x))) {
   await page.goto(base + h + "/abschlusstest");
   await page.waitForTimeout(60);
   await pruefe(h + "/abschlusstest");
