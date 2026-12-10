@@ -50,7 +50,7 @@ jobs:
       - name: Seite zusammenstellen
         run: |
           mkdir -p _site
-          cp -r index.html css js data LICENSE LICENSE-CONTENT _site/
+          cp -r index.html css js data fonts img LICENSE LICENSE-CONTENT _site/
 
       - uses: actions/configure-pages@v5
 

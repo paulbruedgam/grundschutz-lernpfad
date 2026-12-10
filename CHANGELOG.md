@@ -13,6 +13,7 @@ Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 
 
 ### Prüfung
 - Layout-Prüfung meldet Farben außerhalb des Design Systems, Schatten, Signalorange als Text im Lesebereich und mehr als einen Primär-Button je Ansicht.
+- GitHub Pages veröffentlicht zusätzlich `fonts/` und `img/`.
 - Barrierefreiheitsprüfung scrollt vor der Prüfung gelöster Übungen nach oben, damit Elemente unter der festen Kopfzeile nicht als verdeckt gelten.
 
 ## [1.23.2] – 2026-12-09
