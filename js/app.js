@@ -62,6 +62,7 @@ GS.app = (function () {
     b.prozent = b.total ? Math.round(100 * b.done / b.total) : 0;
     return b;
   }
+  GS.gesamtBilanz = function () { return bilanz(GS.methoden); };
   function balken(prozent) { return '<div class="fortschritt" aria-hidden="true"><span style="width:' + prozent + '%"></span></div>'; }
 
   function bereiche() {

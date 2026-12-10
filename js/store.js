@@ -72,6 +72,15 @@ GS.store = (function () {
       var k = m + "/" + key;
       return hat(k) ? mem[k] : fallback;
     },
+    /* Bereichsübergreifende Werte (z. B. Lernbegleiter): Schlüssel "<bereich>/<schluessel>" */
+    getGlobal: function (bereich, key, fallback) {
+      var k = bereich + "/" + key;
+      return hat(k) ? mem[k] : fallback;
+    },
+    setGlobal: function (bereich, key, value) {
+      mem[bereich + "/" + key] = value;
+      save();
+    },
     resetMethode: function (m) {
       Object.keys(mem).forEach(function (k) { if (k.indexOf(m + "/") === 0) delete mem[k]; });
       save();

@@ -2,6 +2,17 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.27.0] – 2026-12-10
+
+### Neu
+- Lernbegleiter „Schildi“ unten rechts: Audit-Stempel nach dem Anteil erledigter Teilziele über alle Vorgehensweisen (Ungeprüft · Grüner Tisch, Basis-Absicherung, Fast auditreif, Zertifiziert, mit allen Fundstücken „Zertifiziert ★ Spürnase“), Zähler der Fundstücke und eine Sprechblase mit Sprüchen zum Stand. Ersetzt den geplanten XP-Zähler.
+- Fünf versteckte Praxis-Fundstücke in Grundlagen-Texten: USB-Stick (Standard, Umsetzung), Kaffeeküche (Standard, Strukturanalyse), Post-it (Basis, Check), Kabelbinder (Kern, Strukturanalyse), Notfallhandbuch (BCM, Pläne).
+- Fünf schnelle Klicks auf den Stempel schalten satirische Prüfnotizen frei.
+
+### Geändert
+- Mit Lernbegleiter steht die Versionsnummer in der Fußzeile statt unten rechts.
+- Lernstand: bereichsübergreifende Werte (`begleiter/…`); „Fortschritt zurücksetzen“ leert auch die Fundstücke.
+
 ## [1.26.0] – 2026-12-10
 
 ### Geändert (Checkliste, erste Runde)
