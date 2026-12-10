@@ -63,6 +63,8 @@ for (const b of BREITEN) {
       ort = ziel;
       await page.goto(base + ziel);
       await schrift(page);
+      /* Übergänge aus, damit keine Zwischenfarben gemessen werden */
+      await page.addStyleTag({ content: "*,*::before,*::after{transition:none!important;animation:none!important}" });
       await page.waitForTimeout(80);
       geprueft++;
       const befund = await page.evaluate((ausnahmen) => {
@@ -93,6 +95,32 @@ for (const b of BREITEN) {
             probleme.push(`Karte „${titel}“ hat nur ${Math.round(naechste.top - ra.bottom)} px Abstand zur nächsten Karte`);
           }
         });
+        /* Corporate Design: nur Farben aus dem Design System, keine Schatten, Signalorange nur auf der Bühne */
+        const erlaubt = new Set(["0f1e33", "1d3557", "2f5d8c", "ff7a1a", "b34a00", "f7f5f0", "ffffff", "f1ede6", "f3e6da", "3b4a5e",
+          "d9d3c6", "7a8594", "276b43", "e3f1e8", "8a5a00", "fbf0d6", "a3123a", "f9e1e5", "e2eaf3", "24385a", "b8c4d4", "8c9aae", "000000"]);
+        const hex = (c) => {
+          const m = c && c.match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/);
+          if (!m || (m[4] !== undefined && +m[4] === 0)) return null;
+          return [m[1], m[2], m[3]].map((x) => (+x).toString(16).padStart(2, "0")).join("");
+        };
+        const fremd = new Map();
+        const merke = (wert, el, eig) => { const h = hex(wert); if (h && !erlaubt.has(h) && !fremd.has(h)) fremd.set(h, `${eig} an ${el.tagName.toLowerCase()}.${[...el.classList].join(".")}`); };
+        document.querySelectorAll("body *").forEach((el) => {
+          if (!el.getClientRects().length) return;
+          const cs = getComputedStyle(el);
+          if (cs.visibility === "hidden") return;
+          if (cs.boxShadow !== "none") probleme.push(`Schatten an ${el.tagName.toLowerCase()}.${el.className}`);
+          if (el.classList.contains("nav-schleier")) return;
+          merke(cs.color, el, "Textfarbe");
+          merke(cs.backgroundColor, el, "Hintergrund");
+          ["Top", "Right", "Bottom", "Left"].forEach((s) => { if (parseFloat(cs["border" + s + "Width"]) > 0) merke(cs["border" + s + "Color"], el, "Rahmen"); });
+          if (el instanceof SVGElement) { merke(cs.fill, el, "Füllung"); merke(cs.stroke, el, "Kontur"); }
+          if (hex(cs.color) === "ff7a1a" && !el.closest(".topbar") && el.textContent.trim()) probleme.push(`Signalorange als Text außerhalb der Bühne: ${el.textContent.trim().slice(0, 30)}`);
+        });
+        const primaer = [...document.querySelectorAll("main .btn, main button, main a")].filter((b) => b.getClientRects().length && hex(getComputedStyle(b).backgroundColor) === "0f1e33" && b.textContent.trim().length > 2 && !b.closest(".nr") && !b.classList.contains("ps"));
+        if (primaer.length > 1) probleme.push(`${primaer.length} Primär-Buttons: ${primaer.map((b) => b.textContent.trim().slice(0, 25)).join(" | ")}`);
+        fremd.forEach((wo, h) => probleme.push(`Farbe #${h} nicht im Design System (${wo})`));
+        if (!getComputedStyle(document.body).fontFamily.startsWith('"IBM Plex Sans"')) probleme.push("Grundschrift ist nicht IBM Plex Sans");
         const doc = document.documentElement;
         if (doc.scrollWidth > window.innerWidth + 1) probleme.push(`Seite läuft waagerecht über (${doc.scrollWidth} > ${window.innerWidth} px)`);
         return probleme;

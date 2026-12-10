@@ -67,6 +67,9 @@ data/audit.js           Auszüge für die Auditübung (200-2, 300-1, 200-4)
 data/pfad.js            Phasen und Übergaben des Gesamtpfads
 data/lernziele.js       Lernziele je Station, Fragen und Regeln der Wegempfehlung
 js/vortrag.js           Vortragsmodus für Schulungen (Tastatur, eigener Stand)
+css/app.css             Gestaltung nach dem Corporate Design Paul Brüdgam (Tokens am Anfang der Datei)
+fonts/                  IBM Plex Sans und Mono (SIL Open Font License)
+img/                    Monogramm „pb“ (Kopfzeile, Favicon)
 js/modules/<station>.js Interaktive Module je Station (struktur, schutzbedarf, modellierung, check, risiko)
 data/fallbeispiel.js    Fallbeispiel inkl. Musterlösungen (Stationen 4–5)
 data/fall_*.js          Fallbeispiel-Daten für Modellierung, Check, Risikoanalyse
@@ -153,6 +156,10 @@ Neue Station hinzufügen:
 - Die Version steht in `js/version.js` und `package.json` und wird unten rechts in der App angezeigt. Jeder PR erhöht sie und ergänzt `CHANGELOG.md` mit einem Abschnitt `## [x.y.z] – Datum`; die Datenprüfung bricht ab, wenn die drei Stellen nicht übereinstimmen.
 - Nach dem Merge auf `main` legt `.github/workflows/release.yml` das Tag `v<Version>` und ein GitHub-Release mit dem Changelog-Abschnitt an – für 1.0.0 also `v1.0.0`.
 
+## Gestaltung
+
+Die App folgt dem Design System „Paul Brüdgam“: heller Lesebereich (Papierweiß, Text Nachtblau, Akzent Orange dunkel), Kopfzeile als dunkle Bühne mit dem Monogramm, Schrift IBM Plex Sans und Mono, Flächen statt Schatten (Radien 8 px für Flächen, 6 px für Bedienelemente). Alle Farben stehen als Variablen am Anfang von `css/app.css`. Die Layout-Prüfung meldet Farben außerhalb des Design Systems, Schatten, Signalorange als Text im Lesebereich und mehr als einen Primär-Button je Ansicht.
+
 ## Hinweise
 
 - Die Texte sind eigene Zusammenfassungen. Maßgeblich sind die BSI-Standards 200-1, 200-2, 200-3, 200-4, 300-1, das IT-Grundschutz-Kompendium und der Anwenderkatalog Grundschutz++.
@@ -163,5 +170,7 @@ Neue Station hinzufügen:
 
 - **Code** (`index.html`, `css/`, `js/`, `tools/`, `.github/`): [MIT](LICENSE)
 - **Lerninhalte** (`data/`, `docs/`): [CC BY 4.0](LICENSE-CONTENT)
+- **Schriften** (`fonts/`): IBM Plex, [SIL Open Font License 1.1](fonts/OFL-IBM-Plex.txt)
+- **Monogramm** (`img/`): Markenzeichen von Paul Brüdgam, nicht Teil der MIT-Lizenz
 
 Die BSI-Standards und das IT-Grundschutz-Kompendium sind nicht Teil dieser Lizenzen.

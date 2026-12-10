@@ -87,6 +87,8 @@ for (const hash of seiten) {
       await page.click('[data-act="loesung"]');
       await page.waitForTimeout(40);
       if (await page.$('[data-act="pruefen"]')) await page.click('[data-act="pruefen"]');
+      /* Nach dem Neuzeichnen bleibt die Scrollposition erhalten; Elemente unter der festen Kopfzeile wertet axe sonst als verdeckt */
+      await page.evaluate(() => window.scrollTo(0, 0));
       await page.waitForTimeout(40);
       await pruefe(ziel + " (gelöst)");
     }

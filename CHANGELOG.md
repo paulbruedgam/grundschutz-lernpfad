@@ -2,6 +2,19 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.24.0] – 2026-12-09
+
+### Gestaltung
+- Corporate Design Paul Brüdgam: heller Lesebereich (Papierweiß, Nachtblau, Orange dunkel), Kopfzeile als Bühne mit Monogramm „pb“, Favicon.
+- Schrift IBM Plex Sans und Mono, lokal eingebunden (SIL Open Font License); Typoskala des Design Systems, Labels in Plex Mono über den Überschriften.
+- Formensprache F3: keine Schatten und keine Randbalken, getönte Flächen, Radien 8 px und 6 px, Abstände im 4-px-Raster.
+- Buttons nach Baustein: ein Primär-Button je Ansicht, Mindesthöhe 44 px; Tabellenköpfe in Plex Mono; Status- und Risikofarben aus den Statustokens, immer mit Wort.
+- Animationen und Diagramme in Nachtblau, Stahlblau und den Statusfarben.
+
+### Prüfung
+- Layout-Prüfung meldet Farben außerhalb des Design Systems, Schatten, Signalorange als Text im Lesebereich und mehr als einen Primär-Button je Ansicht.
+- Barrierefreiheitsprüfung scrollt vor der Prüfung gelöster Übungen nach oben, damit Elemente unter der festen Kopfzeile nicht als verdeckt gelten.
+
 ## [1.23.2] – 2026-12-09
 
 ### Behoben

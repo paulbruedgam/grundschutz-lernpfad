@@ -147,7 +147,7 @@ GS.ui = GS.ui || {};
       '<button type="button" class="btn secondary" data-anim-act="start">⏮ Von vorn</button>' +
       '<button type="button" class="btn secondary" data-anim-act="zurueck">← Zurück</button>' +
       '<span class="anim-zaehler muted"></span>' +
-      '<button type="button" class="btn" data-anim-act="weiter">Weiter →</button>' +
+      '<button type="button" class="btn secondary" data-anim-act="weiter">Weiter →</button>' +
       '<button type="button" class="btn secondary" data-anim-act="abspielen" aria-pressed="false">▶ Abspielen</button></div>' +
       '<details class="anim-alle"><summary>Alle Schritte als Text</summary><ol>' +
       d.schritte.map(function (s) { return "<li><strong>" + e(s.titel) + ":</strong> " + e(s.text) + "</li>"; }).join("") +
