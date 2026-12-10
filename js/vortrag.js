@@ -93,7 +93,7 @@ window.GS = window.GS || {};
   }
 
   function start() {
-    var bar = document.querySelector(".topbar");
+    var bar = document.querySelector(".kopf-marke");
     if (bar) {
       knopf = document.createElement("button");
       knopf.type = "button";

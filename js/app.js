@@ -37,14 +37,67 @@ GS.app = (function () {
     return f ? '<span class="pill' + (f.done === f.total ? " ok" : "") + '">' + f.done + "/" + f.total + (zusatz || "") + "</span>" : "";
   }
 
+  /* Status einer Station: fertig, arbeit (begonnen), offen oder geplant */
+  function stationsStatus(m, st) {
+    if (st.status === "geplant" || m.status === "geplant") return "geplant";
+    var f = stationsFortschritt(m, st);
+    if (!f) return "geplant";
+    return f.done === f.total ? "fertig" : f.done > 0 ? "arbeit" : "offen";
+  }
+  var STATUS_TEXT = { fertig: "Abgeschlossen", arbeit: "In Bearbeitung", offen: "Offen", geplant: "Geplant", aktuell: "Aktuell" };
+  function statusBadge(s) { return '<span class="status s-' + s + '">' + STATUS_TEXT[s] + "</span>"; }
+
+  /* Abgeschlossene Stationen und Teilziele über alle oder eine Vorgehensweise */
+  function bilanz(liste) {
+    var b = { fertig: 0, stationen: 0, done: 0, total: 0 };
+    liste.forEach(function (m) {
+      if (m.status === "geplant") return;
+      m.stationen.forEach(function (st) {
+        var f = stationsFortschritt(m, st);
+        if (!f) return;
+        b.stationen++; b.done += f.done; b.total += f.total;
+        if (f.done === f.total) b.fertig++;
+      });
+    });
+    b.prozent = b.total ? Math.round(100 * b.done / b.total) : 0;
+    return b;
+  }
+  function balken(prozent) { return '<div class="fortschritt" aria-hidden="true"><span style="width:' + prozent + '%"></span></div>'; }
+
+  function bereiche() {
+    var m = lage.methode && methodeVon(lage.methode);
+    return [
+      { href: "#/", titel: "Lernpfad", aktiv: lage.bereich === "lernpfad" },
+      { href: "#/fallbeispiel", titel: "Fallbeispiel (Brandtwerk)", aktiv: lage.bereich === "fallbeispiel" },
+      { href: "#/vergleich", titel: "Methoden & Standards", aktiv: lage.bereich === "vergleich" },
+      { href: "#/glossar", titel: "Glossar", aktiv: lage.bereich === "glossar" },
+      { href: m && m.status !== "geplant" ? "#/" + m.id + "/mappe" : "#/mappen", titel: "Dokumentenmappe", aktiv: lage.bereich === "mappe" }
+    ];
+  }
+
+  function refreshKopf() {
+    var leiste = document.getElementById("funktionsleiste");
+    if (leiste) leiste.innerHTML = bereiche().map(function (b) {
+      return '<a href="' + b.href + '"' + (b.aktiv ? ' aria-current="page"' : "") + ">" + ui.esc(b.titel) + "</a>";
+    }).join("");
+    var g = document.getElementById("gesamtfortschritt");
+    if (g) {
+      var b = bilanz(GS.methoden);
+      g.innerHTML = "<p><b>Gesamtfortschritt: " + b.prozent + " %</b> (" + b.fertig + "/" + b.stationen + " Stationen)</p>" + balken(b.prozent);
+      g.setAttribute("title", b.done + " von " + b.total + " Teilzielen erledigt");
+    }
+  }
+
   function refreshNav() {
     var nav = document.getElementById("nav");
-    var html = '<a class="nav-item' + (!lage.methode && !lage.vergleich && !lage.glossar && !lage.pfad ? " active" : "") + '" href="#/">Übersicht &amp; Fallbeispiel</a>';
-    if (GS.pfad) html += '<a class="nav-item' + (lage.pfad ? " active" : "") + '" href="#/pfad"' + (lage.pfad ? ' aria-current="page"' : "") + '><span class="t">Gesamtpfad Basis → Kern → Standard</span></a>';
-    var vf = GS.store.getIn("vergleich", "progress.vergleich", {}).uebung;
-    html += '<a class="nav-item' + (lage.vergleich ? " active" : "") + '" href="#/vergleich"><span class="t">Vergleich der Vorgehensweisen</span>' +
-      (vf ? '<span class="pill ok">1/1</span>' : "") + "</a>";
-    html += '<a class="nav-item' + (lage.glossar ? " active" : "") + '" href="#/glossar"' + (lage.glossar ? ' aria-current="page"' : "") + ">Glossar</a>";
+    var am = lage.methode && methodeVon(lage.methode);
+    var b = bilanz(am ? [am] : GS.methoden);
+    var html = '<div class="nav-uebersicht"><p class="nav-titel">' + (am ? ui.esc(am.titel) : "Lernpfad Übersicht") + "</p>" +
+      (b.stationen ? balken(b.prozent) + '<p class="small">' + b.fertig + " von " + b.stationen + " Stationen abgeschlossen</p>" : '<p class="small">In Vorbereitung</p>') + "</div>";
+    html += '<ul class="nav-bereiche" role="list">' + bereiche().map(function (x) {
+      return '<li><a class="nav-item' + (x.aktiv ? " active" : "") + '" href="' + x.href + '"' + (x.aktiv ? ' aria-current="page"' : "") + ">" + ui.esc(x.titel) + "</a></li>";
+    }).join("") + "</ul>";
+    if (GS.pfad) html += '<a class="nav-item nav-pfad' + (lage.pfad ? " active" : "") + '" href="#/pfad"' + (lage.pfad && !lage.pfadMappe ? ' aria-current="page"' : "") + '><span class="t">Gesamtpfad Basis → Kern → Standard</span></a>';
     var offen = navOffen();
     GS.methoden.forEach(function (m) {
       var geplant = m.status === "geplant", aktiv = lage.methode === m.id, auf = aktiv || offen.indexOf(m.id) >= 0;
@@ -57,14 +110,15 @@ GS.app = (function () {
         (aktiv ? ' disabled title="Aktive Vorgehensweise"' : "") + '><span class="sr-only">Stationen von ' + ui.esc(m.titel) + " " + (auf ? "zuklappen" : "aufklappen") + "</span></button></div>" +
         '<div class="nav-stationen" id="nav-st-' + m.id + '"' + (auf ? "" : " hidden") + ">";
       m.stationen.forEach(function (st) {
-        var fs = stationsFortschritt(m, st), cur = aktiv && lage.station === st.id;
-        var meta = st.status === "geplant" ? '<span class="pill">' + st.meilenstein + "</span>" : pill(fs);
-        html += '<a class="nav-item' + (cur ? " active" : "") + (st.status === "geplant" ? " geplant" : "") + '" href="' + stationHref(m, st) + '"' +
-          (cur ? ' aria-current="page"' : "") + '><span class="nr">' + st.nr + '</span><span class="t">' + ui.esc(st.titel) + "</span>" + meta + "</a>";
+        var cur = aktiv && lage.station === st.id, s = stationsStatus(m, st);
+        var meta = s === "geplant" && st.meilenstein ? '<span class="status s-geplant">' + ui.esc(st.meilenstein) + "</span>" : statusBadge(cur ? "aktuell" : s);
+        html += '<a class="nav-item' + (cur ? " active" : "") + (s === "geplant" ? " geplant" : "") + '" href="' + stationHref(m, st) + '"' +
+          (cur ? ' aria-current="page"' : "") + '><span class="nr s-' + (cur ? "aktuell" : s) + '" aria-hidden="true">' + (s === "fertig" && !cur ? "✓" : st.nr) + '</span><span class="t"><span class="sr-only">Station ' + st.nr + ": </span>" + ui.esc(st.titel) + "</span>" + meta + "</a>";
       });
       html += "</div></div>";
     });
     nav.innerHTML = html;
+    refreshKopf();
   }
 
   /* Aufgeklappte Vorgehensweisen im Menü (zusätzlich zur aktiven), pro Browser gemerkt */
@@ -206,13 +260,21 @@ GS.app = (function () {
     });
   }
 
+  function referenz(m, st) {
+    var u = GS.fallbeispiel.unternehmen;
+    return '<section class="card referenz" aria-labelledby="ref-titel"><h3 id="ref-titel">Fallbeispiel: ' + ui.esc(u.name) + "</h3>" +
+      '<p class="profil-streifen">' + ui.esc(u.branche) + " · " + u.mitarbeitende + " Mitarbeitende · " + ui.esc(u.standort) + "</p>" +
+      '<div class="io"><div><span>Eingabe</span>' + ui.esc(st.eingabe) + '</div><div><span>Ergebnis</span>' + ui.esc(st.ergebnis) + "</div></div>" +
+      (st.stufen && ui.stufenInfo ? ui.stufenInfo(st.stufen) : "") + (ui.lernzieleBox ? ui.lernzieleBox(m, st) : "") + "</section>";
+  }
+
   function renderStation(main, m, st, tab) {
     var html = prozessleiste(m, st.id);
-    html += '<header class="page-head"><p class="kicker">' + ui.esc(m.titel) + " · Station " + st.nr + " · " + ui.esc(st.quelle) + "</p>" +
-      "<h2>" + ui.esc(st.titel) + '</h2><p class="lead">' + ui.esc(st.kurz) + "</p>" +
-      '<div class="io"><div><span>Eingabe</span>' + ui.esc(st.eingabe) + '</div><div><span>Ergebnis</span>' + ui.esc(st.ergebnis) + "</div></div>" +
-      (st.stufen && ui.stufenInfo ? ui.stufenInfo(st.stufen) : "") + (ui.lernzieleBox ? ui.lernzieleBox(m, st) : "") + "</header>" +
-      '<div id="station"></div>';
+    html += '<header class="page-head"><div class="kopf-zeile"><div><h2>Station ' + st.nr + ": " + ui.esc(st.titel) + "</h2>" +
+      '<div class="kopf-tags"><span class="tag">' + ui.esc(m.titel) + '</span><span class="tag">' + ui.esc(st.quelle) + "</span></div></div>" +
+      '<div class="kopf-status">' + statusBadge(stationsStatus(m, st)) + "</div></div>" +
+      '<p class="lead">' + ui.esc(st.kurz) + "</p></header>" +
+      '<div class="arbeitsbereich">' + referenz(m, st) + '<div id="station"></div></div>';
     main.innerHTML = html;
     var root = main.querySelector("#station");
 
@@ -223,6 +285,53 @@ GS.app = (function () {
       return;
     }
     GS.module[st.modul].render(root, tab);
+  }
+
+  /* Fallbeispiel als eigener Bereich: Steckbrief, Kennzahlen, Geschäftsprozesse und Anwendungen.
+     IT-Systeme, Räume und Verbindungen erarbeitet man in der Strukturanalyse – sie stehen hier nicht. */
+  function renderFallbeispiel(main) {
+    var fb = GS.fallbeispiel, ix = {};
+    fb.anwendungen.forEach(function (a) { ix[a.id] = a; });
+    var html = '<header class="page-head"><h2>Fallbeispiel: ' + ui.esc(fb.unternehmen.name) + "</h2>" +
+      '<p class="lead">Alle Vorgehensweisen nutzen dasselbe fiktive Unternehmen. So lassen sich die Ergebnisse von Basis-, Kern- und Standard-Absicherung, Grundschutz++ und BCM vergleichen.</p></header>';
+    html += '<div class="grid-2">' + steckbrief() + kennzahlen() + "</div>";
+    html += '<section class="card"><h3>Geschäftsprozesse</h3><div class="table-wrap"><table class="table"><thead><tr><th scope="col">Kennung</th><th scope="col">Prozess</th><th scope="col">Beschreibung</th><th scope="col">Informationen</th><th scope="col">Anwendungen</th></tr></thead><tbody>';
+    fb.prozesse.forEach(function (p) {
+      html += '<tr><td class="id">' + ui.esc(p.id) + "</td><td>" + ui.esc(p.name) + "</td><td>" + ui.esc(p.beschreibung) + "</td><td>" + ui.esc(p.informationen || "") + "</td><td>" +
+        (p.anwendungen || []).map(function (a) { return '<span class="tag">' + ui.esc(a) + "</span> " + ui.esc(ix[a] ? ix[a].name : ""); }).join("<br>") + "</td></tr>";
+    });
+    html += "</tbody></table></div></section>";
+    html += '<section class="card"><h3>Anwendungen</h3><div class="table-wrap"><table class="table"><thead><tr><th scope="col">Kennung</th><th scope="col">Anwendung</th><th scope="col">Beschreibung</th></tr></thead><tbody>';
+    fb.anwendungen.forEach(function (a) {
+      html += '<tr><td class="id">' + ui.esc(a.id) + "</td><td>" + ui.esc(a.name) + "</td><td>" + ui.esc(a.beschreibung) + "</td></tr>";
+    });
+    html += "</tbody></table></div>" +
+      '<p class="muted small">IT-Systeme, Räume und Kommunikationsverbindungen erarbeitest du in der Strukturanalyse der jeweiligen Vorgehensweise.</p></section>';
+    main.innerHTML = html;
+  }
+
+  /* Übersicht der Dokumentenmappen aller Vorgehensweisen */
+  function renderMappen(main) {
+    var html = '<header class="page-head"><h2>Dokumentenmappe</h2><p class="lead">Jede Vorgehensweise sammelt deine Ergebnisse in einer eigenen Mappe. Wähle die Mappe, die du ansehen oder drucken möchtest.</p></header>' +
+      '<section class="card"><h3>Mappen der Vorgehensweisen</h3><ul class="methoden">';
+    GS.methoden.forEach(function (m) {
+      if (m.status === "geplant") return;
+      var f = methodenFortschritt(m);
+      html += '<li class="verfuegbar"><a href="#/' + m.id + '/mappe"><span class="m-kopf"><strong>' + ui.esc(m.titel) + '</strong><span class="badge neutral">' + ui.esc(m.standard) + "</span></span>" +
+        "<small>Dokumentenmappe der " + ui.esc(m.titel) + "</small>" + pill(f, " Teilziele") + "</a></li>";
+    });
+    if (GS.pfad) html += '<li class="verfuegbar"><a href="#/pfad/mappe"><span class="m-kopf"><strong>Gesamtpfad</strong><span class="badge neutral">Basis → Kern → Standard</span></span><small>Gemeinsame Mappe über alle drei Stufen</small></a></li>';
+    main.innerHTML = html + "</ul></section>";
+  }
+
+  /* Brotkrümelpfad über dem Seitenkopf */
+  function breadcrumb(main, teile) {
+    if (!teile.length) return;
+    var html = '<nav class="breadcrumb" aria-label="Brotkrümelpfad"><ol><li><a href="#/">Lernpfad</a></li>';
+    teile.forEach(function (t, i) {
+      html += i === teile.length - 1 ? '<li aria-current="page">' + ui.esc(t.titel) + "</li>" : '<li><a href="' + t.href + '">' + ui.esc(t.titel) + "</a></li>";
+    });
+    main.insertAdjacentHTML("afterbegin", html + "</ol></nav>");
   }
 
   function vergleichLink() {
@@ -264,7 +373,7 @@ GS.app = (function () {
   function setzeTitel(m, seite) {
     var sub = document.getElementById("brand-sub");
     /* Die Angabe des Standards entfällt auf schmalen Bildschirmen (CSS), damit die Kopfzeile einzeilig bleibt */
-    if (sub) sub.innerHTML = m ? ui.esc(m.titel) + '<span class="brand-std"> · ' + ui.esc(m.standard) + "</span>" : "Sicherheitskonzepte nach IT-Grundschutz";
+    if (sub) sub.innerHTML = m ? ui.esc(m.titel) + '<span class="brand-std"> · ' + ui.esc(m.standard) + "</span>" : "Interaktiver Lernpfad nach BSI-Standards 200-1 bis 200-4 und 300-1";
     document.title = [seite, m && m.titel, "Grundschutz-Lernpfad"].filter(Boolean).join(" – ");
   }
 
@@ -278,25 +387,42 @@ GS.app = (function () {
     }
 
     var m = teile[0] && methodeVon(teile[0]);
-    lage = { methode: m ? m.id : null, station: null, vergleich: teile[0] === "vergleich", glossar: teile[0] === "glossar", pfad: teile[0] === "pfad" && !!GS.pfad };
+    lage = { methode: m ? m.id : null, station: null, vergleich: teile[0] === "vergleich", glossar: teile[0] === "glossar", pfad: teile[0] === "pfad" && !!GS.pfad,
+      fallbeispiel: teile[0] === "fallbeispiel", mappen: teile[0] === "mappen" };
+    lage.pfadMappe = lage.pfad && teile[1] === "mappe";
+    lage.bereich = lage.fallbeispiel ? "fallbeispiel" : lage.vergleich ? "vergleich" : lage.glossar ? "glossar" :
+      (lage.mappen || lage.pfadMappe || (m && teile[1] === "mappe")) ? "mappe" : "lernpfad";
     if (m) GS.store.setMethode(m.id);
+    var mk = m ? { href: methodeHref(m), titel: m.titel } : null, krumen = [];
+    var UNTERSEITEN = { abschlusstest: "Abschlusstest", mappe: "Dokumentenmappe", audit: "Fehler finden", wiederholen: "Wiederholen" };
 
     if (lage.pfad) {
       GS.store.setMethode("pfad");
-      if (teile[1] === "mappe") { ui.pfadMappe(main); setzeTitel(null, "Gemeinsame Mappe"); }
-      else { ui.pfadSeite(main); setzeTitel(null, "Gesamtpfad Basis → Kern → Standard"); }
+      if (lage.pfadMappe) { ui.pfadMappe(main); setzeTitel(null, "Gemeinsame Mappe"); krumen = [{ href: "#/pfad", titel: "Gesamtpfad" }, { titel: "Gemeinsame Mappe" }]; }
+      else { ui.pfadSeite(main); setzeTitel(null, "Gesamtpfad Basis → Kern → Standard"); krumen = [{ titel: "Gesamtpfad Basis → Kern → Standard" }]; }
+    } else if (lage.fallbeispiel) {
+      renderFallbeispiel(main);
+      setzeTitel(null, "Fallbeispiel");
+      krumen = [{ titel: "Fallbeispiel (Brandtwerk)" }];
+    } else if (lage.mappen) {
+      renderMappen(main);
+      setzeTitel(null, "Dokumentenmappe");
+      krumen = [{ titel: "Dokumentenmappe" }];
     } else if (lage.glossar) {
       ui.glossarSeite(main, teile[1]);
       setzeTitel(null, "Glossar");
+      krumen = [{ titel: "Glossar" }];
     } else if (lage.vergleich) {
       GS.store.setMethode("vergleich");
       renderVergleich(main);
       setzeTitel(null, "Vergleich der Vorgehensweisen");
+      krumen = [{ titel: "Methoden & Standards" }];
     } else if (m && teile[1] === "station" && ui.byId(m.stationen, teile[2])) {
       var st = ui.byId(m.stationen, teile[2]);
       lage.station = st.id;
       renderStation(main, m, st, teile[3]);
       setzeTitel(m, st.titel);
+      krumen = [mk, { titel: "Station " + st.nr + ": " + st.titel }];
     } else if (m && teile[1] === "abschlusstest") {
       ui.abschlusstest(main, m);
       setzeTitel(m, "Abschlusstest");
@@ -312,10 +438,13 @@ GS.app = (function () {
     } else if (m) {
       renderMethode(main, m);
       setzeTitel(m, null);
+      krumen = [{ titel: m.titel }];
     } else {
       renderUebersicht(main);
       setzeTitel(null, null);
     }
+    if (m && UNTERSEITEN[teile[1]] && !krumen.length && !(teile[1] === "audit" && !(ui.auditVorhanden && ui.auditVorhanden(m)))) krumen = [mk, { titel: UNTERSEITEN[teile[1]] }];
+    breadcrumb(main, krumen);
     refreshNav();
     /* Prozessleiste: auf schmalen Bildschirmen einzeilig und seitlich verschiebbar – aktive Station in die Mitte holen */
     var leiste = main.querySelector(".prozess"), aktivPs = leiste && leiste.querySelector(".ps.aktiv");
