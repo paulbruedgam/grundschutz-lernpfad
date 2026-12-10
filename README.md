@@ -31,6 +31,8 @@ Ein durchgehendes, **fiktives** Fallbeispiel (Brandtwerk Hydraulik GmbH) verbind
 - [x] Lernziele und Zeitbedarf je Station, Wegempfehlung für den Einstieg
 - [x] Gesamtpfad Basis → Kern → Standard mit Übergaben und gemeinsamer Mappe
 - [x] Auditübung „Fehler finden“ je Vorgehensweise
+- [x] Lernbegleiter „Schildi“ mit Audit-Stempel nach Lernfortschritt und fünf versteckten Praxis-Fundstücken
+- [ ] Suche in der Funktionsleiste
 
 ## Nutzung
 
@@ -67,6 +69,7 @@ data/audit.js           Auszüge für die Auditübung (200-2, 300-1, 200-4)
 data/pfad.js            Phasen und Übergaben des Gesamtpfads
 data/lernziele.js       Lernziele je Station, Fragen und Regeln der Wegempfehlung
 js/vortrag.js           Vortragsmodus für Schulungen (Tastatur, eigener Stand)
+js/begleiter.js         Lernbegleiter „Schildi“: Audit-Stempel, Fundstücke, Sprechblase
 css/app.css             Gestaltung nach dem Design System „Resiliente Klarheit“ (Tokens am Anfang der Datei)
 fonts/                  IBM Plex Sans und Mono (SIL Open Font License)
 img/                    Monogramm „gs“ (Kopfzeile, Favicon; Varianten standard, einfarbig)
@@ -160,6 +163,10 @@ Neue Station hinzufügen:
 ## Gestaltung
 
 Die App folgt dem Design System „Resiliente Klarheit“, beschrieben in [docs/DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.md): helle Flächen, Stahlblau für Struktur, Petrol für Fortschritt und Kontinuität, Terrakotta für die Hauptaktion und den Fokus; Schrift IBM Plex Sans und Mono; keine Schatten. Aufbau: Kopfzeile mit Gesamtfortschritt und Funktionsleiste, Lernpfad-Seitenleiste mit Status je Station, Brotkrümelpfad und auf breiten Bildschirmen ein zweispaltiger Arbeitsbereich (Referenz & Kontext links, Übung rechts). Alle Tokens stehen am Anfang von `css/app.css`. Die Layout-Prüfung meldet Farben außerhalb des Design Systems, Schatten, Terrakotta `#D95338` als Schriftfarbe und mehr als einen Primär-Button je Ansicht.
+
+### Lernbegleiter
+
+Unten rechts sitzt der Lernbegleiter „Schildi“. Er zeigt einen Audit-Stempel nach dem Anteil erledigter Teilziele über alle Vorgehensweisen (unter 25 % „Ungeprüft · Grüner Tisch“, ab 25 % „Basis-Absicherung“, ab 60 % „Fast auditreif“, 100 % „Zertifiziert (inoffiziell)“, mit allen Fundstücken „Zertifiziert ★ Spürnase“) und zählt gefundene Praxis-Fundstücke. In fünf Grundlagen-Texten steckt je ein unscheinbares Symbol; ein Klick darauf zeigt eine Anekdote aus der Praxis. Fünf schnelle Klicks auf den Stempel schalten eine Prüfnotiz frei. Ein Klick auf das Schild blendet die Sprechblase ein oder aus. Der Zustand liegt im Lernstand und wird mit „Fortschritt zurücksetzen“ geleert. Im Vortragsmodus und beim Drucken ist der Begleiter ausgeblendet.
 
 ## Hinweise
 

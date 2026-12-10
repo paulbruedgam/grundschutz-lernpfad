@@ -98,6 +98,17 @@ Ergänzungen ohne Vorlage: `--warning` `#8A5A00` / `#FBF0D6` und `--error` `#A31
 
 Das Monogramm ist nicht Teil der MIT-Lizenz.
 
-## 9. Noch offen
+## 9. Lernbegleiter
 
-Gesamtfortschritt mit Punkten (XP) und eine Suche in der Funktionsleiste folgen in einem eigenen Schritt. Ein Nutzerkürzel ist nicht vorgesehen.
+Schwebendes Element unten rechts (`.begleiter`, Z-Ebene `--z-sticky`), ersetzt den ursprünglich geplanten XP-Zähler.
+
+- **Dock**: weiß, Kontur `--border-strong`, Radius `--radius-pill`. Darin das Schild (44 px, Stahlblau-Fläche mit weißem Haken), der Audit-Stempel und der Zähler „Fundstücke n/5“.
+- **Audit-Stempel**: Button in Großbuchstaben, leicht gedreht (−2°), Farben aus den Badges: „Ungeprüft“ gestrichelt neutral, „Basis-Absicherung“ Stahlblau-hell, „Fast auditreif“ wie „hoch“, „Zertifiziert“ wie „Abgeschlossen“, „Spürnase“ wie „sehr hoch“.
+- **Sprechblase**: weiße Karte mit Kontur `--border-strong`, Titel 12 px halbfett in Stahlblau, Text 14 px. Neue Meldungen werden über eine Live-Region vorgelesen.
+- **Fundstück**: 24-px-Button mit Liniensymbol in `--border-control` (4,8 : 1), nach dem Fund in Petrol.
+
+Mit Begleiter hält die Seite unten 80 px frei, und die Versionsnummer steht in der Fußzeile. Im Vortragsmodus und im Druck ist er ausgeblendet; unter 640 px entfällt der Zähler.
+
+## 10. Noch offen
+
+Eine Suche in der Funktionsleiste folgt in einem eigenen Schritt. Ein Nutzerkürzel ist nicht vorgesehen.

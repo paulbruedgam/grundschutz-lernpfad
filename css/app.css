@@ -908,3 +908,39 @@ details.lernziele ul { margin: var(--space-2) 0 var(--space-1); }
 .pfad-tabelle td.pf-neu { font-weight: 600; }
 .pfad-tabelle td.pf-leer { color: var(--ink-muted); }
 .mappe-teil > h3 { margin-top: var(--space-5); }
+
+/* ---------- Lernbegleiter „Schildi“: Audit-Stempel, Fundstücke, Sprechblase ---------- */
+body.mit-begleiter { padding-bottom: 80px; }
+.begleiter { position: fixed; right: var(--space-5); bottom: var(--space-5); z-index: var(--z-sticky); display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-2); max-width: min(320px, calc(100vw - 2 * var(--space-4))); }
+.begleiter-blase { background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: var(--space-3) var(--space-4); }
+.begleiter-blase[hidden] { display: none; }
+.begleiter-titel { margin: 0 0 var(--space-1); font-size: var(--text-xs); line-height: var(--leading-snug); font-weight: 600; color: var(--color-structure); }
+.begleiter-text { margin: 0; font-size: var(--text-sm); line-height: var(--leading-snug); color: var(--text-primary); }
+.begleiter-dock { display: flex; align-items: center; gap: var(--space-2); background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: var(--radius-pill); padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1); }
+.begleiter-schild { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--color-structure); background: var(--color-structure-soft); cursor: pointer; padding: 0; }
+.begleiter-schild:hover { background: var(--bg-surface-muted); }
+.begleiter-schild .schild-flaeche { fill: var(--color-structure); }
+.begleiter-schild .schild-haken { stroke: var(--text-inverse); }
+.begleiter-schild[aria-expanded="true"] { border-color: var(--color-accent); }
+.begleiter-stempel { font: inherit; font-size: var(--text-xs); line-height: var(--leading-snug); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; padding: var(--space-1) var(--space-2); min-height: 32px; border-radius: var(--radius-sm); border: 1.5px solid; cursor: pointer; white-space: nowrap; transform: rotate(-2deg); }
+.begleiter-stempel:active { transform: rotate(-2deg) scale(.96); }
+.begleiter-stempel.st-ungeprueft { background: var(--bg-surface-subtle); color: var(--text-secondary); border-color: var(--border-control); border-style: dashed; }
+.begleiter-stempel.st-basis { background: var(--color-structure-soft); color: var(--color-structure); border-color: var(--color-structure); }
+.begleiter-stempel.st-fast { background: var(--badge-high-bg); color: var(--badge-high-text); border-color: var(--badge-high-text); }
+.begleiter-stempel.st-zertifiziert { background: var(--badge-done-bg); color: var(--badge-done-text); border-color: var(--badge-done-text); }
+.begleiter-stempel.st-spuernase { background: var(--badge-critical-bg); color: var(--badge-critical-text); border-color: var(--badge-critical-bg); }
+.begleiter-zaehler { font-size: var(--text-xs); line-height: var(--leading-snug); font-weight: 500; color: var(--text-secondary); white-space: nowrap; }
+.fundstueck { display: inline-grid; place-items: center; vertical-align: -3px; width: 24px; height: 24px; margin: 0 2px; padding: 0; border: 0; border-radius: var(--radius-sm); background: none; color: var(--border-control); cursor: pointer; }
+.fundstueck:hover { color: var(--color-structure); background: var(--bg-surface-subtle); }
+.fundstueck.gefunden { color: var(--color-continuity); }
+@media (max-width: 640px) {
+  .begleiter { right: var(--space-3); bottom: var(--space-3); }
+  .begleiter-zaehler { display: none; }
+  body.mit-begleiter { padding-bottom: 72px; }
+}
+body.vortrag .begleiter { display: none; }
+body.vortrag.mit-begleiter { padding-bottom: 0; }
+@media print { .begleiter { display: none; } .fundstueck { display: none; } }
+/* Mit Lernbegleiter steht die Versionsnummer in der Fußzeile statt unten rechts */
+body.mit-begleiter .version { position: static; display: inline-block; margin-left: var(--space-2); }
+body.mit-begleiter .footer { padding-right: var(--space-6); }
