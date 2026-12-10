@@ -121,10 +121,20 @@ GS.module = GS.module || {};
   ];
 
   /* Hierarchie der Zielobjektkategorien als Hilfsmittel */
+  /* Je Wurzelkategorie ein Kasten, darin die Kindknoten als Baum mit Verbindungslinien */
+  function zokRaster() {
+    var kinder = {};
+    GS.gspp.zok.forEach(function (z) { if (z.eltern) (kinder[z.eltern] = kinder[z.eltern] || []).push(z.name); });
+    function zweig(name) {
+      var k = kinder[name];
+      return k ? '<ul class="zok-baum">' + k.map(function (n) { return "<li><span>" + ui.esc(n) + "</span>" + zweig(n) + "</li>"; }).join("") + "</ul>" : "";
+    }
+    return '<div class="zok-raster">' + GS.gspp.zok.filter(function (z) { return !z.eltern; }).map(function (z) {
+      return '<div class="zok-gruppe"><p class="zok-wurzel">' + ui.esc(z.name) + "</p>" + (zweig(z.name) || '<p class="muted small">ohne Kindknoten im Ausschnitt</p>') + "</div>";
+    }).join("") + "</div>";
+  }
   function zokBaum() {
-    var baum = '<ul class="zok-baum">';
-    GS.gspp.zok.forEach(function (z) { baum += '<li style="margin-left:' + eltern(z.name).length * 1.2 + 'em">' + ui.esc(z.name) + "</li>"; });
-    return '<p class="small">Zielobjektkategorien (Ausschnitt); eingerückte Kategorien sind Kindknoten. Ein Asset erhält seine Kategorie und alle darüberliegenden Elternknoten.</p>' + baum + "</ul>";
+    return '<p class="small">Zielobjektkategorien (Ausschnitt). Ein Asset erhält seine Kategorie und alle darüberliegenden Elternknoten bis zur Wurzel.</p>' + zokRaster();
   }
 
   GS.module[M2] = {
@@ -132,11 +142,9 @@ GS.module = GS.module || {};
     render: function (root, tab) {
       ui.station(root, M2, [
         { id: "grundlagen", titel: "Grundlagen", render: function (el) {
-          var baum = '<section class="card"><h3>Zielobjektkategorien (Ausschnitt)</h3><ul class="zok-baum">';
-          GS.gspp.zok.forEach(function (z) {
-            baum += '<li style="margin-left:' + eltern(z.name).length * 1.2 + 'em">' + ui.esc(z.name) + "</li>";
-          });
-          baum += '</ul><p class="muted small">Ausschnitt der Hierarchie; maßgeblich ist die aktuelle Stand-der-Technik-Bibliothek des BSI.</p></section>';
+          var baum = '<section class="card"><h3>Zielobjektkategorien (Ausschnitt)</h3>' +
+            "<p>Die Kategorien bilden einen Baum. Ein Asset erhält die spezifischste passende Kategorie und erbt alle Elternknoten bis zur Wurzel, zum Beispiel E-Mail → Interpersonelle Kommunikation → Anwendungen.</p>" +
+            zokRaster() + '<p class="muted small">Ausschnitt der Hierarchie; maßgeblich ist die aktuelle Stand-der-Technik-Bibliothek des BSI.</p></section>';
           ui.grundlagen(el, GS.inhalte[M2], '<section class="card hinweis"><h3>Ausgangslage</h3><p>' + ui.esc(Q.ausgangslage) + "</p></section>" + baum,
             { tab: "abhaengigkeiten", text: "Weiter zur Übung" });
         } },

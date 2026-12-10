@@ -276,7 +276,7 @@ main { flex: 1; min-width: 0; padding: var(--space-6) var(--space-7) var(--space
 .page-head { margin-bottom: var(--space-5); }
 /* Label in Plex Mono über Überschriften */
 .kicker { margin: 0 0 var(--space-2); font-family: var(--font-mono); font-size: var(--text-xs); line-height: var(--leading-snug); font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: var(--color-structure); }
-.lead { font-size: var(--text-base); line-height: var(--leading-normal); color: var(--text-secondary); max-width: 80ch; margin: 0; }
+.lead { font-size: var(--text-base); line-height: var(--leading-normal); color: var(--text-secondary); margin: 0; }
 .io { display: flex; gap: var(--space-3); margin-top: var(--space-4); flex-wrap: wrap; }
 .io > div {
   flex: 1; min-width: 240px; background: var(--surface-tint);
@@ -364,6 +364,7 @@ main { flex: 1; min-width: 0; padding: var(--space-6) var(--space-7) var(--space
 
 /* ---------- Tabellen ---------- */
 .table-wrap { overflow-x: auto; }
+.table-wrap + .card { margin-top: var(--space-5); }
 /* Tabelle: eckig, Kopf in Plex Mono auf getönter Fläche, Zeilen durch line getrennt */
 .table { width: 100%; border-collapse: collapse; background: var(--surface-raised); font-size: var(--text-sm); line-height: var(--leading-normal); }
 .table th, .table td { border-bottom: 1px solid var(--line); padding: var(--space-2) var(--space-3); text-align: left; vertical-align: top; }
@@ -645,8 +646,16 @@ a.nav-group .pill { text-transform: none; letter-spacing: 0; }
 .methoden .geplant a { background: var(--surface); border: 1px dashed var(--line-control); }
 .methoden .geplant strong { color: var(--ink-muted); }
 @media (max-width: 900px) { .methoden { grid-template-columns: minmax(0, 1fr); } }
-.zok-baum { list-style: none; padding: 0; margin: 0; font-size: var(--text-sm); line-height: var(--leading-normal); }
-.zok-baum li { padding: 1px 0; border-left: 2px solid var(--line); padding-left: 8px; }
+.zok-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-3); margin: var(--space-3) 0; }
+.zok-gruppe { background: var(--bg-surface-subtle); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); }
+.zok-wurzel { margin: 0 0 var(--space-1); font-weight: 600; font-size: var(--text-sm); line-height: var(--leading-snug); color: var(--color-structure); }
+.zok-gruppe > p.small { margin: 0; }
+.zok-baum { list-style: none; margin: 0; padding: 0 0 0 var(--space-2); font-size: var(--text-sm); line-height: var(--leading-snug); }
+.zok-baum .zok-baum { padding-left: var(--space-4); }
+.zok-baum li { position: relative; padding: 3px 0 3px var(--space-4); }
+.zok-baum li::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 1px solid var(--border-strong); }
+.zok-baum li:last-child::before { bottom: auto; height: calc(3px + 0.7em); }
+.zok-baum li::after { content: ""; position: absolute; left: 0; top: calc(3px + 0.7em); width: 10px; border-top: 1px solid var(--border-strong); }
 
 /* Vergleich 200-2 ↔ 300-1 */
 .vergleich th[scope="row"] { white-space: normal; vertical-align: top; }
@@ -734,8 +743,9 @@ label.btn.datei:focus-within { outline: 2px solid var(--focus); outline-offset: 
 .anim .a-anf.a-hervor rect { fill: var(--action); stroke: var(--accent); stroke-width: 2.5; }
 .anim .a-geraet { fill: var(--line-control); }
 .anim .a-geraet.a-hervor { fill: var(--primary); }
-.anim .a-feld { fill: var(--surface-tint); stroke: none; transition: fill .6s; }
-.anim .a-feld.voll.e-basis { fill: var(--color-structure-soft); }
+.anim .a-feld { fill: var(--bg-surface-subtle); stroke: var(--border-subtle); stroke-width: 1; transition: fill .6s; }
+.anim .a-feld.voll.e-basis { fill: var(--badge-done-border); stroke: none; }
+.anim .a-feld.voll.e-standard, .anim .a-feld.voll.e-hoch { stroke: none; }
 .anim .a-feld.voll.e-standard { fill: var(--color-continuity); }
 .anim .a-feld.voll.e-hoch { fill: var(--color-structure); }
 .anim .a-rp { fill: none; stroke: var(--line-control); stroke-width: 1.2; transition: opacity .5s ease, stroke .5s, stroke-width .5s; }
