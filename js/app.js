@@ -150,28 +150,53 @@ GS.app = (function () {
     return html + "</nav>";
   }
 
-  /* Steckbrief des Fallbeispiels; mit Vorgehensweise m zeigt er deren betrachteten Umfang */
-  function steckbrief(m, ohneUmfang) {
+  /* Steckbrief des Fallbeispiels; mit Vorgehensweise m zeigt er deren betrachteten Umfang, mitGrafik daneben die Standortgrafik */
+  function steckbrief(m, ohneUmfang, mitGrafik) {
     var fb = GS.fallbeispiel, u = fb.unternehmen, umf = m && fb.umfaenge && fb.umfaenge[m.id];
     return '<section class="card"><h3>Fallbeispiel: ' + ui.esc(u.name) +
-      ' <span class="badge">' + ui.esc(u.hinweis) + "</span></h3><dl class=\"steckbrief\">" +
+      ' <span class="badge">' + ui.esc(u.hinweis) + "</span></h3>" + (mitGrafik ? '<div class="steckbrief-grafik">' : "") + "<dl class=\"steckbrief\">" +
       "<dt>Branche</dt><dd>" + ui.esc(u.branche) + "</dd>" +
       "<dt>Mitarbeitende</dt><dd>" + u.mitarbeitende + "</dd>" +
       "<dt>Standort</dt><dd>" + ui.esc(u.standort) + "</dd>" +
       (ohneUmfang ? "" : "<dt>Betrachteter Umfang</dt><dd>" + (umf ? ui.esc(umf.text) :
         'Je Vorgehensweise ein anderer Ausschnitt – <a href="#/fallbeispiel">Übersicht im Fallbeispiel</a>') + "</dd>") + "</dl>" +
+      (mitGrafik ? standortgrafik() + "</div>" : "") +
       '<p class="muted small">Alle Vorgehensweisen nutzen dasselbe Fallbeispiel – so lassen sich die Ergebnisse vergleichen.</p></section>';
   }
 
-  /* Geschäftsprozesse des Unternehmens; mit Vorgehensweise m markiert, welche sie betrachtet */
+  /* Standortgrafik: Gebäude mit ihren Geschäftsprozessen und die externen Partner. Mit Vorgehensweise m sind
+     die betrachteten Prozesse hervorgehoben, die übrigen ausgegraut. Reines HTML, damit die Texte auch auf
+     schmalen Bildschirmen lesbar bleiben und umbrechen. */
+  function standortgrafik(m) {
+    var fb = GS.fallbeispiel, g = fb.gesamt, umf = m && fb.umfaenge[m.id], name = {};
+    g.prozesse.forEach(function (p) { name[p.id] = p.name; });
+    function drin(id) { return !umf || umf.prozesse.indexOf(id) >= 0; }
+    function zustand(id) { return umf ? '<span class="sr-only">' + (drin(id) ? " (betrachtet)" : " (nicht betrachtet)") + "</span>" : ""; }
+    var dach = '<svg class="halle-dach" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
+      '<path d="M0 12 L0 0 L20 12 L20 0 L40 12 L40 0 L60 12 L60 0 L80 12 L80 0 L100 12 L100 0 L120 12" vector-effect="non-scaling-stroke"/></svg>';
+    var html = '<figure class="standort' + (umf ? " mit-umfang" : "") + '" aria-label="Standort von ' + ui.esc(fb.unternehmen.name) + '">';
+    if (umf) html += '<p class="standort-legende" aria-hidden="true"><span class="leg an">betrachtet</span><span class="leg aus">nicht betrachtet</span></p>';
+    html += '<div class="standort-gelaende"><p class="standort-label">Standort</p><div class="standort-spalten">';
+    g.gebaeude.forEach(function (geb) {
+      var aktiv = geb.prozesse.some(drin);
+      html += '<div class="gebaeude ' + ui.esc(geb.form) + (aktiv ? "" : " aus") + '">' + (geb.form === "halle" ? dach : "") +
+        '<p class="gebaeude-name">' + ui.esc(geb.name) + '</p><ul class="standort-prozesse">' +
+        geb.prozesse.map(function (id) {
+          return '<li class="' + (drin(id) ? "an" : "aus") + '"><span class="kennung">' + ui.esc(id) + "</span> " + ui.esc(name[id]) + zustand(id) + "</li>";
+        }).join("") + "</ul></div>";
+    });
+    html += '</div></div><div class="standort-spalten standort-extern">';
+    g.gebaeude.forEach(function (geb) {
+      html += "<div>" + g.extern.filter(function (x) { return geb.prozesse.indexOf(x.prozess) >= 0; }).map(function (x) {
+        return '<p class="extern ' + (drin(x.prozess) ? "an" : "aus") + '">' + ui.esc(x.name) + ' <span class="extern-zusatz">extern, ' + ui.esc(x.prozess) + "</span>" + zustand(x.prozess) + "</p>";
+      }).join("") + "</div>";
+    });
+    return html + "</div></figure>";
+  }
+
+  /* Geschäftsprozesse des Unternehmens als Standortgrafik; mit Vorgehensweise m markiert, welche sie betrachtet */
   function prozesskarte(m) {
-    var fb = GS.fallbeispiel, umf = m && fb.umfaenge[m.id];
-    return '<section class="card"><h3>Geschäftsprozesse von Brandtwerk</h3><ul class="prozessliste">' +
-      fb.gesamt.prozesse.map(function (p) {
-        var drin = !umf || umf.prozesse.indexOf(p.id) >= 0;
-        return "<li><span class=\"tag\">" + ui.esc(p.id) + "</span> " + ui.esc(p.name) +
-          (umf ? ' <span class="status ' + (drin ? "s-fertig\">betrachtet" : "s-offen\">nicht betrachtet") + "</span>" : "") + "</li>";
-      }).join("") + "</ul>" +
+    return '<section class="card"><h3>Geschäftsprozesse von Brandtwerk</h3>' + standortgrafik(m) +
       '<p class="muted small"><a href="#/fallbeispiel">Fallbeispiel mit allen Prozessen, Anwendungen und Umfängen</a></p></section>';
   }
 
@@ -317,7 +342,7 @@ GS.app = (function () {
     }
     var html = '<header class="page-head"><h2>Fallbeispiel: ' + ui.esc(fb.unternehmen.name) + "</h2>" +
       '<p class="lead">Alle Vorgehensweisen nutzen dasselbe fiktive Unternehmen mit vier Geschäftsprozessen. Jede Vorgehensweise betrachtet davon einen eigenen Ausschnitt – so lassen sich die Ergebnisse vergleichen.</p></header>';
-    html += steckbrief(null, true);
+    html += steckbrief(null, true, true);
     html += '<section class="card"><h3>Geschäftsprozesse</h3><div class="table-wrap"><table class="table fb-prozesse"><thead><tr><th scope="col">Kennung</th><th scope="col">Prozess</th><th scope="col">Beschreibung</th><th scope="col">Informationen</th><th scope="col">Anwendungen und Ressourcen</th><th scope="col">Betrachtet in</th></tr></thead><tbody>';
     g.prozesse.forEach(function (p) {
       html += '<tr><td class="id">' + ui.esc(p.id) + "</td><td>" + ui.esc(p.name) + "</td><td>" + ui.esc(p.beschreibung) + "</td><td>" + ui.esc(p.informationen) + "</td><td>" +

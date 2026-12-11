@@ -86,6 +86,19 @@ for (const s of fb.systeme) {
     if (!u) { fehler.push(`Umfang für Vorgehensweise ${m.id} fehlt`); continue; }
     for (const id of u.prozesse) if (!gp.has(id)) fehler.push(`Umfang ${m.id}: unbekannter Prozess ${id}`);
   }
+  // Standortgrafik: jeder Prozess liegt in genau einem Gebäude, externe Partner gehören zu den Ressourcen ihres Prozesses
+  const lage = new Map();
+  for (const geb of g.gebaeude || []) for (const id of geb.prozesse) {
+    if (!gp.has(id)) fehler.push(`Gebäude ${geb.id}: unbekannter Prozess ${id}`);
+    if (lage.has(id)) fehler.push(`Prozess ${id} liegt in ${lage.get(id)} und ${geb.id}`);
+    lage.set(id, geb.id);
+  }
+  for (const id of gp.keys()) if (!lage.has(id)) fehler.push(`Prozess ${id} ist keinem Gebäude zugeordnet`);
+  for (const x of g.extern || []) {
+    const q = gp.get(x.prozess);
+    if (!q) fehler.push(`Externer Partner ${x.name}: unbekannter Prozess ${x.prozess}`);
+    else if (!(q.ressourcen || []).some((r) => r.toLowerCase().includes(x.name.toLowerCase()))) fehler.push(`Externer Partner ${x.name} fehlt in den Ressourcen von ${x.prozess}`);
+  }
   // BCM nennt alle vier Prozesse mit denselben Namen
   for (const p of (GS.bcm && GS.bcm.prozesse) || []) {
     const q = gp.get(p.id);
