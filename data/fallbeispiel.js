@@ -37,6 +37,17 @@ GS.fallbeispiel = {
       { id: "GP4", name: "Fertigung und Versand", beschreibung: "Zylinder auf CNC-Bearbeitungszentren fertigen, prüfen und termingerecht ausliefern.",
         informationen: "Fertigungsaufträge, CNC-Programme, Versandpapiere", anwendungen: ["A1"], ressourcen: ["CNC-Bearbeitungszentren", "Schichtpersonal mit CNC-Qualifikation", "Spedition für den Kundenversand"] }
     ],
+    /* Lage am Standort für die Standortgrafik: jeder Prozess genau einem Gebäude zugeordnet.
+       Das Konstruktionsbüro (GP3) liegt im Verwaltungsgebäude. Externe Partner nennen den Prozess,
+       zu dessen Ressourcen sie gehören. */
+    gebaeude: [
+      { id: "G1", name: "Verwaltungsgebäude", form: "verwaltung", prozesse: ["GP1", "GP2", "GP3"] },
+      { id: "G2", name: "Fertigungshalle", form: "halle", prozesse: ["GP4"] }
+    ],
+    extern: [
+      { name: "Lohnabrechnungsdienstleister", prozess: "GP2" },
+      { name: "Spedition", prozess: "GP4" }
+    ],
     anwendungen: [
       { id: "A1", name: "ERP-System", beschreibung: "Warenwirtschaft und Auftragsbearbeitung" },
       { id: "A2", name: "E-Mail / Groupware", beschreibung: "Interne und externe Kommunikation, Kalender" },

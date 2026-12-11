@@ -963,9 +963,37 @@ body.vortrag.mit-begleiter .footer { padding: var(--space-3) var(--space-6); min
 .version-eintrag code { font-size: .92em; background: var(--bg-surface-muted); border-radius: 4px; padding: 0 4px; overflow-wrap: anywhere; }
 
 /* Fallbeispiel: Prozessliste mit Umfang */
-.prozessliste { list-style: none; margin: 0 0 var(--space-3); padding: 0; display: grid; gap: var(--space-2); font-size: var(--text-sm); line-height: var(--leading-snug); }
-.prozessliste li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
-.prozessliste .status { margin-left: auto; }
+/* Standortgrafik (Fallbeispiel, Methodenseiten): Gebäude mit Prozessen, darunter die externen Partner */
+.standort { container: standort / inline-size; margin: 0 0 var(--space-3); }
+.steckbrief-grafik { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--space-5); align-items: start; margin-bottom: var(--space-3); }
+.steckbrief-grafik .standort { margin: 0; }
+@media (max-width: 1100px) { .steckbrief-grafik { grid-template-columns: minmax(0, 1fr); } }
+.standort-legende { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: 0 0 var(--space-2); font-size: var(--text-xs); line-height: var(--leading-snug); color: var(--text-secondary); }
+.leg::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: var(--space-1); vertical-align: -2px; border-radius: 2px; border: 1px solid var(--color-continuity); background: var(--color-continuity-soft); }
+.leg.aus::before { border: 1px dashed var(--border-control); background: var(--bg-surface-subtle); }
+.standort-gelaende { position: relative; border: 1px dashed var(--border-control); border-radius: var(--radius-md); padding: var(--space-6) var(--space-3) var(--space-3); }
+.standort-label { position: absolute; top: var(--space-1); left: var(--space-3); margin: 0; font-size: var(--text-xs); line-height: var(--leading-snug); color: var(--text-secondary); }
+.standort-spalten { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+.gebaeude { border: 1px solid var(--color-structure); border-radius: var(--radius-sm); background: var(--color-structure-soft); padding: var(--space-2) var(--space-3) var(--space-3); }
+.gebaeude.halle { border-top-left-radius: 0; border-top-right-radius: 0; margin-top: 10px; position: relative; }
+.halle-dach { position: absolute; left: -1px; right: -1px; bottom: 100%; width: calc(100% + 2px); height: 10px; overflow: visible; }
+.halle-dach path { fill: var(--color-structure-soft); stroke: var(--color-structure); stroke-width: 1px; stroke-linejoin: round; }
+.gebaeude-name { margin: 0 0 var(--space-2); font-size: var(--text-sm); line-height: var(--leading-snug); font-weight: 600; color: var(--color-structure); }
+.standort-prozesse { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.standort-prozesse li { padding: var(--space-1) var(--space-2); border: 1px solid var(--color-continuity); border-radius: var(--radius-sm); background: var(--color-continuity-soft); color: var(--color-continuity-hover); font-size: var(--text-sm); line-height: var(--leading-snug); }
+.standort-prozesse .kennung { font-weight: 600; margin-right: var(--space-1); }
+.standort-prozesse li.aus, .extern.aus { border: 1px dashed var(--border-control); background: var(--bg-surface-subtle); color: var(--text-secondary); }
+.gebaeude.aus { border-color: var(--border-subtle); background: var(--bg-surface-subtle); }
+.gebaeude.aus .gebaeude-name { color: var(--text-secondary); }
+.gebaeude.aus .halle-dach path { fill: var(--bg-surface-subtle); stroke: var(--border-subtle); }
+.standort-extern { margin-top: var(--space-3); padding: 0 var(--space-3); }
+.standort-extern > div { display: grid; gap: var(--space-2); align-content: start; }
+.extern { position: relative; margin: 0; padding: var(--space-1) var(--space-2); border: 1px solid var(--border-control); border-radius: var(--radius-sm); background: var(--bg-surface); color: var(--text-primary); font-size: var(--text-sm); line-height: var(--leading-snug); }
+.extern-zusatz { color: var(--text-secondary); font-size: var(--text-xs); white-space: nowrap; }
+@container standort (min-width: 360px) {
+  .standort-spalten { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .standort-extern > div > .extern:first-child::before { content: ""; position: absolute; left: 50%; bottom: 100%; height: calc(var(--space-3) + var(--space-3) + 1px); border-left: 1px dashed var(--border-control); }
+}
 .fb-prozesse a.tag { text-decoration: none; color: var(--color-structure); margin: 2px 0; display: inline-block; }
 .fb-prozesse a.tag:hover { text-decoration: underline; }
 .referenz .profil-streifen + .profil-streifen { margin-top: calc(-1 * var(--space-2)); }

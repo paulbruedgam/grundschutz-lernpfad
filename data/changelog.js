@@ -2,6 +2,34 @@
 window.GS = window.GS || {};
 GS.changelog = [
  {
+  "version": "1.32.0",
+  "datum": "2026-12-11",
+  "abschnitte": [
+   {
+    "titel": "Neu",
+    "punkte": [
+     {
+      "text": "Standortgrafik im Fallbeispiel: Verwaltungsgebäude und Fertigungshalle mit ihren Geschäftsprozessen sowie die externen Partner (Lohnabrechnungsdienstleister, Spedition). Sie steht im Steckbrief auf der Seite „Fallbeispiel“."
+     },
+     {
+      "text": "Auf der Übersicht und den Methodenseiten ersetzt die Grafik die Prozessliste. Die von der Vorgehensweise betrachteten Prozesse sind hervorgehoben, die übrigen ausgegraut; eine Legende und Hinweise für Screenreader nennen den Zustand."
+     }
+    ]
+   },
+   {
+    "titel": "Technik",
+    "punkte": [
+     {
+      "text": "`GS.fallbeispiel.gesamt` enthält die Lage der Prozesse (`gebaeude`) und die externen Partner (`extern`). Die Datenprüfung meldet Prozesse ohne oder mit doppeltem Gebäude und externe Partner, die nicht in den Ressourcen ihres Prozesses stehen."
+     },
+     {
+      "text": "Die Grafik ist reines HTML/CSS mit Container-Query: Texte bleiben auf schmalen Bildschirmen lesbar, die Gebäude stehen dann untereinander."
+     }
+    ]
+   }
+  ]
+ },
+ {
   "version": "1.31.0",
   "datum": "2026-12-11",
   "abschnitte": [

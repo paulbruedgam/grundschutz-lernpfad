@@ -2,6 +2,16 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.32.0] – 2026-12-11
+
+### Neu
+- Standortgrafik im Fallbeispiel: Verwaltungsgebäude und Fertigungshalle mit ihren Geschäftsprozessen sowie die externen Partner (Lohnabrechnungsdienstleister, Spedition). Sie steht im Steckbrief auf der Seite „Fallbeispiel“.
+- Auf der Übersicht und den Methodenseiten ersetzt die Grafik die Prozessliste. Die von der Vorgehensweise betrachteten Prozesse sind hervorgehoben, die übrigen ausgegraut; eine Legende und Hinweise für Screenreader nennen den Zustand.
+
+### Technik
+- `GS.fallbeispiel.gesamt` enthält die Lage der Prozesse (`gebaeude`) und die externen Partner (`extern`). Die Datenprüfung meldet Prozesse ohne oder mit doppeltem Gebäude und externe Partner, die nicht in den Ressourcen ihres Prozesses stehen.
+- Die Grafik ist reines HTML/CSS mit Container-Query: Texte bleiben auf schmalen Bildschirmen lesbar, die Gebäude stehen dann untereinander.
+
 ## [1.31.0] – 2026-12-11
 
 ### Geändert
