@@ -311,6 +311,33 @@ GS.app = (function () {
     main.innerHTML = html;
   }
 
+  /* Änderungen aus CHANGELOG.md (data/changelog.js, erzeugt mit tools/changelog.js) */
+  function inline(text) {
+    return ui.esc(text)
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1");
+  }
+  function renderAenderungen(main) {
+    var log = GS.changelog || [];
+    var html = '<header class="page-head"><h2>Änderungen</h2><p class="lead">Was sich in den Versionen des Grundschutz-Lernpfads geändert hat, neueste zuerst. Du nutzt Version ' + ui.esc(GS.version || "") + ".</p></header>";
+    if (!log.length) { main.innerHTML = html + '<section class="card"><p>Keine Änderungen hinterlegt.</p></section>'; return; }
+    html += '<section class="card aenderungen">';
+    log.forEach(function (v, i) {
+      var id = "v-" + v.version.replace(/[^0-9a-z]/gi, "-");
+      html += '<details class="version-eintrag"' + (i < 3 ? " open" : "") + ' id="' + id + '"><summary><span class="v-nr">Version ' + ui.esc(v.version) + "</span>" +
+        (v.datum ? '<span class="v-datum">' + ui.esc(v.datum) + "</span>" : "") + (v.version === GS.version ? '<span class="status s-aktuell">Aktuell</span>' : "") + "</summary>";
+      v.abschnitte.forEach(function (a) {
+        if (a.titel) html += "<h3>" + ui.esc(a.titel) + "</h3>";
+        html += "<ul>" + a.punkte.map(function (p) {
+          return "<li>" + inline(p.text) + (p.unter ? "<ul>" + p.unter.map(function (u) { return "<li>" + inline(u) + "</li>"; }).join("") + "</ul>" : "") + "</li>";
+        }).join("") + "</ul>";
+      });
+      html += "</details>";
+    });
+    main.innerHTML = html + "</section>";
+  }
+
   /* Übersicht der Dokumentenmappen aller Vorgehensweisen */
   function renderMappen(main) {
     var html = '<header class="page-head"><h2>Dokumentenmappe</h2><p class="lead">Jede Vorgehensweise sammelt deine Ergebnisse in einer eigenen Mappe. Wähle die Mappe, die du ansehen oder drucken möchtest.</p></header>' +
@@ -389,9 +416,9 @@ GS.app = (function () {
 
     var m = teile[0] && methodeVon(teile[0]);
     lage = { methode: m ? m.id : null, station: null, vergleich: teile[0] === "vergleich", glossar: teile[0] === "glossar", pfad: teile[0] === "pfad" && !!GS.pfad,
-      fallbeispiel: teile[0] === "fallbeispiel", mappen: teile[0] === "mappen" };
+      fallbeispiel: teile[0] === "fallbeispiel", mappen: teile[0] === "mappen", aenderungen: teile[0] === "aenderungen" };
     lage.pfadMappe = lage.pfad && teile[1] === "mappe";
-    lage.bereich = lage.fallbeispiel ? "fallbeispiel" : lage.vergleich ? "vergleich" : lage.glossar ? "glossar" :
+    lage.bereich = lage.aenderungen ? "aenderungen" : lage.fallbeispiel ? "fallbeispiel" : lage.vergleich ? "vergleich" : lage.glossar ? "glossar" :
       (lage.mappen || lage.pfadMappe || (m && teile[1] === "mappe")) ? "mappe" : "lernpfad";
     if (m) GS.store.setMethode(m.id);
     var mk = m ? { href: methodeHref(m), titel: m.titel } : null, krumen = [];
@@ -405,6 +432,10 @@ GS.app = (function () {
       renderFallbeispiel(main);
       setzeTitel(null, "Fallbeispiel");
       krumen = [{ titel: "Fallbeispiel (Brandtwerk)" }];
+    } else if (lage.aenderungen) {
+      renderAenderungen(main);
+      setzeTitel(null, "Änderungen");
+      krumen = [{ titel: "Änderungen" }];
     } else if (lage.mappen) {
       renderMappen(main);
       setzeTitel(null, "Dokumentenmappe");

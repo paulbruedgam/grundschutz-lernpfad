@@ -25,6 +25,7 @@ Ein durchgehendes, **fiktives** Fallbeispiel (Brandtwerk Hydraulik GmbH) verbind
 - [x] Business Continuity Management nach BSI-Standard 200-4 (10 Stationen: Initiierung, Konzeption, BAO, BIA, Soll-Ist-Vergleich, Risikoanalyse, Strategien, Pläne, Üben, Verbesserung)
 - [x] Schrittweise Animationen: Schutzbedarfsvererbung (1.9), BIA-Zeitachse (1.10), Risikobehandlung und Abschottung (1.11), Gruppenbildung, GS++-Hierarchie, Vergleich (1.12)
 - [x] Glossar mit verlinkten Fachbegriffen (`#/glossar`)
+- [x] Änderungsprotokoll in der App (`#/aenderungen`)
 - [x] Abschlusstest und Wiederholungsmodus je Vorgehensweise
 - [x] Dokumentenmappe je Vorgehensweise (Druck/PDF)
 - [x] Vortragsmodus für Schulungen und Webinare (Knopf „Vortrag“ oder `?vortrag`)
@@ -102,6 +103,7 @@ data/methoden.js        Vorgehensweisen (Standard, Basis, Kern, Grundschutz++) m
 js/version.js           Versionsnummer
 tools/check-data.js     Konsistenzprüfung der Daten (Node, ohne Abhängigkeiten)
 tools/build-site.mjs    App für das Release zusammenstellen, mit Versionsangabe an allen Dateien
+tools/changelog.js      data/changelog.js aus CHANGELOG.md erzeugen (Seite „Änderungen“)
 tools/check-kompendium.js  Abgleich mit einem Kompendium-Volltext (lokal)
 tests/layout-check.mjs  Layout-Regressionstest (Playwright)
 tests/a11y-check.mjs    Barrierefreiheitstest (Playwright, axe-core)
@@ -129,6 +131,7 @@ Lokal ausprobieren: `node tools/build-site.mjs /tmp/site && python3 -m http.serv
 
 ```bash
 node tools/check-data.js   # Datenkonsistenz prüfen (läuft auch in GitHub Actions)
+node tools/changelog.js    # nach jeder Änderung an CHANGELOG.md: data/changelog.js neu erzeugen
 
 node tools/check-kompendium.js <kompendium.txt>   # Fachdaten mit dem Kompendium-Volltext abgleichen (Text nicht im Repo)
 
@@ -151,6 +154,7 @@ Routen:
 
 - `#/` – Übersicht mit Methodenauswahl
 - `#/glossar`, `#/glossar/<begriff>` – Glossar
+- `#/aenderungen` – Änderungen aller Versionen (über die Versionsnummer in der Fußzeile)
 - `#/<methode>/abschlusstest`, `#/<methode>/wiederholen` – Lernkontrolle
 - `#/<methode>/mappe` – Dokumentenmappe
 - `#/<methode>` – Startseite einer Vorgehensweise (`standard`, `basis`, `kern`, `gspp`, `bcm`)
