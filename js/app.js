@@ -150,20 +150,34 @@ GS.app = (function () {
     return html + "</nav>";
   }
 
-  function steckbrief() {
-    var u = GS.fallbeispiel.unternehmen;
+  /* Steckbrief des Fallbeispiels; mit Vorgehensweise m zeigt er deren betrachteten Umfang */
+  function steckbrief(m, ohneUmfang) {
+    var fb = GS.fallbeispiel, u = fb.unternehmen, umf = m && fb.umfaenge && fb.umfaenge[m.id];
     return '<section class="card"><h3>Fallbeispiel: ' + ui.esc(u.name) +
       ' <span class="badge">' + ui.esc(u.hinweis) + "</span></h3><dl class=\"steckbrief\">" +
       "<dt>Branche</dt><dd>" + ui.esc(u.branche) + "</dd>" +
       "<dt>Mitarbeitende</dt><dd>" + u.mitarbeitende + "</dd>" +
       "<dt>Standort</dt><dd>" + ui.esc(u.standort) + "</dd>" +
-      "<dt>Geltungsbereich</dt><dd>" + ui.esc(u.geltungsbereich) + "</dd></dl>" +
+      (ohneUmfang ? "" : "<dt>Betrachteter Umfang</dt><dd>" + (umf ? ui.esc(umf.text) :
+        'Je Vorgehensweise ein anderer Ausschnitt – <a href="#/fallbeispiel">Übersicht im Fallbeispiel</a>') + "</dd>") + "</dl>" +
       '<p class="muted small">Alle Vorgehensweisen nutzen dasselbe Fallbeispiel – so lassen sich die Ergebnisse vergleichen.</p></section>';
+  }
+
+  /* Geschäftsprozesse des Unternehmens; mit Vorgehensweise m markiert, welche sie betrachtet */
+  function prozesskarte(m) {
+    var fb = GS.fallbeispiel, umf = m && fb.umfaenge[m.id];
+    return '<section class="card"><h3>Geschäftsprozesse von Brandtwerk</h3><ul class="prozessliste">' +
+      fb.gesamt.prozesse.map(function (p) {
+        var drin = !umf || umf.prozesse.indexOf(p.id) >= 0;
+        return "<li><span class=\"tag\">" + ui.esc(p.id) + "</span> " + ui.esc(p.name) +
+          (umf ? ' <span class="status ' + (drin ? "s-fertig\">betrachtet" : "s-offen\">nicht betrachtet") + "</span>" : "") + "</li>";
+      }).join("") + "</ul>" +
+      '<p class="muted small"><a href="#/fallbeispiel">Fallbeispiel mit allen Prozessen, Anwendungen und Umfängen</a></p></section>';
   }
 
   function kennzahlen() {
     var fb = GS.fallbeispiel;
-    return '<section class="card"><h3>Informationsverbund auf einen Blick</h3><ul class="kennzahlen">' +
+    return '<section class="card"><h3>Informationsverbund der Standard-Absicherung</h3><ul class="kennzahlen">' +
       "<li><b>" + fb.prozesse.length + "</b> Geschäftsprozesse</li>" +
       "<li><b>" + fb.anwendungen.length + "</b> Anwendungen</li>" +
       "<li><b>" + fb.systeme.length + "</b> IT-Systeme (Zielobjekte)</li>" +
@@ -197,7 +211,7 @@ GS.app = (function () {
     });
     html += "</ul>" + (ui.pfadLink ? ui.pfadLink() : "") + vergleichLink() + "</section>";
 
-    html += '<div class="grid-2">' + steckbrief() + kennzahlen() + "</div>";
+    html += '<div class="grid-2">' + steckbrief() + prozesskarte() + "</div>";
 
     html += '<section class="card hinweis"><h3>Hinweise</h3><ul>' +
       "<li>Der Lernstand wird nur lokal in diesem Browser gespeichert, getrennt je Vorgehensweise.</li>" +
@@ -242,7 +256,8 @@ GS.app = (function () {
       return;
     }
 
-    html += '<div class="grid-2">' + steckbrief() + kennzahlen() + "</div>";
+    html += '<div class="grid-2">' + steckbrief(m) + prozesskarte(m) + "</div>";
+    if (m.id === "standard") html += kennzahlen();
     html += '<section class="card"><h3>Lernpfad</h3><ol class="stationen">';
     m.stationen.forEach(function (st) {
       var f = stationsFortschritt(m, st);
@@ -265,6 +280,7 @@ GS.app = (function () {
     var u = GS.fallbeispiel.unternehmen;
     return '<section class="card referenz" aria-labelledby="ref-titel"><h3 id="ref-titel">Fallbeispiel: ' + ui.esc(u.name) + "</h3>" +
       '<p class="profil-streifen">' + ui.esc(u.branche) + " · " + u.mitarbeitende + " Mitarbeitende · " + ui.esc(u.standort) + "</p>" +
+      (GS.fallbeispiel.umfaenge[m.id] ? '<p class="profil-streifen"><strong>Betrachteter Umfang:</strong> ' + ui.esc(GS.fallbeispiel.umfaenge[m.id].kurz) + ' · <a href="#/fallbeispiel">alle Prozesse</a></p>' : "") +
       '<div class="io"><div><span>Eingabe</span>' + ui.esc(st.eingabe) + '</div><div><span>Ergebnis</span>' + ui.esc(st.ergebnis) + "</div></div>" +
       (st.stufen && ui.stufenInfo ? ui.stufenInfo(st.stufen) : "") + (ui.lernzieleBox ? ui.lernzieleBox(m, st) : "") + "</section>";
   }
@@ -288,26 +304,42 @@ GS.app = (function () {
     GS.module[st.modul].render(root, tab);
   }
 
-  /* Fallbeispiel als eigener Bereich: Steckbrief, Kennzahlen, Geschäftsprozesse und Anwendungen.
+  /* Fallbeispiel als eigener Bereich: das ganze Unternehmen (GS.fallbeispiel.gesamt) und der Ausschnitt je Vorgehensweise.
      IT-Systeme, Räume und Verbindungen erarbeitet man in der Strukturanalyse – sie stehen hier nicht. */
   function renderFallbeispiel(main) {
-    var fb = GS.fallbeispiel, ix = {};
-    fb.anwendungen.forEach(function (a) { ix[a.id] = a; });
+    var fb = GS.fallbeispiel, g = fb.gesamt, ix = {}, nutzer = {};
+    g.anwendungen.forEach(function (a) { ix[a.id] = a; nutzer[a.id] = []; });
+    g.prozesse.forEach(function (p) { p.anwendungen.forEach(function (a) { nutzer[a].push(p.id); }); });
+    var methoden = GS.methoden.filter(function (m) { return fb.umfaenge[m.id]; });
+    function inMethoden(id) {
+      return methoden.filter(function (m) { return fb.umfaenge[m.id].prozesse.indexOf(id) >= 0; })
+        .map(function (m) { return '<a class="tag" href="#/' + m.id + '">' + ui.esc(m.titel) + "</a>"; }).join(" ");
+    }
     var html = '<header class="page-head"><h2>Fallbeispiel: ' + ui.esc(fb.unternehmen.name) + "</h2>" +
-      '<p class="lead">Alle Vorgehensweisen nutzen dasselbe fiktive Unternehmen. So lassen sich die Ergebnisse von Basis-, Kern- und Standard-Absicherung, Grundschutz++ und BCM vergleichen.</p></header>';
-    html += '<div class="grid-2">' + steckbrief() + kennzahlen() + "</div>";
-    html += '<section class="card"><h3>Geschäftsprozesse</h3><div class="table-wrap"><table class="table"><thead><tr><th scope="col">Kennung</th><th scope="col">Prozess</th><th scope="col">Beschreibung</th><th scope="col">Informationen</th><th scope="col">Anwendungen</th></tr></thead><tbody>';
-    fb.prozesse.forEach(function (p) {
-      html += '<tr><td class="id">' + ui.esc(p.id) + "</td><td>" + ui.esc(p.name) + "</td><td>" + ui.esc(p.beschreibung) + "</td><td>" + ui.esc(p.informationen || "") + "</td><td>" +
-        (p.anwendungen || []).map(function (a) { return '<span class="tag">' + ui.esc(a) + "</span> " + ui.esc(ix[a] ? ix[a].name : ""); }).join("<br>") + "</td></tr>";
+      '<p class="lead">Alle Vorgehensweisen nutzen dasselbe fiktive Unternehmen mit vier Geschäftsprozessen. Jede Vorgehensweise betrachtet davon einen eigenen Ausschnitt – so lassen sich die Ergebnisse vergleichen.</p></header>';
+    html += steckbrief(null, true);
+    html += '<section class="card"><h3>Geschäftsprozesse</h3><div class="table-wrap"><table class="table fb-prozesse"><thead><tr><th scope="col">Kennung</th><th scope="col">Prozess</th><th scope="col">Beschreibung</th><th scope="col">Informationen</th><th scope="col">Anwendungen und Ressourcen</th><th scope="col">Betrachtet in</th></tr></thead><tbody>';
+    g.prozesse.forEach(function (p) {
+      html += '<tr><td class="id">' + ui.esc(p.id) + "</td><td>" + ui.esc(p.name) + "</td><td>" + ui.esc(p.beschreibung) + "</td><td>" + ui.esc(p.informationen) + "</td><td>" +
+        p.anwendungen.map(function (a) { return '<span class="tag">' + ui.esc(a) + "</span> " + ui.esc(ix[a].name); })
+          .concat((p.ressourcen || []).map(function (r) { return ui.esc(r); })).join("<br>") +
+        "</td><td>" + inMethoden(p.id) + "</td></tr>";
     });
     html += "</tbody></table></div></section>";
-    html += '<section class="card"><h3>Anwendungen</h3><div class="table-wrap"><table class="table"><thead><tr><th scope="col">Kennung</th><th scope="col">Anwendung</th><th scope="col">Beschreibung</th></tr></thead><tbody>';
-    fb.anwendungen.forEach(function (a) {
-      html += '<tr><td class="id">' + ui.esc(a.id) + "</td><td>" + ui.esc(a.name) + "</td><td>" + ui.esc(a.beschreibung) + "</td></tr>";
+    html += '<section class="card"><h3>Anwendungen</h3><div class="table-wrap"><table class="table"><thead><tr><th scope="col">Kennung</th><th scope="col">Anwendung</th><th scope="col">Beschreibung</th><th scope="col">Genutzt von</th></tr></thead><tbody>';
+    g.anwendungen.forEach(function (a) {
+      html += '<tr><td class="id">' + ui.esc(a.id) + "</td><td>" + ui.esc(a.name) + "</td><td>" + ui.esc(a.beschreibung) + "</td><td>" +
+        nutzer[a.id].map(function (id) { return '<span class="tag">' + ui.esc(id) + "</span>"; }).join(" ") + "</td></tr>";
     });
     html += "</tbody></table></div>" +
       '<p class="muted small">IT-Systeme, Räume und Kommunikationsverbindungen erarbeitest du in der Strukturanalyse der jeweiligen Vorgehensweise.</p></section>';
+    html += '<section class="card"><h3>Betrachteter Umfang je Vorgehensweise</h3><div class="table-wrap"><table class="table"><thead><tr><th scope="col">Vorgehensweise</th><th scope="col">Prozesse</th><th scope="col">Umfang</th></tr></thead><tbody>';
+    methoden.forEach(function (m) {
+      var u = fb.umfaenge[m.id];
+      html += '<tr><th scope="row"><a href="#/' + m.id + '">' + ui.esc(m.titel) + '</a><br><span class="muted small">' + ui.esc(m.standard) + "</span></th><td>" +
+        u.prozesse.map(function (id) { return '<span class="tag">' + ui.esc(id) + "</span>"; }).join(" ") + "</td><td>" + ui.esc(u.text) + "</td></tr>";
+    });
+    html += "</tbody></table></div></section>";
     main.innerHTML = html;
   }
 
