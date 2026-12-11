@@ -2,6 +2,13 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.29.0] – 2026-12-10
+
+### Geändert
+- Keine Veröffentlichung mehr über GitHub Pages: `.github/workflows/pages.yml` entfällt.
+- Der Release-Workflow prüft die Daten, baut die App mit `tools/build-site.mjs` und hängt sie als `grundschutz-lernpfad-v<Version>.zip` mit SHA-256-Prüfsumme an das Release.
+- README: Download über die Releases statt Online-Adresse; Abschnitt „Veröffentlichung“ beschreibt den Release-Weg.
+
 ## [1.28.0] – 2026-12-10
 
 ### Geändert

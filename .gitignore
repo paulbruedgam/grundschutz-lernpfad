@@ -9,3 +9,5 @@ Thumbs.db
 /screenshots/
 *.zip
 node_modules/
+dist/
+_site/

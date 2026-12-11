@@ -2,6 +2,9 @@ name: Release
 
 # Legt nach jedem Merge auf main das Tag v<Version> samt GitHub-Release an,
 # sofern es für die Version in js/version.js noch nicht existiert.
+# Dem Release hängt die fertige App als ZIP an (tools/build-site.mjs: alle eigenen
+# Dateien mit ?v=<Version>, dazu version.json), samt SHA-256-Prüfsumme.
+# Eine Veröffentlichung über GitHub Pages gibt es nicht mehr.
 on:
   push:
     branches: [main]
@@ -33,6 +36,13 @@ jobs:
           git checkout -q --detach FETCH_HEAD
           git log -1 --format='%H %s'
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Datenprüfung
+        run: node tools/check-data.js
+
       - name: Version ermitteln
         id: v
         run: |
@@ -43,6 +53,16 @@ jobs:
           # Abschnitt der Version aus dem Changelog als Release-Text
           awk -v v="$V" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[/ {f=0} f' CHANGELOG.md > notes.md
           cat notes.md
+      - name: App bauen und packen
+        env:
+          V: ${{ steps.v.outputs.version }}
+        run: |
+          set -euo pipefail
+          node tools/build-site.mjs "dist/grundschutz-lernpfad-v$V"
+          (cd dist && zip -qr "grundschutz-lernpfad-v$V.zip" "grundschutz-lernpfad-v$V")
+          (cd dist && sha256sum "grundschutz-lernpfad-v$V.zip" > "grundschutz-lernpfad-v$V.zip.sha256")
+          cat "dist/grundschutz-lernpfad-v$V.zip.sha256"
+
       - name: Tag und Release anlegen
         env:
           GH_TOKEN: ${{ github.token }}
@@ -55,4 +75,5 @@ jobs:
             exit 0
           fi
           gh release create "v$V" --repo "$GITHUB_REPOSITORY" --target "$SHA" \
-            --title "v$V" --notes-file notes.md
+            --title "v$V" --notes-file notes.md \
+            "dist/grundschutz-lernpfad-v$V.zip" "dist/grundschutz-lernpfad-v$V.zip.sha256"
