@@ -47,10 +47,10 @@ jobs:
       - name: Datenprüfung
         run: node tools/check-data.js
 
+      # Kopiert die Seite nach _site, hängt an alle eigenen Dateien ?v=<Version> an
+      # und schreibt version.json (Cache-Busting, siehe tools/build-site.mjs).
       - name: Seite zusammenstellen
-        run: |
-          mkdir -p _site
-          cp -r index.html css js data fonts img LICENSE LICENSE-CONTENT _site/
+        run: node tools/build-site.mjs _site
 
       - uses: actions/configure-pages@v5
 

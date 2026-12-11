@@ -71,7 +71,7 @@ GS.begleiter = (function () {
     if (b.prozent >= 100) return { k: "zertifiziert", label: "Zertifiziert (inoffiziell)", text: "Pfad abgeschlossen! Schau dich ruhig noch nach den letzten versteckten Fundstücken um.", prozent: b.prozent };
     if (b.prozent >= 60) return { k: "fast", label: "Fast auditreif", text: "Stark! Das Restrisiko sinkt spürbar. Bleib dran!", prozent: b.prozent };
     if (b.prozent >= 25) return { k: "basis", label: "Basis-Absicherung", text: "Die Grundlagen stehen. Schritt für Schritt zum stabilen ISMS!", prozent: b.prozent };
-    return { k: "ungeprueft", label: "Ungeprüft · Grüner Tisch", text: "Willkommen! Keine Panik vor 800 Seiten – wir gehen das Baustein für Baustein an.", prozent: b.prozent };
+    return { k: "ungeprueft", label: "Ungeprüft · Grüne Wiese", text: "Willkommen! Keine Panik vor 800 Seiten – wir gehen das Baustein für Baustein an.", prozent: b.prozent };
   }
 
   function bauen() {
@@ -131,6 +131,17 @@ GS.begleiter = (function () {
     if (oeffnen) el.ansage.textContent = titel + ": " + text;
   }
 
+  /* Maße des Docks für die Fußzeile: daneben, wenn dem Text mindestens 360 px bleiben, sonst darunter */
+  function vermessen() {
+    if (!el.w) return;
+    var dock = el.w.querySelector(".begleiter-dock").getBoundingClientRect();
+    var root = document.documentElement, footer = document.querySelector(".footer");
+    root.style.setProperty("--begleiter-b", Math.ceil(dock.width) + "px");
+    root.style.setProperty("--begleiter-h", Math.ceil(dock.height) + "px");
+    var breite = footer ? footer.getBoundingClientRect().width : window.innerWidth;
+    document.body.classList.toggle("begleiter-seitlich", breite - dock.width - 48 >= 360);
+  }
+
   function anzeigen() {
     var r = reifegrad();
     el.stempel.className = "begleiter-stempel st-" + r.k;
@@ -140,6 +151,7 @@ GS.begleiter = (function () {
     el.blase.hidden = !zustand.offen;
     el.schild.setAttribute("aria-expanded", String(zustand.offen));
     if (zustand.offen && !el.text.textContent) { el.titel.textContent = TITEL; el.text.textContent = r.text; }
+    vermessen();
   }
 
   /* Fundstück-Symbol hinter der Textstelle einsetzen, sobald die Seite gerendert ist */
@@ -188,6 +200,8 @@ GS.begleiter = (function () {
       });
       beobachter.observe(main, { childList: true, subtree: true });
     }
+    window.addEventListener("resize", vermessen);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(vermessen);
     window.addEventListener("hashchange", function () {
       if (!zustand.offen) el.text.textContent = "";
       setTimeout(einsetzen, 0);

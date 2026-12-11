@@ -70,6 +70,7 @@ data/pfad.js            Phasen und Übergaben des Gesamtpfads
 data/lernziele.js       Lernziele je Station, Fragen und Regeln der Wegempfehlung
 js/vortrag.js           Vortragsmodus für Schulungen (Tastatur, eigener Stand)
 js/begleiter.js         Lernbegleiter „Schildi“: Audit-Stempel, Fundstücke, Sprechblase
+js/aktualisierung.js    Erkennt ein neues Release und lädt die Seite einmal neu
 css/app.css             Gestaltung nach dem Design System „Resiliente Klarheit“ (Tokens am Anfang der Datei)
 fonts/                  IBM Plex Sans und Mono (SIL Open Font License)
 img/                    Monogramm „gs“ (Kopfzeile, Favicon; Varianten standard, einfarbig)
@@ -100,6 +101,7 @@ js/modules/bcm.js       Module des BCM (BSI-Standard 200-4)
 data/methoden.js        Vorgehensweisen (Standard, Basis, Kern, Grundschutz++) mit ihren Stationen
 js/version.js           Versionsnummer
 tools/check-data.js     Konsistenzprüfung der Daten (Node, ohne Abhängigkeiten)
+tools/build-site.mjs    Seite für GitHub Pages zusammenstellen, mit Versionsangabe an allen Dateien
 tools/check-kompendium.js  Abgleich mit einem Kompendium-Volltext (lokal)
 tests/layout-check.mjs  Layout-Regressionstest (Playwright)
 tests/a11y-check.mjs    Barrierefreiheitstest (Playwright, axe-core)
@@ -109,8 +111,18 @@ docs/konzept.md         Konzept und Meilensteine
 
 Bewusste Entscheidungen:
 
-- **Kein Framework, keine ES-Module, kein `fetch()`** – damit die App per Doppelklick über `file://` läuft. Daten liegen als JS-Dateien vor (`window.GS`).
+- **Kein Framework, keine ES-Module, kein `fetch()` für Inhalte** – damit die App per Doppelklick über `file://` läuft. Daten liegen als JS-Dateien vor (`window.GS`). Einzige Ausnahme ist die Versionsprüfung auf der veröffentlichten Seite (siehe Veröffentlichung); lokal entfällt sie.
 - **Inhalte und Logik getrennt** – neue Stationen oder Vorgehensweisen (Basis-, Kern-Absicherung, BSI 300-1) entstehen über neue Datendateien und Module.
+
+## Veröffentlichung
+
+GitHub Pages baut die Seite bei jedem Push auf `main` mit `node tools/build-site.mjs _site`:
+
+- Alle eigenen Dateien in `index.html` (Stylesheet, Skripte, Daten, Favicon, Logo) und die Schriften in `css/app.css` erhalten `?v=<Version>`. Ein neues Release hat damit neue Adressen; der Browser lädt jede Datei frisch statt aus dem Cache.
+- `version.json` enthält die veröffentlichte Version. `js/aktualisierung.js` vergleicht sie beim Start mit der geladenen Version. Hält der Browser noch eine alte `index.html` (GitHub Pages erlaubt bis zu 10 Minuten Cache), lädt die Seite einmal mit `?v=<neue Version>` neu. Eine Sperre in `sessionStorage` verhindert Schleifen.
+- Das Skript bricht ab, wenn ein eigener Verweis ohne Versionsangabe bleibt oder eine Datei fehlt.
+
+Lokal ausprobieren: `node tools/build-site.mjs /tmp/site && python3 -m http.server -d /tmp/site`.
 
 ## Entwicklung
 
@@ -166,7 +178,7 @@ Die App folgt dem Design System „Resiliente Klarheit“, beschrieben in [docs/
 
 ### Lernbegleiter
 
-Unten rechts sitzt der Lernbegleiter „Schildi“. Er zeigt einen Audit-Stempel nach dem Anteil erledigter Teilziele über alle Vorgehensweisen (unter 25 % „Ungeprüft · Grüner Tisch“, ab 25 % „Basis-Absicherung“, ab 60 % „Fast auditreif“, 100 % „Zertifiziert (inoffiziell)“, mit allen Fundstücken „Zertifiziert ★ Spürnase“) und zählt gefundene Praxis-Fundstücke. In fünf Grundlagen-Texten steckt je ein unscheinbares Symbol; ein Klick darauf zeigt eine Anekdote aus der Praxis. Fünf schnelle Klicks auf den Stempel schalten eine Prüfnotiz frei. Ein Klick auf das Schild blendet die Sprechblase ein oder aus. Der Zustand liegt im Lernstand und wird mit „Fortschritt zurücksetzen“ geleert. Im Vortragsmodus und beim Drucken ist der Begleiter ausgeblendet.
+Unten rechts sitzt der Lernbegleiter „Schildi“. Er zeigt einen Audit-Stempel nach dem Anteil erledigter Teilziele über alle Vorgehensweisen (unter 25 % „Ungeprüft · Grüne Wiese“, ab 25 % „Basis-Absicherung“, ab 60 % „Fast auditreif“, 100 % „Zertifiziert (inoffiziell)“, mit allen Fundstücken „Zertifiziert ★ Spürnase“) und zählt gefundene Praxis-Fundstücke. In fünf Grundlagen-Texten steckt je ein unscheinbares Symbol; ein Klick darauf zeigt eine Anekdote aus der Praxis. Fünf schnelle Klicks auf den Stempel schalten eine Prüfnotiz frei. Ein Klick auf das Schild blendet die Sprechblase ein oder aus. Der Zustand liegt im Lernstand und wird mit „Fortschritt zurücksetzen“ geleert. Im Vortragsmodus und beim Drucken ist der Begleiter ausgeblendet.
 
 ## Hinweise
 

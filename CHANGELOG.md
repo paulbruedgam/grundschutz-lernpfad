@@ -2,6 +2,16 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.28.0] – 2026-12-10
+
+### Geändert
+- Fußzeile nimmt den Lernbegleiter auf: Auf breiten Bildschirmen steht er rechts neben dem Text, auf schmalen darunter. Der leere Streifen unter der Fußzeile entfällt.
+- Audit-Stempel: „Ungeprüft · Grüne Wiese“ statt „Grüner Tisch“.
+
+### Neu
+- Cache-Busting für GitHub Pages: `tools/build-site.mjs` stellt die Seite zusammen und versieht alle eigenen Dateien (Stylesheet, Skripte, Daten, Favicon, Logo, Schriften) mit `?v=<Version>`; dazu `version.json`.
+- `js/aktualisierung.js` erkennt auf der veröffentlichten Seite ein neues Release und lädt einmal neu, falls der Browser noch eine alte `index.html` hält.
+
 ## [1.27.1] – 2026-12-10
 
 ### Gestaltung
