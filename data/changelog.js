@@ -2,6 +2,37 @@
 window.GS = window.GS || {};
 GS.changelog = [
  {
+  "version": "1.31.0",
+  "datum": "2026-12-11",
+  "abschnitte": [
+   {
+    "titel": "Geändert",
+    "punkte": [
+     {
+      "text": "Fallbeispiel vollständig und konsistent: Die Seite „Fallbeispiel“ zeigt das ganze Unternehmen mit allen vier Geschäftsprozessen (GP1 Auftragsabwicklung, GP2 Personalabrechnung, GP3 Konstruktion und Kalkulation, GP4 Fertigung und Versand), den Anwendungen A1–A6 und den Ressourcen der Fertigung sowie eine Übersicht, welche Vorgehensweise welchen Ausschnitt betrachtet."
+     },
+     {
+      "text": "Standard-Absicherung: Der Geltungsbereich nennt GP1 und GP2 ausdrücklich und klammert GP3 (über die Kern-Absicherung abgesichert) und GP4 begründet aus."
+     },
+     {
+      "text": "Steckbrief auf Methodenseiten und Referenzkarte der Stationen zeigen den Umfang der jeweiligen Vorgehensweise statt des Geltungsbereichs der Standard-Absicherung; neue Karte „Geschäftsprozesse von Brandtwerk“ mit „betrachtet“/„nicht betrachtet“."
+     },
+     {
+      "text": "Die Kennzahlen „Informationsverbund auf einen Blick“ heißen jetzt „Informationsverbund der Standard-Absicherung“ und stehen nur noch bei der Standard-Absicherung."
+     }
+    ]
+   },
+   {
+    "titel": "Prüfung",
+    "punkte": [
+     {
+      "text": "Datenprüfung: Gesamtbild, Umfänge je Vorgehensweise und Prozessnamen des BCM müssen zueinander passen."
+     }
+    ]
+   }
+  ]
+ },
+ {
   "version": "1.30.0",
   "datum": "2026-12-11",
   "abschnitte": [

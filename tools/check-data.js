@@ -67,6 +67,32 @@ for (const s of fb.systeme) {
   if (s.laeuftAuf && !sys.has(s.laeuftAuf)) fehler.push(`${s.id}: unbekannter Host ${s.laeuftAuf}`);
   if (!s.raum && !s.laeuftAuf) fehler.push(`${s.id}: weder Raum noch Host angegeben`);
 }
+
+// Fallbeispiel: Gesamtbild und Umfänge je Vorgehensweise passen zu den Daten der Vorgehensweisen
+{
+  const g = fb.gesamt, gp = new Map(g.prozesse.map((p) => [p.id, p])), ga = new Map(g.anwendungen.map((a) => [a.id, a]));
+  for (const p of fb.prozesse) {
+    const q = gp.get(p.id);
+    if (!q) fehler.push(`Gesamtbild: ${p.id} fehlt`);
+    else if (q.name !== p.name || q.anwendungen.join() !== p.anwendungen.join()) fehler.push(`Gesamtbild: ${p.id} weicht von prozesse ab`);
+  }
+  for (const a of fb.anwendungen) {
+    const b = ga.get(a.id);
+    if (!b || b.name !== a.name) fehler.push(`Gesamtbild: Anwendung ${a.id} fehlt oder weicht ab`);
+  }
+  for (const p of g.prozesse) for (const a of p.anwendungen) if (!ga.has(a)) fehler.push(`Gesamtbild: ${p.id} nutzt unbekannte Anwendung ${a}`);
+  for (const m of GS.methoden) {
+    const u = fb.umfaenge[m.id];
+    if (!u) { fehler.push(`Umfang für Vorgehensweise ${m.id} fehlt`); continue; }
+    for (const id of u.prozesse) if (!gp.has(id)) fehler.push(`Umfang ${m.id}: unbekannter Prozess ${id}`);
+  }
+  // BCM nennt alle vier Prozesse mit denselben Namen
+  for (const p of (GS.bcm && GS.bcm.prozesse) || []) {
+    const q = gp.get(p.id);
+    if (!q || q.name !== p.name) fehler.push(`BCM-Prozess ${p.id} „${p.name}“ weicht vom Gesamtbild ab`);
+  }
+  if (fb.umfaenge.bcm && GS.bcm && GS.bcm.prozesse && fb.umfaenge.bcm.prozesse.join() !== GS.bcm.prozesse.map((p) => p.id).join()) fehler.push("Umfang BCM passt nicht zu GS.bcm.prozesse");
+}
 for (const r of fb.raeume) {
   for (const s of r.genutzt || []) if (!sys.has(s)) fehler.push(`Raum ${r.id}: unbekanntes genutztes System ${s}`);
 }

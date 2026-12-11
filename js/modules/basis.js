@@ -53,7 +53,7 @@ GS.module = GS.module || {};
       { id: "ergebnis", titel: "Ergebnis", render: function (el) {
         var fb = GS.fallbeispiel;
         function liste(arr) { return arr.map(function (o) { return '<span class="tag">' + ui.esc(o.id + " " + o.name) + "</span>"; }).join(" "); }
-        el.innerHTML = '<section class="card"><h3>Informationsverbund der Basis-Absicherung</h3><p>' + ui.esc(fb.unternehmen.geltungsbereich) + "</p></section>" +
+        el.innerHTML = '<section class="card"><h3>Informationsverbund der Basis-Absicherung</h3><p>' + ui.esc(fb.umfaenge.basis.text) + "</p></section>" +
           '<div class="table-wrap"><table class="table"><thead><tr><th>Bestandteil</th><th>Objekte aus der Ersterfassung</th></tr></thead><tbody>' +
           "<tr><td>Geschäftsprozesse</td><td>" + liste(fb.prozesse) + "</td></tr>" +
           "<tr><td>Anwendungen</td><td>" + liste(fb.anwendungen) + "</td></tr>" +

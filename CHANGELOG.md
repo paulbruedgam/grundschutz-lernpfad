@@ -2,6 +2,17 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
+## [1.31.0] – 2026-12-11
+
+### Geändert
+- Fallbeispiel vollständig und konsistent: Die Seite „Fallbeispiel“ zeigt das ganze Unternehmen mit allen vier Geschäftsprozessen (GP1 Auftragsabwicklung, GP2 Personalabrechnung, GP3 Konstruktion und Kalkulation, GP4 Fertigung und Versand), den Anwendungen A1–A6 und den Ressourcen der Fertigung sowie eine Übersicht, welche Vorgehensweise welchen Ausschnitt betrachtet.
+- Standard-Absicherung: Der Geltungsbereich nennt GP1 und GP2 ausdrücklich und klammert GP3 (über die Kern-Absicherung abgesichert) und GP4 begründet aus.
+- Steckbrief auf Methodenseiten und Referenzkarte der Stationen zeigen den Umfang der jeweiligen Vorgehensweise statt des Geltungsbereichs der Standard-Absicherung; neue Karte „Geschäftsprozesse von Brandtwerk“ mit „betrachtet“/„nicht betrachtet“.
+- Die Kennzahlen „Informationsverbund auf einen Blick“ heißen jetzt „Informationsverbund der Standard-Absicherung“ und stehen nur noch bei der Standard-Absicherung.
+
+### Prüfung
+- Datenprüfung: Gesamtbild, Umfänge je Vorgehensweise und Prozessnamen des BCM müssen zueinander passen.
+
 ## [1.30.0] – 2026-12-11
 
 ### Neu
