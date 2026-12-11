@@ -35,6 +35,8 @@ const GS = ctx.window.GS;
   if (log !== v) fehlerV.push(`oberster Changelog-Eintrag (${log}) weicht von js/version.js (${v}) ab`);
   if (fehlerV.length) { console.error("Versionsprüfung fehlgeschlagen:\n- " + fehlerV.join("\n- ")); process.exit(1); }
   console.log(`Version ${v} konsistent.`);
+  // data/changelog.js muss zu CHANGELOG.md passen (erzeugt mit tools/changelog.js)
+  if (!require("./changelog.js").aktuell()) { console.error("data/changelog.js ist veraltet: node tools/changelog.js ausführen."); process.exit(1); }
 }
 const fb = GS.fallbeispiel;
 const fehler = [];

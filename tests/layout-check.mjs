@@ -49,8 +49,8 @@ for (const b of BREITEN) {
   await page.goto(base);
   const navSeiten = await page.$$eval("#nav a[href]", (as) => [...new Set(as.map((a) => a.getAttribute("href")))]);
   /* Lernkontrolle je Vorgehensweise (nicht im Menü verlinkt) */
-  const methoden = navSeiten.filter((h) => /^#\/[a-z]+$/.test(h) && !["#/vergleich", "#/glossar", "#/pfad", "#/fallbeispiel", "#/mappen"].includes(h));
-  const seiten = navSeiten.concat(methoden.flatMap((h) => [h + "/abschlusstest", h + "/wiederholen", h + "/mappe", h + "/audit"]), ["#/pfad/mappe"]);
+  const methoden = navSeiten.filter((h) => /^#\/[a-z]+$/.test(h) && !["#/vergleich", "#/glossar", "#/pfad", "#/fallbeispiel", "#/mappen", "#/aenderungen"].includes(h));
+  const seiten = navSeiten.concat(methoden.flatMap((h) => [h + "/abschlusstest", h + "/wiederholen", h + "/mappe", h + "/audit"]), ["#/pfad/mappe", "#/aenderungen"]);
 
   for (const hash of seiten) {
     ort = hash;

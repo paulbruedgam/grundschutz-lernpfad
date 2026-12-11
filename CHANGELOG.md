@@ -2,7 +2,16 @@
 
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/). Ab 0.4.0 erhält jede Version ein Tag `v<Version>` und ein GitHub-Release; die Versionen 0.1.0 bis 0.3.0 wurden nicht getaggt.
 
-## [1.29.0] – 2026-12-10
+## [1.30.0] – 2026-12-11
+
+### Neu
+- Seite „Änderungen“ (`#/aenderungen`): zeigt das Änderungsprotokoll in der App, neueste Version zuerst, die drei jüngsten aufgeklappt. Erreichbar über die Versionsnummer in der Fußzeile.
+- `tools/changelog.js` erzeugt `data/changelog.js` aus `CHANGELOG.md`; die Datenprüfung meldet eine veraltete Datei.
+
+### Geändert
+- Die Versionsnummer in der Fußzeile verweist auf die Seite „Änderungen“ statt auf `CHANGELOG.md` bei GitHub.
+
+## [1.29.0] – 2026-12-11
 
 ### Geändert
 - Keine Veröffentlichung mehr über GitHub Pages: `.github/workflows/pages.yml` entfällt.

@@ -42,7 +42,7 @@ async function pruefe(ort) {
 }
 
 await page.goto(base);
-const seiten = await page.$$eval("#nav a[href]", (as) => [...new Set(as.map((a) => a.getAttribute("href")))]);
+const seiten = (await page.$$eval("#nav a[href]", (as) => [...new Set(as.map((a) => a.getAttribute("href")))])).concat(["#/aenderungen"]);
 for (const hash of seiten) {
   await page.goto(base + hash);
   await page.waitForTimeout(60);
@@ -95,7 +95,7 @@ for (const hash of seiten) {
   }
 }
 /* Lernkontrolle (Abschlusstest offen und ausgewertet, Wiederholungsmodus) und Dokumentenmappe */
-for (const h of seiten.filter((x) => /^#\/[a-z]+$/.test(x) && !["#/vergleich", "#/glossar", "#/pfad", "#/fallbeispiel", "#/mappen"].includes(x))) {
+for (const h of seiten.filter((x) => /^#\/[a-z]+$/.test(x) && !["#/vergleich", "#/glossar", "#/pfad", "#/fallbeispiel", "#/mappen", "#/aenderungen"].includes(x))) {
   await page.goto(base + h + "/abschlusstest");
   await page.waitForTimeout(60);
   await pruefe(h + "/abschlusstest");
