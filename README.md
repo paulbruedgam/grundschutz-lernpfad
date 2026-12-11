@@ -36,7 +36,7 @@ Ein durchgehendes, **fiktives** Fallbeispiel (Brandtwerk Hydraulik GmbH) verbind
 
 ## Nutzung
 
-**Online:** https://paulbruedgam.github.io/grundschutz-lernpfad/
+**Download:** Jedes [Release](https://github.com/paulbruedgam/grundschutz-lernpfad/releases) enthält die fertige App als ZIP (`grundschutz-lernpfad-v<Version>.zip`) mit SHA-256-Prüfsumme. Entpacken und `index.html` öffnen oder den Ordner auf einen beliebigen Webserver legen.
 
 Lokal ist keine Installation, kein Build und kein Server nötig:
 
@@ -101,7 +101,7 @@ js/modules/bcm.js       Module des BCM (BSI-Standard 200-4)
 data/methoden.js        Vorgehensweisen (Standard, Basis, Kern, Grundschutz++) mit ihren Stationen
 js/version.js           Versionsnummer
 tools/check-data.js     Konsistenzprüfung der Daten (Node, ohne Abhängigkeiten)
-tools/build-site.mjs    Seite für GitHub Pages zusammenstellen, mit Versionsangabe an allen Dateien
+tools/build-site.mjs    App für das Release zusammenstellen, mit Versionsangabe an allen Dateien
 tools/check-kompendium.js  Abgleich mit einem Kompendium-Volltext (lokal)
 tests/layout-check.mjs  Layout-Regressionstest (Playwright)
 tests/a11y-check.mjs    Barrierefreiheitstest (Playwright, axe-core)
@@ -111,16 +111,17 @@ docs/konzept.md         Konzept und Meilensteine
 
 Bewusste Entscheidungen:
 
-- **Kein Framework, keine ES-Module, kein `fetch()` für Inhalte** – damit die App per Doppelklick über `file://` läuft. Daten liegen als JS-Dateien vor (`window.GS`). Einzige Ausnahme ist die Versionsprüfung auf der veröffentlichten Seite (siehe Veröffentlichung); lokal entfällt sie.
+- **Kein Framework, keine ES-Module, kein `fetch()` für Inhalte** – damit die App per Doppelklick über `file://` läuft. Daten liegen als JS-Dateien vor (`window.GS`). Einzige Ausnahme ist die Versionsprüfung, wenn die App über einen Webserver ausgeliefert wird (siehe Veröffentlichung); lokal entfällt sie.
 - **Inhalte und Logik getrennt** – neue Stationen oder Vorgehensweisen (Basis-, Kern-Absicherung, BSI 300-1) entstehen über neue Datendateien und Module.
 
 ## Veröffentlichung
 
-GitHub Pages baut die Seite bei jedem Push auf `main` mit `node tools/build-site.mjs _site`:
+Die App wird nur noch als Release ausgeliefert, nicht mehr über GitHub Pages. Nach jedem Merge auf `main` legt `.github/workflows/release.yml` für eine neue Version in `js/version.js` das Tag `v<Version>` und ein GitHub-Release an (Text aus dem CHANGELOG). Vorher prüft er die Daten und baut die App mit `node tools/build-site.mjs`:
 
-- Alle eigenen Dateien in `index.html` (Stylesheet, Skripte, Daten, Favicon, Logo) und die Schriften in `css/app.css` erhalten `?v=<Version>`. Ein neues Release hat damit neue Adressen; der Browser lädt jede Datei frisch statt aus dem Cache.
-- `version.json` enthält die veröffentlichte Version. `js/aktualisierung.js` vergleicht sie beim Start mit der geladenen Version. Hält der Browser noch eine alte `index.html` (GitHub Pages erlaubt bis zu 10 Minuten Cache), lädt die Seite einmal mit `?v=<neue Version>` neu. Eine Sperre in `sessionStorage` verhindert Schleifen.
+- Alle eigenen Dateien in `index.html` (Stylesheet, Skripte, Daten, Favicon, Logo) und die Schriften in `css/app.css` erhalten `?v=<Version>`. Wer die App auf einem Webserver aktualisiert, bekommt damit neue Adressen; der Browser lädt jede Datei frisch statt aus dem Cache.
+- `version.json` enthält die gebaute Version. `js/aktualisierung.js` vergleicht sie beim Start mit der geladenen Version. Hält der Browser noch eine alte `index.html`, lädt die Seite einmal mit `?v=<neue Version>` neu. Eine Sperre in `sessionStorage` verhindert Schleifen.
 - Das Skript bricht ab, wenn ein eigener Verweis ohne Versionsangabe bleibt oder eine Datei fehlt.
+- Der Ordner wird als `grundschutz-lernpfad-v<Version>.zip` gepackt und mit einer `.sha256`-Datei an das Release gehängt.
 
 Lokal ausprobieren: `node tools/build-site.mjs /tmp/site && python3 -m http.server -d /tmp/site`.
 
@@ -144,7 +145,7 @@ Der Barrierefreiheitstest prüft jede Station und jeden Tab mit axe-core – ein
 
 Branch-Schutz: `main` ist geschützt. Änderungen kommen nur über Pull Requests; gemergt werden kann erst, wenn die Prüfungen „Datenprüfung“ und „Layout- und Barrierefreiheitstest“ (Workflow `check.yml`) erfolgreich waren. Beide laufen nur für Pull Requests, nicht auf `main`.
 
-Veröffentlichung: Jeder Push auf `main` prüft die Daten und stellt die App über GitHub Pages bereit (`.github/workflows/pages.yml`). Ausgeliefert werden nur `index.html`, `css/`, `js/`, `data/` und die Lizenzdateien.
+Release: Jeder Merge auf `main` mit neuer Version prüft die Daten, baut die App und legt ein GitHub-Release mit ZIP an (`.github/workflows/release.yml`). Im ZIP stecken nur `index.html`, `css/`, `js/`, `data/`, `fonts/`, `img/`, `version.json` und die Lizenzdateien.
 
 Routen:
 

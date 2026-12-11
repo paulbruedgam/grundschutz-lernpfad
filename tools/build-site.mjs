@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 /*
- * Stellt die Seite für GitHub Pages in einem Zielordner zusammen (Standard: _site)
+ * Stellt die App für ein Release in einem Zielordner zusammen (Standard: _site)
  * und versieht alle eigenen statischen Dateien mit der Versionsnummer (?v=<Version>):
  *   - index.html: Stylesheet, Skripte, Favicon, Logo
  *   - css/app.css: Schriften und Bilder in url(...)
  * Zusätzlich entsteht version.json; js/aktualisierung.js vergleicht sie beim Start
  * mit der geladenen Version und lädt bei einem neuen Release einmal neu.
- * So kommt nach einem Release keine alte Datei aus dem Browser-Cache.
+ * So kommt nach einem Update auf einem Webserver keine alte Datei aus dem Browser-Cache.
+ * Der Release-Workflow (.github/workflows/release.yml) packt den Ordner als ZIP.
  *
  * Aufruf: node tools/build-site.mjs [zielordner]
  */

@@ -3,7 +3,7 @@ name: Prüfungen
 # Läuft nur für Pull Requests (und manuell), nicht bei Pushes auf main oder auf Feature-Branches.
 # main ist geschützt: Gemergt wird nur, wenn beide Jobs erfolgreich waren. Ihre Namen sind
 # in der Branch-Protection als erforderliche Prüfungen eingetragen – bei Umbenennung dort anpassen.
-# Die Datenprüfung auf main übernimmt zusätzlich der Pages-Workflow vor der Veröffentlichung.
+# Die Datenprüfung auf main übernimmt zusätzlich der Release-Workflow, bevor er die App baut.
 on:
   pull_request:
   workflow_dispatch:
