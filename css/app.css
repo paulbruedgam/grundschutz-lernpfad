@@ -910,8 +910,8 @@ details.lernziele ul { margin: var(--space-2) 0 var(--space-1); }
 .mappe-teil > h3 { margin-top: var(--space-5); }
 
 /* ---------- Lernbegleiter „Schildi“: Audit-Stempel, Fundstücke, Sprechblase ---------- */
-body.mit-begleiter { padding-bottom: 80px; }
-.begleiter { position: fixed; right: var(--space-5); bottom: var(--space-5); z-index: var(--z-sticky); display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-2); max-width: min(320px, calc(100vw - 2 * var(--space-4))); }
+:root { --begleiter-abstand: var(--space-5); }
+.begleiter { position: fixed; right: var(--begleiter-abstand); bottom: var(--begleiter-abstand); z-index: var(--z-sticky); display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-2); max-width: min(320px, calc(100vw - 2 * var(--space-4))); }
 .begleiter-blase { background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: var(--space-3) var(--space-4); }
 .begleiter-blase[hidden] { display: none; }
 .begleiter-titel { margin: 0 0 var(--space-1); font-size: var(--text-xs); line-height: var(--leading-snug); font-weight: 600; color: var(--color-structure); }
@@ -934,13 +934,17 @@ body.mit-begleiter { padding-bottom: 80px; }
 .fundstueck:hover { color: var(--color-structure); background: var(--bg-surface-subtle); }
 .fundstueck.gefunden { color: var(--color-continuity); }
 @media (max-width: 640px) {
-  .begleiter { right: var(--space-3); bottom: var(--space-3); }
+  :root { --begleiter-abstand: var(--space-3); }
   .begleiter-zaehler { display: none; }
-  body.mit-begleiter { padding-bottom: 72px; }
 }
 body.vortrag .begleiter { display: none; }
-body.vortrag.mit-begleiter { padding-bottom: 0; }
 @media print { .begleiter { display: none; } .fundstueck { display: none; } }
 /* Mit Lernbegleiter steht die Versionsnummer in der Fußzeile statt unten rechts */
 body.mit-begleiter .version { position: static; display: inline-block; margin-left: var(--space-2); }
-body.mit-begleiter .footer { padding-right: var(--space-6); }
+/* Die Fußzeile nimmt den Begleiter auf: neben dem Text, wenn genug Breite bleibt, sonst darunter.
+   Maße setzt js/begleiter.js als --begleiter-b (Breite) und --begleiter-h (Höhe des Docks). */
+.footer-text { margin: 0; }
+body.mit-begleiter .footer { display: flex; align-items: center; min-height: calc(var(--begleiter-h, 56px) + 2 * var(--begleiter-abstand)); }
+body.mit-begleiter.begleiter-seitlich .footer { padding-right: calc(var(--begleiter-b, 320px) + 2 * var(--begleiter-abstand)); }
+body.mit-begleiter:not(.begleiter-seitlich) .footer { padding-bottom: calc(var(--begleiter-h, 56px) + 2 * var(--begleiter-abstand)); align-content: flex-start; }
+body.vortrag.mit-begleiter .footer { padding: var(--space-3) var(--space-6); min-height: 0; }
